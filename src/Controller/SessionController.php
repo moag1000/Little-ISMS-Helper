@@ -116,7 +116,7 @@ class SessionController extends AbstractController
         TranslatorInterface $translator
     ): Response {
         // Verify CSRF token
-        $token = $request->request->get('_token');
+        $token = $request->request->getString('_token');
         if (!$this->isCsrfTokenValid('terminate_session_' . $userName, $token)) {
             $this->addFlash('danger', $translator->trans('session.error.invalid_token', [], 'session'));
             return $this->redirectToRoute('session_index');
@@ -166,7 +166,7 @@ class SessionController extends AbstractController
         }
 
         // Verify CSRF token
-        $token = $request->request->get('_token');
+        $token = $request->request->getString('_token');
         if (!$this->isCsrfTokenValid('terminate_single_' . $sessionId, $token)) {
             $this->addFlash('danger', $translator->trans('session.error.invalid_token', [], 'session'));
             return $this->redirectToRoute('session_index');

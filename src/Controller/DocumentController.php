@@ -967,7 +967,7 @@ class DocumentController extends AbstractController
             return $this->redirectToRoute('app_document_index');
         }
 
-        if ($this->isCsrfTokenValid('delete'.$document->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('delete'.$document->getId(), $request->request->getString('_token'))) {
             // X.6: soft_delete transition — terminal state, ROLE_ADMIN only, reason required.
             $this->documentService->softDelete(
                 $document,

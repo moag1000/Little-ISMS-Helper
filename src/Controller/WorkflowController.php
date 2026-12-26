@@ -170,7 +170,7 @@ class WorkflowController extends AbstractController
     #[Route('/workflow/instance/{id}/approve', name: 'app_workflow_instance_approve', requirements: ['id' => '\d+'], methods: ['POST'])]
     public function approveInstance(Request $request, WorkflowInstance $workflowInstance): Response
     {
-        if (!$this->isCsrfTokenValid('approve'.$workflowInstance->getId(), $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('approve'.$workflowInstance->getId(), $request->request->getString('_token'))) {
             $this->addFlash('error', $this->translator->trans('error.csrf_invalid', [], 'messages'));
             return $this->getSmartRedirect($request, $workflowInstance);
         }
@@ -202,7 +202,7 @@ class WorkflowController extends AbstractController
     #[Route('/workflow/instance/{id}/reject', name: 'app_workflow_instance_reject', requirements: ['id' => '\d+'], methods: ['POST'])]
     public function rejectInstance(Request $request, WorkflowInstance $workflowInstance): Response
     {
-        if (!$this->isCsrfTokenValid('reject'.$workflowInstance->getId(), $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('reject'.$workflowInstance->getId(), $request->request->getString('_token'))) {
             $this->addFlash('error', $this->translator->trans('error.csrf_invalid', [], 'messages'));
             return $this->getSmartRedirect($request, $workflowInstance);
         }
@@ -243,7 +243,7 @@ class WorkflowController extends AbstractController
     #[Route('/workflow/instance/{id}/clarify', name: 'app_workflow_instance_clarify', requirements: ['id' => '\d+'], methods: ['POST'])]
     public function clarifyInstance(Request $request, WorkflowInstance $workflowInstance): Response
     {
-        if (!$this->isCsrfTokenValid('clarify' . $workflowInstance->getId(), $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('clarify' . $workflowInstance->getId(), $request->request->getString('_token'))) {
             $this->addFlash('error', $this->translator->trans('error.csrf_invalid', [], 'messages'));
             return $this->getSmartRedirect($request, $workflowInstance);
         }
@@ -334,7 +334,7 @@ class WorkflowController extends AbstractController
     #[IsGranted('ROLE_ADMIN')]
     public function cancelInstance(Request $request, WorkflowInstance $workflowInstance): Response
     {
-        if (!$this->isCsrfTokenValid('cancel'.$workflowInstance->getId(), $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('cancel'.$workflowInstance->getId(), $request->request->getString('_token'))) {
             $this->addFlash('error', $this->translator->trans('error.csrf_invalid', [], 'messages'));
             return $this->redirectToRoute('app_workflow_instance_show', ['id' => $workflowInstance->getId()]);
         }
@@ -441,7 +441,7 @@ class WorkflowController extends AbstractController
     #[IsGranted('ROLE_ADMIN'), IsGranted('GLOBAL_CATALOGUE_WRITE', subject: 'workflow')]
     public function deleteDefinition(Request $request, Workflow $workflow): Response
     {
-        if (!$this->isCsrfTokenValid('delete'.$workflow->getId(), $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('delete'.$workflow->getId(), $request->request->getString('_token'))) {
             $this->addFlash('error', $this->translator->trans('error.csrf_invalid', [], 'messages'));
             return $this->redirectToRoute('app_workflow_definitions');
         }
@@ -469,7 +469,7 @@ class WorkflowController extends AbstractController
     #[IsGranted('ROLE_MANAGER'), IsGranted('GLOBAL_CATALOGUE_WRITE', subject: 'workflow')]
     public function toggleDefinition(Request $request, Workflow $workflow): Response
     {
-        if (!$this->isCsrfTokenValid('toggle'.$workflow->getId(), $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('toggle'.$workflow->getId(), $request->request->getString('_token'))) {
             $this->addFlash('error', $this->translator->trans('error.csrf_invalid', [], 'messages'));
             return $this->redirectToRoute('app_workflow_definitions');
         }

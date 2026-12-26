@@ -369,7 +369,7 @@ class TenantManagementController extends AbstractController
         $this->denyUnlessTenantInScope($tenant);
         $transition = $this->tenantStatusService->nextTransition($tenant);
         $result = match (true) {
-            !$this->isCsrfTokenValid('toggle_tenant_' . $tenant->getId(), $request->request->get('_token'))
+            !$this->isCsrfTokenValid('toggle_tenant_' . $tenant->getId(), $request->request->getString('_token'))
                 => ['ok' => false, 'message' => 'tenant.flash.csrf_error'],
             $transition !== null && !$this->isGranted('lifecycle.' . TenantStatusService::WORKFLOW . '.' . $transition, $tenant)
                 => ['ok' => false, 'message' => 'tenant.flash.transition_forbidden'],
@@ -390,7 +390,7 @@ class TenantManagementController extends AbstractController
     {
         $this->denyUnlessTenantInScope($tenant);
         // Security: Verify CSRF token
-        if (!$this->isCsrfTokenValid('delete_tenant_' . $tenant->getId(), $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('delete_tenant_' . $tenant->getId(), $request->request->getString('_token'))) {
             $this->addFlash('danger', 'common.csrf_error');
             return $this->redirectToRoute('tenant_management_index');
         }
@@ -548,7 +548,7 @@ class TenantManagementController extends AbstractController
     public function setParent(Request $request, Tenant $tenant): Response
     {
         $this->denyUnlessTenantInScope($tenant);
-        if (!$this->isCsrfTokenValid('set_parent', $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('set_parent', $request->request->getString('_token'))) {
             $this->addFlash('danger', 'common.csrf_error');
             return $this->redirectToRoute('tenant_management_corporate_structure');
         }
@@ -602,7 +602,7 @@ class TenantManagementController extends AbstractController
     public function updateGovernance(Request $request, Tenant $tenant): Response
     {
         $this->denyUnlessTenantInScope($tenant);
-        if (!$this->isCsrfTokenValid('update_governance', $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('update_governance', $request->request->getString('_token'))) {
             $this->addFlash('danger', 'common.csrf_error');
             return $this->redirectToRoute('tenant_management_corporate_structure');
         }
@@ -640,7 +640,7 @@ class TenantManagementController extends AbstractController
     {
         $this->denyUnlessTenantInScope($tenant);
         // Verify CSRF token
-        if (!$this->isCsrfTokenValid('add_user_' . $tenant->getId(), $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('add_user_' . $tenant->getId(), $request->request->getString('_token'))) {
             $this->addFlash('danger', 'common.csrf_error');
             return $this->redirectToRoute('tenant_management_show', ['id' => $tenant->getId()]);
         }
@@ -718,7 +718,7 @@ class TenantManagementController extends AbstractController
     {
         $this->denyUnlessTenantInScope($tenant);
         // Verify CSRF token
-        if (!$this->isCsrfTokenValid('remove_user_' . $tenant->getId() . '_' . $userId, $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('remove_user_' . $tenant->getId() . '_' . $userId, $request->request->getString('_token'))) {
             $this->addFlash('danger', 'common.csrf_error');
             return $this->redirectToRoute('tenant_management_show', ['id' => $tenant->getId()]);
         }

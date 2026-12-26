@@ -267,7 +267,7 @@ class DataSubjectRequestController extends AbstractController
             return $redirect;
         }
 
-        $token = $request->request->get('_token');
+        $token = $request->request->getString('_token');
         if (!$this->isCsrfTokenValid('complete' . $dsr->getId(), $token)) {
             $this->flashError('dsr.flash.invalid_csrf');
             return $this->redirectToRoute('app_data_subject_request_show', ['id' => $dsr->getId()]);
@@ -342,7 +342,7 @@ class DataSubjectRequestController extends AbstractController
         }
 
         $back = $this->redirectToRoute('app_data_subject_request_show', ['id' => $dsr->getId()]);
-        if (!$this->isCsrfTokenValid('erase_persons' . $dsr->getId(), $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('erase_persons' . $dsr->getId(), $request->request->getString('_token'))) {
             $this->flashError('dsr.flash.invalid_csrf');
             return $back;
         }
@@ -378,7 +378,7 @@ class DataSubjectRequestController extends AbstractController
             return $redirect;
         }
 
-        $token = $request->request->get('_token');
+        $token = $request->request->getString('_token');
         if (!$this->isCsrfTokenValid('reject' . $dsr->getId(), $token)) {
             $this->flashError('dsr.flash.invalid_csrf');
             return $this->redirectToRoute('app_data_subject_request_show', ['id' => $dsr->getId()]);
@@ -411,7 +411,7 @@ class DataSubjectRequestController extends AbstractController
             return $redirect;
         }
 
-        $token = $request->request->get('_token');
+        $token = $request->request->getString('_token');
         if (!$this->isCsrfTokenValid('extend' . $dsr->getId(), $token)) {
             $this->flashError('dsr.flash.invalid_csrf');
             return $this->redirectToRoute('app_data_subject_request_show', ['id' => $dsr->getId()]);
@@ -444,7 +444,7 @@ class DataSubjectRequestController extends AbstractController
             return $redirect;
         }
 
-        $token = $request->request->get('_token');
+        $token = $request->request->getString('_token');
         if (!$this->isCsrfTokenValid('delete' . $dsr->getId(), $token)) {
             $this->flashError('dsr.flash.invalid_csrf');
             return $this->redirectToRoute('app_data_subject_request_index');

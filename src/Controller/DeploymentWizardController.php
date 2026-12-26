@@ -427,7 +427,7 @@ class DeploymentWizardController extends AbstractController
         LoggerInterface $logger
     ): Response {
         // Validate CSRF token
-        $token = $request->request->get('_token');
+        $token = $request->request->getString('_token');
         if (!$this->isCsrfTokenValid('setup_create_schema', $token)) {
             return new \Symfony\Component\HttpFoundation\JsonResponse(
                 ['status' => 'error', 'message' => $this->translator->trans('common.csrf_error', [], 'messages')],
@@ -557,7 +557,7 @@ class DeploymentWizardController extends AbstractController
         LoggerInterface $logger
     ): Response {
         // Validate CSRF token
-        $token = $request->request->get('_token');
+        $token = $request->request->getString('_token');
         if (!$this->isCsrfTokenValid('setup_restore_backup', $token)) {
             $this->addFlash('error', $this->translator->trans('common.csrf_error', [], 'messages'));
             return $this->redirectToRoute('setup_step3_restore_backup');
@@ -705,7 +705,7 @@ class DeploymentWizardController extends AbstractController
     public function step3RestoreBackupSkip(Request $request, SessionInterface $session, LoggerInterface $logger): Response
     {
         // Validate CSRF token
-        $token = $request->request->get('_token');
+        $token = $request->request->getString('_token');
         if (!$this->isCsrfTokenValid('setup_skip_restore', $token)) {
             $this->addFlash('error', $this->translator->trans('common.csrf_error', [], 'messages'));
             return $this->redirectToRoute('setup_step3_restore_backup');
@@ -812,7 +812,7 @@ class DeploymentWizardController extends AbstractController
         LoggerInterface $logger
     ): Response {
         // Validate CSRF token
-        $token = $request->request->get('_token');
+        $token = $request->request->getString('_token');
         if (!$this->isCsrfTokenValid('setup_repair_orphans', $token)) {
             $this->addFlash('error', $this->translator->trans('common.csrf_error', [], 'messages'));
             return $this->redirectToRoute('setup_step3_restore_backup');
@@ -1090,7 +1090,7 @@ class DeploymentWizardController extends AbstractController
     public function step5EmailConfigSkip(Request $request, SessionInterface $session): Response
     {
         // Validate CSRF token
-        $token = $request->request->get('_token');
+        $token = $request->request->getString('_token');
         if (!$this->isCsrfTokenValid('setup_email_skip', $token)) {
             $this->addFlash('error', $this->translator->trans('common.csrf_error', [], 'messages'));
             return $this->redirectToRoute('setup_step5_email_config');
@@ -1300,7 +1300,7 @@ class DeploymentWizardController extends AbstractController
     public function step7ModulesSave(Request $request, SessionInterface $session): Response
     {
         // Validate CSRF token
-        $token = $request->request->get('_token');
+        $token = $request->request->getString('_token');
         if (!$this->isCsrfTokenValid('setup_modules', $token)) {
             $this->addFlash('error', $this->translator->trans('common.csrf_error', [], 'messages'));
             return $this->redirectToRoute('setup_step7_modules');
@@ -1479,7 +1479,7 @@ class DeploymentWizardController extends AbstractController
     public function step9BaseDataImport(Request $request, SessionInterface $session): Response
     {
         // Validate CSRF token
-        $token = $request->request->get('_token');
+        $token = $request->request->getString('_token');
         if (!$this->isCsrfTokenValid('setup_base_data', $token)) {
             return new \Symfony\Component\HttpFoundation\JsonResponse(
                 ['status' => 'error', 'message' => $this->translator->trans('common.csrf_error', [], 'messages')],
@@ -1571,7 +1571,7 @@ class DeploymentWizardController extends AbstractController
     {
 
         // Validate CSRF token
-        $token = $request->request->get('_token');
+        $token = $request->request->getString('_token');
         if (!$this->isCsrfTokenValid('setup_sample_data', $token)) {
             return new \Symfony\Component\HttpFoundation\JsonResponse(
                 ['status' => 'error', 'message' => $this->translator->trans('common.csrf_error', [], 'messages')],
@@ -1629,7 +1629,7 @@ class DeploymentWizardController extends AbstractController
     public function step10SampleDataSkip(Request $request): Response
     {
         // Validate CSRF token
-        $token = $request->request->get('_token');
+        $token = $request->request->getString('_token');
         if (!$this->isCsrfTokenValid('setup_sample_skip', $token)) {
             $this->addFlash('error', $this->translator->trans('common.csrf_error', [], 'messages'));
             return $this->redirectToRoute('setup_step10_sample_data');

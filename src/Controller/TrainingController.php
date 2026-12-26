@@ -383,7 +383,7 @@ class TrainingController extends AbstractController
     #[IsGranted('ROLE_ADMIN')]
     public function delete(Request $request, Training $training): Response
     {
-        if ($this->isCsrfTokenValid('delete'.$training->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('delete'.$training->getId(), $request->request->getString('_token'))) {
             $this->entityManager->remove($training);
             $this->entityManager->flush();
 

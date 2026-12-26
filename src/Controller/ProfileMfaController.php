@@ -182,7 +182,7 @@ class ProfileMfaController extends AbstractController
             return $this->redirectToRoute('app_profile_mfa_index');
         }
 
-        if (!$this->isCsrfTokenValid('regenerate_backup_' . $mfaToken->getId(), $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('regenerate_backup_' . $mfaToken->getId(), $request->request->getString('_token'))) {
             $this->addFlash('danger', $this->translator->trans('common.error.invalid_csrf', [], 'messages'));
             return $this->redirectToRoute('app_profile_mfa_index');
         }
@@ -235,7 +235,7 @@ class ProfileMfaController extends AbstractController
             return $this->redirectToRoute('app_profile_mfa_index');
         }
 
-        if (!$this->isCsrfTokenValid('disable_' . $mfaToken->getId(), $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('disable_' . $mfaToken->getId(), $request->request->getString('_token'))) {
             $this->addFlash('danger', $this->translator->trans('common.error.invalid_csrf', [], 'messages'));
             return $this->redirectToRoute('app_profile_mfa_index');
         }
@@ -267,7 +267,7 @@ class ProfileMfaController extends AbstractController
             return $this->redirectToRoute('app_profile_mfa_index');
         }
 
-        if (!$this->isCsrfTokenValid('delete_' . $mfaToken->getId(), $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('delete_' . $mfaToken->getId(), $request->request->getString('_token'))) {
             $this->addFlash('danger', $this->translator->trans('common.error.invalid_csrf', [], 'messages'));
             return $this->redirectToRoute('app_profile_mfa_index');
         }

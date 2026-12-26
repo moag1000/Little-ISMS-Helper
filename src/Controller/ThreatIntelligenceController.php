@@ -218,7 +218,7 @@ class ThreatIntelligenceController extends AbstractController
             return $redirect;
         }
 
-        if ($this->isCsrfTokenValid('delete' . $threat->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('delete' . $threat->getId(), $request->request->getString('_token'))) {
             $this->entityManager->remove($threat);
             $this->entityManager->flush();
 

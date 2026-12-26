@@ -197,7 +197,7 @@ class LocationController extends AbstractController
             return $redirect;
         }
 
-        if ($this->isCsrfTokenValid('delete'.$location->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('delete'.$location->getId(), $request->request->getString('_token'))) {
             $this->entityManager->remove($location);
             $this->entityManager->flush();
 

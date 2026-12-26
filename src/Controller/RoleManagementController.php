@@ -160,7 +160,7 @@ class RoleManagementController extends AbstractController
 
         // Handle template application
         if ($request->isMethod('POST')) {
-            if (!$this->isCsrfTokenValid('role_template_apply', $request->request->get('_token'))) {
+            if (!$this->isCsrfTokenValid('role_template_apply', $request->request->getString('_token'))) {
                 $this->addFlash('danger', $translator->trans('common.csrf_error', [], 'messages'));
                 return $this->redirectToRoute('role_management_templates');
             }
@@ -281,7 +281,7 @@ class RoleManagementController extends AbstractController
     ): Response {
         $this->denyRoleChangeUnlessGranted(RoleVoter::DELETE, $role, $translator);
 
-        if ($this->isCsrfTokenValid('delete' . $role->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('delete' . $role->getId(), $request->request->getString('_token'))) {
             $before = $this->snapshot($role);
             $roleId = $role->getId();
             $entityManager->remove($role);

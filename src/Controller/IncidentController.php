@@ -507,7 +507,7 @@ class IncidentController extends AbstractController
     #[IsGranted('ROLE_MANAGER')]
     public function linkRisk(Request $request, Incident $incident): Response
     {
-        if (!$this->isCsrfTokenValid('link_risk_' . $incident->getId(), $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('link_risk_' . $incident->getId(), $request->request->getString('_token'))) {
             $this->addFlash('error', $this->translator->trans('incident.link.csrf_invalid', [], 'incident'));
             return $this->redirectToRoute('app_incident_show', ['id' => $incident->getId()]);
         }
@@ -543,7 +543,7 @@ class IncidentController extends AbstractController
     #[IsGranted('ROLE_MANAGER')]
     public function unlinkRisk(Request $request, Incident $incident, int $linkId): Response
     {
-        if (!$this->isCsrfTokenValid('unlink_risk_' . $linkId, $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('unlink_risk_' . $linkId, $request->request->getString('_token'))) {
             $this->addFlash('error', $this->translator->trans('incident.link.csrf_invalid', [], 'incident'));
             return $this->redirectToRoute('app_incident_show', ['id' => $incident->getId()]);
         }
@@ -567,7 +567,7 @@ class IncidentController extends AbstractController
     #[IsGranted('ROLE_ADMIN')]
     public function delete(Request $request, Incident $incident): Response
     {
-        if ($this->isCsrfTokenValid('delete'.$incident->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('delete'.$incident->getId(), $request->request->getString('_token'))) {
             $this->entityManager->remove($incident);
             $this->entityManager->flush();
 

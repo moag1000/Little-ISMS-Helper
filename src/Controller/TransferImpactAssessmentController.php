@@ -352,7 +352,7 @@ class TransferImpactAssessmentController extends AbstractController
         $pa  = $this->getProcessingActivity($paId);
         $tia = $this->getTia($id, $pa);
 
-        if (!$this->isCsrfTokenValid('assess' . $tia->getId(), $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('assess' . $tia->getId(), $request->request->getString('_token'))) {
             $this->flashError('tia.error.invalid_csrf');
             return $this->redirectToRoute('app_tia_show', ['paId' => $paId, 'id' => $id]);
         }
@@ -474,7 +474,7 @@ class TransferImpactAssessmentController extends AbstractController
         $pa  = $this->getProcessingActivity($paId);
         $tia = $this->getTia($id, $pa);
 
-        if ($this->isCsrfTokenValid('delete' . $tia->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('delete' . $tia->getId(), $request->request->getString('_token'))) {
             $this->auditLogger?->logCustom(
                 'tia.deleted',
                 TransferImpactAssessment::class,

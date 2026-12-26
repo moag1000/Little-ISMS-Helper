@@ -270,7 +270,7 @@ class DataRepairController extends AbstractController
     #[Route('/admin/data-repair/orphans/refresh', name: 'admin_data_repair_orphans_refresh', methods: ['POST'])]
     public function refreshOrphans(Request $request): Response
     {
-        if (!$this->isCsrfTokenValid('refresh_section_orphans', $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('refresh_section_orphans', $request->request->getString('_token'))) {
             $this->addFlash('error', $this->translator->trans('common.csrf_error', [], 'messages'));
             return $this->redirectToRoute('admin_data_repair_orphans');
         }
@@ -288,7 +288,7 @@ class DataRepairController extends AbstractController
     #[Route('/admin/data-repair/duplicates/refresh', name: 'admin_data_repair_duplicates_refresh', methods: ['POST'])]
     public function refreshDuplicates(Request $request): Response
     {
-        if (!$this->isCsrfTokenValid('refresh_section_duplicates', $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('refresh_section_duplicates', $request->request->getString('_token'))) {
             $this->addFlash('error', $this->translator->trans('common.csrf_error', [], 'messages'));
             return $this->redirectToRoute('admin_data_repair_duplicates_index');
         }
@@ -306,7 +306,7 @@ class DataRepairController extends AbstractController
     #[Route('/admin/data-repair/broken-references/refresh', name: 'admin_data_repair_broken_refs_refresh', methods: ['POST'])]
     public function refreshBrokenReferences(Request $request): Response
     {
-        if (!$this->isCsrfTokenValid('refresh_section_broken_refs', $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('refresh_section_broken_refs', $request->request->getString('_token'))) {
             $this->addFlash('error', $this->translator->trans('common.csrf_error', [], 'messages'));
             return $this->redirectToRoute('admin_data_repair_broken_refs_index');
         }
@@ -324,7 +324,7 @@ class DataRepairController extends AbstractController
     #[Route('/admin/data-repair/health/refresh', name: 'admin_data_repair_health_refresh', methods: ['POST'])]
     public function refreshHealth(Request $request): Response
     {
-        if (!$this->isCsrfTokenValid('refresh_section_health', $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('refresh_section_health', $request->request->getString('_token'))) {
             $this->addFlash('error', $this->translator->trans('common.csrf_error', [], 'messages'));
             return $this->redirectToRoute('admin_data_repair_health_index');
         }
@@ -390,7 +390,7 @@ class DataRepairController extends AbstractController
     #[Route('/admin/data-repair/run-integrity-check', name: 'admin_data_repair_run_integrity_check', methods: ['POST'])]
     public function runIntegrityCheck(Request $request): Response
     {
-        if (!$this->isCsrfTokenValid('run_integrity_check', $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('run_integrity_check', $request->request->getString('_token'))) {
             $this->addFlash('error', $this->translator->trans('common.csrf_error', [], 'messages'));
             return $this->redirectToRoute('admin_data_repair_index');
         }
@@ -418,7 +418,7 @@ class DataRepairController extends AbstractController
         Request $request,
         #[CurrentUser] User $user,
     ): Response {
-        if (!$this->isCsrfTokenValid('assign_orphans', $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('assign_orphans', $request->request->getString('_token'))) {
             $this->addFlash('error', $this->translator->trans('common.csrf_error', [], 'messages'));
             return $this->redirectToRoute('admin_data_repair_orphans');
         }
@@ -472,7 +472,7 @@ class DataRepairController extends AbstractController
         int $id,
         #[CurrentUser] User $user,
     ): Response {
-        if (!$this->isCsrfTokenValid('reassign_entity_' . $id, $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('reassign_entity_' . $id, $request->request->getString('_token'))) {
             $this->addFlash('error', $this->translator->trans('common.csrf_error', [], 'messages'));
             return $this->redirectToRoute('admin_data_repair_orphans');
         }
@@ -539,7 +539,7 @@ class DataRepairController extends AbstractController
     {
         $assetId = $request->request->get('asset_id');
 
-        if (!$this->isCsrfTokenValid('assign_asset_' . $id, $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('assign_asset_' . $id, $request->request->getString('_token'))) {
             $this->addFlash('error', $this->translator->trans('common.csrf_error', [], 'messages'));
             return $this->redirectToRoute('admin_data_repair_index');
         }
@@ -621,7 +621,7 @@ class DataRepairController extends AbstractController
     {
         $riskId = $request->request->get('risk_id');
 
-        if (!$this->isCsrfTokenValid('assign_risk_' . $id, $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('assign_risk_' . $id, $request->request->getString('_token'))) {
             $this->addFlash('error', $this->translator->trans('common.csrf_error', [], 'messages'));
             return $this->redirectToRoute('admin_data_repair_index');
         }
@@ -670,7 +670,7 @@ class DataRepairController extends AbstractController
     {
         $assetId = $request->request->get('asset_id');
 
-        if (!$this->isCsrfTokenValid('assign_asset_to_control_' . $id, $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('assign_asset_to_control_' . $id, $request->request->getString('_token'))) {
             $this->addFlash('error', $this->translator->trans('common.csrf_error', [], 'messages'));
             return $this->redirectToRoute('admin_data_repair_index');
         }
@@ -725,7 +725,7 @@ class DataRepairController extends AbstractController
     #[IsGranted(TenantScopedAdminVoter::ADMIN_GLOBAL_OP)]
     public function fixAllOrphansAsync(Request $request, int $tenantId): Response
     {
-        if (!$this->isCsrfTokenValid('fix_all_orphans', $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('fix_all_orphans', $request->request->getString('_token'))) {
             $this->addFlash('error', $this->translator->trans('common.csrf_error', [], 'messages'));
             return $this->redirectToRoute('admin_data_repair_index');
         }
@@ -785,7 +785,7 @@ class DataRepairController extends AbstractController
     #[IsGranted(TenantScopedAdminVoter::ADMIN_GLOBAL_OP)]
     public function fixTenantMismatches(Request $request): Response
     {
-        if (!$this->isCsrfTokenValid('fix_tenant_mismatches', $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('fix_tenant_mismatches', $request->request->getString('_token'))) {
             $this->addFlash('error', $this->translator->trans('common.csrf_error', [], 'messages'));
             return $this->redirectToRoute('admin_data_repair_index');
         }

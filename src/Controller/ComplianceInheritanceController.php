@@ -178,7 +178,7 @@ final class ComplianceInheritanceController extends AbstractController
     #[IsGranted('ROLE_MANAGER')]
     public function confirm(FulfillmentInheritanceLog $log, Request $request): Response
     {
-        if (!$this->isCsrfTokenValid('inheritance_confirm_' . $log->getId(), $request->request->get('_token', ''))) {
+        if (!$this->isCsrfTokenValid('inheritance_confirm_' . $log->getId(), $request->request->getString('_token', ''))) {
             throw $this->createAccessDeniedException('Invalid CSRF token.');
         }
 
@@ -213,7 +213,7 @@ final class ComplianceInheritanceController extends AbstractController
     #[IsGranted('ROLE_MANAGER')]
     public function reject(FulfillmentInheritanceLog $log, Request $request): Response
     {
-        if (!$this->isCsrfTokenValid('inheritance_reject_' . $log->getId(), $request->request->get('_token', ''))) {
+        if (!$this->isCsrfTokenValid('inheritance_reject_' . $log->getId(), $request->request->getString('_token', ''))) {
             throw $this->createAccessDeniedException('Invalid CSRF token.');
         }
 
@@ -240,7 +240,7 @@ final class ComplianceInheritanceController extends AbstractController
     #[IsGranted('ROLE_MANAGER')]
     public function override(FulfillmentInheritanceLog $log, Request $request): Response
     {
-        if (!$this->isCsrfTokenValid('inheritance_override_' . $log->getId(), $request->request->get('_token', ''))) {
+        if (!$this->isCsrfTokenValid('inheritance_override_' . $log->getId(), $request->request->getString('_token', ''))) {
             throw $this->createAccessDeniedException('Invalid CSRF token.');
         }
 

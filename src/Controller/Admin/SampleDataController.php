@@ -171,7 +171,7 @@ class SampleDataController extends AbstractController
     #[Route('/admin/sample-data/remove/{sampleKey}', name: 'admin_sample_data_remove', methods: ['POST'])]
     public function remove(Request $request, string $sampleKey): Response
     {
-        if (!$this->isCsrfTokenValid('sample_data_remove_' . $sampleKey, $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('sample_data_remove_' . $sampleKey, $request->request->getString('_token'))) {
             $this->addFlash('error', $this->translator->trans('common.csrf_error', [], 'messages'));
             return $this->redirectToRoute('admin_sample_data_index');
         }
