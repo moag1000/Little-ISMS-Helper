@@ -55,11 +55,11 @@
         },
         brand_name: config.name,
         key_findings: [
-            { label: ('gap_report.summary.total_effort'|trans({}, 'gap_report')) ~ ': ' ~ total_effort_days|number_format(1, '.', ',') ~ ' ' ~ ('gap_report.unit.person_days'|trans({}, 'gap_report')), tone: 'ok' },
+            { label: ('gap_report.summary.total_effort'|trans({}, 'gap_report')) ~ ': ' ~ total_effort_days|fa_number(1) ~ ' ' ~ ('gap_report.unit.person_days'|trans({}, 'gap_report')), tone: 'ok' },
             { label: ('gap_report.summary.quick_wins'|trans({}, 'gap_report')) ~ ': ' ~ quick_wins|length, tone: quick_wins|length > 0 ? 'ok' : 'warn' },
         ],
         kpis: [
-            { label: 'gap_report.summary.total_effort'|trans({}, 'gap_report'),   value: total_effort_days|number_format(1, '.', ','), tone: 'neutral' },
+            { label: 'gap_report.summary.total_effort'|trans({}, 'gap_report'),   value: total_effort_days|fa_number(1), tone: 'neutral' },
             { label: 'gap_report.summary.quick_wins'|trans({}, 'gap_report'),     value: quick_wins|length,         tone: quick_wins|length > 0 ? 'success' : 'neutral' },
             { label: 'gap_report.summary.coverage'|trans({}, 'gap_report'),       value: effort_estimated_count,    tone: 'neutral' },
         ],

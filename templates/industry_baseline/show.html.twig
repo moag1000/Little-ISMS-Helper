@@ -83,7 +83,7 @@
         facts: [
             { label: 'show.status.version'|trans({}, 'messages'), value: baseline.version },
             { label: 'show.status.type'|trans({}, 'messages'), value: ('industry_baseline.industry.' ~ baseline.industry)|trans({}, 'industry_baseline') },
-            { label: 'industry_baseline.field.fte_saved'|trans({}, 'industry_baseline'), value: baseline.fteDaysSavedEstimate|number_format(1, '.', ',') ~ ' ' ~ 'industry_baseline.fte_suffix'|trans({}, 'industry_baseline') },
+            { label: 'industry_baseline.field.fte_saved'|trans({}, 'industry_baseline'), value: baseline.fteDaysSavedEstimate|fa_number(1) ~ ' ' ~ 'industry_baseline.fte_suffix'|trans({}, 'industry_baseline') },
         ],
     }) }}
 
@@ -229,7 +229,7 @@
                             {{ 'industry_baseline.field.fte_saved'|trans({}, 'industry_baseline') }}
                         </div>
                         <div class="display-4 fw-bold text-success mb-1">
-                            {{ baseline.fteDaysSavedEstimate|number_format(1, '.', ',') }}
+                            {{ baseline.fteDaysSavedEstimate|fa_number(1) }}
                             <small class="fs-5 text-muted">{{ 'industry_baseline.fte_suffix'|trans({}, 'industry_baseline') }}</small>
                         </div>
                         <div class="text-muted small">{{ 'industry_baseline.fte_subtitle'|trans({}, 'industry_baseline') }}</div>

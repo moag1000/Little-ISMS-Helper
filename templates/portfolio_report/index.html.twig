@@ -56,7 +56,7 @@
                         {{ 'portfolio_report.fte_saved.title'|trans({}, 'portfolio_report') }}
                     </div>
                     <div class="display-4 fw-bold text-success mb-1">
-                        {{ fte_saved|number_format(1, '.', ',') }}
+                        {{ fte_saved|fa_number(1) }}
                         <small class="fs-5 text-muted">{{ 'portfolio_report.fte_saved.days_suffix'|trans({}, 'portfolio_report') }}</small>
                     </div>
                     <div class="text-muted">

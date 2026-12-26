@@ -79,11 +79,11 @@
             <div class="row">
                 <div class="col-md-6">
                     <div class="small text-muted text-uppercase fw-semibold mb-1">{{ 'business_process.bia.field.damage_per_hour'|trans({}, 'business_process') }}</div>
-                    <p class="h3">{{ bia_data.financial_impact_hour ? (bia_data.financial_impact_hour|number_format(2, ',', '.') ~ ' €') : 'business_process.bia.field.not_specified'|trans({}, 'business_process') }}</p>
+                    <p class="h3">{{ bia_data.financial_impact_hour ? (bia_data.financial_impact_hour|fa_money(2)) : 'business_process.bia.field.not_specified'|trans({}, 'business_process') }}</p>
                 </div>
                 <div class="col-md-6">
                     <div class="small text-muted text-uppercase fw-semibold mb-1">{{ 'business_process.bia.field.damage_per_day'|trans({}, 'business_process') }}</div>
-                    <p class="h3">{{ bia_data.financial_impact_day ? (bia_data.financial_impact_day|number_format(2, ',', '.') ~ ' €') : 'business_process.bia.field.not_specified'|trans({}, 'business_process') }}</p>
+                    <p class="h3">{{ bia_data.financial_impact_day ? (bia_data.financial_impact_day|fa_money(2)) : 'business_process.bia.field.not_specified'|trans({}, 'business_process') }}</p>
                 </div>
             </div>
             {% if bia_data.financial_impact_day %}
