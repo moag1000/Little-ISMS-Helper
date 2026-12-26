@@ -250,7 +250,7 @@ class AccessReviewController extends AbstractController
             ]);
         }
 
-        $comment = $request->request->get('comment');
+        $comment = $request->request->getString('comment');
 
         try {
             $this->campaignService->decide($item, $decision, $this->currentUser(), $comment ?: null);

@@ -454,7 +454,7 @@ class TenantContext implements ResetInterface
      *                                Unknown id throws AccessDeniedException
      *                                (treat as cross-tenant attempt).
      *
-     * @param Tenant|int|string|null $requested
+     * @param Tenant|int|string|float|bool|null $requested
      *
      * @throws AccessDeniedException on cross-tenant or unauthenticated access
      */

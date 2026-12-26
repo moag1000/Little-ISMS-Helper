@@ -138,7 +138,7 @@ final class DeltaAssessmentExcelExporter
     // ─── Sheet builders ──────────────────────────────────────────────────────
 
     /**
-     * @param list<ComplianceRequirement>                           $targetRequirements
+     * @param array<ComplianceRequirement>                           $targetRequirements
      * @param array<string, ComplianceRequirementFulfillment>       $fulfillments          Keyed by requirement-ID string.
      * @param array<int, list<FulfillmentInheritanceLog>>           $logsByFulfillment     Keyed by fulfillment-ID.
      */
@@ -242,7 +242,7 @@ final class DeltaAssessmentExcelExporter
     }
 
     /**
-     * @param list<ComplianceRequirement>                     $targetRequirements
+     * @param array<ComplianceRequirement>                     $targetRequirements
      * @param array<string, ComplianceRequirementFulfillment> $fulfillments
      * @param array<int, list<FulfillmentInheritanceLog>>     $logsByFulfillment
      * @param array<int, list<ComplianceMapping>>             $mappingsByTargetId
@@ -327,7 +327,7 @@ final class DeltaAssessmentExcelExporter
     }
 
     /**
-     * @param list<ComplianceMapping> $mappings
+     * @param array<ComplianceMapping> $mappings
      */
     private function buildMappingInventorySheet(
         Spreadsheet $spreadsheet,
@@ -373,7 +373,7 @@ final class DeltaAssessmentExcelExporter
     // ─── Helpers ─────────────────────────────────────────────────────────────
 
     /**
-     * @param list<ComplianceRequirementFulfillment> $fulfillments
+     * @param array<ComplianceRequirementFulfillment> $fulfillments
      * @return array<string, ComplianceRequirementFulfillment>
      */
     private function indexFulfillmentsByRequirementId(array $fulfillments): array
@@ -406,7 +406,7 @@ final class DeltaAssessmentExcelExporter
     }
 
     /**
-     * @param list<ComplianceMapping> $mappings
+     * @param array<ComplianceMapping> $mappings
      * @return array<int, list<ComplianceMapping>>
      */
     private function indexMappingsByTargetRequirement(array $mappings): array
@@ -423,7 +423,7 @@ final class DeltaAssessmentExcelExporter
     }
 
     /**
-     * @param list<array<string, mixed>> $rows Raw GapEffortCalculator rows.
+     * @param array<array<string, mixed>> $rows Raw GapEffortCalculator rows.
      * @return array<int, array<string, mixed>>
      */
     private function indexEffortRows(array $rows): array

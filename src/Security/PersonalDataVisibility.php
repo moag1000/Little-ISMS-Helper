@@ -47,7 +47,7 @@ final readonly class PersonalDataVisibility
      * `$records` is called only for a reader who is no manager.
      *
      * @template T of object
-     * @param list<array<string, mixed>> $items
+     * @param array<array<string, mixed>> $items
      * @param callable(): iterable<T>    $records
      * @param callable(T): mixed         $idOf
      * @return list<array<string, mixed>>

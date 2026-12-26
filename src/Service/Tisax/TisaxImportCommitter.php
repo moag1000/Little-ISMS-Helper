@@ -54,7 +54,7 @@ final class TisaxImportCommitter
      * {@see catalogueNote()} answered null.
      *
      * @param list<VdaIsaControlRow> $controls
-     * @param list<string>           $applyIds
+     * @param array<string>           $applyIds
      */
     public function commit(array $controls, ?ComplianceFramework $framework, string $version, Tenant $tenant, User $user, array $applyIds): ComplianceFramework
     {

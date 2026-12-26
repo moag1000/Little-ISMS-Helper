@@ -108,7 +108,7 @@ class KompendiumGsppCoverage
 
     /**
      * @param list<array{0: string, 1: string}> $shipped pairs in the fixture
-     * @param list<array{0: string, 1: string}> $imported pairs in the database
+     * @param array<array{0: string, 1: string}> $imported pairs in the database
      * @param list<string> $kompendiumIds loaded Kompendium requirement ids
      * @param list<string> $gsppIds loaded Grundschutz++ requirement ids
      */

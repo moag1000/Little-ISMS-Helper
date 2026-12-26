@@ -62,7 +62,7 @@ class AccessReviewItemRepository extends ServiceEntityRepository
      * Load many items by ID, all scoped to the given tenant.
      * Used by the bulk-decide endpoint to validate IDs in one query.
      *
-     * @param list<int> $ids
+     * @param array<int> $ids
      * @return AccessReviewItem[]
      */
     public function findManyForTenant(array $ids, Tenant $tenant): array

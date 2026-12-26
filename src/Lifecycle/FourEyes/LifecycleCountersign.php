@@ -85,7 +85,7 @@ final class LifecycleCountersign
                 entityClass: $entity::class,
                 fromStatus: $current,
                 toStatus: '<unknown>',
-                allowedTransitions: array_map(static fn ($t) => $t->getName(), $workflow->getEnabledTransitions($entity)),
+                allowedTransitions: array_values(array_map(static fn ($t) => $t->getName(), $workflow->getEnabledTransitions($entity))),
             );
         }
         $effective = $this->resolver->resolve($entity, $workflowName, $transitionName);

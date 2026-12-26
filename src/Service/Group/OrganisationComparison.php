@@ -51,7 +51,7 @@ class OrganisationComparison
     }
 
     /**
-     * @param list<Tenant> $tenants the caller's accessible subtree, holding first
+     * @param array<Tenant> $tenants the caller's accessible subtree, holding first
      *
      * @return array{
      *     columns: list<array{key: string, group: string, unit: string}>,

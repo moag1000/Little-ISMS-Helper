@@ -210,7 +210,7 @@ class FrameworkMaturityService
         return $out;
     }
 
-    /** @param list<\App\Entity\ComplianceRequirement> $requirements */
+    /** @param array<\App\Entity\ComplianceRequirement> $requirements */
     private function averageCoverage(array $requirements, ?Tenant $tenant): int
     {
         // Tenant fulfilment only; without tenant there is no per-organisation number.

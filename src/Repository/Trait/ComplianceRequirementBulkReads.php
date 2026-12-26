@@ -21,7 +21,7 @@ trait ComplianceRequirementBulkReads
      * {@see findApplicableByFramework()} for several frameworks in one query: all their requirements, ordered by
      * requirement id, in one list (the caller loops over them, it does not need them apart).
      *
-     * @param list<ComplianceFramework> $frameworks
+     * @param array<ComplianceFramework> $frameworks
      * @return list<ComplianceRequirement>
      */
     public function findApplicableByFrameworks(array $frameworks): array
@@ -42,7 +42,7 @@ trait ComplianceRequirementBulkReads
      * {@see findGapsByFramework()} for several frameworks in one query: framework id => gaps, each list in the same
      * order the single-framework query returns (priority ascending).
      *
-     * @param list<ComplianceFramework> $frameworks
+     * @param array<ComplianceFramework> $frameworks
      * @return array<int, list<ComplianceRequirement>>
      */
     public function findGapsByFrameworks(array $frameworks, int $maxFulfillment = 75, ?Tenant $tenant = null): array

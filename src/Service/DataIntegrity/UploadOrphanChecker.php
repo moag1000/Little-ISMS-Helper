@@ -194,7 +194,7 @@ final class UploadOrphanChecker
     /**
      * Stored forms of the training materials listed in the given rows ({files: json list}).
      *
-     * @param list<array<string, mixed>> $rows
+     * @param array<array<string, mixed>> $rows
      *
      * @return array<string, true>
      */

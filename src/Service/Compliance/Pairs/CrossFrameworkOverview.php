@@ -28,7 +28,7 @@ final readonly class CrossFrameworkOverview
     }
 
     /**
-     * @param list<ComplianceFramework> $frameworks
+     * @param array<ComplianceFramework> $frameworks
      * @return array{
      *   cross_mappings: list<array{source: ComplianceFramework, target: ComplianceFramework, mappings: list<ComplianceMapping>, total: int, coverage: array<string, mixed>}>,
      *   coverage_matrix: array<string, array<string, array<string, mixed>>>

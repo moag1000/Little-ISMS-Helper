@@ -832,7 +832,7 @@ final class CertificationBundleExporter
      * "Intentional auditor-gap markers". Do not silence this without
      * implementing the Tenant.holdingRaci backing field.
      *
-     * @param list<Tenant> $allTenants
+     * @param array<Tenant> $allTenants
      * @param list<string> $frameworks
      */
     private function buildKonzernRaciMarkdown(Tenant $holding, array $allTenants, array $frameworks): string

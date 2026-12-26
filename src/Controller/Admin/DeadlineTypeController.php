@@ -53,7 +53,7 @@ final class DeadlineTypeController extends AbstractController
     }
 
     /**
-     * @param list<string> $activeModules
+     * @param array<string> $activeModules
      * @return array<string, mixed>
      */
     private function row(DeadlineSource $source, array $activeModules): array

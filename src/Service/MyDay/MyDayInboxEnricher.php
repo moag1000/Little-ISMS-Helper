@@ -74,7 +74,7 @@ readonly class MyDayInboxEnricher
     }
 
     /**
-     * @param list<array<string, mixed>> $items
+     * @param array<array<string, mixed>> $items
      * @return array<string, array{label: string, business?: string}> "<class>#<id>" => label
      */
     private function subjectLabels(array $items): array
