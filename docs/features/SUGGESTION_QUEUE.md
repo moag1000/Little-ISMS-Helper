@@ -75,8 +75,17 @@ Accepting (`ISB`/`CISO` or the control's responsible person) writes the statemen
 by the accepting person — the same result as the upload on the control, so the audit package, the coverage report and
 `RequirementEvidence` read it without a second path. It never changes status, implementation or effectiveness of the
 control and fulfils no requirement: fulfilment stays derived (`FulfillmentDerivationService`), overrides and approvals
-stay with the people responsible. Dedup key: control, source, date and statement, so a repeated delivery is one entry
-and a rejection holds (and `propose_draft` stops after three rejections in 30 days).
+stay with the people responsible. Repeated deliveries (a monthly script): dedup key = control, source, date and statement — the same statement is one entry
+(a pending one is returned, an accepted one is refused with "already accepted", a rejected one stays rejected). A newer
+statement of the **same source** replaces that source's still pending one; statements of **other sources** for the same
+control stand side by side (`queuesBesidePending()` / `replacesPending()` of the kind). Accepted deliveries are kept as
+history, one document per accepted delivery, so the trend stays visible; they can be accepted in bulk from the list (the
+title names source, date and result). Nothing is accepted without a person.
+
+Not covered on purpose: the cascade of re-verification tasks (`EvidenceCascadeInvalidationService`) runs when a new
+*version* of a linked document is published; a delivered statement is a new document, not a new version, so a delivery
+neither outdates older evidence nor does it age by itself, and a missing delivery raises no reminder.
+
 
 ## Status changes from the assistant (`record.transition`, #1207)
 

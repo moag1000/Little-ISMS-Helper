@@ -63,6 +63,20 @@ interface SuggestionKind
      */
     public function apply(Suggestion $suggestion, User $by, ?string $editedText): object;
 
+    /**
+     * May a new proposal of this kind be made while another one for the same record is still pending? Default: no (one
+     * open proposal per kind and record). Kinds whose proposals come from several senders say yes and decide through
+     * {@see replacesPending()} which one a new proposal replaces.
+     */
+    public function queuesBesidePending(): bool;
+
+    /**
+     * Does the new proposal replace this still pending one for the same record (same kind)? Default: yes, the newest
+     * proposal of a kind and record wins. A kind whose proposals stand side by side (evidence from different
+     * systems) says no for those.
+     */
+    public function replacesPending(Suggestion $pending, SuggestionDraft $new): bool;
+
     /** Hook for kinds that mirror a decision elsewhere (inheritance log). */
     public function onReject(Suggestion $suggestion, User $by, ?string $reason): void;
 }

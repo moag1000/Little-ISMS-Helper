@@ -332,7 +332,7 @@ class SuggestionQueue
             return;
         }
         foreach ($this->repository->findPendingForSubject($tenant, $class, $id) as $old) {
-            if ($old !== $keep && $old->getKind() === $kind->key()) {
+            if ($old !== $keep && $old->getKind() === $kind->key() && $kind->replacesPending($old, $draft)) {
                 $old->decide(SuggestionStatus::Superseded, null, 'replaced');
             }
         }

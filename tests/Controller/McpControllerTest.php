@@ -331,7 +331,110 @@ final class McpControllerTest extends WebTestCase
         self::assertSame($document->getSha256Hash(), hash_file('sha256', $file));
         self::assertStringContainsString('"result": "ok"', (string) file_get_contents($file));
         self::assertSame($this->tenant->getId(), $document->getTenant()?->getId());
+        $again = $call($statement + ['reference' => 'https://example.test/report/1']);
+        self::assertTrue($again['isError'] ?? false, 'a delivery that was accepted is not queued a second time');
         @unlink($file);
+    }
+
+    /** Deliveries from several systems stand side by side; a newer one of the same system replaces its pending predecessor. */
+    #[Test]
+    public function evidenceFromDifferentSystemsStandsSideBySideAndOnlyTheSameSystemIsReplaced(): void
+    {
+        $this->enable();
+        $control = (new \App\Entity\Control())
+            ->setTenant($this->tenant)
+            ->setControlId('EV-' . substr(md5(uniqid('', true)), 0, 6))
+            ->setName('Patchstand')
+            ->setDescription('test')
+            ->setCategory('organizational')
+            ->setApplicable(true)
+            ->setImplementationStatus('implemented');
+        $this->em->persist($control);
+        $this->em->flush();
+        $controlId = (int) $control->getId();
+        $token = static::getContainer()->get(ApiTokenManager::class)->mint($this->user, 'Skripte', canWrite: true);
+        $deliver = function (string $source, string $daysAgo, string $summary) use ($controlId, $token): int {
+            $r = $this->rpc('tools/call', ['name' => 'propose_draft', 'arguments' => [
+                'kind' => 'evidence.offer', 'resource' => 'Control', 'id' => $controlId,
+                'data' => ['source' => $source, 'summary' => $summary, 'observed_at' => (new \DateTimeImmutable('-' . $daysAgo . ' days'))->format('Y-m-d'), 'result' => 'ok'],
+            ]], $token)['result'] ?? [];
+            self::assertFalse($r['isError'] ?? true, (string) ($r['content'][0]['text'] ?? ''));
+
+            return (int) $r['structuredContent']['suggestion_id'];
+        };
+
+        $idp = $deliver('Identity provider', '40', 'MFA bei 97 %.');
+        $mdm = $deliver('Device management', '5', 'Patchstand 99 %.');
+        $idpNewer = $deliver('Identity provider', '3', 'MFA bei 98 %.');
+
+        $em = $this->freshEm();
+        self::assertSame('superseded', $em->find(\App\Entity\Suggestion::class, $idp)?->getStatus()->value, 'the same system\'s older pending delivery is replaced');
+        self::assertSame('pending', $em->find(\App\Entity\Suggestion::class, $mdm)?->getStatus()->value, 'another system\'s delivery is kept');
+        self::assertSame('pending', $em->find(\App\Entity\Suggestion::class, $idpNewer)?->getStatus()->value);
+
+        $again = $this->rpc('tools/call', ['name' => 'propose_draft', 'arguments' => [
+            'kind' => 'evidence.offer', 'resource' => 'Control', 'id' => $controlId,
+            'data' => ['source' => 'Identity provider', 'summary' => 'MFA bei 98 %.', 'observed_at' => (new \DateTimeImmutable('-3 days'))->format('Y-m-d'), 'result' => 'ok'],
+        ]], $token)['result'] ?? [];
+        self::assertSame($idpNewer, (int) ($again['structuredContent']['suggestion_id'] ?? 0), 'the same statement twice is one entry');
+    }
+
+    /** Who may deliver and accept: not another organisation, not a reviewer role, not a plain user, not an organisation without MCP. */
+    #[Test]
+    public function evidenceDeliveryStaysWithinOrganisationAndRole(): void
+    {
+        $control = (new \App\Entity\Control())
+            ->setTenant($this->tenant)
+            ->setControlId('EV-' . substr(md5(uniqid('', true)), 0, 6))
+            ->setName('Zugriffe')
+            ->setDescription('test')
+            ->setCategory('organizational')
+            ->setApplicable(true)
+            ->setImplementationStatus('implemented');
+        $this->em->persist($control);
+        $other = (new Tenant())->setName('Fremde Org')->setCode('fo_' . substr(md5(uniqid('', true)), 0, 8));
+        $this->em->persist($other);
+        $this->em->flush();
+        $controlId = (int) $control->getId();
+        $tokens = static::getContainer()->get(ApiTokenManager::class);
+        $statement = ['source' => 'Skript', 'summary' => 'Alle Konten haben ein Ablaufdatum.', 'observed_at' => (new \DateTimeImmutable('-1 day'))->format('Y-m-d'), 'result' => 'ok'];
+        $deliver = fn (string $token, int $id = 0): array => $this->rpc('tools/call', ['name' => 'propose_draft', 'arguments' => [
+            'kind' => 'evidence.offer', 'resource' => 'Control', 'id' => $id ?: $controlId, 'data' => $statement,
+        ]], $token);
+        $makeUser = function (string $name, Tenant $tenant, string $role) {
+            $user = (new User())->setEmail(uniqid($name . '_', true) . '@example.test')->setFirstName($name)->setLastName('Test')
+                ->setRoles([$role])->setPassword('hashed')->setTenant($tenant)->setIsActive(true);
+            $this->em->persist($user);
+            $this->em->flush();
+
+            return $user;
+        };
+        $writer = $tokens->mint($this->user, 'Skript', canWrite: true);
+        $outsider = $tokens->mint($makeUser('Otto', $other, 'ROLE_ISB'), 'Fremd', canWrite: true);
+        $plain = $tokens->mint($makeUser('Paula', $this->tenant, 'ROLE_USER'), 'Nutzer', canWrite: true);
+        $auditor = $tokens->mint($makeUser('Axel', $this->tenant, 'ROLE_AUDITOR'), 'Pruefer', canWrite: true);
+        $otherTenantId = (int) $other->getId();
+
+        // Organisation has not opted in to MCP.
+        $deliver($writer);
+        self::assertResponseStatusCodeSame(403);
+
+        $this->enable();
+        static::getContainer()->get(McpSettings::class)->save($this->em->find(Tenant::class, $otherTenantId), true, true, false);
+
+        $foreign = $deliver($outsider)['result'] ?? [];
+        self::assertTrue($foreign['isError'] ?? false, 'a control of another organisation is unknown to the delivery');
+        $plainResult = $deliver($plain)['result'] ?? [];
+        self::assertTrue($plainResult['isError'] ?? false, 'a plain user (no decision role, not responsible) cannot put evidence in the queue');
+        $call = $deliver($auditor);
+        self::assertTrue($call['result']['isError'] ?? false, 'a reviewer role cannot queue a delivery (read-only)');
+
+        self::assertSame(0, (int) $this->freshEm()->getRepository(\App\Entity\Suggestion::class)->count(['tenant' => $this->tenant->getId()]), 'nothing was queued');
+        self::assertSame(0, (int) $this->freshEm()->getRepository(\App\Entity\Suggestion::class)->count(['tenant' => $otherTenantId]), 'nothing was queued for the other organisation either');
+
+        // The ISB of the own organisation can.
+        $ok = $deliver($writer)['result'] ?? [];
+        self::assertFalse($ok['isError'] ?? true, (string) ($ok['content'][0]['text'] ?? ''));
     }
 
     #[Test]

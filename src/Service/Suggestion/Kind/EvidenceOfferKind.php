@@ -69,9 +69,21 @@ final class EvidenceOfferKind extends AbstractSuggestionKind implements Assistan
         return TargetAccess::action(EvidenceController::class, 'upload');
     }
 
+    /** Deliveries are read in the list (title names source, date and result); a person may accept many at once. */
     public function allowsBulk(): bool
     {
-        return false;
+        return true;
+    }
+
+    public function queuesBesidePending(): bool
+    {
+        return true;
+    }
+
+    /** A newer delivery replaces a pending one of the same system only; other systems' statements stand side by side. */
+    public function replacesPending(Suggestion $pending, SuggestionDraft $new): bool
+    {
+        return ($pending->getPayload()['source'] ?? null) === ($new->payload['source'] ?? '');
     }
 
     public function subjectClasses(): array
@@ -145,6 +157,7 @@ final class EvidenceOfferKind extends AbstractSuggestionKind implements Assistan
                 '%control%' => (string) $record->getControlId(),
                 '%source%' => $source,
                 '%date%' => $day,
+                '%result%' => $this->text->t($tenant, 'suggestions.text.evidence_offer.result.' . $result),
             ]),
             rationale: $summary,
             payload: ['source' => $source, 'summary' => $summary, 'observed_at' => $day, 'result' => $result, 'reference' => $reference],
