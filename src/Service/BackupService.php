@@ -280,6 +280,8 @@ class BackupService
         'mfaSecret',
         'resetToken',
         'resetTokenExpiresAt',
+        'passwordLinkHash',
+        'passwordLinkExpiresAt',
     ];
 
     public function __construct(

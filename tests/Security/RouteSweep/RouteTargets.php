@@ -74,6 +74,8 @@ final class RouteTargets
         // Token of a supplier questionnaire (public bearer URL).
         'public_supplier_questionnaire_show' => ['token' => 'abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789'],
         'public_supplier_questionnaire_submit' => ['token' => 'abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789'],
+        // One-time link of an invitation or password reset (public bearer URL).
+        'app_password_set' => ['token' => 'abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789'],
         // Workflow editor API: the deprecated Workflow / WorkflowStep rows (Y.4).
         'api_workflow_apply_template' => ['id' => Workflow::class],
         'api_workflow_steps_add' => ['id' => Workflow::class],

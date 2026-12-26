@@ -81,6 +81,8 @@ und stehen mit Administrator und Person im Audit-Log (`mfa_token_deleted`); den 
 
 ### Geändertes Verhalten (5.x)
 
+- **Willkommensseite verlinkt nur, wohin die Rolle darf.** Karten, „Neu“-Knöpfe und die Zeile „Überfällige Workflows“ erschienen für jede Rolle; ein Prüfer sah „Neu anlegen“ bei Assets, ein Manager die Zeile zur Admin-Seite und bekam nach dem Klick „Zugriff verweigert“. Die Seite fragt jetzt bei jedem Ziel die Regel der Zielseite (wie die geführte Tour). Betreiber: keine Aktion.
+- **DORA-Informationsregister: „Als eingereicht markieren“ dürfen Manager.** Bisher verlangte der Knopf ROLE_ADMIN, der Hinweis zur fälligen Einreichung geht aber an Manager (ISB, CISO, Compliance); sie sahen den Knopf nicht. Jetzt darf jeder Manager die Einreichung mit Bestätigungsnummer eintragen, Administratoren weiterhin. Betreiber: keine Aktion; die Rechte der Rolle Manager wachsen um diesen einen Schritt.
 - **Sammelaktionen: die Leiste bietet nur an, was die Rolle darf.** Die Leiste unter Listen zeigte „Löschen“, „Status ändern“ und „Freigeben“ jeder Rolle, der Server lehnte das Absenden ab (Prüfer sahen z. B. „Freigeben“ bei Vorschlägen). Jetzt entscheidet das `#[IsGranted]` der jeweiligen Sammel-Route (und die Regel für Leserollen) über die Schaltflächen; geändert wird nichts am Server. Der Löschen-Dialog schaltet „Bestätigen“ nach einer fehlgeschlagenen Abhängigkeitsprüfung ab. Betreiber: keine Aktion.
 - **Risiko bearbeiten: gesperrte Felder fehlen jetzt auch im Formular.** Eigentümer, Stellvertreter, Einzelschaden und Häufigkeit sind für die Rolle Benutzer in Detailseite und REST gesperrt, standen aber samt Werten im Bearbeitungsformular. Das Formular zeigt sie nur noch, wer sie auch lesen darf (dieselbe Feldtabelle). Beim Anlegen bleibt die Eigentümerwahl (ein Benutzer benennt jemand anderen, S28); die Geldfelder erscheinen dort ebenfalls nur mit dem Recht. Betreiber: keine Aktion; wer Eigentümer über das Bearbeiten-Formular ändern soll, braucht die Rolle Manager.
 - **Kennzahl „Phishing-resistente MFA“ zeigt keinen Wert mehr.** Es gibt keinen Anmeldeweg für Sicherheitsschlüssel (WebAuthn); die Kennzahl stand deshalb immer auf 0 %. Jetzt erscheint sie als „nicht messbar“. Das ungenutzte Formular für Sicherheitsschlüssel und der WebAuthn-Zähler in der MFA-Übersicht entfallen. Keine Migration, vorhandene Datensätze bleiben.
@@ -288,6 +290,14 @@ und stehen mit Administrator und Person im Audit-Log (`mfa_token_deleted`); den 
     und Ablauf sowie Fragebogen-Token bleiben live; ein von der Wiederherstellung neu angelegter Fragebogen hat einen toten
     Link („Link ersetzen“) und ein neu angelegtes Trust Center ist aus. Nach einer Komplettwiederherstellung auf leere
     Datenbank Links neu ausgeben.
+- **Einladung und „Passwort vergessen“ (Migration `users.password_link_hash`/`password_link_expires_at`, nichts zu tun):**
+  Ein neues Konto ohne eingetipptes Passwort bekommt per E-Mail einen Link zum Festlegen (7 Tage, einmal benutzbar); auf der
+  Benutzerseite gibt es „Einladung senden“ (ersetzt den alten Link). Die Anmeldeseite hat „Passwort vergessen?“ (Link 2 Stunden,
+  höchstens ein Link je 5 Minuten, drei Anfragen je 15 Minuten; die Antwort verrät nie, ob die Adresse ein Konto hat). Konten mit
+  externer Anmeldung (Azure, OIDC, SAML) bekommen nie einen Link. Voraussetzung ist ein funktionierender Mail-Versand
+  (`MAILER_DSN`); ohne ihn zeigt die Benutzerverwaltung „Einladung konnte nicht gesendet werden“. Jeder Link und jede Benutzung steht im
+  Audit-Log (`user.password_link_issued`, `user.password_link_used`), nie der Link selbst. CSV-Import mit leerer Passwortspalte legt
+  weiter ein unbekanntes Zufallspasswort an; die Person nutzt „Passwort vergessen?“.
 
 ## Upgrade auf 4.x (von 3.16.1)
 

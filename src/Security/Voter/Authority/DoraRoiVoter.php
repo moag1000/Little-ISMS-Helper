@@ -18,7 +18,8 @@ use Symfony\Component\Security\Core\Role\RoleHierarchyInterface;
  * Permissions:
  *  - VIEW          ROLE_MANAGER (read submission list + index page)
  *  - EXPORT        ROLE_MANAGER (generate + download XBRL)
- *  - MARK_SUBMITTED ROLE_ADMIN  (record authority confirmation number)
+ *  - MARK_SUBMITTED ROLE_MANAGER (record authority confirmation number: the role the export-due hint
+ *                   reaches, so whoever is reminded may also settle it; #1598 pattern)
  *
  * Tenant isolation is enforced via TenantContext — the controller resolves
  * the record from the current tenant before calling this voter.
@@ -67,8 +68,7 @@ final class DoraRoiVoter extends Voter
         }
 
         return match ($attribute) {
-            self::VIEW, self::EXPORT  => $this->hasReachableRole($user, 'ROLE_MANAGER'),
-            self::MARK_SUBMITTED      => $this->hasReachableRole($user, 'ROLE_ADMIN'),
+            self::VIEW, self::EXPORT, self::MARK_SUBMITTED => $this->hasReachableRole($user, 'ROLE_MANAGER'),
             default                   => false,
         };
     }

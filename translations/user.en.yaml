@@ -148,7 +148,7 @@ user:
         password_edit: 'Leave empty to keep current password'
         password: 'Minimum 8 characters, should contain uppercase and lowercase letters, numbers and special characters'
         password_change: 'Minimum %min% characters. All characters allowed — letters, digits, symbols, umlauts, spaces, emoji. Leave empty to keep the current password.'
-        password_create: 'Minimum %min% characters. All characters allowed — letters, digits, symbols, umlauts, spaces, emoji. Optional with Azure authentication.'
+        password_create: 'Minimum %min% characters. Leave empty: the account gets an e-mail with a link and sets the password itself.'
         competencies_json: 'JSON array of competencies per ISO 27001 §7.2. Fields: name, category (security|compliance|technical|leadership), level (1–5), certifiedBy, certifiedAt, expiresAt.'
         competencies: 'ISO 27001 §7.2 Competence — add one row per documented competency (framework, level, certification date).'
         previous_qms_background: 'Enables Norm-Bridges — e.g. shows "Interested Party → Stakeholder" underneath the field if ISO 9001 is selected.'
@@ -357,6 +357,37 @@ user:
                 bottom-left: 'Bottom-Left'
                 top-right: 'Top-Right'
                 top-left: 'Top-Left'
+    password_link:
+        back_to_login: 'Back to sign-in'
+        invalid: 'This link has expired or was already used. Request a new one.'
+        done: 'Password set. You can sign in now.'
+        forgot:
+            title: 'Forgot password'
+            alva: 'We will send you a link.'
+            hint: 'The e-mail address of your account'
+            submit: 'Request link'
+            sent: 'If a password account exists for this address, a link is on its way. It is valid for 2 hours.'
+        set:
+            title: 'Set password'
+            alva: 'Just one password.'
+            password: 'New password'
+            repeat: 'Repeat password'
+            submit: 'Save password'
+        error:
+            mismatch: 'The two passwords differ.'
+            too_short: 'The password needs at least %min% characters.'
+        mail:
+            subject_invitation: 'Invitation to Little ISMS Helper'
+            subject_reset: 'Reset your password'
+            body_invitation: "Hello %name%,\n\nan account has been created for you. Set your password here (the link is valid for %hours% hours and works once):\n\n%url%\n"
+            body_reset: "Hello %name%,\n\nyou asked for a new password. The link is valid for %hours% hours and works once:\n\n%url%\n\nIf this was not you, ignore this message; your password stays unchanged.\n"
+        invite:
+            failed: 'The account exists, but the invitation could not be sent. Resend it from the user page.'
+            action: 'Send invitation'
+            sent: 'Invitation sent to %email%.'
+            unavailable: 'No invitation can go to this account (inactive or external sign-in).'
+            hint: 'Without a password: the account gets a link by e-mail to set one.'
+        login_link: 'Forgot password?'
 user_management:
     import_irreversible: 'Warning: User import cannot be undone. Please ensure your CSV file is correctly formatted.'
 

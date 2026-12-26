@@ -88,6 +88,13 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(type: Types::BOOLEAN)]
     private bool $isVerified = false;
 
+    /** SHA-256 of the one-time link that sets a first or a new password; never the link itself. */
+    #[ORM\Column(length: 64, nullable: true)]
+    private ?string $passwordLinkHash = null;
+
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    private ?DateTimeImmutable $passwordLinkExpiresAt = null;
+
     #[ORM\Column(length: 20, nullable: true)]
     private ?string $authProvider = null; // 'local', 'azure_oauth', 'azure_saml'
 
@@ -358,6 +365,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setPassword(?string $password): static
     {
         $this->password = $password;
+        // Any new password (profile, administrator, import, restore) ends an open invitation or reset link.
+        $this->passwordLinkHash = null;
+        $this->passwordLinkExpiresAt = null;
+
         return $this;
     }
 
@@ -441,6 +452,11 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setIsActive(bool $isActive): static
     {
         $this->isActive = $isActive;
+        if (!$isActive) {
+            $this->passwordLinkHash = null;
+            $this->passwordLinkExpiresAt = null;
+        }
+
         return $this;
     }
 
@@ -507,6 +523,24 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setSsoExternalId(?string $id): static
     {
         $this->ssoExternalId = $id;
+        return $this;
+    }
+
+    public function getPasswordLinkHash(): ?string
+    {
+        return $this->passwordLinkHash;
+    }
+
+    public function getPasswordLinkExpiresAt(): ?DateTimeImmutable
+    {
+        return $this->passwordLinkExpiresAt;
+    }
+
+    public function setPasswordLink(?string $hash, ?DateTimeImmutable $expiresAt): static
+    {
+        $this->passwordLinkHash = $hash;
+        $this->passwordLinkExpiresAt = $expiresAt;
+
         return $this;
     }
 

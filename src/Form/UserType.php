@@ -115,7 +115,7 @@ final class UserType extends AbstractType implements SectionMapInterface
             ->add('plainPassword', PasswordType::class, [
                 'label' => 'user.field.password',
                 'mapped' => false,
-                'required' => !$isEdit,
+                'required' => false,
                 'attr' => [
                     'autocomplete' => 'new-password',
                     'spellcheck' => 'false',
