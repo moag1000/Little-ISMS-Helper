@@ -40,7 +40,7 @@ final class OverdueAuthorityReportRuleTest extends TestCase
             'available' => 1, 'not_configured' => 0,
         ]);
 
-        $rule = new OverdueAuthorityReportRule($hubService);
+        $rule = new OverdueAuthorityReportRule($hubService, $this->createStub(\Symfony\Contracts\Translation\TranslatorInterface::class));
         $hint = $rule->evaluate($this->tenant, $this->user);
 
         self::assertNotNull($hint);
@@ -53,7 +53,7 @@ final class OverdueAuthorityReportRuleTest extends TestCase
         $hubService = $this->createMock(AuthorityHubService::class);
         $hubService->method('hasOverdueObligation')->willReturn(false);
 
-        $rule = new OverdueAuthorityReportRule($hubService);
+        $rule = new OverdueAuthorityReportRule($hubService, $this->createStub(\Symfony\Contracts\Translation\TranslatorInterface::class));
         self::assertNull($rule->evaluate($this->tenant, $this->user));
     }
 
@@ -67,7 +67,7 @@ final class OverdueAuthorityReportRuleTest extends TestCase
             'available' => 0, 'not_configured' => 0,
         ]);
 
-        $rule = new OverdueAuthorityReportRule($hubService);
+        $rule = new OverdueAuthorityReportRule($hubService, $this->createStub(\Symfony\Contracts\Translation\TranslatorInterface::class));
         $hint = $rule->evaluate($this->tenant, $this->user);
 
         self::assertNotNull($hint);
@@ -85,7 +85,7 @@ final class OverdueAuthorityReportRuleTest extends TestCase
             'available' => 0, 'not_configured' => 0,
         ]);
 
-        $rule = new OverdueAuthorityReportRule($hubService);
+        $rule = new OverdueAuthorityReportRule($hubService, $this->createStub(\Symfony\Contracts\Translation\TranslatorInterface::class));
         $hint = $rule->evaluate($this->tenant, $this->user);
 
         self::assertNotNull($hint);
@@ -104,7 +104,7 @@ final class OverdueAuthorityReportRuleTest extends TestCase
             'available' => 0, 'not_configured' => 0,
         ]);
 
-        $rule = new OverdueAuthorityReportRule($hubService);
+        $rule = new OverdueAuthorityReportRule($hubService, $this->createStub(\Symfony\Contracts\Translation\TranslatorInterface::class));
         $hint = $rule->evaluate($this->tenant, $this->user);
 
         self::assertNotNull($hint);
@@ -114,14 +114,14 @@ final class OverdueAuthorityReportRuleTest extends TestCase
     #[Test]
     public function requiresEuAuthorityReportingModule(): void
     {
-        $rule = new OverdueAuthorityReportRule($this->createMock(AuthorityHubService::class));
+        $rule = new OverdueAuthorityReportRule($this->createMock(AuthorityHubService::class), $this->createStub(\Symfony\Contracts\Translation\TranslatorInterface::class));
         self::assertSame(['eu_authority_reporting'], $rule->requiredModules());
     }
 
     #[Test]
     public function appliesToComplianceDashboardPages(): void
     {
-        $rule = new OverdueAuthorityReportRule($this->createMock(AuthorityHubService::class));
+        $rule = new OverdueAuthorityReportRule($this->createMock(AuthorityHubService::class), $this->createStub(\Symfony\Contracts\Translation\TranslatorInterface::class));
         $pages = $rule->appliesToPages();
 
         self::assertContains('dashboard_ciso', $pages);
@@ -134,15 +134,34 @@ final class OverdueAuthorityReportRuleTest extends TestCase
     {
         $hubService = $this->createMock(AuthorityHubService::class);
         $hubService->method('hasOverdueObligation')->willReturn(true);
-        $hubService->method('getStatusSummary')->willReturn([
-            'current' => 0, 'due_soon' => 0, 'overdue' => 3,
-            'available' => 0, 'not_configured' => 0,
+        $hubService->method('getOverdueObligations')->willReturn([
+            ['label' => 'a', 'nextDueAt' => null], ['label' => 'b', 'nextDueAt' => null], ['label' => 'c', 'nextDueAt' => null],
         ]);
 
-        $rule = new OverdueAuthorityReportRule($hubService);
+        $rule = new OverdueAuthorityReportRule($hubService, $this->createStub(\Symfony\Contracts\Translation\TranslatorInterface::class));
         $hint = $rule->evaluate($this->tenant, $this->user);
 
         self::assertNotNull($hint);
-        self::assertSame(['%count%' => '3'], $hint->bodyTranslationParams);
+        self::assertSame('3', $hint->bodyTranslationParams['%count%']);
+    }
+
+    #[Test]
+    public function theBodyNamesTheOverdueObligationAndItsDate(): void
+    {
+        $hubService = $this->createMock(AuthorityHubService::class);
+        $hubService->method('hasOverdueObligation')->willReturn(true);
+        $hubService->method('getOverdueObligations')->willReturn([
+            ['label' => 'eu_authorities.hub.obligation.dora_roi', 'nextDueAt' => new \DateTimeImmutable('2026-03-31')],
+        ]);
+        $translator = $this->createStub(\Symfony\Contracts\Translation\TranslatorInterface::class);
+        $translator->method('getLocale')->willReturn('de');
+        $translator->method('trans')->willReturnArgument(0);
+
+        $hint = (new OverdueAuthorityReportRule($hubService, $translator))->evaluate($this->tenant, $this->user);
+
+        self::assertNotNull($hint);
+        self::assertSame('1', $hint->bodyTranslationParams['%count%']);
+        self::assertStringContainsString('eu_authorities.hub.obligation.dora_roi', $hint->bodyTranslationParams['%obligations%']);
+        self::assertStringContainsString('31.03.2026', $hint->bodyTranslationParams['%obligations%']);
     }
 }
