@@ -21,6 +21,8 @@ use Doctrine\ORM\EntityManagerInterface;
  * Quelle: Peddi, R. (2026). MRIS — Mythos-resistente Informationssicherheit, v1.5,
  *         Kap. 10.6 — Mythos-relevante Kennzahlen.
  * Lizenz: CC BY 4.0.
+ *
+ * @phpstan-type KpiRow array{id: string, name: string, value: float|int|null, unit: string, source: string, computable: bool, mhc: string}
  */
 final class MrisKpiService
 {
@@ -35,7 +37,7 @@ final class MrisKpiService
     /**
      * Liefert alle acht KPIs als Array.
      *
-     * @return array<int, array{id: string, name: string, value: float|int|null, unit: string, source: string, computable: bool, mhc: string}>
+     * @return array<int, KpiRow>
      */
     public function computeAll(Tenant $tenant): array
     {
@@ -54,6 +56,8 @@ final class MrisKpiService
     /**
      * MTTC (Mean Time to Contain) — Durchschnitt detectedAt → resolvedAt
      * für resolved Incidents der letzten 90 Tage. Einheit: Stunden.
+     *
+     * @return KpiRow
      */
     private function mttc(Tenant $tenant): array
     {
@@ -98,6 +102,8 @@ final class MrisKpiService
     /**
      * Phishing-resistente MFA-Quote = aktive WebAuthn-/FIDO2-Tokens
      * geteilt durch alle aktiven User mit MFA. Einheit: %.
+     *
+     * @return KpiRow
      */
     private function phishingResistantMfaShare(Tenant $tenant): array
     {
@@ -124,6 +130,8 @@ final class MrisKpiService
     /**
      * Erfolgsquote der Wiederanlauf-Tests (BCExercises mit status=completed
      * und successRating >= 4). Einheit: %.
+     *
+     * @return KpiRow
      */
     private function restoreTestSuccessRate(Tenant $tenant): array
     {
@@ -158,26 +166,31 @@ final class MrisKpiService
         ];
     }
 
+    /** @return KpiRow */
     private function sbomCoverage(Tenant $tenant): array
     {
         return $this->manualKpi($tenant, 'sbom_coverage', 'SBOM-Coverage', '%', 'manuell (CRA-Pflicht)', 'MHC-02');
     }
 
+    /** @return KpiRow */
     private function kevPatchLatency(Tenant $tenant): array
     {
         return $this->manualKpi($tenant, 'kev_patch_latency', 'KEV-Patch-Latency', 'Tage', 'manuell (CISA-KEV-Liste)', 'MHC-09');
     }
 
+    /** @return KpiRow */
     private function continuousMonitoringCoverage(Tenant $tenant): array
     {
         return $this->manualKpi($tenant, 'ccm_coverage', 'Continuous-Monitoring-Coverage', '%', 'manuell (Policy-as-Code-Bestand)', 'MHC-10');
     }
 
+    /** @return KpiRow */
     private function cryptoInventoryCoverage(Tenant $tenant): array
     {
         return $this->manualKpi($tenant, 'crypto_inventory_coverage', 'Krypto-Inventar-Abdeckung', '%', 'manuell (PQC-Strategie)', 'MHC-01');
     }
 
+    /** @return KpiRow */
     private function tlptFindingsClosure(Tenant $tenant): array
     {
         return $this->manualKpi($tenant, 'tlpt_findings_closure', 'TLPT-Findings-Closure', '%', 'manuell (DORA Art. 26/27)', 'MHC-12');

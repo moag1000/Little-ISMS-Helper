@@ -260,6 +260,7 @@ class FrameworkMaturityService
         return ($diff->y * 12) + $diff->m;
     }
 
+    /** @return array{level: int, label: string, coverage_pct: int, cross_mappings: int, audits: int, snapshot_months: int, missing: list<string>} */
     private function emptyResult(): array
     {
         return [

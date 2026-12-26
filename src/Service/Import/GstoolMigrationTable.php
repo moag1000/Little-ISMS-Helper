@@ -82,13 +82,15 @@ final class GstoolMigrationTable
     }
 
     /**
-     * @return array<string, array<string, mixed>>
+     * @return array<string, array{to: ?string, title_old: string, title_new: string, status: string, note?: string}>
      */
     private function load(): array
     {
         if ($this->table === null) {
             $parsed = is_file($this->tablePath) ? Yaml::parseFile($this->tablePath) : [];
-            $this->table = is_array($parsed) ? $parsed : [];
+            /** @var array<string, array{to: ?string, title_old: string, title_new: string, status: string, note?: string}> $table */
+            $table = is_array($parsed) ? $parsed : [];
+            $this->table = $table;
         }
         return $this->table;
     }

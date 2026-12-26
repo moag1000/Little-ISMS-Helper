@@ -17,7 +17,7 @@ use App\Entity\ComplianceRequirement;
 final readonly class CrossFrameworkPairSet
 {
     /**
-     * @param array<int, array<int, list<ComplianceMapping>>> $mappings [sourceFwId][targetFwId] (best first)
+     * @param array<int, array<int, array<ComplianceMapping>>> $mappings [sourceFwId][targetFwId] (best first)
      * @param array<int, int> $topLevelCounts framework id => top-level requirement count
      * @param array<int, int> $sourcePercentages requirement id => tenant fulfilment %
      */
@@ -28,7 +28,7 @@ final readonly class CrossFrameworkPairSet
     ) {
     }
 
-    /** @return list<ComplianceMapping> */
+    /** @return array<ComplianceMapping> */
     public function mappings(ComplianceFramework $source, ComplianceFramework $target): array
     {
         return $this->mappings[$source->getId()][$target->getId()] ?? [];
@@ -98,7 +98,7 @@ final readonly class CrossFrameworkPairSet
     ): array {
         $best = [];
         foreach ($mappings as $mapping) {
-            $targetReqId = $mapping->getTargetRequirement()->getId();
+            $targetReqId = (int) $mapping->getTargetRequirement()->getId();
             $best[$targetReqId] = max($best[$targetReqId] ?? 0, $mapping->getMappingPercentage());
         }
 

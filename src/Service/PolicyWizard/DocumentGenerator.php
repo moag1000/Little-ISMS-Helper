@@ -326,7 +326,7 @@ final class DocumentGenerator implements DocumentGeneratorInterface
             $targetTopic = is_string($payload['target_topic'] ?? null) && $payload['target_topic'] !== ''
                 ? $payload['target_topic']
                 : null;
-            $targetTopics = is_array($payload['target_topics'] ?? null) ? $payload['target_topics'] : null;
+            $targetTopics = is_array($payload['target_topics'] ?? null) ? array_values(array_filter($payload['target_topics'], 'is_string')) : null;
 
             if ($targetTopic !== null) {
                 $byTopic[$targetTopic] = [

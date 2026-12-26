@@ -48,9 +48,10 @@ class SchemaMaintenanceService
      *
      * @template T of array
      * @param callable():T $operation
-     * @return T|array{success: false, blocked: 'locked', error: string}
+     * @param T $whenLocked result of the same shape as the operation's, for the lock-held case
+     * @return T
      */
-    private function withSchemaLock(callable $operation): array
+    private function withSchemaLock(callable $operation, array $whenLocked): array
     {
         $conn = $this->migrationsDependencyFactory->getConnection();
         try {
@@ -60,7 +61,7 @@ class SchemaMaintenanceService
             return $operation();
         }
         if ((int) $got !== 1) {
-            return ['success' => false, 'blocked' => 'locked', 'error' => 'Another schema operation is in progress.'];
+            return $whenLocked;
         }
         try {
             return $operation();
@@ -163,7 +164,7 @@ class SchemaMaintenanceService
      */
     public function executePendingMigrations(string $actor = 'system'): array
     {
-        return $this->withSchemaLock(fn (): array => $this->executePendingMigrationsLocked($actor));
+        return $this->withSchemaLock(fn () => $this->executePendingMigrationsLocked($actor), ['success' => false, 'blocked' => 'locked', 'error' => 'Another schema operation is in progress.']);
     }
 
     /**
@@ -265,7 +266,7 @@ class SchemaMaintenanceService
      */
     public function reconcileSchema(string $actor = 'system', bool $bypassMigrationGate = false): array
     {
-        return $this->withSchemaLock(fn (): array => $this->reconcileSchemaLocked($actor, $bypassMigrationGate));
+        return $this->withSchemaLock(fn () => $this->reconcileSchemaLocked($actor, $bypassMigrationGate), ['success' => false, 'blocked' => 'locked', 'error' => 'Another schema operation is in progress.', 'executed' => 0, 'auto_marked' => []]);
     }
 
     /**
@@ -343,7 +344,7 @@ class SchemaMaintenanceService
      */
     public function forceSchemaUpdate(string $actor = 'system', bool $allowDestructive = false): array
     {
-        return $this->withSchemaLock(fn (): array => $this->forceSchemaUpdateLocked($actor, $allowDestructive));
+        return $this->withSchemaLock(fn () => $this->forceSchemaUpdateLocked($actor, $allowDestructive), ['success' => false, 'blocked' => 'locked', 'error' => 'Another schema operation is in progress.']);
     }
 
     /**
@@ -608,7 +609,7 @@ class SchemaMaintenanceService
      */
     public function markAllPhantomDiffMigrationsAsExecuted(string $actor = 'system'): array
     {
-        return $this->withSchemaLock(fn (): array => $this->markAllPhantomDiffMigrationsAsExecutedLocked($actor));
+        return $this->withSchemaLock(fn () => $this->markAllPhantomDiffMigrationsAsExecutedLocked($actor), ['success' => false, 'blocked' => 'locked', 'error' => 'Another schema operation is in progress.', 'marked' => [], 'skipped' => [], 'remaining_pending' => 0, 'post_drift_reconciled' => false, 'stopped_at_error' => null]);
     }
 
     /**

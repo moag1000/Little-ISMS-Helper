@@ -52,6 +52,8 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
  * @see IsoToBsiGapService::trustOf()       — trust tier resolver (panel+approved → ki_validiert)
  * @see ApplyPanelVerdictsCommand           — CLI entrypoint (app:bsi:apply-panel-verdicts)
  * @see MappingCorroborationService         — stage 1 CRT corroboration
+ *
+ * @phpstan-type VerdictCounts array{ki_validiert: int, rejected: int, needs_review: int, panel_discovered: int, panel_discovered_skipped: int, not_matched: int, already_applied: int, total: int}
  */
 final class PanelVerdictApplier implements PanelVerdictApplierInterface
 {
@@ -126,7 +128,7 @@ final class PanelVerdictApplier implements PanelVerdictApplierInterface
             throw new IoException('Panel verdict fixture has unexpected structure (missing "verdicts" key).', $path);
         }
 
-        return $decoded['verdicts'];
+        return array_values($decoded['verdicts']);
     }
 
     /**
@@ -331,7 +333,7 @@ final class PanelVerdictApplier implements PanelVerdictApplierInterface
      * Apply ki_validiert verdict: elevate to panel/approved, set confidence + percentage.
      *
      * @param array<string, mixed> $verdict
-     * @param array<string, int> $counts
+     * @param VerdictCounts $counts
      */
     private function applyKiValidiert(
         ?ComplianceMapping $mapping,
@@ -372,7 +374,7 @@ final class PanelVerdictApplier implements PanelVerdictApplierInterface
     /**
      * Apply reject verdict: deprecate the mapping (audit-safe, NOT hard-delete).
      *
-     * @param array<string, int> $counts
+     * @param VerdictCounts $counts
      */
     private function applyReject(
         ?ComplianceMapping $mapping,
@@ -402,7 +404,7 @@ final class PanelVerdictApplier implements PanelVerdictApplierInterface
     /**
      * Apply needs_review verdict: flag for human review queue.
      *
-     * @param array<string, int> $counts
+     * @param VerdictCounts $counts
      */
     private function applyNeedsReview(
         ?ComplianceMapping $mapping,
@@ -442,7 +444,7 @@ final class PanelVerdictApplier implements PanelVerdictApplierInterface
      * `findRequirement()` is used.
      *
      * @param array<string, mixed> $verdict
-     * @param array<string, int> $counts
+     * @param VerdictCounts $counts
      */
     private function applyPanelDiscovered(
         ?ComplianceMapping $existingMapping,

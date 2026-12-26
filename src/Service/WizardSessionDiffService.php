@@ -50,7 +50,7 @@ final class WizardSessionDiffService
         sort($allCategories);
 
         $sections = [];
-        $summary  = ['added' => 0, 'removed' => 0, 'changed' => 0, 'unchanged' => 0];
+        $summary  = ['added' => 0, 'removed' => 0, 'changed' => 0, 'unchanged' => 0, 'total' => 0];
 
         foreach ($allCategories as $catKey) {
             $fromCat = $fromResults[$catKey] ?? null;
@@ -78,8 +78,8 @@ final class WizardSessionDiffService
                 $summary[$changeType]++;
 
                 $diffItems[] = [
-                    'question'   => $itemKey,
-                    'label'      => $label,
+                    'question'   => (string) $itemKey,
+                    'label'      => (string) $label,
                     'oldAnswer'  => $oldScore,
                     'newAnswer'  => $newScore,
                     'changeType' => $changeType,
@@ -87,8 +87,8 @@ final class WizardSessionDiffService
             }
 
             if ($diffItems !== []) {
-                $sections[$catKey] = [
-                    'name'  => $sectionName,
+                $sections[(string) $catKey] = [
+                    'name'  => (string) $sectionName,
                     'items' => $diffItems,
                 ];
             }
@@ -112,6 +112,8 @@ final class WizardSessionDiffService
      * - removed:   existed only in $from (value in $from, null in $to)
      * - changed:   values differ
      * - unchanged: values equal (or both null)
+     *
+     * @return 'added'|'removed'|'changed'|'unchanged'
      */
     private function deriveChangeType(int|float|null $old, int|float|null $new): string
     {

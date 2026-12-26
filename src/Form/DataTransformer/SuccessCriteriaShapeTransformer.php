@@ -97,7 +97,7 @@ final class SuccessCriteriaShapeTransformer implements DataTransformerInterface
      * Coerce either shape into the rich list form for the builder.
      *
      * @param array<mixed, mixed> $value
-     * @return list<array{criterion: string, target: string, actual: string, met: string}>
+     * @return list<array<string, mixed>>
      */
     public static function coerceToRichList(array $value): array
     {

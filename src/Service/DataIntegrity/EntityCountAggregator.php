@@ -83,11 +83,11 @@ final class EntityCountAggregator
      */
     public function countByTenant(): array
     {
-        $tenants = $this->tenantRepository->findAll();
         $counts = [];
 
-        foreach ($tenants as $tenant) {
-            $counts[$tenant->getId()] = [
+        foreach ($this->tenantRepository->findAll() as $tenant) {
+            $tenantId = (int) $tenant->getId();
+            $counts[$tenantId] = [
                 'tenant' => $tenant,
                 'assets' => (int) $this->assetRepository->createQueryBuilder('a')->select('COUNT(a.id)')->where('a.tenant = :t')->setParameter('t', $tenant)->getQuery()->getSingleScalarResult(),
                 'risks' => (int) $this->riskRepository->createQueryBuilder('r')->select('COUNT(r.id)')->where('r.tenant = :t')->setParameter('t', $tenant)->getQuery()->getSingleScalarResult(),
@@ -105,10 +105,10 @@ final class EntityCountAggregator
             ];
 
             if ($this->dataSubjectRequestRepository !== null) {
-                $counts[$tenant->getId()]['data_subject_requests'] = (int) $this->dataSubjectRequestRepository->createQueryBuilder('dsr')->select('COUNT(dsr.id)')->where('dsr.tenant = :t')->setParameter('t', $tenant)->getQuery()->getSingleScalarResult();
+                $counts[$tenantId]['data_subject_requests'] = (int) $this->dataSubjectRequestRepository->createQueryBuilder('dsr')->select('COUNT(dsr.id)')->where('dsr.tenant = :t')->setParameter('t', $tenant)->getQuery()->getSingleScalarResult();
             }
             if ($this->kpiSnapshotRepository !== null) {
-                $counts[$tenant->getId()]['kpi_snapshots'] = (int) $this->kpiSnapshotRepository->createQueryBuilder('ks')->select('COUNT(ks.id)')->where('ks.tenant = :t')->setParameter('t', $tenant)->getQuery()->getSingleScalarResult();
+                $counts[$tenantId]['kpi_snapshots'] = (int) $this->kpiSnapshotRepository->createQueryBuilder('ks')->select('COUNT(ks.id)')->where('ks.tenant = :t')->setParameter('t', $tenant)->getQuery()->getSingleScalarResult();
             }
         }
 

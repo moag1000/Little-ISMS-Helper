@@ -43,7 +43,7 @@ final class RiskMatrixThresholds
     /** Levels per axis (probability and impact). */
     public const int LEVELS = 5;
 
-    /** @var (\Closure(?Tenant): ?array{critical: int, high: int, medium: int})|null */
+    /** Takes the record's organisation, returns its band edges or null (see {@see useProvider()}). */
     private static ?\Closure $provider = null;
 
     /**
@@ -130,6 +130,7 @@ final class RiskMatrixThresholds
     {
         if (self::$provider !== null) {
             try {
+                /** @var ?array{critical: int, high: int, medium: int} $edges */
                 $edges = (self::$provider)($tenant);
             } catch (\Throwable) {
                 // No database yet (setup, before the migration): defaults.

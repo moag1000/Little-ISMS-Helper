@@ -52,6 +52,9 @@ final readonly class PersonalDataSearch
             $qb->andWhere('db.tenant = :tenant')->setParameter('tenant', $tenant);
         }
 
+        /** @var list<DataBreach> $rows */
+        $rows = $qb->getQuery()->getResult();
+
         return array_map(fn (DataBreach $e): array => [
             'id' => $e->getId(),
             'title' => $e->getTitle() ?? $e->getReferenceNumber(),
@@ -60,7 +63,7 @@ final readonly class PersonalDataSearch
             'icon' => 'fa-icon--nav-breach-octagon',
             'type' => 'data_breach',
             'badge' => $e->getSeverity(),
-        ], $this->readable($qb->getQuery()->getResult()));
+        ], $this->readable($rows));
     }
 
     /** @return list<array<string, mixed>> */
@@ -78,6 +81,9 @@ final readonly class PersonalDataSearch
             $qb->andWhere('dsr.tenant = :tenant')->setParameter('tenant', $tenant);
         }
 
+        /** @var list<DataSubjectRequest> $rows */
+        $rows = $qb->getQuery()->getResult();
+
         return array_map(fn (DataSubjectRequest $e): array => [
             'id' => $e->getId(),
             'title' => $e->getDataSubjectName() ?? $e->getDataSubjectIdentifier(),
@@ -86,7 +92,7 @@ final readonly class PersonalDataSearch
             'icon' => 'fa-icon--nav-shield-lock',
             'type' => 'data_subject_request',
             'badge' => $e->getRequestType(),
-        ], $this->readable($qb->getQuery()->getResult()));
+        ], $this->readable($rows));
     }
 
     /**

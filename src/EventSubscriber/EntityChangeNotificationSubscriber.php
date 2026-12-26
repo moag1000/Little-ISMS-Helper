@@ -61,7 +61,7 @@ final class EntityChangeNotificationSubscriber
         }
 
         foreach ($uow->getScheduledEntityUpdates() as $entity) {
-            $changeSet = $uow->getEntityChangeSet($entity);
+            $changeSet = array_filter($uow->getEntityChangeSet($entity), 'is_array');
             foreach ($this->detector->forUpdate($entity, $changeSet) as $event) {
                 $this->buffer[] = $event;
             }

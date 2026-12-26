@@ -83,7 +83,7 @@ final readonly class FieldSchema
         }
         $type = $this->scalarType($class, $field);
 
-        return isset($type['allowed']) && is_array($type['allowed']) ? $type['allowed'] : null;
+        return isset($type['allowed']) && is_array($type['allowed']) ? array_values(array_filter($type['allowed'], 'is_string')) : null;
     }
 
     /**

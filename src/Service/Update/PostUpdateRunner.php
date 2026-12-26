@@ -49,6 +49,8 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
  * A failure is stored, audit-logged and shown on the Quick-Fix page; it is not retried by itself (same fingerprint = not due),
  * the operator fixes the cause and presses "Erneut ausführen" (or ships the next version).
  * Switch off: Admin > Quick-Fix settings, `auto_update`.
+ *
+ * @phpstan-import-type State from PostUpdateState
  */
 class PostUpdateRunner
 {
@@ -190,18 +192,19 @@ class PostUpdateRunner
         }
     }
 
-    /** @param array<string, mixed>|null $last */
+    /** @param State|null $last */
     private function execute(string $trigger, ?array $last): string
     {
         @set_time_limit(0);
         $fingerprint = $this->fingerprint();
         $version = BackupVersionInfo::application($this->projectDir);
+        /** @var State $state */
         $state = [
             'fingerprint' => $fingerprint,
             'stat' => $this->statSignature(),
             'status' => 'running',
             'version' => $version,
-            'previous_version' => is_array($last) ? ($last['version'] ?? null) : null,
+            'previous_version' => $last['version'] ?? null,
             'started_at' => (new \DateTimeImmutable())->format(\DATE_ATOM),
             'finished_at' => null,
             'trigger' => $trigger,
@@ -248,8 +251,8 @@ class PostUpdateRunner
     }
 
     /**
-     * @param array<string, mixed> $state
-     * @param callable(): array{0: string, 1: string} $work [status ok|skipped, message]; throws on failure
+     * @param State $state
+     * @param callable(): array{0: 'ok'|'skipped', 1: string} $work [status ok|skipped, message]; throws on failure
      */
     private function step(array &$state, string $name, callable $work): void
     {
@@ -263,7 +266,7 @@ class PostUpdateRunner
         $this->state->write($state);
     }
 
-    /** @return array{0: string, 1: string} */
+    /** @return array{0: 'ok'|'skipped', 1: string} */
     protected function migrations(): array
     {
         $pending = (int) $this->maintenance->getMaintenanceStatus()['migration_status']['pending'];
@@ -294,7 +297,7 @@ class PostUpdateRunner
         return ['ok', $message];
     }
 
-    /** @return array{0: string, 1: string} */
+    /** @return array{0: 'ok'|'skipped', 1: string} */
     protected function workflowDefinitions(): array
     {
         $result = $this->workflows->sync();
@@ -302,7 +305,7 @@ class PostUpdateRunner
         return ['ok', sprintf('%d created, %d updated', $result['created'], $result['updated'])];
     }
 
-    /** @return array{0: string, 1: string} */
+    /** @return array{0: 'ok'|'skipped', 1: string} */
     protected function protectUploads(): array
     {
         $result = $this->uploads->moveLegacyFiles();
@@ -314,7 +317,7 @@ class PostUpdateRunner
         return ['ok', sprintf('%d moved, %d already present', $result['moved'], $result['kept'])];
     }
 
-    /** @return array{0: string, 1: string} */
+    /** @return array{0: 'ok'|'skipped', 1: string} */
     protected function tenantDefaults(): array
     {
         $created = $this->defaults->seedAll();
@@ -322,7 +325,7 @@ class PostUpdateRunner
         return $created === 0 ? ['skipped', 'all organisations have their default rows'] : ['ok', sprintf('%d default row(s) created', $created)];
     }
 
-    /** @return array{0: string, 1: string} */
+    /** @return array{0: 'ok'|'skipped', 1: string} */
     protected function installationDefaults(): array
     {
         $written = $this->installationDefaults->seedMissingCatalogues();
@@ -330,7 +333,7 @@ class PostUpdateRunner
         return $written === 0 ? ['skipped', 'templates and system roles are present'] : ['ok', sprintf('%d missing default row(s) added', $written)];
     }
 
-    /** @return array{0: string, 1: string} */
+    /** @return array{0: 'ok'|'skipped', 1: string} */
     protected function policyTemplates(): array
     {
         $changed = $this->kritisTemplates->sync();
@@ -344,7 +347,7 @@ class PostUpdateRunner
             || is_file($this->projectDir . '/config/setup_complete.lock');
     }
 
-    /** @return array{0: string, 1: string} */
+    /** @return array{0: 'ok'|'skipped', 1: string} */
     protected function kritisCatalogue(): array
     {
         return $this->catalogues->kritis->refresh()
@@ -352,6 +355,7 @@ class PostUpdateRunner
             : ['skipped', 'KRITIS framework not loaded'];
     }
 
+    /** @return array{0: 'ok'|'skipped', 1: string} */
     protected function iso22301Catalogue(): array
     {
         return $this->catalogues->iso22301->refresh()
@@ -359,7 +363,7 @@ class PostUpdateRunner
             : ['skipped', 'ISO 22301 framework not loaded'];
     }
 
-    /** @return array{0: string, 1: string} */
+    /** @return array{0: 'ok'|'skipped', 1: string} */
     protected function derivedMappings(): array
     {
         $read = $this->catalogues->derivedMappings->refresh();

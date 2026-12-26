@@ -111,7 +111,10 @@ final class SetupJobStatusService
             }
         }
 
-        return $data;
+        /** @var array{status: string, message: ?string, started_at?: int, updated_at?: int, payload?: array<string, mixed>} $record */
+        $record = $data;
+
+        return $record;
     }
 
     public function clear(string $job): void

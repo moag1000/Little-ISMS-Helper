@@ -50,6 +50,12 @@ class UserTest extends TestCase
     }
 
     #[Test]
+    public function testGetUserIdentifierOfUnsavedUserWithoutEmailIsNeverEmpty(): void
+    {
+        $this->assertSame('user#new', (new User())->getUserIdentifier());
+    }
+
+    #[Test]
     public function testGetFullName(): void
     {
         $user = new User();

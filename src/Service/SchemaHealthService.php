@@ -134,7 +134,7 @@ class SchemaHealthService
             'mapping_in_sync' => $mappingInSync,
             'database_in_sync' => $databaseInSync,
             'mapping_errors' => $mappingErrors,
-            'pending_sql' => $pendingSql,
+            'pending_sql' => array_values($pendingSql),
             'pending_migrations' => $pendingMigrations,
             'overall_status' => $overall,
         ];
@@ -252,6 +252,7 @@ class SchemaHealthService
         $sqlHash = hash('sha256', implode(";\n", $sql));
 
         $conn = $this->entityManager->getConnection();
+        /** @var list<array{table: string, fk: string, sql_that_triggered: string}> $droppedFks */
         $droppedFks = [];
 
         // Disable FK checks for the duration of the reconcile. SchemaTool can
@@ -406,7 +407,7 @@ class SchemaHealthService
      * (Cannot change column because it is used in a foreign key constraint)
      * by dropping the blocking FK, retrying the ALTER, and re-adding the FK.
      *
-     * @param array<int, array{table: string, fk: string, sql_that_triggered: string}> $droppedFks
+     * @param list<array{table: string, fk: string, sql_that_triggered: string}> $droppedFks
      *        Accumulates metadata about every FK that was temporarily removed.
      */
     private function executeStatementFkAware(Connection $conn, string $sql, array &$droppedFks, int $depth = 0): void

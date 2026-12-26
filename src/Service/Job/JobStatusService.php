@@ -100,7 +100,7 @@ final class JobStatusService
     public function heartbeat(string $id): void
     {
         $data = $this->readRaw($id);
-        if (($data['status'] ?? null) !== 'running') {
+        if ($data['status'] !== 'running') {
             return;
         }
         $data['updated_at'] = time();
@@ -132,7 +132,7 @@ final class JobStatusService
     public function updatePayload(string $id, array $patch): void
     {
         $data = $this->readRaw($id);
-        $current = is_array($data['payload'] ?? null) ? $data['payload'] : [];
+        $current = $data['payload'];
         $data['payload'] = $patch + $current;
         $data['updated_at'] = time();
         $this->write($id, $data);
@@ -180,6 +180,7 @@ final class JobStatusService
 
     // ── Private helpers ────────────────────────────────────────────────────
 
+    /** @return array{id: string, name: string, status: string, message: ?string, progress_current: int, progress_total: int, started_at: ?int, updated_at: ?int, payload: array<string,mixed>, error_trace: ?string, owner_user_id: ?int, owner_tenant_id: ?int} */
     private function readRaw(string $id): array
     {
         $path = $this->path($id);
@@ -194,9 +195,13 @@ final class JobStatusService
         if (!is_array($data)) {
             return $this->emptyRecord($id);
         }
-        return $data + $this->emptyRecord($id);
+        /** @var array{id: string, name: string, status: string, message: ?string, progress_current: int, progress_total: int, started_at: ?int, updated_at: ?int, payload: array<string,mixed>, error_trace: ?string, owner_user_id: ?int, owner_tenant_id: ?int} $record */
+        $record = $data + $this->emptyRecord($id);
+
+        return $record;
     }
 
+    /** @return array{id: string, name: string, status: string, message: ?string, progress_current: int, progress_total: int, started_at: ?int, updated_at: ?int, payload: array<string,mixed>, error_trace: ?string, owner_user_id: ?int, owner_tenant_id: ?int} */
     private function emptyRecord(string $id): array
     {
         return [

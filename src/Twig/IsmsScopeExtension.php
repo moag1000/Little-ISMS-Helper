@@ -21,7 +21,7 @@ use Twig\Attribute\AsTwigFunction;
  */
 final class IsmsScopeExtension
 {
-    /** @var array<int, array<string, mixed>> */
+    /** @var array<int, array{statement: ?string, exclusions: ?string, counts: array<string, array{in: int, out: int, route: string}>}> */
     private array $memo = [];
 
     public function __construct(

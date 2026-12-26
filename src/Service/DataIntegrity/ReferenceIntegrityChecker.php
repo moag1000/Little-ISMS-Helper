@@ -37,14 +37,14 @@ final class ReferenceIntegrityChecker
      * Reset via clearCache() when the caller needs a fresh view (e.g. after repair).
      *
      * @var array{
-     *     risks: list<mixed>,
-     *     incidents: list<mixed>,
-     *     controls: list<mixed>,
-     *     audits: list<mixed>,
-     *     bc_plans: list<mixed>,
-     *     trainings: list<mixed>,
-     *     dsr: list<mixed>|null,
-     *     kpi_snapshots: list<mixed>|null,
+     *     risks: array<mixed>,
+     *     incidents: array<mixed>,
+     *     controls: array<mixed>,
+     *     audits: array<mixed>,
+     *     bc_plans: array<mixed>,
+     *     trainings: array<mixed>,
+     *     dsr: array<mixed>|null,
+     *     kpi_snapshots: array<mixed>|null,
      * }|null
      */
     private ?array $entitiesCache = null;

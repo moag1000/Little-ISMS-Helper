@@ -543,7 +543,7 @@ class Training
     /**
      * File-Upload statt Freitext-Pfade.
      *
-     * @return array<int, array{filename: string, originalName: string, mimeType: string, size: int, uploadedAt: string}>
+     * @return array<int, array{filename?: string, originalName?: string, mimeType?: string, size?: int, uploadedAt?: string}>
      */
     public function getMaterialFiles(): array
     {
@@ -551,7 +551,7 @@ class Training
     }
 
     /**
-     * @param array<int, array{filename: string, originalName: string, mimeType: string, size: int, uploadedAt: string}>|null $materialFiles
+     * @param array<int, array{filename?: string, originalName?: string, mimeType?: string, size?: int, uploadedAt?: string}>|null $materialFiles
      */
     public function setMaterialFiles(?array $materialFiles): static
     {
@@ -564,7 +564,7 @@ class Training
      * for moving the physical file to `var/uploads/training-materials/` (ProtectedUploads)
      * and producing the metadata array.
      *
-     * @param array{filename: string, originalName: string, mimeType: string, size: int, uploadedAt: string} $entry
+     * @param array{filename?: string, originalName?: string, mimeType?: string, size?: int, uploadedAt?: string} $entry
      */
     public function addMaterialFile(array $entry): static
     {
@@ -579,7 +579,7 @@ class Training
      * the removed entry or null when no match. Caller is responsible for
      * unlinking the physical file.
      *
-     * @return array{filename: string, originalName: string, mimeType: string, size: int, uploadedAt: string}|null
+     * @return array{filename?: string, originalName?: string, mimeType?: string, size?: int, uploadedAt?: string}|null
      */
     public function removeMaterialFileByFilename(string $filename): ?array
     {

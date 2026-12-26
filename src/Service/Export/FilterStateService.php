@@ -84,7 +84,15 @@ final class FilterStateService
      */
     public function deserialize(string $serialized, string $entityType): array
     {
-        parse_str($serialized, $filters);
+        parse_str($serialized, $parsed);
+        $filters = [];
+        foreach ($parsed as $key => $value) {
+            if (is_string($value)) {
+                $filters[(string) $key] = $value;
+            } elseif (is_array($value)) {
+                $filters[(string) $key] = array_filter($value, 'is_string');
+            }
+        }
         $filters['_entity_type'] = $entityType;
         return $filters;
     }

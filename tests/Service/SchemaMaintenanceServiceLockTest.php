@@ -36,9 +36,10 @@ class SchemaMaintenanceServiceLockTest extends TestCase
 
         $service = $this->makeServiceWithConnection($conn);
         $ref = new \ReflectionMethod($service, 'withSchemaLock');
-        $result = $ref->invoke($service, fn () => ['success' => true]);
+        $locked = ['success' => false, 'blocked' => 'locked', 'error' => 'Another schema operation is in progress.'];
+        $result = $ref->invoke($service, fn () => ['success' => true], $locked);
 
-        self::assertSame(['success' => false, 'blocked' => 'locked', 'error' => 'Another schema operation is in progress.'], $result);
+        self::assertSame($locked, $result);
     }
 
     #[Test]
@@ -56,9 +57,23 @@ class SchemaMaintenanceServiceLockTest extends TestCase
 
         $service = $this->makeServiceWithConnection($conn);
         $ref = new \ReflectionMethod($service, 'withSchemaLock');
-        $result = $ref->invoke($service, fn () => ['success' => true, 'executed' => 3]);
+        $result = $ref->invoke($service, fn () => ['success' => true, 'executed' => 3], ['success' => false]);
 
         self::assertSame(['success' => true, 'executed' => 3], $result);
         self::assertTrue($released);
+    }
+
+    #[Test]
+    public function reconcileSchemaReturnsCompleteShapeWhenLockBusy(): void
+    {
+        $conn = $this->createMock(\Doctrine\DBAL\Connection::class);
+        $conn->method('fetchOne')->willReturn(0);
+
+        $result = $this->makeServiceWithConnection($conn)->reconcileSchema('system', false);
+
+        self::assertFalse($result['success']);
+        self::assertSame('locked', $result['blocked']);
+        self::assertSame(0, $result['executed']);
+        self::assertSame([], $result['auto_marked']);
     }
 }

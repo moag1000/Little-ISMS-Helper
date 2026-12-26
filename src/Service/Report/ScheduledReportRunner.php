@@ -141,7 +141,7 @@ final class ScheduledReportRunner
     /**
      * Run one report now (cron, "trigger" button, CLI). Never throws.
      *
-     * @return array{0: string, 1: string} outcome and lastRunMessage key
+     * @return array{0: 'success'|'skipped'|'failed', 1: string} outcome and lastRunMessage key
      */
     public function run(ScheduledReport $report): array
     {
@@ -196,6 +196,7 @@ final class ScheduledReportRunner
 
     /**
      * @param array{processed: int, success: int, failed: int, skipped: int, details: list<array<string, mixed>>} $results
+     * @param 'success'|'skipped'|'failed' $outcome
      * @return array{processed: int, success: int, failed: int, skipped: int, details: list<array<string, mixed>>}
      */
     private function tally(array $results, ScheduledReport $report, string $outcome, string $message): array

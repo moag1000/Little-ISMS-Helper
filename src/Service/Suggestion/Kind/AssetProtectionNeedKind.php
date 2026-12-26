@@ -83,6 +83,7 @@ final class AssetProtectionNeedKind extends AbstractSuggestionKind
     {
         $current = self::current($asset);
         $proposed = [];
+        /** @var array<string, string> $reasons */
         $reasons = [];
 
         $inherited = $this->dependencies->calculateInheritedProtectionNeed($asset);

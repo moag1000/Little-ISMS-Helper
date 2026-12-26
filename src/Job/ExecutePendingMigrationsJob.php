@@ -34,7 +34,7 @@ final class ExecutePendingMigrationsJob implements AsyncJobInterface
 
         $result = $this->schemaMaintenanceService->executePendingMigrations($actor);
 
-        if ($result['success']) {
+        if ($result['success'] ?? false) {
             $executed = (int) ($result['executed'] ?? 0);
             $ctx->progress(
                 $executed,

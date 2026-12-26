@@ -440,7 +440,7 @@ final class TisaxMaturityAssessmentService
             } else {
                 $cnt = $data['count'] ?? 0;
                 $byTier[$tier] = [
-                    'average' => $cnt > 0 ? round($data['sum'] / $cnt, 2) : 0.0,
+                    'average' => $cnt > 0 ? round(($data['sum'] ?? 0) / $cnt, 2) : 0.0,
                     'count'   => $cnt,
                     'model'   => 'reifegrad',
                 ];

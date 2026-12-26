@@ -37,7 +37,7 @@ use Symfony\Contracts\Service\ResetInterface;
  */
 class RecordCheckRule implements ResetInterface
 {
-    /** @var array<int, array<string, list<array{key: string, check: array<string, mixed>}>>> tenant id → framework → checks */
+    /** @var array<int, array<string, array<string, list<array{key: string, check: array<string, mixed>}>>>> tenant id → framework → reference → checks */
     private array $index = [];
 
     /** @var array<string, array<string, mixed>|false> "tenant:wizard:check" → result (false = no usable result) */

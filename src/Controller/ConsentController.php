@@ -98,7 +98,7 @@ class ConsentController extends AbstractController
         // (SQL paging); anyone else is cut to the rows the voter grants, then paged the same way.
         if (!$this->isGranted('ROLE_MANAGER')) {
             $list->in('c.id', array_map(
-                static fn (Consent $c): ?int => $c->getId(),
+                \App\Util\EntityId::of(...),
                 $this->visibility->readable($list->all()),
             ));
         }

@@ -80,7 +80,7 @@ final readonly class WovenPolicyText
             $adopted[] = self::NIS2_REPORTING;
         }
 
-        return $adopted;
+        return array_values($adopted);
     }
 
     /** @param array<string, array<string, list<int>>> $rows */

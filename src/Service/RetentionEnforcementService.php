@@ -221,8 +221,8 @@ final class RetentionEnforcementService
      * Split expired records into those in an end state (deletable) and the
      * count of those still active.
      *
-     * @param list<object> $records
-     * @return array{0: list<object>, 1: int}
+     * @param list<Asset|Risk|Incident|Document|ProcessingActivity|AuditFinding|WorkflowInstance> $records
+     * @return array{0: list<Asset|Risk|Incident|Document|ProcessingActivity|AuditFinding|WorkflowInstance>, 1: int}
      */
     private function partitionByEndState(string $type, array $records): array
     {
@@ -244,8 +244,8 @@ final class RetentionEnforcementService
      * S29: a record other evidence points at (findings of an audit, versions of
      * a document, participations …) stays; those keys are RESTRICT anyway.
      *
-     * @param list<object> $records
-     * @return array{0: list<object>, 1: int}
+     * @param list<Asset|Risk|Incident|Document|ProcessingActivity|AuditFinding|WorkflowInstance> $records
+     * @return array{0: list<Asset|Risk|Incident|Document|ProcessingActivity|AuditFinding|WorkflowInstance>, 1: int}
      */
     private function withoutEvidenceChildren(array $records): array
     {
@@ -407,7 +407,7 @@ final class RetentionEnforcementService
 
     /**
      * @param class-string $class
-     * @return list<object>
+     * @return list<Asset|Risk|Incident|Document|ProcessingActivity|AuditFinding|WorkflowInstance>
      */
     private function findExpired(string $class, string $dateField, Tenant $tenant, DateTimeImmutable $cutoff): array
     {

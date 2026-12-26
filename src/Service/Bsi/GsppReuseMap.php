@@ -53,7 +53,9 @@ final class GsppReuseMap
     {
         if ($this->map === null) {
             $json = (string) file_get_contents($this->projectDir . self::PATH);
-            $this->map = json_decode($json, true, 16, JSON_THROW_ON_ERROR);
+            /** @var array{practice_iso_controls: array<string, list<string>>} $map */
+            $map = json_decode($json, true, 16, JSON_THROW_ON_ERROR);
+            $this->map = $map;
         }
 
         return $this->map;
