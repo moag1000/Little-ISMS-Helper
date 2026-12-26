@@ -45,13 +45,13 @@ class Nis2Art21CoverageService
     /** @var array<int, array<string, string>> Static descriptor list — mirrors YAML fixture order (CELEX:32022L2555 Art. 21(2)(a)-(j)) */
     private const DESCRIPTORS = [
         ['controlId' => 'NIS2-ART21-A', 'clauseReference' => 'Art. 21(2)(a)', 'title' => 'Risikoanalyse und Sicherheit der Informationssysteme', 'category' => 'Risikomanagement', 'priority' => 'critical'],
-        ['controlId' => 'NIS2-ART21-B', 'clauseReference' => 'Art. 21(2)(b)', 'title' => 'Behandlung von Sicherheitsvorfaellen', 'category' => 'Incident Management', 'priority' => 'critical'],
+        ['controlId' => 'NIS2-ART21-B', 'clauseReference' => 'Art. 21(2)(b)', 'title' => 'Behandlung von Sicherheitsvorfällen', 'category' => 'Incident Management', 'priority' => 'critical'],
         ['controlId' => 'NIS2-ART21-C', 'clauseReference' => 'Art. 21(2)(c)', 'title' => 'Aufrechterhaltung des Betriebs (BCM, Backup, Krisenmanagement)', 'category' => 'Business Continuity', 'priority' => 'critical'],
         ['controlId' => 'NIS2-ART21-D', 'clauseReference' => 'Art. 21(2)(d)', 'title' => 'Sicherheit der Lieferkette', 'category' => 'Lieferkettensicherheit', 'priority' => 'high'],
         ['controlId' => 'NIS2-ART21-E', 'clauseReference' => 'Art. 21(2)(e)', 'title' => 'Sicherheit in Beschaffung, Entwicklung und Wartung inkl. Schwachstellenmanagement', 'category' => 'Secure Development', 'priority' => 'high'],
-        ['controlId' => 'NIS2-ART21-F', 'clauseReference' => 'Art. 21(2)(f)', 'title' => 'Wirksamkeitsbewertung der Cybersicherheits-Massnahmen', 'category' => 'Wirksamkeitsbewertung', 'priority' => 'high'],
+        ['controlId' => 'NIS2-ART21-F', 'clauseReference' => 'Art. 21(2)(f)', 'title' => 'Wirksamkeitsbewertung der Cybersicherheits-Maßnahmen', 'category' => 'Wirksamkeitsbewertung', 'priority' => 'high'],
         ['controlId' => 'NIS2-ART21-G', 'clauseReference' => 'Art. 21(2)(g)', 'title' => 'Cyber-Hygiene und Cybersicherheitsschulungen', 'category' => 'Training und Awareness', 'priority' => 'high'],
-        ['controlId' => 'NIS2-ART21-H', 'clauseReference' => 'Art. 21(2)(h)', 'title' => 'Kryptografie und Verschluesselung', 'category' => 'Kryptografie', 'priority' => 'high'],
+        ['controlId' => 'NIS2-ART21-H', 'clauseReference' => 'Art. 21(2)(h)', 'title' => 'Kryptografie und Verschlüsselung', 'category' => 'Kryptografie', 'priority' => 'high'],
         ['controlId' => 'NIS2-ART21-I', 'clauseReference' => 'Art. 21(2)(i)', 'title' => 'Personalsicherheit, Zugriffskontrolle und Asset-Management', 'category' => 'Personalsicherheit / Zugriffskontrolle', 'priority' => 'critical'],
         ['controlId' => 'NIS2-ART21-J', 'clauseReference' => 'Art. 21(2)(j)', 'title' => 'MFA, sichere Kommunikation und Notfallkommunikation', 'category' => 'Authentifizierung / Sichere Kommunikation', 'priority' => 'critical'],
     ];

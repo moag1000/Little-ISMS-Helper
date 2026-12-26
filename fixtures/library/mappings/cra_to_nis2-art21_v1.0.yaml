@@ -36,24 +36,24 @@ library:
 
       - CRA → HERSTELLER von Produkten mit digitalen Elementen (Hardware + Software,
         die in den Verkehr gebracht werden); Pflichten entlang Produkt-Lifecycle
-        (Design, Konformitaetsbewertung, Disclosure, Updates).
+        (Design, Konformitätsbewertung, Disclosure, Updates).
       - NIS2 → BETREIBER wesentlicher und wichtiger Einrichtungen; Pflichten zum
-        organisatorischen Risikomanagement, Incident-Handling, Behoerden-Meldungen.
+        organisatorischen Risikomanagement, Incident-Handling, Behörden-Meldungen.
 
       Schnittmengen entstehen, wenn ein Hersteller-Produkt im NIS2-Betreiber-Kontext
       eingesetzt wird (z.B. Schwachstellenmeldung Hersteller → Patch-Bereitstellung
       → Betreiber-Risikomanagement). Viele Pflichten haben jedoch KEIN Cross-Pendant:
-      - CRA-only: CE-Kennzeichnung (Art. 13), Konformitaetsbewertung,
-        Endnutzer-Handbuecher, technische Dokumentation Anhang VII
+      - CRA-only: CE-Kennzeichnung (Art. 13), Konformitätsbewertung,
+        Endnutzer-Handbücher, technische Dokumentation Anhang VII
       - NIS2-only: Mitarbeiter-Schulung (21.2.g), Krisenmanagement-Strukturen
-        (21.2.c), Behoerden-Meldewege NIS2-Art. 23, Mgmt-Verantwortung Art. 20
+        (21.2.c), Behörden-Meldewege NIS2-Art. 23, Mgmt-Verantwortung Art. 20
 
       Methodik je CRA-Anforderung:
       1. Volltext-Lesung CRA-Norm gegen NIS2 Art. 20-23
-      2. Adressaten-Pruefung: Hersteller-Pflicht vs. Betreiber-Pflicht
+      2. Adressaten-Prüfung: Hersteller-Pflicht vs. Betreiber-Pflicht
       3. Wenn Adressaten-Verschiebung: relationship='partial_overlap' + gap_warning
-      4. Confidence (high fuer klare technische Schnittmengen, medium fuer
-         Hersteller-Betreiber-Verschiebungen, low fuer verwandte aber
+      4. Confidence (high für klare technische Schnittmengen, medium für
+         Hersteller-Betreiber-Verschiebungen, low für verwandte aber
          unterschiedliche Akteurs-Pflichten)
       5. Wenn KEIN NIS2-Pendant existiert: Mapping wird ausgelassen
          (Sauberer Verzicht statt forcierter Mappings)
@@ -77,13 +77,13 @@ mappings:
       verlangt vom Hersteller, Produkte mit angemessenem Cybersicherheitsniveau
       auszuliefern. NIS2 Art. 21(2)(e) "Sicherheit beim Erwerb, Entwicklung und
       Wartung von Netz- und Informationssystemen" deckt die Betreiber-Sicht auf
-      sichere Entwicklung ab. Fuer Eigenentwicklungen des NIS2-Betreibers
+      sichere Entwicklung ab. Für Eigenentwicklungen des NIS2-Betreibers
       (in-house Software) ist die Schnittmenge equivalent: gleiche technische
       Anforderung, gleicher Akteur (Betreiber=Hersteller).
     gap_warning: |
       Bei Drittprodukten (Betreiber kauft Hersteller-Produkt) verschiebt sich
-      die Pflicht: CRA-Konformitaet liegt beim Hersteller, NIS2-Verantwortung
-      fuer sichere Beschaffung beim Betreiber. Mapping gilt voll nur bei
+      die Pflicht: CRA-Konformität liegt beim Hersteller, NIS2-Verantwortung
+      für sichere Beschaffung beim Betreiber. Mapping gilt voll nur bei
       In-House-Entwicklung; bei Zukauf kombinieren mit 21.2.d (Lieferkette).
     audit_evidence_hint: 'Secure-SDLC-Policy, Threat-Modelling-Reports, Default-Konfigurations-Hardening-Guides, Penetration-Test-Reports vor Release.'
 
@@ -94,15 +94,15 @@ mappings:
     rationale: |
       CRA Anhang I Teil I Nr. 1.2 "Auslieferung ohne bekannte ausnutzbare
       Schwachstellen" verpflichtet den Hersteller, Produkte vor Release auf
-      bekannte CVEs zu pruefen. NIS2 21(2)(e) erwartet vom Betreiber sichere
-      Beschaffung — Schnittmenge entsteht, wenn der Betreiber die CRA-Konformitaet
-      des Lieferanten als Beschaffungs-Kriterium prueft.
+      bekannte CVEs zu prüfen. NIS2 21(2)(e) erwartet vom Betreiber sichere
+      Beschaffung — Schnittmenge entsteht, wenn der Betreiber die CRA-Konformität
+      des Lieferanten als Beschaffungs-Kriterium prüft.
     gap_warning: |
       Adressaten-Mismatch: CRA-Pflicht ist Hersteller-seitig (vor Marktzugang),
       NIS2-Pflicht ist Betreiber-seitig (vor Einkauf). Betreiber muss die
-      CRA-Konformitaetserklaerung (Art. 13) als Evidence in seinen
+      CRA-Konformitätserklärung (Art. 13) als Evidence in seinen
       Beschaffungsprozess aufnehmen, um Schnittmenge nutzbar zu machen.
-    audit_evidence_hint: 'Vulnerability-Scan-Reports vor Release (Hersteller), CRA-Konformitaetserklaerung im Beschaffungsdossier (Betreiber).'
+    audit_evidence_hint: 'Vulnerability-Scan-Reports vor Release (Hersteller), CRA-Konformitätserklärung im Beschaffungsdossier (Betreiber).'
 
   - source: 'CRA-Annex-I-1.3.a'
     target: '21.2.i'
@@ -111,7 +111,7 @@ mappings:
     rationale: |
       CRA Anhang I Teil I Nr. 1.3(a) "Schutz vor unautorisiertem Zugriff durch
       angemessene Authentifizierung" adressiert Hersteller-Pflicht, Produkt mit
-      Identitaets-/Authentifizierungs-Mechanismen auszustatten. NIS2 21(2)(i)
+      Identitäts-/Authentifizierungs-Mechanismen auszustatten. NIS2 21(2)(i)
       verlangt vom Betreiber organisatorisches Zugangskontroll-Management
       (Berechtigungen, Reviews, Onboarding/Offboarding).
     gap_warning: |
@@ -127,9 +127,9 @@ mappings:
     confidence: 'high'
     rationale: |
       CRA Anhang I Teil I Nr. 1.3(b) "Schutz der Vertraulichkeit gespeicherter,
-      uebertragener oder anderweitig verarbeiteter Daten durch dem Stand der
-      Technik entsprechende Mechanismen wie Verschluesselung" entspricht direkt
-      NIS2 21(2)(h) "Konzepte fuer Kryptografie und Verschluesselung". Beide
+      übertragener oder anderweitig verarbeiteter Daten durch dem Stand der
+      Technik entsprechende Mechanismen wie Verschlüsselung" entspricht direkt
+      NIS2 21(2)(h) "Konzepte für Kryptografie und Verschlüsselung". Beide
       verlangen state-of-the-art Crypto; CRA technisch im Produkt, NIS2
       organisatorisch in der Betreiber-Policy.
     audit_evidence_hint: 'Krypto-Algorithmen-Whitelist im Produkt, Krypto-Policy beim Betreiber, Key-Management-Verfahren auf beiden Seiten.'
@@ -139,11 +139,11 @@ mappings:
     relationship: 'related'
     confidence: 'medium'
     rationale: |
-      CRA Anhang I Teil I Nr. 1.3(c) "Schutz der Integritaet gespeicherter,
-      uebertragener oder verarbeiteter Daten durch Mechanismen wie Pruefsummen
-      oder digitale Signaturen" gehoert zum erweiterten Crypto-/Hygiene-
+      CRA Anhang I Teil I Nr. 1.3(c) "Schutz der Integrität gespeicherter,
+      übertragener oder verarbeiteter Daten durch Mechanismen wie Prüfsummen
+      oder digitale Signaturen" gehört zum erweiterten Crypto-/Hygiene-
       Spektrum von NIS2 21(2)(h). NIS2 ist breiter (auch Patching, Hardening,
-      Logging); CRA fokussiert auf Daten-Integritaet im Produkt.
+      Logging); CRA fokussiert auf Daten-Integrität im Produkt.
     cross_refs: ['CRA-Annex-I-1.3.b']
 
   - source: 'CRA-Annex-I-1.3.d'
@@ -152,14 +152,14 @@ mappings:
     confidence: 'low'
     rationale: |
       CRA Anhang I Teil I Nr. 1.3(d) "Datenminimierung — nur Daten verarbeiten,
-      die fuer den Zweck adaequat, relevant und auf das Notwendige beschraenkt
+      die für den Zweck adäquat, relevant und auf das Notwendige beschränkt
       sind" hat schwache Schnittmenge mit NIS2 21(2)(h) Cyber-Hygiene. Eigentlich
-      ist Datenminimierung GDPR-Kernprinzip (Art. 5(1)(c)). NIS2 erwaehnt
+      ist Datenminimierung GDPR-Kernprinzip (Art. 5(1)(c)). NIS2 erwähnt
       Datenminimierung nicht explizit.
     gap_warning: |
       Adressaten-Mismatch UND inhaltlicher Mismatch: CRA-Datenminimierung dient
-      Schadensbegrenzung (kleinere Angriffsflaeche), GDPR-Datenminimierung
-      Persoenlichkeitsrecht. NIS2 hat kein direktes Pendant; Mapping nur
+      Schadensbegrenzung (kleinere Angriffsfläche), GDPR-Datenminimierung
+      Persönlichkeitsrecht. NIS2 hat kein direktes Pendant; Mapping nur
       indikativ. Empfehlung: Cross-Mapping zu GDPR Art. 5 statt NIS2.
 
   - source: 'CRA-Annex-I-1.3.e'
@@ -167,30 +167,30 @@ mappings:
     relationship: 'partial_overlap'
     confidence: 'medium'
     rationale: |
-      CRA Anhang I Teil I Nr. 1.3(e) "Schutz der Verfuegbarkeit wesentlicher
-      Funktionen, einschliesslich Resilienz gegen DoS-Angriffe und Schadensbegrenzung"
-      ueberlappt mit NIS2 21(2)(c) "Aufrechterhaltung des Betriebs (BC/DR)". CRA
-      verlangt produktseitige Resilienz; NIS2 organisatorische BC-Plaene.
+      CRA Anhang I Teil I Nr. 1.3(e) "Schutz der Verfügbarkeit wesentlicher
+      Funktionen, einschließlich Resilienz gegen DoS-Angriffe und Schadensbegrenzung"
+      überlappt mit NIS2 21(2)(c) "Aufrechterhaltung des Betriebs (BC/DR)". CRA
+      verlangt produktseitige Resilienz; NIS2 organisatorische BC-Pläne.
     gap_warning: |
       Adressaten-Mismatch: CRA-Resilienz im Produkt (DDoS-Schutz, Failover-
       Mechanismen). NIS2-BC-Plan beim Betreiber inkl. Krisenkommunikation,
-      Backup-Tests, externe Behoerden-Meldewege. Single-Mapping unzureichend
-      fuer NIS2 21.2.c — Krisenmanagement-Teil bleibt Betreiber-Pflicht.
-    audit_evidence_hint: 'Produkt-Resilienz-Test-Reports (Hersteller), BC-Plan + Tabletop-Uebungen (Betreiber).'
+      Backup-Tests, externe Behörden-Meldewege. Single-Mapping unzureichend
+      für NIS2 21.2.c — Krisenmanagement-Teil bleibt Betreiber-Pflicht.
+    audit_evidence_hint: 'Produkt-Resilienz-Test-Reports (Hersteller), BC-Plan + Tabletop-Übungen (Betreiber).'
 
   - source: 'CRA-Annex-I-1.3.f'
     target: '21.2.h'
     relationship: 'partial_overlap'
     confidence: 'medium'
     rationale: |
-      CRA Anhang I Teil I Nr. 1.3(f) "Minimierung der Angriffsflaeche, einschliesslich
+      CRA Anhang I Teil I Nr. 1.3(f) "Minimierung der Angriffsfläche, einschließlich
       externer Schnittstellen" ist Hersteller-Designanforderung. NIS2 21(2)(h)
-      Cyber-Hygiene erwartet vom Betreiber Hardening-Massnahmen. Schnittmenge:
-      sicheres Default-Hardening reduziert Angriffsflaeche bei beiden.
+      Cyber-Hygiene erwartet vom Betreiber Hardening-Maßnahmen. Schnittmenge:
+      sicheres Default-Hardening reduziert Angriffsfläche bei beiden.
     gap_warning: |
       CRA fordert Minimierung WERKSEITIG; NIS2-Hardening adressiert die laufende
       BETRIEBSZEIT (Patches, Konfigurationsdrift, EOL-Tracking). Beide Aspekte
-      sind komplementaer, nicht aequivalent.
+      sind komplementär, nicht äquivalent.
 
   - source: 'CRA-Annex-I-1.3.g'
     target: '21.2.b'
@@ -198,14 +198,14 @@ mappings:
     confidence: 'medium'
     rationale: |
       CRA Anhang I Teil I Nr. 1.3(g) "Schadensbegrenzung — Auswirkungen eines
-      Vorfalls reduzieren, einschliesslich Verfuegbarkeit anderer Dienste"
-      ueberlappt mit NIS2 21(2)(b) "Bewaeltigung von Sicherheitsvorfaellen".
+      Vorfalls reduzieren, einschließlich Verfügbarkeit anderer Dienste"
+      überlappt mit NIS2 21(2)(b) "Bewältigung von Sicherheitsvorfällen".
       CRA fordert produktseitige Containment-Mechanismen (Isolation, Sandbox);
       NIS2 fordert Incident-Response-Prozess beim Betreiber.
     gap_warning: |
       Adressaten-Mismatch: Produkt-seitige Schadensbegrenzung (CRA) vs.
-      organisatorischer IR-Prozess (NIS2). NIS2 IR-Plan, IR-Uebungen,
-      Lessons-Learned bleiben unabhaengig vom Produkt nachzuweisen.
+      organisatorischer IR-Prozess (NIS2). NIS2 IR-Plan, IR-Übungen,
+      Lessons-Learned bleiben unabhängig vom Produkt nachzuweisen.
 
   - source: 'CRA-Annex-I-1.3.h'
     target: '21.2.f'
@@ -213,10 +213,10 @@ mappings:
     confidence: 'high'
     rationale: |
       CRA Anhang I Teil I Nr. 1.3(h) "Logging und Monitoring relevanter
-      sicherheitsrelevanter Aktivitaeten und Anomalien, die ueber einen
+      sicherheitsrelevanter Aktivitäten und Anomalien, die über einen
       Opt-in-Mechanismus aktivierbar sind" entspricht NIS2 21(2)(f) "Konzepte
       und Verfahren zur Bewertung der Wirksamkeit". Logging im Produkt liefert
-      die technische Grundlage fuer Wirksamkeits-Monitoring beim Betreiber.
+      die technische Grundlage für Wirksamkeits-Monitoring beim Betreiber.
     audit_evidence_hint: 'Logging-Spec im Produkt, SIEM-Integration beim Betreiber, Log-Retention-Policy auf beiden Seiten.'
 
   - source: 'CRA-Annex-I-1.3.i'
@@ -225,10 +225,10 @@ mappings:
     confidence: 'high'
     rationale: |
       CRA Anhang I Teil I Nr. 1.3(i) "Sichere Updates / Patch-Mechanismen,
-      einschliesslich automatischer Verteilung sicherheitsrelevanter Updates"
+      einschließlich automatischer Verteilung sicherheitsrelevanter Updates"
       entspricht NIS2 21(2)(e) Wartungs-Anteil. Hersteller liefert Update-
-      Mechanismus, Betreiber nutzt diesen fuer regulaeren Patch-Zyklus.
-    audit_evidence_hint: 'Update-Mechanismus-Spec mit Signaturpruefung (Hersteller), Patch-Compliance-Dashboard (Betreiber).'
+      Mechanismus, Betreiber nutzt diesen für regulären Patch-Zyklus.
+    audit_evidence_hint: 'Update-Mechanismus-Spec mit Signaturprüfung (Hersteller), Patch-Compliance-Dashboard (Betreiber).'
 
   - source: 'CRA-Annex-II-2'
     target: '21.2.e'
@@ -236,9 +236,9 @@ mappings:
     confidence: 'high'
     rationale: |
       CRA Anhang I Teil II Nr. 2 "Schwachstellen-Beseitigung ohne Verzug,
-      einschliesslich Bereitstellung von Sicherheitsupdates" entspricht NIS2
+      einschließlich Bereitstellung von Sicherheitsupdates" entspricht NIS2
       21(2)(e) Wartungs-Anteil. Hersteller patcht Produkt, Betreiber rollt Patch
-      aus — beide Aktionen sind komplementaer notwendig.
+      aus — beide Aktionen sind komplementär notwendig.
     audit_evidence_hint: 'Patch-Release-Notes (Hersteller), Patch-Rollout-Statistik mit MTTR (Betreiber).'
 
   - source: 'CRA-Annex-II-3'
@@ -246,13 +246,13 @@ mappings:
     relationship: 'partial_overlap'
     confidence: 'medium'
     rationale: |
-      CRA Anhang I Teil II Nr. 3 "Wirksame Disclosure-Politik fuer empfangene
+      CRA Anhang I Teil II Nr. 3 "Wirksame Disclosure-Politik für empfangene
       Schwachstellen-Meldungen" ist Hersteller-seitige Coordinated Vulnerability
-      Disclosure. NIS2 21(2)(f) "Wirksamkeitspruefung" hat schwache Schnittmenge
-      ueber Threat-Intel-Loop (Disclosure liefert Input fuer Wirksamkeitsmetriken).
+      Disclosure. NIS2 21(2)(f) "Wirksamkeitsprüfung" hat schwache Schnittmenge
+      über Threat-Intel-Loop (Disclosure liefert Input für Wirksamkeitsmetriken).
     gap_warning: |
       Adressaten-Mismatch: CRA-Disclosure-Policy adressiert Hersteller (security@-
-      Adresse, PSIRT-Prozess). NIS2-Wirksamkeit ist eigenstaendige Betreiber-
+      Adresse, PSIRT-Prozess). NIS2-Wirksamkeit ist eigenständige Betreiber-
       Pflicht (KPIs, Audits). Schwache Verbindung — Mapping nur indikativ.
 
   - source: 'CRA-Annex-II-4'
@@ -260,9 +260,9 @@ mappings:
     relationship: 'related'
     confidence: 'high'
     rationale: |
-      CRA Anhang I Teil II Nr. 4 "Regelmaessige Tests und Reviews der
+      CRA Anhang I Teil II Nr. 4 "Regelmäßige Tests und Reviews der
       Cybersicherheit des Produkts" entspricht NIS2 21(2)(e) "Wartung von
-      Netz- und Informationssystemen" fuer In-House-Entwicklung.
+      Netz- und Informationssystemen" für In-House-Entwicklung.
     audit_evidence_hint: 'Pentest-Schedule, Vulnerability-Assessment-Reports, Code-Review-Prozessdokumentation.'
 
   - source: 'CRA-Annex-II-5'
@@ -271,11 +271,11 @@ mappings:
     confidence: 'medium'
     rationale: |
       CRA Anhang I Teil II Nr. 5 "Bereitstellung von Schwachstellen-Informationen
-      einschliesslich CVE-Beschreibung, Schweregrad-Einstufung, betroffene
+      einschließlich CVE-Beschreibung, Schweregrad-Einstufung, betroffene
       Versionen, ausgenutzte Schwachstellen" hilft Betreiber-seitig im NIS2
       21(2)(e) Wartungs-Anteil (Patch-Triagierung).
     gap_warning: |
-      Hersteller-Pflicht (Information bereitstellen) ist Voraussetzung fuer
+      Hersteller-Pflicht (Information bereitstellen) ist Voraussetzung für
       Betreiber-Pflicht (Information verarbeiten). Direkte Mapping-Tiefe niedrig.
 
   - source: 'CRA-Annex-II-6'
@@ -300,8 +300,8 @@ mappings:
     confidence: 'medium'
     rationale: |
       CRA Anhang I Teil II Nr. 7 "Bereitstellung von Sicherheitsupdates
-      kostenlos waehrend der Support-Phase" hat Schnittmenge mit NIS2 21(2)(b)
-      Vorfallbewaeltigung — Patch-Verfuegbarkeit ist Voraussetzung fuer
+      kostenlos während der Support-Phase" hat Schnittmenge mit NIS2 21(2)(b)
+      Vorfallbewältigung — Patch-Verfügbarkeit ist Voraussetzung für
       Incident-Response.
     gap_warning: |
       Adressaten-Mismatch: Hersteller-Pflicht zur Patch-Bereitstellung vs.
@@ -314,8 +314,8 @@ mappings:
     confidence: 'medium'
     rationale: |
       CRA Art. 14(1) "Hersteller meldet aktiv ausgenutzte Schwachstelle binnen
-      24h ENISA + nationale CSIRTs (Fruehwarnung)" und NIS2 Art. 23(1)
-      "Betreiber meldet erheblichen Sicherheitsvorfall binnen 24h Fruehwarnung"
+      24h ENISA + nationale CSIRTs (Frühwarnung)" und NIS2 Art. 23(1)
+      "Betreiber meldet erheblichen Sicherheitsvorfall binnen 24h Frühwarnung"
       teilen die 24h-Frist, aber Akteure und Trigger sind unterschiedlich:
       Hersteller meldet PRODUKT-Schwachstelle, Betreiber meldet VORFALL-Auswirkung.
     gap_warning: |
@@ -323,7 +323,7 @@ mappings:
       (z.B. Zero-Day im Hersteller-Produkt) kann GLEICHZEITIG eine NIS2 Art. 23
       Meldepflicht beim Betreiber entstehen, der das Produkt einsetzt. Beide
       Meldungen gehen an unterschiedliche Stellen (CRA → ENISA + nat. CSIRT,
-      NIS2 → BSI/zustaendige Behoerde). DOPPELMELDUNG-Risiko bei verbundenen
+      NIS2 → BSI/zuständige Behörde). DOPPELMELDUNG-Risiko bei verbundenen
       Unternehmen, die Hersteller UND Betreiber sind. Single-Reporting via
       ENISA-Plattform ist im Aufbau, aber 2026 noch nicht final etabliert.
     audit_evidence_hint: 'CRA-Meldeprotokolle ENISA + CSIRT (Hersteller), NIS2-Meldeprotokolle BSI (Betreiber), Eskalationsplan mit beiden Meldewegen.'
@@ -334,12 +334,12 @@ mappings:
     confidence: 'medium'
     rationale: |
       CRA Art. 14(2) "72h-Folgemeldung mit Schweregrad, Auswirkungen,
-      ergriffenen Korrekturmassnahmen" und NIS2 Art. 23(2) "72h-Vorfallmeldung"
-      teilen die 72h-Frist und qualitativ aehnliche Inhalte (Schweregrad,
-      Auswirkung, Massnahmen). Adressaten und Bezugspunkt unterscheiden sich
+      ergriffenen Korrekturmaßnahmen" und NIS2 Art. 23(2) "72h-Vorfallmeldung"
+      teilen die 72h-Frist und qualitativ ähnliche Inhalte (Schweregrad,
+      Auswirkung, Maßnahmen). Adressaten und Bezugspunkt unterscheiden sich
       jedoch: Hersteller-Schwachstelle vs. Betreiber-Vorfall.
     gap_warning: |
-      DOPPELMELDUNG-Logik: NIS2 Art. 23(2) gilt fuer Betreiber unabhaengig
+      DOPPELMELDUNG-Logik: NIS2 Art. 23(2) gilt für Betreiber unabhängig
       vom CRA-Status des betroffenen Produkts. Wer Hersteller UND Betreiber ist,
       muss beide Meldungen separat unterhalten — Single-Reporting nur teilweise
       moeglich.
@@ -358,20 +358,20 @@ mappings:
     gap_warning: |
       Frist-Verschiebung: CRA 14d nach Update kann FRUEHER oder SPAETER liegen
       als NIS2 1 Monat nach 72h. Reporting-Prozess muss beide Termine separat
-      tracken — automatische Single-Reporting-Loesung fehlt 2026 noch.
+      tracken — automatische Single-Reporting-Lösung fehlt 2026 noch.
 
   - source: 'CRA-Art-14.8'
     target: '21.2.b'
     relationship: 'related'
     confidence: 'low'
     rationale: |
-      CRA Art. 14(8) "Hersteller informiert betroffene Nutzer ueber aktiv
-      ausgenutzte Schwachstelle und ergriffene/empfohlene Korrekturmassnahmen"
-      hat schwache Verbindung zu NIS2 21(2)(b) Vorfallbewaeltigung — Hersteller-
-      Information unterstuetzt Betreiber-Incident-Response.
+      CRA Art. 14(8) "Hersteller informiert betroffene Nutzer über aktiv
+      ausgenutzte Schwachstelle und ergriffene/empfohlene Korrekturmaßnahmen"
+      hat schwache Verbindung zu NIS2 21(2)(b) Vorfallbewältigung — Hersteller-
+      Information unterstützt Betreiber-Incident-Response.
     gap_warning: |
       Adressaten-Mismatch deutlich: Hersteller-Pflicht zur Endkunden-
-      Kommunikation; NIS2-IR-Prozess davon unabhaengig. Mapping nur indikativ.
+      Kommunikation; NIS2-IR-Prozess davon unabhängig. Mapping nur indikativ.
   - source: 'CRA-Annex-I-1.1'
     target: '21.2.a'
     relationship: 'related'

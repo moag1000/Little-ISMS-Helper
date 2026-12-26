@@ -111,17 +111,17 @@ nis2:
     # Art. 21(2)(a)-(j) Requirements Catalogue
     art21:
         dashboard:
-            title: "NIS2 Art. 21(2) Massnahmenkatalog"
-            subtitle: "10 verbindliche Cybersicherheits-Massnahmen gemaess Richtlinie (EU) 2022/2555"
+            title: "NIS2 Art. 21(2) Maßnahmenkatalog"
+            subtitle: "10 verbindliche Cybersicherheits-Maßnahmen gemäß Richtlinie (EU) 2022/2555"
             coverage_label: "Abdeckung"
         action:
             dashboard: "Dashboard"
         kpi:
-            total: "Massnahmen gesamt"
-            critical: "Kritische Massnahmen"
+            total: "Maßnahmen gesamt"
+            critical: "Kritische Maßnahmen"
             loaded_in_db: "In DB geladen"
         notice:
-            not_seeded: "%count% Anforderung(en) noch nicht in die Datenbank geladen. Ausfuehren:"
+            not_seeded: "%count% Anforderung(en) noch nicht in die Datenbank geladen. Ausführen:"
         empty:
             title: Keine Maßnahmen vorhanden
             text: "Laden Sie zuerst die NIS2 Art. 21(2) Anforderungen mit dem Konsolenbefehl."
@@ -129,7 +129,7 @@ nis2:
             clause: "Klausel"
             title: "Bezeichnung"
             category: "Kategorie"
-            priority: "Prioritaet"
+            priority: "Priorität"
             iso_anchors: "ISO 27001 Anker"
             db_status: "DB-Status"
         db:
@@ -137,12 +137,12 @@ nis2:
             not_loaded: "Nicht geladen"
         measure:
             a: "Risikoanalyse und Sicherheit der Informationssysteme"
-            b: "Behandlung von Sicherheitsvorfaellen"
+            b: "Behandlung von Sicherheitsvorfällen"
             c: "Aufrechterhaltung des Betriebs (BCM, Backup, Krisenmanagement)"
             d: "Sicherheit der Lieferkette"
             e: "Sicherheit in Beschaffung, Entwicklung und Wartung"
             f: "Umgang mit Schwachstellen und Offenlegung"
-            g: "Wirksamkeitsbewertung der Cybersicherheitsmassnahmen"
+            g: "Wirksamkeitsbewertung der Cybersicherheitsmaßnahmen"
             h: "Cyber-Hygiene und Cybersicherheitsschulungen"
-            i: "Kryptografie und Verschluesselung"
+            i: "Kryptografie und Verschlüsselung"
             j: "Personalsicherheit, Asset-Management, Zugriffskontrolle und MFA"

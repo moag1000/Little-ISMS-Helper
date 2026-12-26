@@ -1,10 +1,10 @@
 # BSI IT-Grundschutz-Kompendium 2023 — Schicht IND (Industrielle IT)
-# Quelle: BSI Bundesamt fuer Sicherheit in der Informationstechnik
+# Quelle: BSI Bundesamt für Sicherheit in der Informationstechnik
 # https://www.bsi.bund.de/IT-Grundschutz-Kompendium
 
 layer: IND
 title: 'Industrielle IT'
-description: 'Schicht fuer industrielle IT-Systeme: Prozessleit- und Automatisierungstechnik (OT/ICS), SPS, Sensorik, Maschinen, sicherheitsgerichtete Systeme und Fernwartung.'
+description: 'Schicht für industrielle IT-Systeme: Prozessleit- und Automatisierungstechnik (OT/ICS), SPS, Sensorik, Maschinen, sicherheitsgerichtete Systeme und Fernwartung.'
 bausteine:
   - id: IND.1
     title: 'Prozessleit- und Automatisierungstechnik'
@@ -221,7 +221,7 @@ bausteine:
 
   - id: IND.3.2
     title: 'Fernwartung im industriellen Umfeld'
-    description: 'Anforderungen an die sichere Planung und Durchfuehrung von Fernwartung an OT-Komponenten.'
+    description: 'Anforderungen an die sichere Planung und Durchführung von Fernwartung an OT-Komponenten.'
     anforderungen:
       basis:
         - id: IND.3.2.A1

@@ -165,7 +165,7 @@ tenant:
         title: 'Einrichtungsfortschritt'
         org_profile: 'Organisationsprofil konfiguriert'
         isms_context: 'ISMS-Kontext angelegt'
-        context_complete: 'ISMS-Kontext mindestens 50% ausgefuellt'
+        context_complete: 'ISMS-Kontext mindestens 50% ausgefüllt'
     link:
         view: 'Organisation anzeigen'
         back_to_tenant: 'Zurück zur Organisation'

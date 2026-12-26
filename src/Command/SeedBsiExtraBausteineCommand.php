@@ -22,7 +22,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
  *
  * Scope: technical layer Bausteine from APP / SYS / NET / INF / IND that
  * are common touch-points in real-world ISMS implementations
- * (Webserver, Datenbanken, Mail, Server, Clients, Netze, Gebaeude,
+ * (Webserver, Datenbanken, Mail, Server, Clients, Netze, Gebäude,
  * Rechenzentrum, OT/ICS).
  *
  * Each row carries:
@@ -221,7 +221,7 @@ final class SeedBsiExtraBausteineCommand extends Command
             'approval_chain' => ['ROLE_CISO'],
             'dpo_section_required' => false,
         ],
-        // 9 — SYS.4.5 Wechseldatentraeger (Removable Media)
+        // 9 — SYS.4.5 Wechseldatenträger (Removable Media)
         [
             'key' => 'bsi.bsi_sys_4_5_storage_systems',
             'topic' => 'bsi_sys_4_5_storage_systems',
@@ -294,7 +294,7 @@ final class SeedBsiExtraBausteineCommand extends Command
             'approval_chain' => ['ROLE_CISO'],
             'dpo_section_required' => false,
         ],
-        // 13 — INF.1 Allgemeines Gebaeude
+        // 13 — INF.1 Allgemeines Gebäude
         [
             'key' => 'bsi.bsi_inf_1_general_building',
             'topic' => 'bsi_inf_1_general_building',

@@ -711,7 +711,7 @@ control.error.verified_requires_full_percentage: 'Verifizierte Controls müssen 
 corrective_action.error.evidence_required: 'Wirksamkeitsbeleg ist Pflicht für Verifizierung (ISO 27001 Cl. 10.1).'
 crisis_team.error.deputy_required_user_or_person: 'Stellvertretung: Benutzer oder Person aus Stammdaten erforderlich (Freitext allein reicht nicht).'
 crisis_team.error.owner_required_user_or_person: 'Verantwortlich: Benutzer oder Person aus Stammdaten erforderlich (Freitext allein reicht nicht).'
-dsr.error.extension_reason_required_when_extended: 'Bei Fristverlaengerung ist eine Begruendung Pflicht (Art. 12(3) DSGVO).'
+dsr.error.extension_reason_required_when_extended: 'Bei Fristverlängerung ist eine Begründung Pflicht (Art. 12(3) DSGVO).'
 dsr.error.owner_required_user_or_person: 'Verantwortlich: Benutzer oder Person aus Stammdaten erforderlich (Freitext allein reicht nicht).'
 dsr.error.response_at_required_when_rejected: 'Eine Ablehnung ist eine Antwort — bitte auch das Datum der Antwortsendung eintragen.'
 dsr.error.response_method_required_when_responded: 'Wenn eine Antwort gesendet wurde, muss der Antwortkanal angegeben werden.'

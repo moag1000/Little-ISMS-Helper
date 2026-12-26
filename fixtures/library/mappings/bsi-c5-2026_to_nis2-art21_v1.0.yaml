@@ -34,11 +34,11 @@ library:
     description: |
       Jedes C5:2026-Kriterium wurde gegen die NIS2-Pflichten-Anker geprüft:
       Art. 20 (Governance, Mgmt-Verantwortung, Mgmt-Schulung), Art. 21(2)
-      (10 Risikomanagement-Massnahmen a-j), Art. 23 (Meldepflichten:
+      (10 Risikomanagement-Maßnahmen a-j), Art. 23 (Meldepflichten:
       24h Frühwarnung, 72h Meldung, Abschlussbericht 1 Monat).
 
       NIS2-Sub-IDs im Mapping:
-      - '20.1' = Governance / Genehmigung Risk-Mgmt-Massnahmen durch Leitungsorgane
+      - '20.1' = Governance / Genehmigung Risk-Mgmt-Maßnahmen durch Leitungsorgane
       - '20.2' = Cybersicherheits-Schulung der Leitungsorgane
       - '21.2.a' = Risikoanalyse-Konzepte + Sicherheitsrichtlinien
       - '21.2.b' = Bewältigung von Sicherheitsvorfällen
@@ -46,7 +46,7 @@ library:
       - '21.2.d' = Sicherheit der Lieferkette (Beziehungen zu Anbietern/Dienstleistern)
       - '21.2.e' = Sicherheit bei Erwerb, Entwicklung und Wartung von IT-Systemen
       - '21.2.f' = Konzepte und Verfahren zur Bewertung der Wirksamkeit
-      - '21.2.g' = Cyberhygiene-Massnahmen + Schulung in Cybersicherheit
+      - '21.2.g' = Cyberhygiene-Maßnahmen + Schulung in Cybersicherheit
       - '21.2.h' = Konzepte und Verfahren für Kryptografie und Verschlüsselung
       - '21.2.i' = Personalsicherheit, Zugriffskonzepte, Asset-Mgmt
       - '21.2.j' = MFA / kontinuierliche Authentifizierung + gesicherte Sprach/Video/Text-Kommunikation
@@ -349,7 +349,7 @@ mappings:
     confidence: 'high'
     rationale: |
       C5:2026 IAM-06 „Privileged Access Rights" (PAM) ist Schlüssel-
-      Massnahme für privilegierte Zugriffe — Kern-Bestandteil von 21(2)(i).
+      Maßnahme für privilegierte Zugriffe — Kern-Bestandteil von 21(2)(i).
     cross_refs: ['IAM-08']
     audit_evidence_hint: 'PAM-Lösung mit Session-Recording, Just-in-Time-Vergabe-Protokolle, Liste aller privilegierten Accounts.'
 
@@ -736,7 +736,7 @@ mappings:
     confidence: 'medium'
     rationale: |
       C5:2026 DEV-13 „Transparency about Software Components" (SBOM)
-      ist Lieferketten-Sicherheits-Massnahme — Teilaspekt von 21(2)(d).
+      ist Lieferketten-Sicherheits-Maßnahme — Teilaspekt von 21(2)(d).
       Auch 21(2)(e) (sichere Entwicklung) wird durch SBOM-basierte
       Vulnerability-Tracking unterstützt.
     cross_refs: ['DEV-14', 'OPS-29']
@@ -759,7 +759,7 @@ mappings:
     confidence: 'high'
     rationale: |
       C5:2026 OPS-04 „Protection Against Malware - Policies and
-      Procedures" ist Kern-Cyberhygiene-Massnahme aus NIS2 21(2)(g).
+      Procedures" ist Kern-Cyberhygiene-Maßnahme aus NIS2 21(2)(g).
     cross_refs: ['OPS-05']
     audit_evidence_hint: 'Malware-Schutz-Konzept, AV/EDR-Coverage-Report, Quarantäne-Statistiken.'
 
@@ -798,7 +798,7 @@ mappings:
     confidence: 'high'
     rationale: |
       C5:2026 OPS-18 „Managing Vulnerabilities - Policies and Procedures"
-      ist Kern-Cyberhygiene-Massnahme (21(2)(g)). Patching ist explizit
+      ist Kern-Cyberhygiene-Maßnahme (21(2)(g)). Patching ist explizit
       in ENISA-Guidance als Cyber-Hygiene benannt.
     cross_refs: ['OPS-25', 'OPS-26', 'OPS-27', 'OPS-28']
     audit_evidence_hint: 'Vulnerability-Scan-Reports, Patch-Compliance-Dashboard, CVE-Tracking, SLA für Critical/High-Vulns.'
@@ -830,7 +830,7 @@ mappings:
     confidence: 'high'
     rationale: |
       C5:2026 OPS-26 „Managing Vulnerabilities, Incidents and Crashes -
-      System Hardening" ist Cyberhygiene-Massnahme (21(2)(g)) — CIS-
+      System Hardening" ist Cyberhygiene-Maßnahme (21(2)(g)) — CIS-
       Benchmark-Compliance ist Stand der Technik.
     audit_evidence_hint: 'Hardening-Baselines, CIS-Benchmark-Compliance-Reports, Drift-Detection.'
 
@@ -897,7 +897,7 @@ mappings:
     confidence: 'medium'
     rationale: |
       C5:2026 SP-02 „Review and Approval of Policies and Procedures"
-      (jährlicher Review-Zyklus) ist Wirksamkeits-Prüfungs-Massnahme
+      (jährlicher Review-Zyklus) ist Wirksamkeits-Prüfungs-Maßnahme
       auf Policy-Ebene — Teilaspekt von 21(2)(f).
     audit_evidence_hint: 'Policy-Review-Protokolle, Genehmigungs-Workflow, Versions-Historie.'
 
@@ -908,7 +908,7 @@ mappings:
     confidence: 'low'
     rationale: |
       C5:2026 PS-01 „Physical Security and Environmental Control
-      Requirements" ist physische Schutzmassnahme — NIS2 21(2)(i) deckt
+      Requirements" ist physische Schutzmaßnahme — NIS2 21(2)(i) deckt
       Personalsicherheit/Asset/Zugriff hauptsächlich logisch, physische
       Sicherheit ist über Asset-Mgmt-Anforderung implizit relevant.
       ENISA-Guidance referenziert physische Sicherheit als Teil des

@@ -1,10 +1,10 @@
 # BSI IT-Grundschutz-Kompendium 2023 — Schicht NET (Netze und Kommunikation)
-# Quelle: BSI Bundesamt fuer Sicherheit in der Informationstechnik
+# Quelle: BSI Bundesamt für Sicherheit in der Informationstechnik
 # https://www.bsi.bund.de/IT-Grundschutz-Kompendium
 
 layer: NET
 title: 'Netze und Kommunikation'
-description: 'Schicht fuer Netzarchitektur, Netzmanagement, WLAN, Router/Switches, Firewalls, VPN, Network Access Control, TK-Anlagen und VoIP.'
+description: 'Schicht für Netzarchitektur, Netzmanagement, WLAN, Router/Switches, Firewalls, VPN, Network Access Control, TK-Anlagen und VoIP.'
 bausteine:
   - id: NET.1.1
     title: 'Netzarchitektur und -design'
@@ -485,7 +485,7 @@ bausteine:
 
   - id: NET.3.3
     title: 'VPN'
-    description: 'Anforderungen an Planung, Konfiguration und Betrieb von VPN-Loesungen.'
+    description: 'Anforderungen an Planung, Konfiguration und Betrieb von VPN-Lösungen.'
     anforderungen:
       basis:
         - id: NET.3.3.A1
@@ -532,7 +532,7 @@ bausteine:
 
   - id: NET.3.4
     title: 'Network Access Control'
-    description: 'Anforderungen an Planung und Betrieb von Network-Access-Control-Loesungen.'
+    description: 'Anforderungen an Planung und Betrieb von Network-Access-Control-Lösungen.'
     anforderungen:
       basis:
         - id: NET.3.4.A1
@@ -680,7 +680,7 @@ bausteine:
 
   - id: NET.4.2
     title: 'VoIP'
-    description: 'Anforderungen an Planung, Konfiguration und Betrieb von VoIP-Loesungen.'
+    description: 'Anforderungen an Planung, Konfiguration und Betrieb von VoIP-Lösungen.'
     anforderungen:
       basis:
         - id: NET.4.2.A1
@@ -727,7 +727,7 @@ bausteine:
 
   - id: NET.4.3
     title: 'Faxgeräte und Faxserver'
-    description: 'Anforderungen an die sichere Konfiguration und den Betrieb von Faxgeraeten und Faxservern.'
+    description: 'Anforderungen an die sichere Konfiguration und den Betrieb von Faxgeräten und Faxservern.'
     anforderungen:
       basis:
         - id: NET.4.3.A1

@@ -7,23 +7,23 @@ baseline:
     Baseline für Betreiber Kritischer Infrastrukturen (Energie, Wasser, Gesundheit,
     Transport, Telekom) im Geltungsbereich der BSI-KRITIS-Verordnung und NIS2.
     Hohe Reife-Erwartung wegen staatlicher APT-Bedrohung, Meldepflichten an BSI
-    (§8b BSIG) und 24/7-Verfügbarkeitsdruck. Fokus: Detection, Incident-Response,
+    (BSIG § 32) und 24/7-Verfügbarkeitsdruck. Fokus: Detection, Incident-Response,
     Lieferketten und OT-Integration.
   description_en: |
     Baseline for Critical Infrastructure operators (energy, water, health, transport,
     telecom) under the BSI-KRITIS regulation and NIS2 directive. High maturity
-    expectations due to nation-state APT threat, mandatory BSI reporting (§8b BSIG)
+    expectations due to nation-state APT threat, mandatory BSI reporting (BSIG § 32)
     and 24/7 availability pressure. Focus: detection, incident response, supply
     chain and OT integration.
   targets:
     "A.5.1":
       maturity_target: "5"
-      reason: "KRITIS-Geltungsbereich verlangt formell verabschiedete, jährlich reviewte InfoSec-Policies — BSI-Audit nach §8a BSIG prüft die Top-Level-Steuerung explizit."
-      reason_en: "KRITIS scope mandates formally adopted, annually reviewed InfoSec policies — the §8a BSIG audit explicitly examines top-level governance."
+      reason: "KRITIS-Geltungsbereich verlangt formell verabschiedete, jährlich reviewte InfoSec-Policies — BSI-Audit nach § 39 BSIG prüft die Top-Level-Steuerung explizit."
+      reason_en: "KRITIS scope mandates formally adopted, annually reviewed InfoSec policies — the § 39 BSIG audit explicitly examines top-level governance."
     "A.5.2":
       maturity_target: "5"
-      reason: "Klare Rollen (CISO, BSI-Ansprechpartner, Krisenstab) sind nach §8b BSIG meldepflichtig und müssen 24/7 erreichbar sein."
-      reason_en: "Defined roles (CISO, BSI liaison, crisis team) are mandatory under §8b BSIG and must be reachable 24/7."
+      reason: "Klare Rollen (CISO, BSI-Ansprechpartner, Krisenstab) sind nach BSIG § 32 meldepflichtig und müssen 24/7 erreichbar sein."
+      reason_en: "Defined roles (CISO, BSI liaison, crisis team) are mandatory under BSIG § 32 and must be reachable 24/7."
     "A.5.5":
       maturity_target: "4"
       reason: "Behördenkontakte zum BSI/CERT-Bund sind Pflicht — formaler Kontaktkatalog und Meldewege sind Audit-Standard."
@@ -34,8 +34,8 @@ baseline:
       reason_en: "Threat intelligence is central for KRITIS due to targeted APT campaigns (e.g. Sandworm against energy); CERT-Bund feeds and ISACs must be operationalised."
     "A.5.9":
       maturity_target: "4"
-      reason: "Asset-Inventar inkl. OT/ICS muss vollständig und aktuell sein — bei §8a-Audit wird Schutzbedarf je Asset geprüft."
-      reason_en: "Asset inventory including OT/ICS must be complete and current — §8a audits review protection needs per asset."
+      reason: "Asset-Inventar inkl. OT/ICS muss vollständig und aktuell sein — bei § 39 BSIG-Audit wird Schutzbedarf je Asset geprüft."
+      reason_en: "Asset inventory including OT/ICS must be complete and current — § 39 BSIG audits review protection needs per asset."
     "A.5.15":
       maturity_target: "5"
       reason: "Strikte Zugangskontrolle ist KRITIS-Pflicht — privilegierte OT-Zugänge sind häufigster APT-Initialvektor."
@@ -62,16 +62,16 @@ baseline:
       reason_en: "Contractual security requirements for service providers must comply with NIS2 and be auditable."
     "A.5.21":
       maturity_target: "4"
-      reason: "ICT-Lieferketten in Energie/Wasser sind kritisch — §8a BSIG verlangt Sicherheitsnachweise bis zum Sub-Lieferanten."
-      reason_en: "ICT supply chains in energy/water are critical — §8a BSIG demands security evidence down to sub-suppliers."
+      reason: "ICT-Lieferketten in Energie/Wasser sind kritisch — BSIG §§ 30, 31 verlangt Sicherheitsnachweise bis zum Sub-Lieferanten."
+      reason_en: "ICT supply chains in energy/water are critical — BSIG §§ 30, 31 demands security evidence down to sub-suppliers."
     "A.5.23":
       maturity_target: "4"
       reason: "Cloud-Nutzung in KRITIS muss BSI-C5-konform sein, Datenstandort und Souveränität sind regulatorisch relevant."
       reason_en: "Cloud usage in KRITIS must be BSI-C5 compliant; data location and sovereignty are regulatorily relevant."
     "A.5.24":
       maturity_target: "5"
-      reason: "Incident-Management ist Kern der §8b-Meldepflicht — Meldung binnen 24h an BSI nach NIS2."
-      reason_en: "Incident management is core to §8b reporting — notification within 24h to BSI under NIS2."
+      reason: "Incident-Management ist Kern der BSIG § 32 Meldepflicht — Meldung binnen 24h an BSI nach NIS2."
+      reason_en: "Incident management is core to BSIG § 32 reporting — notification within 24h to BSI under NIS2."
     "A.5.25":
       maturity_target: "5"
       reason: "Bewertung und Klassifikation von Events trennt regulatorisch meldepflichtige von trivialen Vorfällen."
@@ -82,8 +82,8 @@ baseline:
       reason_en: "Incident response including crisis team must be exercised — BSI requires annual Lübeck-style drills or equivalent."
     "A.5.27":
       maturity_target: "4"
-      reason: "Lessons Learned aus Vorfällen sind KRITIS-Audit-Pflicht und werden in §8a-Audits stichprobenartig geprüft."
-      reason_en: "Lessons learned from incidents are mandatory for KRITIS audit and sampled during §8a reviews."
+      reason: "Lessons Learned aus Vorfällen sind KRITIS-Audit-Pflicht und werden in § 39 BSIG-Audits stichprobenartig geprüft."
+      reason_en: "Lessons learned from incidents are mandatory for KRITIS audit and sampled during § 39 BSIG reviews."
     "A.5.29":
       maturity_target: "5"
       reason: "Verfügbarkeit ist die KRITIS-Schutzziel-Spitze — BCM mit RTO < 4h für versorgungsrelevante Services Standard."
@@ -102,8 +102,8 @@ baseline:
       reason_en: "Data protection and PII safeguards are central in health/telecom KRITIS; GDPR fine risk is high."
     "A.5.35":
       maturity_target: "4"
-      reason: "Unabhängige InfoSec-Reviews sind §8a-BSIG-pflichtig im 2-Jahres-Rhythmus."
-      reason_en: "Independent InfoSec reviews are mandatory under §8a BSIG every two years."
+      reason: "Unabhängige InfoSec-Reviews sind BSIG §§ 30, 31 pflichtig im 3-Jahres-Rhythmus."
+      reason_en: "Independent InfoSec reviews are mandatory under BSIG §§ 30, 31 every three years."
     "A.5.36":
       maturity_target: "4"
       reason: "Compliance-Nachweise für KRITIS sind kontinuierlich (BSI-Audit, NIS2, eventuell DORA) zu führen."
@@ -194,8 +194,8 @@ baseline:
       reason_en: "Security testing including OT pentests (with vendor coordination) is a KRITIS standard."
     "A.8.30":
       maturity_target: "4"
-      reason: "Outsourcing-Audits sind §8a-BSIG-Pflicht bei kritischen Dienstleistern."
-      reason_en: "Outsourcing audits are §8a BSIG mandates for critical service providers."
+      reason: "Outsourcing-Audits sind § 39 BSIG-Pflicht bei kritischen Dienstleistern."
+      reason_en: "Outsourcing audits are § 39 BSIG mandates for critical service providers."
     "A.8.31":
       maturity_target: "4"
       reason: "Trennung Test/Prod ist bei Leitsystemen besonders kritisch — Test darf nie auf Live-OT."

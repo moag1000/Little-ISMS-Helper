@@ -33,7 +33,7 @@ policy:
                     Die Risikobehandlung erfolgt im Einklang mit der separaten *IKT-Risikotoleranz-Erklärung* gemäß Art. 6.8.b DORA. Behandlungsoptionen sind: Vermeiden, Mindern (durch geeignete IKT-Sicherheitsmaßnahmen), Übertragen (z. B. an Versicherer oder qualifizierte Drittdienstleister gemäß Art. 28 DORA) oder Akzeptieren. Akzeptanz oberhalb der definierten Toleranzschwelle erfordert die Genehmigung des Leitungsorgans im Vier-Augen-Prinzip.
 
                     ## 6. Schutz und Prävention
-                    Gemäß Art. 9 DORA implementiert die {{ tenant.legal_name }} angemessene IKT-Sicherheitsrichtlinien und -massnahmen, insbesondere: Identitäts- und Zugriffsmanagement (Art. 9.4.c), Kryptografie (Art. 9.4.b), Netzwerksicherheit (Art. 9.4), Sicherheitsmanagement im Lebenszyklus von IKT-Systemen (Art. 9.4.f, g), physische und umgebungsbezogene Sicherheit (Art. 9.4.b) sowie Sicherheitsmanagement für mobile Geräte und Telearbeit (Art. 9.4.h).
+                    Gemäß Art. 9 DORA implementiert die {{ tenant.legal_name }} angemessene IKT-Sicherheitsrichtlinien und -maßnahmen, insbesondere: Identitäts- und Zugriffsmanagement (Art. 9.4.c), Kryptografie (Art. 9.4.b), Netzwerksicherheit (Art. 9.4), Sicherheitsmanagement im Lebenszyklus von IKT-Systemen (Art. 9.4.f, g), physische und umgebungsbezogene Sicherheit (Art. 9.4.b) sowie Sicherheitsmanagement für mobile Geräte und Telearbeit (Art. 9.4.h).
 
                     ## 7. Erkennung
                     Die {{ tenant.legal_name }} betreibt Mechanismen zur Erkennung anomaler Aktivitäten und IKT-Vorfälle gemäß Art. 10 DORA und der separaten *Erkennungs-Richtlinie*. Erkennungsfunktionen sind 24/7 verfügbar für kritische oder wichtige Funktionen.
@@ -100,7 +100,7 @@ policy:
                     audit:
                         title: 'Internal Audit'
                         body: |-
-                            Unabhängige Prüfung gemäß Art. 6.6 DORA. Frequenz risikobasiert, mindestens jährlich. Berichterstattung an das Leitungsorgan, Massnahmenverfolgung im Rahmen des CAPA-Prozesses.
+                            Unabhängige Prüfung gemäß Art. 6.6 DORA. Frequenz risikobasiert, mindestens jährlich. Berichterstattung an das Leitungsorgan, Maßnahmenverfolgung im Rahmen des CAPA-Prozesses.
                     review:
                         title: 'Prüf- und Änderungszyklus'
                         body: |-

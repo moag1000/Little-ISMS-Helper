@@ -124,11 +124,11 @@ mappings:
     confidence: 'high'
     rationale: |
       revDSG Art.6 "Grundsätze" kodifiziert dieselben sechs Datenschutzprinzipien
-      wie GDPR Art.5: Rechtmässigkeit/Treu-und-Glauben, Zweckbindung,
-      Verhältnismässigkeit (Datenminimierung), Richtigkeit, Erkennbarkeit/
+      wie GDPR Art.5: Rechtmäßigkeit/Treu-und-Glauben, Zweckbindung,
+      Verhältnismäßigkeit (Datenminimierung), Richtigkeit, Erkennbarkeit/
       Transparenz, Datensicherheit. Der Gesetzgeber hat GDPR Art.5 als Vorlage
       verwendet (Botschaft 2017, BBl 2017 6941, S. 7084).
-    audit_evidence_hint: 'Datenschutzerklärung, Bearbeitungsverzeichnis, Löschkonzept, Nachweis der Rechtmässigkeit.'
+    audit_evidence_hint: 'Datenschutzerklärung, Bearbeitungsverzeichnis, Löschkonzept, Nachweis der Rechtmäßigkeit.'
 
   - source: 'REVDSG-Art.7'
     target: 'Art.25'
@@ -140,7 +140,7 @@ mappings:
       Technikgestaltung und durch datenschutzfreundliche Voreinstellungen"
       (Privacy by Design / Privacy by Default). Inhalt und Anforderungen
       sind nahezu identisch formuliert.
-    audit_evidence_hint: 'Privacy-by-Design-Nachweis in DPIA, Systemdokumentation mit PbD-Massnahmen, PbD-Voreinstellungen (Opt-in).'
+    audit_evidence_hint: 'Privacy-by-Design-Nachweis in DPIA, Systemdokumentation mit PbD-Maßnahmen, PbD-Voreinstellungen (Opt-in).'
 
   - source: 'REVDSG-Art.8'
     target: 'Art.32'
@@ -149,7 +149,7 @@ mappings:
     rationale: |
       revDSG Art.8 "Datensicherheit" entspricht GDPR Art.32 "Sicherheit der
       Verarbeitung". Beide verlangen angemessene technische und organisatorische
-      Massnahmen (TOMs) nach dem Stand der Technik, risikobasiert, inkl.
+      Maßnahmen (TOMs) nach dem Stand der Technik, risikobasiert, inkl.
       Verschlüsselung, Pseudonymisierung, Verfügbarkeit und Wiederherstellbarkeit.
       Art.8 Abs.3 revDSG: Auftragsbearbeiter sichert ebenfalls — parallel zu
       Art.32 Abs.1-2 GDPR.
@@ -177,7 +177,7 @@ mappings:
       revDSG Art.12 "Verzeichnis der Bearbeitungstätigkeiten" entspricht GDPR
       Art.30 "Verzeichnis von Verarbeitungstätigkeiten" (RoPA). Beide Pflichten:
       Name/Kontakt Verantwortlicher, Zweck, Kategorien von Personendaten,
-      Empfängerkategorien, Aufbewahrungsfristen, Sicherheitsmassnahmen.
+      Empfängerkategorien, Aufbewahrungsfristen, Sicherheitsmaßnahmen.
       Ausnahme für Betriebe mit <250 MA (Art.12 Abs.5 revDSG ↔ Art.30 Abs.5 GDPR)
       ist strukturell gleich.
     audit_evidence_hint: 'Bearbeitungsverzeichnis (Art.12 revDSG / Art.30 GDPR), RoPA-Dokumentation.'
@@ -232,7 +232,7 @@ mappings:
     rationale: |
       revDSG Art.21 "Informationspflicht bei einer automatisierten
       Einzelentscheidung" entspricht GDPR Art.22 "Automatisierte Entscheidungen
-      im Einzelfall einschliesslich Profiling". Revdsg schreibt vor: Mitteilung
+      im Einzelfall einschließlich Profiling". Revdsg schreibt vor: Mitteilung
       an Betroffene, Recht auf Stellungnahme, Überprüfung durch natürliche
       Person. GDPR Art.22 Abs.3 ist strukturelle Vorlage.
     audit_evidence_hint: 'Dokumentation automatisierter Entscheidungssysteme, Opt-out / Widerspruchsmöglichkeit, menschliche Überprüfung.'
@@ -245,7 +245,7 @@ mappings:
       revDSG Art.22 "Datenschutz-Folgenabschätzung (DSFA)" entspricht GDPR
       Art.35 "Datenschutz-Folgenabschätzung (DPIA)". Beide fordern DSFA/DPIA
       bei hohem Risiko für Grundrechte, systematischer Überwachung,
-      Bearbeitung besonders schützenswerter Daten in grossem Umfang.
+      Bearbeitung besonders schützenswerter Daten in großem Umfang.
       Revdsg Art.22 Abs.4: Konsultation EDÖB bei verbleibendem hohem Risiko —
       parallel zu GDPR Art.36 (Vorherige Konsultation).
     cross_refs: ['Art.36']
@@ -259,8 +259,8 @@ mappings:
       revDSG Art.23 "Konsultation des EDÖB" (Pflicht bei verbleibendem hohem
       Risiko nach DSFA) entspricht GDPR Art.36 "Vorherige Konsultation" der
       Aufsichtsbehörde. Beide verpflichten zur Behördenkonsultation wenn DPIA/DSFA
-      ergibt, dass das Risiko ohne Gegenmassnahmen hoch verbleibt.
-    audit_evidence_hint: 'EDÖB-Konsultationsnachweis, Massnahmenbeschreibung für Risikoreduzierung.'
+      ergibt, dass das Risiko ohne Gegenmaßnahmen hoch verbleibt.
+    audit_evidence_hint: 'EDÖB-Konsultationsnachweis, Maßnahmenbeschreibung für Risikoreduzierung.'
 
   - source: 'REVDSG-Art.24'
     target: 'Art.33'
@@ -318,7 +318,7 @@ mappings:
     confidence: 'medium'
     rationale: |
       revDSG Art.30 "Persönlichkeitsverletzungen" regelt den zivilrechtlichen
-      Anspruch bei widerrechtlicher Datenbearbeitung, einschliesslich Berichtigung,
+      Anspruch bei widerrechtlicher Datenbearbeitung, einschließlich Berichtigung,
       Löschung, Sperrung. Thematisch verwandt mit GDPR Art.17 "Recht auf Löschung"
       und Art.16 "Recht auf Berichtigung", aber systematisch anders verortet
       (zivilrechtlicher Anspruch vs. Betroffenenrecht).
@@ -366,11 +366,11 @@ mappings:
     relationship: 'related'
     confidence: 'medium'
     rationale: |
-      revDSG Art.51 "Verwaltungsmassnahmen" (EDÖB erlässt Verfügungen nach
+      revDSG Art.51 "Verwaltungsmaßnahmen" (EDÖB erlässt Verfügungen nach
       Untersuchung) ist operativer Ausfluss von Art.58 GDPR Abs.2
-      (Abhilfebefugnisse). Revdsg setzt keine administrativen Bussgelder
+      (Abhilfebefugnisse). Revdsg setzt keine administrativen Bußgelder
       für Private (stattdessen Strafrecht Art.60-61) — strukturelle Divergenz.
-    gap_warning: 'revDSG kennt keine administrativen Bussgelder wie GDPR Art.83. Stattdessen Strafrecht (Art.60-66 revDSG).'
+    gap_warning: 'revDSG kennt keine administrativen Bußgelder wie GDPR Art.83. Stattdessen Strafrecht (Art.60-66 revDSG).'
 
   # ===== 8. Kapitel — Strafbestimmungen =====
 
@@ -382,10 +382,10 @@ mappings:
       revDSG Art.60 "Verletzung von Informations-, Auskunfts- und
       Mitwirkungspflichten" (Straftatbestand, Busse bis CHF 250'000) hat kein
       direktes GDPR-Pendant. GDPR Art.84 ermöglicht mitgliedstaatliche
-      Strafvorschriften zusätzlich zu Art.83-Bussgeldern. Revdsg setzt
-      ausschliesslich auf individuelle Strafverantwortlichkeit, GDPR
+      Strafvorschriften zusätzlich zu Art.83-Bußgeldern. Revdsg setzt
+      ausschließlich auf individuelle Strafverantwortlichkeit, GDPR
       auf administrative Sanktionen gegen juristische Personen.
-    gap_warning: 'Grundlegende Divergenz: revDSG = individuelle Strafsanktionen (CHF 250k), GDPR = administrative Bussgelder bis 20 Mio EUR / 4% Umsatz. Kein direktes Äquivalent.'
+    gap_warning: 'Grundlegende Divergenz: revDSG = individuelle Strafsanktionen (CHF 250k), GDPR = administrative Bußgelder bis 20 Mio EUR / 4% Umsatz. Kein direktes Äquivalent.'
 
   - source: 'REVDSG-Art.61'
     target: 'Art.83'
@@ -394,7 +394,7 @@ mappings:
     rationale: |
       revDSG Art.61 "Verletzung von Sorgfaltspflichten" (Datensicherheit,
       Auftragsbearbeitung, Bearbeitungsverzeichnis, DSFA, Meldung) adressiert
-      dieselben Pflichtbereiche wie GDPR Art.83 Abs.4 (Bussgelder für
+      dieselben Pflichtbereiche wie GDPR Art.83 Abs.4 (Bußgelder für
       Art.25/28/30/32/35). Beide sanktionieren Pflichtverletzungen, aber
       mit fundamental unterschiedlichen Sanktionsmechanismen.
     gap_warning: 'Sanktionsmechanismus fundamental verschieden: revDSG = Individualstrafrecht, GDPR = Unternehmenshaftung.'

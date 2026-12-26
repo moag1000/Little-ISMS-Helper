@@ -82,7 +82,7 @@ initial_documents:
     type: policy
   - title: 'OT-Sicherheits-Leitlinie'
     type: policy
-  - title: 'KRITIS-Meldewege gem. §8b BSIG'
+  - title: 'KRITIS-Meldewege gem. BSIG § 32'
     type: procedure
   - title: 'BCM-Plan: Versorgungswiederherstellung'
     type: bc_plan

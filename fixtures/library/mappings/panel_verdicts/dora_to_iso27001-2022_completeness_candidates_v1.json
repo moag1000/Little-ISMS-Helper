@@ -18,47 +18,47 @@
     {
       "target": "A.5.2",
       "mappingPercentage": 80,
-      "rationale": "DORA-5.1: DORA Art. 5 'Governance und Organisation' weist dem Leitungsorgan explizit die Letztverantwortung fuer das ICT-Risk-Management zu und verlangt klar definierte Rollen und Verantwortlichkeiten fuer alle ICT-bezogenen Funktionen. A.5.2 'Information security roles and responsibilities' ist die direkte ISO-Verankerung der Rollen-/Verantwortungs-Zuweisung — defensibel als Baustein. Das Mapping fuehrt A.5.2 selbst als cross_ref, aber NICHT als eigenstaendiges Mapping. Bewusst <100%, da DORA die Board-Letztverantwortung praeskriptiver fordert als A.5.2."
+      "rationale": "DORA-5.1: DORA Art. 5 'Governance und Organisation' weist dem Leitungsorgan explizit die Letztverantwortung für das ICT-Risk-Management zu und verlangt klar definierte Rollen und Verantwortlichkeiten für alle ICT-bezogenen Funktionen. A.5.2 'Information security roles and responsibilities' ist die direkte ISO-Verankerung der Rollen-/Verantwortungs-Zuweisung — defensibel als Baustein. Das Mapping führt A.5.2 selbst als cross_ref, aber NICHT als eigenständiges Mapping. Bewusst <100%, da DORA die Board-Letztverantwortung präskriptiver fordert als A.5.2."
     },
     {
       "target": "A.5.4",
       "mappingPercentage": 75,
-      "rationale": "DORA-5.1: DORA Art. 5 verlangt aktive Einbindung und Verantwortung des Leitungsorgans (Genehmigung, Ueberwachung, Ressourcenbereitstellung, regelmaessige Schulung). A.5.4 'Management responsibilities' fordert genau, dass das Management die Anwendung der IS-Vorgaben durch alle Beteiligten sicherstellt — direkte Korrespondenz zur DORA-Management-Body-Pflicht. Fehlt im aktuellen Mapping. <100%, da DORA zusaetzlich Strategie-Genehmigung und Board-Reporting verlangt."
+      "rationale": "DORA-5.1: DORA Art. 5 verlangt aktive Einbindung und Verantwortung des Leitungsorgans (Genehmigung, Überwachung, Ressourcenbereitstellung, regelmäßige Schulung). A.5.4 'Management responsibilities' fordert genau, dass das Management die Anwendung der IS-Vorgaben durch alle Beteiligten sicherstellt — direkte Korrespondenz zur DORA-Management-Body-Pflicht. Fehlt im aktuellen Mapping. <100%, da DORA zusätzlich Strategie-Genehmigung und Board-Reporting verlangt."
     },
     {
       "target": "A.5.3",
       "mappingPercentage": 55,
-      "rationale": "DORA-5.2: DORA Art. 5 fordert eine angemessene Trennung von ICT-Management-, Kontroll- und internen Audit-Funktionen, um Interessenkonflikte zu vermeiden. A.5.3 'Segregation of duties' ist die ISO-Verankerung der Funktionstrennung. Das Mapping nennt A.5.3 als cross_ref, fuehrt es aber nicht als Mapping. Niedrigeres %, da DORA-Funktionstrennung auf Governance-Ebene (3-Lines-of-Defense) ueber die operative A.5.3 hinausgeht."
+      "rationale": "DORA-5.2: DORA Art. 5 fordert eine angemessene Trennung von ICT-Management-, Kontroll- und internen Audit-Funktionen, um Interessenkonflikte zu vermeiden. A.5.3 'Segregation of duties' ist die ISO-Verankerung der Funktionstrennung. Das Mapping nennt A.5.3 als cross_ref, führt es aber nicht als Mapping. Niedrigeres %, da DORA-Funktionstrennung auf Governance-Ebene (3-Lines-of-Defense) über die operative A.5.3 hinausgeht."
     },
     {
       "target": "A.5.2",
       "mappingPercentage": 60,
-      "rationale": "DORA-6.1: DORA Art. 6 verlangt ein dokumentiertes ICT-Risk-Management-Framework mit klar zugewiesenen Verantwortlichkeiten fuer dessen Umsetzung und Pflege. A.5.2 'Information security roles and responsibilities' deckt die Zuweisung der Framework-Verantwortlichkeiten ab — defensibler Baustein neben A.5.1. Bereits als cross_ref im Mapping gelistet, aber nicht als eigenes Mapping."
+      "rationale": "DORA-6.1: DORA Art. 6 verlangt ein dokumentiertes ICT-Risk-Management-Framework mit klar zugewiesenen Verantwortlichkeiten für dessen Umsetzung und Pflege. A.5.2 'Information security roles and responsibilities' deckt die Zuweisung der Framework-Verantwortlichkeiten ab — defensibler Baustein neben A.5.1. Bereits als cross_ref im Mapping gelistet, aber nicht als eigenes Mapping."
     },
     {
       "target": "A.8.6",
       "mappingPercentage": 70,
-      "rationale": "Art.7: DORA Art. 7 'ICT-Systeme, -Protokolle und -Tools' verlangt explizit, dass ICT-Systeme angemessene Kapazitaet besitzen und technologisch resilient sind, um steigende Informations-/Verarbeitungsanforderungen und Stress-Situationen zu bewaeltigen. A.8.6 'Capacity management' ist die direkte ISO-Korrespondenz zur Kapazitaets-Anforderung — im aktuellen Mapping vollstaendig fehlend (weder Target noch cross_ref). Klar defensibel."
+      "rationale": "Art.7: DORA Art. 7 'ICT-Systeme, -Protokolle und -Tools' verlangt explizit, dass ICT-Systeme angemessene Kapazität besitzen und technologisch resilient sind, um steigende Informations-/Verarbeitungsanforderungen und Stress-Situationen zu bewältigen. A.8.6 'Capacity management' ist die direkte ISO-Korrespondenz zur Kapazitäts-Anforderung — im aktuellen Mapping vollständig fehlend (weder Target noch cross_ref). Klar defensibel."
     },
     {
       "target": "A.8.9",
       "mappingPercentage": 60,
-      "rationale": "Art.7: DORA Art. 7 fordert, dass ICT-Systeme, -Protokolle und -Tools angemessen, zuverlaessig und auf dem Stand der Technik gehalten werden. A.8.9 'Configuration management' verankert das Verwalten gehaerteter, definierter Baseline-Konfigurationen der ICT-Systeme. Bereits als cross_ref gelistet, aber nicht als eigenes Mapping — defensibel als Baustein der DORA-Anforderung an verlaessliche, kontrollierte Systeme."
+      "rationale": "Art.7: DORA Art. 7 fordert, dass ICT-Systeme, -Protokolle und -Tools angemessen, zuverlässig und auf dem Stand der Technik gehalten werden. A.8.9 'Configuration management' verankert das Verwalten gehärteter, definierter Baseline-Konfigurationen der ICT-Systeme. Bereits als cross_ref gelistet, aber nicht als eigenes Mapping — defensibel als Baustein der DORA-Anforderung an verlässliche, kontrollierte Systeme."
     },
     {
       "target": "A.5.9",
       "mappingPercentage": 85,
-      "rationale": "DORA-8.1: DORA Art. 8 verlangt als Kern die Identifikation, Klassifizierung und Dokumentation aller ICT-gestuetzten Geschaeftsfunktionen, Informations- und ICT-Assets. A.5.9 'Inventory of information and other associated assets' ist die zentrale ISO-Verankerung des Asset-Inventars — derzeit ist DORA-8 nur auf A.8.8 (technische Vulns) gemappt, obwohl das Inventar der eigentliche Kern von Art. 8 ist. Starke, klar defensible fehlende Korrespondenz."
+      "rationale": "DORA-8.1: DORA Art. 8 verlangt als Kern die Identifikation, Klassifizierung und Dokumentation aller ICT-gestützten Geschäftsfunktionen, Informations- und ICT-Assets. A.5.9 'Inventory of information and other associated assets' ist die zentrale ISO-Verankerung des Asset-Inventars — derzeit ist DORA-8 nur auf A.8.8 (technische Vulns) gemappt, obwohl das Inventar der eigentliche Kern von Art. 8 ist. Starke, klar defensible fehlende Korrespondenz."
     },
     {
       "target": "A.5.12",
       "mappingPercentage": 75,
-      "rationale": "DORA-8.2: DORA Art. 8 verlangt ausdruecklich die Klassifizierung der identifizierten Informations-/ICT-Assets sowie der von ihnen gestuetzten Geschaeftsfunktionen nach Kritikalitaet. A.5.12 'Classification of information' ist die direkte ISO-Verankerung der Klassifizierungs-Anforderung — fehlt im aktuellen Mapping vollstaendig. Defensibel, da Klassifizierung ein expliziter Art.-8-Bestandteil ist."
+      "rationale": "DORA-8.2: DORA Art. 8 verlangt ausdrücklich die Klassifizierung der identifizierten Informations-/ICT-Assets sowie der von ihnen gestützten Geschäftsfunktionen nach Kritikalitaet. A.5.12 'Classification of information' ist die direkte ISO-Verankerung der Klassifizierungs-Anforderung — fehlt im aktuellen Mapping vollständig. Defensibel, da Klassifizierung ein expliziter Art.-8-Bestandteil ist."
     },
     {
       "target": "A.8.9",
       "mappingPercentage": 60,
-      "rationale": "DORA-8.3: DORA Art. 8 fordert, alle ICT-Assets, ihre Konfigurationen sowie Verbindungen/Abhaengigkeiten zwischen Assets und Geschaeftsfunktionen zu identifizieren und aktuell zu halten. A.8.9 'Configuration management' verankert das Erfassen und Pflegen von Konfigurationen und ist die ISO-Entsprechung der DORA-Dependency-/Configuration-Mapping-Pflicht. Fehlt im aktuellen Mapping — defensibel als Baustein."
+      "rationale": "DORA-8.3: DORA Art. 8 fordert, alle ICT-Assets, ihre Konfigurationen sowie Verbindungen/Abhängigkeiten zwischen Assets und Geschäftsfunktionen zu identifizieren und aktuell zu halten. A.8.9 'Configuration management' verankert das Erfassen und Pflegen von Konfigurationen und ist die ISO-Entsprechung der DORA-Dependency-/Configuration-Mapping-Pflicht. Fehlt im aktuellen Mapping — defensibel als Baustein."
     },
     {
       "target": "A.5.30",

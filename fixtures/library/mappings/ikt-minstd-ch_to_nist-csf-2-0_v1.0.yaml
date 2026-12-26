@@ -9,7 +9,7 @@ library:
   effective_until: null
 
   provenance:
-    primary_source: 'Minimalstandard zur Verbesserung der IKT-Resilienz, Version Mai 2023 (IKT-Minimalstandard 2023), NCSC / BWL — Bundesamt fuer wirtschaftliche Landesversorgung, Schweiz'
+    primary_source: 'Minimalstandard zur Verbesserung der IKT-Resilienz, Version Mai 2023 (IKT-Minimalstandard 2023), NCSC / BWL — Bundesamt für wirtschaftliche Landesversorgung, Schweiz'
     primary_source_url: 'https://www.ncsc.admin.ch/ncsc/de/home/infos-fuer/infos-unternehmen/aktuelle-themen/ikt-minimalstandards.html'
     secondary_sources:
       - 'NIST Cybersecurity Framework 2.0 (NIST CSWP.29, 2024-02-26)'
@@ -17,31 +17,31 @@ library:
       - 'IKT-Minimalstandard 2023 Tabellen mit Referenzen (Abschnitt 2.2–2.6)'
     publisher: 'Little ISMS Helper Maintainers'
     license_note: |
-      IKT-Minimalstandard 2023 ist eine oeffentliche Schweizer Bundesveroffentlichung (NCSC/BWL),
-      frei verwendbar fuer Referenzzwecke. NIST CSF 2.0 IDs sind Public Domain (US-Regierungswerk).
+      IKT-Minimalstandard 2023 ist eine öffentliche Schweizer Bundesveroffentlichung (NCSC/BWL),
+      frei verwendbar für Referenzzwecke. NIST CSF 2.0 IDs sind Public Domain (US-Regierungswerk).
       Das Mapping ist ein abgeleitetes Werk (AGPL-3.0).
 
   methodology:
     type: 'text_comparison_with_expert_review'
     description: |
       Der IKT-Minimalstandard 2023 basiert explizit auf dem NIST Cybersecurity Framework
-      und verwendet dieselbe Strukturierung in fuenf Funktionen (Identifizieren, Schuetzen,
-      Erkennen, Reagieren, Wiederherstellen) sowie dieselben Kategorienkuerzel (ID.AM, PR.AC etc.)
+      und verwendet dieselbe Strukturierung in fünf Funktionen (Identifizieren, Schützen,
+      Erkennen, Reagieren, Wiederherstellen) sowie dieselben Kategorienkürzel (ID.AM, PR.AC etc.)
       — allerdings in der CSF 1.1 Notation.
 
       Mapping-Ansatz:
-      1. IKT-Minstd-CH Massnahmen-IDs (CSF-1.1-Notation, z.B. ID.AM-1) werden auf
-         die semantisch naechste CSF-2.0-Subcategory gemappt (z.B. ID.AM-01).
+      1. IKT-Minstd-CH Maßnahmen-IDs (CSF-1.1-Notation, z.B. ID.AM-1) werden auf
+         die semantisch nächste CSF-2.0-Subcategory gemappt (z.B. ID.AM-01).
          Wo der CSF 2.0 die Kategorie umbenannt hat (PR.AC → PR.AA, PR.IP → PR.PS/PR.IR
          PR.PT → PR.PS, DE.CM refokussiert), wurde semantisch abgeglichen.
       2. Confidence 'high': direkte Entsprechung mit weitgehend identischem Outcome.
-      3. Confidence 'medium': inhaltliche Ueberlappung, aber Formulierung oder Scope
+      3. Confidence 'medium': inhaltliche Überlappung, aber Formulierung oder Scope
          leicht abweichend (CSF 2.0 oft breiter durch Governance-Funktion GV).
       4. Confidence 'low': nur teilweise Abdeckung oder Umformulierung in CSF 2.0 mit
          anderer Kategorisierung.
 
       Neue CSF-2.0-Funktionskategorie GV (Govern) hat kein direktes 1.1-Pendant, wird
-      aber durch ID.GV-Massnahmen adressiert.
+      aber durch ID.GV-Maßnahmen adressiert.
 
   lifecycle:
     state: 'published'
@@ -58,8 +58,8 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT ID.AM-1 "vollstaendiges Inventar der IKT-Betriebsmittel" entspricht
-      CSF 2.0 ID.AM-01 "Inventories of hardware managed by the organization are maintained" — direktes Aequivalent.
+      IKT ID.AM-1 "vollständiges Inventar der IKT-Betriebsmittel" entspricht
+      CSF 2.0 ID.AM-01 "Inventories of hardware managed by the organization are maintained" — direktes Äquivalent.
 
   - source: 'ID.AM-2'
     target: 'ID.AM-02'
@@ -67,14 +67,14 @@ mappings:
     confidence: 'high'
     rationale: |
       IKT ID.AM-2 "Softwareplattformen/-Lizenzen und Applikationen inventarisieren"
-      entspricht CSF 2.0 ID.AM-02 "Inventories of software, services, and systems" — direktes Aequivalent.
+      entspricht CSF 2.0 ID.AM-02 "Inventories of software, services, and systems" — direktes Äquivalent.
 
   - source: 'ID.AM-3'
     target: 'ID.AM-03'
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT ID.AM-3 "Kommunikation und Datenfluesse abbilden" entspricht
+      IKT ID.AM-3 "Kommunikation und Datenflüsse abbilden" entspricht
       CSF 2.0 ID.AM-03 "Representations of the organization's authorized network communication ... are maintained".
 
   - source: 'ID.AM-4'
@@ -102,7 +102,7 @@ mappings:
       CSF 2.0 in die neue Funktion GV (Govern) verschoben: GV.RR-02
       "Roles, responsibilities, and authorities related to cybersecurity risk management are established".
 
-  # 2.2.2 Geschaeftsumfeld / Business Environment
+  # 2.2.2 Geschäftsumfeld / Business Environment
   - source: 'ID.BE-1'
     target: 'GV.OC-04'
     relationship: 'equivalent'
@@ -119,14 +119,14 @@ mappings:
     rationale: |
       IKT ID.BE-2 "Bedeutung als kritische Infrastruktur kommunizieren" entspricht
       CSF 2.0 GV.OC-05 "Outcomes, capabilities, and services that the organization depends on are understood"
-      — inhaltlich nah, CSF 2.0 fokussiert eher auf interne Abhaengigkeiten.
+      — inhaltlich nah, CSF 2.0 fokussiert eher auf interne Abhängigkeiten.
 
   - source: 'ID.BE-3'
     target: 'GV.RM-01'
     relationship: 'subset'
     confidence: 'medium'
     rationale: |
-      IKT ID.BE-3 "Geschaeftsziele und -aktivitaeten priorisieren" ist Teilaspekt von
+      IKT ID.BE-3 "Geschäftsziele und -aktivitäten priorisieren" ist Teilaspekt von
       CSF 2.0 GV.RM-01 "Risk management objectives are established and agreed to by organizational stakeholders".
 
   - source: 'ID.BE-4'
@@ -134,16 +134,16 @@ mappings:
     relationship: 'subset'
     confidence: 'medium'
     rationale: |
-      IKT ID.BE-4 "Abhaengigkeiten und kritische Funktionen bestimmen" hat groesste Naeher zu
-      CSF 2.0 ID.AM-05 (Asset-Prioritaet inkl. mission impact) sowie GV.OC-04.
-      Abhaengigkeitsmanagement wurde in CSF 2.0 breiter in GV.SC (Supply Chain) und GV.OC verankert.
+      IKT ID.BE-4 "Abhängigkeiten und kritische Funktionen bestimmen" hat größte Näher zu
+      CSF 2.0 ID.AM-05 (Asset-Priorität inkl. mission impact) sowie GV.OC-04.
+      Abhängigkeitsmanagement wurde in CSF 2.0 breiter in GV.SC (Supply Chain) und GV.OC verankert.
 
   - source: 'ID.BE-5'
     target: 'PR.IR-03'
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT ID.BE-5 "Resilienzziele fuer alle Betriebszustaende festlegen" entspricht
+      IKT ID.BE-5 "Resilienzziele für alle Betriebszustände festlegen" entspricht
       CSF 2.0 PR.IR-03 "Mechanisms are implemented to achieve resilience requirements in normal and adverse situations".
 
   # 2.2.3 Vorgaben / Governance
@@ -217,7 +217,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT ID.RA-5 "Risiken fuer die Organisation bewerten" entspricht
+      IKT ID.RA-5 "Risiken für die Organisation bewerten" entspricht
       CSF 2.0 ID.RA-05 "Threats, vulnerabilities, likelihoods, and impacts are used to understand inherent risk and inform risk response prioritization".
 
   - source: 'ID.RA-6'
@@ -225,7 +225,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT ID.RA-6 "Risikosofortmassnahmen definieren und priorisieren" entspricht
+      IKT ID.RA-6 "Risikosofortmaßnahmen definieren und priorisieren" entspricht
       CSF 2.0 ID.RA-06 "Risk responses are chosen, prioritized, planned, tracked, and communicated".
 
   # 2.2.5 Risikomanagementstrategie / Risk Management Strategy
@@ -250,7 +250,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'medium'
     rationale: |
-      IKT ID.RM-3 "Sektorspezifische Risikoanalysen beruecksichtigen" entspricht
+      IKT ID.RM-3 "Sektorspezifische Risikoanalysen berücksichtigen" entspricht
       CSF 2.0 GV.RM-04 "Strategic direction that describes appropriate risk response options is established and communicated".
       Sektorspezifischer Kontext ist Teilaspekt der strategischen Risikoresponse-Ausrichtung.
 
@@ -276,7 +276,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT ID.SC-3 "Cybersicherheitsanforderungen in Lieferantenvertraegen verankern" entspricht
+      IKT ID.SC-3 "Cybersicherheitsanforderungen in Lieferantenverträgen verankern" entspricht
       CSF 2.0 GV.SC-05 "Requirements to address cybersecurity risks in supply chains are established, prioritized, and integrated into contracts".
 
   - source: 'ID.SC-4'
@@ -284,7 +284,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT ID.SC-4 "Lieferanten-Compliance ueberwachen" entspricht
+      IKT ID.SC-4 "Lieferanten-Compliance überwachen" entspricht
       CSF 2.0 GV.SC-07 "The risks posed by a supplier, their products and services, and other third parties are understood, recorded, prioritized, assessed, responded to, and monitored over the course of the relationship".
 
   - source: 'ID.SC-5'
@@ -311,7 +311,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT PR.AC-2 "Physischen Zugriff schuetzen" entspricht
+      IKT PR.AC-2 "Physischen Zugriff schützen" entspricht
       CSF 2.0 PR.AA-06 "Physical access to assets is managed, monitored, and enforced commensurate with risk".
 
   - source: 'PR.AC-3'
@@ -336,7 +336,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT PR.AC-5 "Netzwerkintegritaet schuetzen und segmentieren" entspricht
+      IKT PR.AC-5 "Netzwerkintegrität schützen und segmentieren" entspricht
       CSF 2.0 PR.IR-01 "Networks and environments are protected from unauthorized logical access and usage".
 
   - source: 'PR.AC-6'
@@ -344,7 +344,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT PR.AC-6 "Digitale Identitaeten verifizierten Personen zuordnen" entspricht
+      IKT PR.AC-6 "Digitale Identitäten verifizierten Personen zuordnen" entspricht
       CSF 2.0 PR.AA-02 "Identities are proofed and bound to credentials based on the context of interactions".
 
   - source: 'PR.AC-7'
@@ -378,7 +378,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT PR.DS-1 "Gespeicherte Daten schuetzen" entspricht
+      IKT PR.DS-1 "Gespeicherte Daten schützen" entspricht
       CSF 2.0 PR.DS-01 "The confidentiality, integrity, and availability of data-at-rest are protected".
 
   - source: 'PR.DS-2'
@@ -386,7 +386,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT PR.DS-2 "Daten bei der Uebertragung schuetzen" entspricht
+      IKT PR.DS-2 "Daten bei der Übertragung schützen" entspricht
       CSF 2.0 PR.DS-02 "The confidentiality, integrity, and availability of data-in-transit are protected".
 
   - source: 'PR.DS-3'
@@ -403,7 +403,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT PR.DS-4 "Kapazitaetsreserven sicherstellen" entspricht
+      IKT PR.DS-4 "Kapazitätsreserven sicherstellen" entspricht
       CSF 2.0 PR.IR-04 "Adequate resource capacity to ensure availability is maintained".
 
   - source: 'PR.DS-5'
@@ -419,7 +419,7 @@ mappings:
     relationship: 'subset'
     confidence: 'medium'
     rationale: |
-      IKT PR.DS-6 "Integritaet von Firmware und Software verifizieren" adressiert Integritaetsaspekte
+      IKT PR.DS-6 "Integrität von Firmware und Software verifizieren" adressiert Integritätsaspekte
       aus CSF 2.0 PR.DS-01 (data-at-rest CIA) und ID.RA-09 "The authenticity and integrity of hardware
       and software are assessed prior to acquisition and use".
     cross_refs:
@@ -431,14 +431,14 @@ mappings:
     confidence: 'medium'
     rationale: |
       IKT PR.DS-7 "Entwicklungs- und Testumgebungen trennen" ist eine Konfigurationsmanagement-
-      Massnahme, naechst zu CSF 2.0 PR.PS-01 "Configuration management practices are established and applied".
+      Maßnahme, nächst zu CSF 2.0 PR.PS-01 "Configuration management practices are established and applied".
 
   - source: 'PR.DS-8'
     target: 'ID.RA-09'
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT PR.DS-8 "Hardware-Integritaet verifizieren" entspricht
+      IKT PR.DS-8 "Hardware-Integrität verifizieren" entspricht
       CSF 2.0 ID.RA-09 "The authenticity and integrity of hardware and software are assessed prior to acquisition and use".
 
   # 2.3.4 Informationsschutzrichtlinien (Information Protection Processes → PR.PS/PR.IR in CSF 2.0)
@@ -455,7 +455,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT PR.IP-2 "Lebenszyklus-Prozess fuer IKT-Betriebsmittel" entspricht
+      IKT PR.IP-2 "Lebenszyklus-Prozess für IKT-Betriebsmittel" entspricht
       CSF 2.0 ID.AM-08 "Systems, hardware, software, services, and data are managed throughout their life cycles".
 
   - source: 'PR.IP-3'
@@ -463,7 +463,7 @@ mappings:
     relationship: 'subset'
     confidence: 'high'
     rationale: |
-      IKT PR.IP-3 "Konfigurationsaenderungen kontrollieren" ist Teilaspekt des
+      IKT PR.IP-3 "Konfigurationsänderungen kontrollieren" ist Teilaspekt des
       CSF 2.0 PR.PS-01 "Configuration management practices are established and applied" — Change Control ist integraler Bestandteil.
 
   - source: 'PR.IP-4'
@@ -471,7 +471,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT PR.IP-4 "Regelmaessige Backups durchfuehren und testen" entspricht
+      IKT PR.IP-4 "Regelmäßige Backups durchführen und testen" entspricht
       CSF 2.0 PR.DS-11 "Backups of data are created, protected, maintained, and tested".
 
   - source: 'PR.IP-6'
@@ -479,7 +479,7 @@ mappings:
     relationship: 'subset'
     confidence: 'medium'
     rationale: |
-      IKT PR.IP-6 "Daten gemaess Vorgaben vernichten" ist Aspekt von
+      IKT PR.IP-6 "Daten gemäß Vorgaben vernichten" ist Aspekt von
       CSF 2.0 PR.PS-03 "Hardware is maintained, replaced, and removed commensurate with risk"
       (inkl. sichere Datenvernichtung beim Austausch).
 
@@ -504,7 +504,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT PR.IP-10 "Reaktions- und Wiederherstellungsplaene testen" entspricht
+      IKT PR.IP-10 "Reaktions- und Wiederherstellungspläne testen" entspricht
       CSF 2.0 ID.IM-02 "Improvements are identified from security tests and exercises, including those done in coordination with suppliers and relevant third parties".
 
   - source: 'PR.IP-11'
@@ -555,15 +555,15 @@ mappings:
     relationship: 'subset'
     confidence: 'medium'
     rationale: |
-      IKT PR.PT-2 "Wechseldatentraeger kontrollieren" ist Konfigurationsmanagement-Aspekt
-      aus CSF 2.0 PR.PS-01 (Configuration Management) inkl. Geraeterestriktionen.
+      IKT PR.PT-2 "Wechseldatenträger kontrollieren" ist Konfigurationsmanagement-Aspekt
+      aus CSF 2.0 PR.PS-01 (Configuration Management) inkl. Geräterestriktionen.
 
   - source: 'PR.PT-3'
     target: 'PR.PS-05'
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT PR.PT-3 "Minimalfunktionalitaet der Systeme sicherstellen" entspricht
+      IKT PR.PT-3 "Minimalfunktionalität der Systeme sicherstellen" entspricht
       CSF 2.0 PR.PS-05 "Installation and execution of unauthorized software are prevented"
       — Minimalkonfigurationsprinzip verwandt mit "deny-by-default".
 
@@ -572,7 +572,7 @@ mappings:
     relationship: 'subset'
     confidence: 'high'
     rationale: |
-      IKT PR.PT-4 "Kommunikations- und Steuernetzwerke schuetzen" ist Teilaspekt von
+      IKT PR.PT-4 "Kommunikations- und Steuernetzwerke schützen" ist Teilaspekt von
       CSF 2.0 PR.IR-01 "Networks and environments are protected from unauthorized logical access and usage".
 
   - source: 'PR.PT-5'
@@ -585,14 +585,14 @@ mappings:
 
   # ── ERKENNEN / Detect ─────────────────────────────────────────────────────
 
-  # 2.4.1 Auffaelligkeiten und Vorfaelle / Anomalies and Events
+  # 2.4.1 Auffälligkeiten und Vorfälle / Anomalies and Events
   - source: 'DE.AE-1'
     target: 'DE.CM-01'
     relationship: 'subset'
     confidence: 'medium'
     rationale: |
-      IKT DE.AE-1 "Standardwerte fuer Netzwerkoperationen definieren" (Baseline-Definition
-      fuer Anomalie-Erkennung) ist Voraussetzung fuer
+      IKT DE.AE-1 "Standardwerte für Netzwerkoperationen definieren" (Baseline-Definition
+      für Anomalie-Erkennung) ist Voraussetzung für
       CSF 2.0 DE.CM-01 "Networks and network services are monitored to find potentially adverse events".
       In CSF 2.0 keine eigene DE.AE-Baseline-Subcategory mehr; Outcome in CM integriert.
 
@@ -601,7 +601,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT DE.AE-2 "Cybersecurity-Vorfaelle analysieren" entspricht
+      IKT DE.AE-2 "Cybersecurity-Vorfälle analysieren" entspricht
       CSF 2.0 DE.AE-02 "Potentially adverse events are analyzed to better understand associated activities".
 
   - source: 'DE.AE-3'
@@ -617,7 +617,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT DE.AE-4 "Auswirkungen moeglicher Ereignisse bestimmen" entspricht
+      IKT DE.AE-4 "Auswirkungen möglicher Ereignisse bestimmen" entspricht
       CSF 2.0 DE.AE-04 "The estimated impact and scope of adverse events are understood".
 
   - source: 'DE.AE-5'
@@ -625,11 +625,11 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT DE.AE-5 "Schwellenwerte fuer Vorfallswarnungen" entspricht
+      IKT DE.AE-5 "Schwellenwerte für Vorfallswarnungen" entspricht
       CSF 2.0 DE.AE-08 "Incidents are declared when adverse events meet the defined incident criteria"
       — Schwellenwert-Definition ist der Kern dieses Outcomestatements.
 
-  # 2.4.2 Ueberwachung / Security Continuous Monitoring
+  # 2.4.2 Überwachung / Security Continuous Monitoring
   - source: 'DE.CM-1'
     target: 'DE.CM-01'
     relationship: 'equivalent'
@@ -643,7 +643,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT DE.CM-2 "Physische Betriebsmittel ueberwachen" entspricht
+      IKT DE.CM-2 "Physische Betriebsmittel überwachen" entspricht
       CSF 2.0 DE.CM-02 "The physical environment is monitored to find potentially adverse events".
 
   - source: 'DE.CM-3'
@@ -651,7 +651,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT DE.CM-3 "Mitarbeiteraktivitaeten ueberwachen" entspricht
+      IKT DE.CM-3 "Mitarbeiteraktivitäten überwachen" entspricht
       CSF 2.0 DE.CM-03 "Personnel activity and technology usage are monitored to find potentially adverse events".
 
   - source: 'DE.CM-4'
@@ -668,15 +668,15 @@ mappings:
     relationship: 'subset'
     confidence: 'medium'
     rationale: |
-      IKT DE.CM-5 "Schadsoftware auf Mobilgeraeten erkennen" ist Teilaspekt von
-      CSF 2.0 DE.CM-09 (Computing-Hardware-Monitoring inkl. mobile Endgeraete).
+      IKT DE.CM-5 "Schadsoftware auf Mobilgeräten erkennen" ist Teilaspekt von
+      CSF 2.0 DE.CM-09 (Computing-Hardware-Monitoring inkl. mobile Endgeräte).
 
   - source: 'DE.CM-6'
     target: 'DE.CM-06'
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT DE.CM-6 "Aktivitaeten externer Dienstleister ueberwachen" entspricht
+      IKT DE.CM-6 "Aktivitäten externer Dienstleister überwachen" entspricht
       CSF 2.0 DE.CM-06 "External service provider activities and services are monitored to find potentially adverse events".
 
   - source: 'DE.CM-7'
@@ -684,7 +684,7 @@ mappings:
     relationship: 'subset'
     confidence: 'high'
     rationale: |
-      IKT DE.CM-7 "Unbefugte Aktivitaeten erkennen" ist Teilaspekt von
+      IKT DE.CM-7 "Unbefugte Aktivitäten erkennen" ist Teilaspekt von
       CSF 2.0 DE.CM-09 (allgemeines Computing-Hardware/Software-Monitoring auf potentielle Anomalien).
 
   - source: 'DE.CM-8'
@@ -692,9 +692,9 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT DE.CM-8 "Verwundbarkeitsscans durchfuehren" entspricht
+      IKT DE.CM-8 "Verwundbarkeitsscans durchführen" entspricht
       CSF 2.0 ID.RA-01 "Vulnerabilities in assets are identified, validated, and recorded"
-      — Vulnerability Scanning ist das primaere Werkzeug fuer diesen Outcome.
+      — Vulnerability Scanning ist das primäre Werkzeug für diesen Outcome.
 
   # ── REAGIEREN / Respond ───────────────────────────────────────────────────
 
@@ -704,7 +704,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT RS.RP-1 "Reaktionsplan bei Cybersecurity-Vorfaellen ausfuehren" entspricht
+      IKT RS.RP-1 "Reaktionsplan bei Cybersecurity-Vorfällen ausführen" entspricht
       CSF 2.0 RS.MA-01 "The incident response plan is executed in coordination with relevant third parties once an incident is declared".
 
   # 2.5.2 Kommunikation / Communications
@@ -713,7 +713,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT RS.CO-2 "Meldepflichten bei Vorfaellen definieren" entspricht
+      IKT RS.CO-2 "Meldepflichten bei Vorfällen definieren" entspricht
       CSF 2.0 RS.CO-02 "Internal and external stakeholders are notified of incidents".
 
   - source: 'RS.CO-3'
@@ -721,7 +721,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT RS.CO-3 "Informationen zu Vorfaellen teilen" entspricht
+      IKT RS.CO-3 "Informationen zu Vorfällen teilen" entspricht
       CSF 2.0 RS.CO-03 "Information is shared with designated internal and external stakeholders".
 
   # 2.5.3 Analyse / Analysis
@@ -730,7 +730,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT RS.AN-3 "Forensische Analysen durchfuehren" entspricht
+      IKT RS.AN-3 "Forensische Analysen durchführen" entspricht
       CSF 2.0 RS.AN-03 "Analysis is performed to establish what has taken place during an incident and the root cause of the incident".
 
   - source: 'RS.AN-4'
@@ -738,7 +738,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT RS.AN-4 "Vorfaelle kategorisieren" entspricht
+      IKT RS.AN-4 "Vorfälle kategorisieren" entspricht
       CSF 2.0 RS.MA-03 "Incidents are categorized and prioritized".
 
   - source: 'RS.AN-5'
@@ -755,7 +755,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT RS.MI-1 "Cybersecurity-Vorfaelle eindaemmen" entspricht
+      IKT RS.MI-1 "Cybersecurity-Vorfälle eindämmen" entspricht
       CSF 2.0 RS.MI-01 "Incidents are contained".
 
   - source: 'RS.MI-2'
@@ -763,7 +763,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT RS.MI-2 "Auswirkungen von Vorfaellen mindern" entspricht
+      IKT RS.MI-2 "Auswirkungen von Vorfällen mindern" entspricht
       CSF 2.0 RS.MI-02 "Incidents are eradicated".
 
   - source: 'RS.MI-3'
@@ -780,7 +780,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT RS.IM-1 "Lehren aus Vorfaellen in Reaktionsplaene einfliessen lassen" entspricht
+      IKT RS.IM-1 "Lehren aus Vorfällen in Reaktionspläne einfließen lassen" entspricht
       CSF 2.0 ID.IM-01 "Improvements are identified from evaluations".
 
   - source: 'RS.IM-2'
@@ -799,7 +799,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT RC.RP-1 "Wiederherstellungsplan ausfuehren" entspricht
+      IKT RC.RP-1 "Wiederherstellungsplan ausführen" entspricht
       CSF 2.0 RC.RP-01 "The recovery portion of the incident response plan is executed once initiated from the incident response process".
 
   # 2.6.2 Verbesserungen / Improvements
@@ -808,7 +808,7 @@ mappings:
     relationship: 'subset'
     confidence: 'medium'
     rationale: |
-      IKT RC.IM-1 "Lehren in Wiederherstellungsplaene einfliessen lassen" ist Teilaspekt von
+      IKT RC.IM-1 "Lehren in Wiederherstellungspläne einfließen lassen" ist Teilaspekt von
       CSF 2.0 ID.IM-01 "Improvements are identified from evaluations" (Wiederherstellungs-Post-Mortems als Evaluationsquelle).
 
   - source: 'RC.IM-2'
@@ -817,7 +817,7 @@ mappings:
     confidence: 'medium'
     rationale: |
       IKT RC.IM-2 "Wiederherstellungsstrategie aktualisieren" ist Teilaspekt von
-      CSF 2.0 ID.IM-04 (Aktualisierung von Incident-Response- und Recovery-Plaenen).
+      CSF 2.0 ID.IM-04 (Aktualisierung von Incident-Response- und Recovery-Plänen).
 
   # 2.6.3 Kommunikation / Communications
   - source: 'RC.CO-3'
@@ -825,5 +825,5 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT RC.CO-3 "Wiederherstellungsaktivitaeten intern kommunizieren" entspricht
+      IKT RC.CO-3 "Wiederherstellungsaktivitäten intern kommunizieren" entspricht
       CSF 2.0 RC.CO-03 "Recovery activities and progress in restoring operational capabilities are communicated to designated internal and external stakeholders".

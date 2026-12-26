@@ -30,7 +30,7 @@ policy_wizard:
     # Aufgedeckt durch Persona-Walkthrough Risk-Owner-Business +
     # Auditor-External: Approval-Chain im Wizard hatte keine
     # Rollen-Validierung. Wenn ISB einen Risk-Owner Cryptography-Policy
-    # zur Freigabe schickt, gibt es keine Pruefung "passt der Approver
+    # zur Freigabe schickt, gibt es keine Prüfung "passt der Approver
     # fachlich". Audit-Trail "warum DIESER Approver für DIESES Topic"
     # wird jetzt durch policy_wizard.approver_role_match*-Events erbracht.
     approver_match:
@@ -45,7 +45,7 @@ policy_wizard:
         bumped: 'SoA-Eintrag %control% von "%old_status%" auf "%new_status%" angehoben (Policy-Wizard).'
         self_assessment: 'Selbstbewertung: Einziger Nutzer in der Organisation — Umsetzungsgrad %control% wurde im Audit-Trail als Self-Assessment markiert.'
 
-    # Topic-Schluessel-Uebersetzungen (24 ISO 27002:2022 Topics + Cross-Cutting).
+    # Topic-Schlüssel-Übersetzungen (24 ISO 27002:2022 Topics + Cross-Cutting).
     # Verwendet im Bestandsaufnahme-Picker, im Targeted-Re-Run-Topic-Picker
     # und in DocumentGenerator-Vorschauen. Quelle: PolicyWizardTopicCatalogue.
     topic:
@@ -1527,7 +1527,7 @@ policy_wizard:
         severity_minor: 'gering'
         severity_moderate: 'mittel'
         severity_major: 'hoch'
-        previous_version: 'Vorgaenger-Version'
+        previous_version: 'Vorgänger-Version'
         current_version: 'Aktuelle Version'
         previous_value: 'Alter Wert'
         current_value: 'Neuer Wert'
@@ -1537,14 +1537,14 @@ policy_wizard:
         removed: 'entfernt'
         modified: 'geaendert'
         no_changes: 'Keine Änderungen in diesem Bereich.'
-        hash_changed: 'Inhalts-Hash geaendert'
-        restore_previous_button: 'Vorgaenger-Version wiederherstellen'
-        restore_confirm: 'Vorgaenger-Version zur Freigabe vorlegen? Eine zweite Person muss gegenzeichnen.'
-        restore_pending: 'Gegenzeichnung angefordert; die Vorgaenger-Version wird nach der Bestaetigung freigegeben.'
+        hash_changed: 'Inhalts-Hash geändert'
+        restore_previous_button: 'Vorgänger-Version wiederherstellen'
+        restore_confirm: 'Vorgänger-Version zur Freigabe vorlegen? Eine zweite Person muss gegenzeichnen.'
+        restore_pending: 'Gegenzeichnung angefordert; die Vorgänger-Version wird nach der Bestätigung freigegeben.'
         restore_reason: 'Grund der Wiederherstellung'
         restore_reason_required: 'Eine Wiederherstellung braucht einen Grund.'
-        restore_not_archived: 'Es gibt nichts wiederherzustellen: die Vorgaenger-Version ist nicht archiviert.'
-        restore_success: 'Vorgaenger-Version wiederhergestellt.'
+        restore_not_archived: 'Es gibt nichts wiederherzustellen: die Vorgänger-Version ist nicht archiviert.'
+        restore_success: 'Vorgänger-Version wiederhergestellt.'
         tab:
             metadata: 'Metadaten'
             variables: 'Variablen'

@@ -17,7 +17,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 
 /**
  * Registry-bound loader (`app.framework_loader`, code NIS2UMSUCG) for the FULL
- * NIS-2-Umsetzungs- und Cybersicherheitsstaerkungsgesetz (NIS2UmsuCG) §§-catalogue.
+ * NIS-2-Umsetzungs- und Cybersicherheitsstärkungsgesetz (NIS2UmsuCG) §§-catalogue.
  * Source: BGBl. 2025 I Nr. 301 (NIS2UmsuCG-Stamm) + BSI-Mindestanforderungen-
  * Konsultation 2024-12.
  *
@@ -30,7 +30,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
  */
 #[AsCommand(
     name: 'app:load-nis2-umsucg-full',
-    description: 'Load NIS-2-Umsetzungs- und Cybersicherheitsstaerkungsgesetz (BGBl. 2025 I Nr. 301) §§ as ComplianceRequirement rows.'
+    description: 'Load NIS-2-Umsetzungs- und Cybersicherheitsstärkungsgesetz (BGBl. 2025 I Nr. 301) §§ as ComplianceRequirement rows.'
 )]
 final class LoadNis2UmsuCGFullCommand extends Command implements FrameworkLoaderInterface
 {
@@ -39,10 +39,10 @@ final class LoadNis2UmsuCGFullCommand extends Command implements FrameworkLoader
         // Teil 1 — Allgemeines
         '§1'  => 'Anwendungsbereich (BSIG)',
         '§2'  => 'Begriffsbestimmungen',
-        '§3'  => 'Bundesamt fuer Sicherheit in der Informationstechnik (BSI)',
+        '§3'  => 'Bundesamt für Sicherheit in der Informationstechnik (BSI)',
         // Teil 2 — Aufgaben + Befugnisse des BSI
         '§4'  => 'Aufgaben des Bundesamtes',
-        '§5'  => 'Pruefung von Schwachstellen',
+        '§5'  => 'Prüfung von Schwachstellen',
         '§6'  => 'Untersuchung der Sicherheit in der Informationstechnik',
         '§7'  => 'Umgang mit Schwachstellen, Schadprogrammen und Sicherheitsrisiken',
         '§8'  => 'Untersagung des Einsatzes kritischer Komponenten',
@@ -50,16 +50,16 @@ final class LoadNis2UmsuCGFullCommand extends Command implements FrameworkLoader
         '§28' => 'Besonders wichtige Einrichtungen + wichtige Einrichtungen — Bestimmung',
         '§29' => 'Registrierungspflicht',
         '§30' => 'Risikomanagementmassnahmen',
-        '§31' => 'Massnahmen bei besonderem Bundesinteresse (Top-Mgmt-Pflichten)',
+        '§31' => 'Maßnahmen bei besonderem Bundesinteresse (Top-Mgmt-Pflichten)',
         '§32' => 'Meldepflichten (24h Fruehwarnung / 72h Meldung / 1-Monat Abschlussbericht)',
         '§33' => 'Unterrichtungspflichten',
-        '§34' => 'Billigung der Risikomgmt-Massnahmen + Schulung der Geschaeftsleitung',
-        '§35' => 'Pflicht zur Beauftragung von externen Pruefern (zertifizierte Auditoren)',
+        '§34' => 'Billigung der Risikomgmt-Maßnahmen + Schulung der Geschäftsleitung',
+        '§35' => 'Pflicht zur Beauftragung von externen Prüfern (zertifizierte Auditoren)',
         // Teil 4 — Kritische Anlagen
         '§39' => 'Kritische Anlagen — Bestimmung',
         '§40' => 'Registrierungspflicht von Betreibern kritischer Anlagen',
         '§41' => 'Besondere Pflichten der Betreiber kritischer Anlagen (Stand der Technik, B3S)',
-        '§42' => 'Nachweispflichten (alle 2 Jahre Audits gegenueber BSI)',
+        '§42' => 'Nachweispflichten (alle 2 Jahre Audits gegenüber BSI)',
         '§43' => 'Meldepflichten Betreiber kritischer Anlagen',
         // Teil 5 — Sektorspezifische Regelungen
         '§44' => 'Sektor Energie',
@@ -68,15 +68,15 @@ final class LoadNis2UmsuCGFullCommand extends Command implements FrameworkLoader
         '§47' => 'Sektor Wasser + Abwasser',
         '§48' => 'Sektor Banken-, Versicherungs- und sonstige Finanzdienstleistungen',
         '§49' => 'Sektor Informations- und Telekommunikationstechnik',
-        '§50' => 'Sektor oeffentliche Verwaltung',
+        '§50' => 'Sektor öffentliche Verwaltung',
         // Teil 6 — Aufsicht + Durchsetzung
         '§60' => 'Aufsicht',
         '§61' => 'Anordnungsbefugnis',
-        '§62' => 'Anordnung von Ueberpruefungen',
+        '§62' => 'Anordnung von Überprüfungen',
         '§63' => 'Auskunftsverlangen',
-        '§64' => 'Befugnisse zum Betreten von Geschaeftsraeumen',
+        '§64' => 'Befugnisse zum Betreten von Geschäftsräumen',
         '§65' => 'Vorlage von Dokumenten und Auswertungen',
-        // Teil 7 — Bussgeldvorschriften
+        // Teil 7 — Bußgeldvorschriften
         '§66' => 'Bussgeldvorschriften (max. 10 Mio EUR oder 2% Konzern-Jahresumsatz)',
         '§67' => 'Verwaltungsvollstreckung',
         // Teil 8 — Schlussvorschriften
@@ -114,7 +114,7 @@ final class LoadNis2UmsuCGFullCommand extends Command implements FrameworkLoader
             $framework = new ComplianceFramework();
             $framework->setCode('NIS2UMSUCG')
                 ->setName('NIS-2-Umsetzungs- und Cybersicherheitsstärkungsgesetz')
-                ->setDescription('German implementation of EU NIS2 directive - Gesetz zur Umsetzung der NIS-2-Richtlinie und zur Staerkung der Cybersicherheit (BGBl. 2025 I Nr. 301)')
+                ->setDescription('German implementation of EU NIS2 directive - Gesetz zur Umsetzung der NIS-2-Richtlinie und zur Stärkung der Cybersicherheit (BGBl. 2025 I Nr. 301)')
                 ->setVersion('2025')
                 ->setApplicableIndustry('all_sectors')
                 ->setRegulatoryBody('BSI / BMI')
@@ -136,7 +136,7 @@ final class LoadNis2UmsuCGFullCommand extends Command implements FrameworkLoader
                 $num <= 43  => 'Teil 4 — Kritische Anlagen',
                 $num <= 50  => 'Teil 5 — Sektorspezifika',
                 $num <= 65  => 'Teil 6 — Aufsicht',
-                $num <= 67  => 'Teil 7 — Bussgeld',
+                $num <= 67  => 'Teil 7 — Bußgeld',
                 default     => 'Teil 8 — Schlussvorschriften',
             };
             $req = $reqRepo->findOneBy(['framework' => $framework, 'requirementId' => $reqId]);

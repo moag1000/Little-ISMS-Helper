@@ -349,7 +349,7 @@ controls:
       very_high: 0
     suggested_assessment_levels: ['AL1', 'AL2']
 
-# ─── Kapitel 4 — Identitaets- und Zugriffsmanagement ──────────────────────────
+# ─── Kapitel 4 — Identitäts- und Zugriffsmanagement ──────────────────────────
 
   - controlId: '4.1.1'
     levels:

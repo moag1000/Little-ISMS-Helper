@@ -42,8 +42,8 @@ library:
       5. 4-Augen-Review durch zweiten Compliance-Manager mit Cloud-Expertise
 
       WARNUNG: Nach EUCS-Verabschiedung dieses Mapping mit finalen IDs
-      versionieren (v2.0). Aktuell als published-Draft nutzbar fuer Pre-
-      Assessments und Lueckenanalysen.
+      versionieren (v2.0). Aktuell als published-Draft nutzbar für Pre-
+      Assessments und Lückenanalysen.
 
   lifecycle:
     state: 'published'
@@ -333,7 +333,7 @@ mappings:
     rationale: |
       A.8.32 "Change management" entspricht direkt EUCS A11 — formaler
       Change-Prozess mit Risikobewertung und Genehmigung.
-    audit_evidence_hint: 'CAB-Protokolle, Change-Tickets mit Approval-Trail, Rollback-Plaene.'
+    audit_evidence_hint: 'CAB-Protokolle, Change-Tickets mit Approval-Trail, Rollback-Pläne.'
 
   - source: 'A.8.9'
     target: 'CCM-01'

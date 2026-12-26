@@ -2,7 +2,7 @@
 #
 # Ships the canonical VDA-ISA 6.0 control-NUMBER enumeration (80 controls) plus
 # the category structure. Control NUMBERS are non-copyrightable facts and ARE
-# shipped; the ENX-licensed Volltext (Kontrollfrage / Ziel / Massnahme / Doku)
+# shipped; the ENX-licensed Volltext (Kontrollfrage / Ziel / Maßnahme / Doku)
 # is NEVER shipped and arrives solely via the user's BYO workbook upload,
 # matched onto these rows by controlId.
 #
@@ -36,7 +36,7 @@ categories:
 
 # Canonical VDA-ISA 6.0 control-number enumeration (ENX-licence compliant).
 # NUMBERS ONLY -- a control number is a non-copyrightable fact; the ENX-
-# licensed Volltext (Kontrollfrage / Ziel / Massnahme) is NEVER shipped here
+# licensed Volltext (Kontrollfrage / Ziel / Maßnahme) is NEVER shipped here
 # and arrives solely via the user's BYO workbook upload, matched by controlId.
 # Verified against the official ISA6_DE_6.0.2 workbook: 80 controls
 # (Information Security 46 + Prototype Protection 22 + Data Protection 12).

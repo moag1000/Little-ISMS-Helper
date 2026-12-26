@@ -36,19 +36,19 @@ library:
       Backward-Mapping GDPR -> ISO/IEC 27018:2019. Diese Datei adressiert die
       Richtung GDPR-Artikel -> passende ISO 27018-Control (Cloud-Processor-CoP).
 
-      ISO 27018 ist ein Code of Practice fuer Cloud-Processoren und kombiniert:
+      ISO 27018 ist ein Code of Practice für Cloud-Processoren und kombiniert:
       - 29 PII-spezifische Annex-A-Controls (A.1.1 .. A.11.2)
       - alle 114 Controls aus ISO 27002:2013
 
       Methodisches Vorgehen:
       1. GDPR-Kapitel I-IV (Art.1-50) werden auf ISO 27018-Controls gemappt
          soweit Pflichteninhalt operationalisiert wird.
-      2. GDPR-Kapitel V-XI (Art.51-99) — Aufsichtsbehoerden, Rechtsbehelfe,
-         Sanktionen, Schlussbestimmungen — sind out-of-scope fuer ISO 27018
+      2. GDPR-Kapitel V-XI (Art.51-99) — Aufsichtsbehörden, Rechtsbehelfe,
+         Sanktionen, Schlussbestimmungen — sind out-of-scope für ISO 27018
          (target=null mit gap_warning).
       3. Verarbeitungs-Prinzipien Art.5/6/7 werden auf 27002:2013-18.1.4
          (Privacy and protection of PII) gemappt.
-      4. Betroffenenrechte (Art.12-22) werden gebuendelt auf 27018 A.1.1
+      4. Betroffenenrechte (Art.12-22) werden gebündelt auf 27018 A.1.1
          (Co-operation with PII principal rights) gemappt.
       5. Auftragsverarbeitung (Art.28) auf 27018 A.3.1, A.9.1, A.9.2.
       6. Sicherheit der Verarbeitung (Art.32) auf 27018 A.10.* + 27002-9-13.
@@ -88,9 +88,9 @@ mappings:
     relationship: 'related'
     confidence: 'medium'
     rationale: |
-      GDPR Art.3 "Raeumlicher Anwendungsbereich" thematisch zu ISO 27018
+      GDPR Art.3 "Räumlicher Anwendungsbereich" thematisch zu ISO 27018
       A.7.1 (Geographic location of PII) — Cloud-Provider muss bei
-      Drittlands-Niederlassungen GDPR beruecksichtigen.
+      Drittlands-Niederlassungen GDPR berücksichtigen.
 
   - source: 'Art.4'
     target: null
@@ -106,18 +106,18 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      GDPR Art.5 "Grundsaetze der Verarbeitung" entspricht ISO 27018 /
+      GDPR Art.5 "Grundsätze der Verarbeitung" entspricht ISO 27018 /
       27002:2013 18.1.4 "Privacy and protection of PII" plus A.2.1 (Purpose
       Limitation) und A.4.1 (Data Minimization-Aspekt).
     cross_refs: ['A.2.1', 'A.4.1']
-    audit_evidence_hint: 'Datenschutz-Policy mit Grundsaetzen, RoPA mit Zwecken, Loeschkonzept.'
+    audit_evidence_hint: 'Datenschutz-Policy mit Grundsätzen, RoPA mit Zwecken, Loeschkonzept.'
 
   - source: 'GDPR-6'
     target: '18.1.4'
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      GDPR Art.6 "Rechtmaessigkeit der Verarbeitung" entspricht 27018
+      GDPR Art.6 "Rechtmäßigkeit der Verarbeitung" entspricht 27018
       18.1.4 plus A.2.1 (Verarbeitungszweck) und A.2.2.
     cross_refs: ['A.2.1', 'A.2.2']
 
@@ -126,17 +126,17 @@ mappings:
     relationship: 'subset'
     confidence: 'medium'
     rationale: |
-      GDPR Art.7 "Bedingungen fuer die Einwilligung" Cloud-Processor-Aspekt
+      GDPR Art.7 "Bedingungen für die Einwilligung" Cloud-Processor-Aspekt
       bei A.2.1 (Verarbeitungszweck-Doku); operative Einwilligungs-Verwaltung
       ist Controller-Pflicht.
-    gap_warning: 'Consent-Mgmt ist Controller-Pflicht; Cloud-Processor unterstuetzt nur. Vollstaendige Abdeckung erfordert ISO 27701.'
+    gap_warning: 'Consent-Mgmt ist Controller-Pflicht; Cloud-Processor unterstützt nur. Vollständige Abdeckung erfordert ISO 27701.'
 
   - source: 'Art.8'
     target: null
     relationship: 'related'
     confidence: 'low'
     rationale: |
-      GDPR Art.8 "Bedingungen fuer Einwilligung Kind" ist Controller-Pflicht;
+      GDPR Art.8 "Bedingungen für Einwilligung Kind" ist Controller-Pflicht;
       kein direktes 27018-Pendant.
     gap_warning: 'Kinder-Consent ist Controller-Pflicht.'
 
@@ -146,7 +146,7 @@ mappings:
     confidence: 'medium'
     rationale: |
       GDPR Art.9 "Verarbeitung besonderer Kategorien personenbezogener
-      Daten" verlangt erhoehte Schutzmassnahmen; ISO 27018 A.10.6
+      Daten" verlangt erhöhte Schutzmaßnahmen; ISO 27018 A.10.6
       (Encryption) plus 18.1.4 als TOM-Anteile.
     cross_refs: ['18.1.4']
 
@@ -155,7 +155,7 @@ mappings:
     relationship: 'related'
     confidence: 'low'
     rationale: |
-      GDPR Art.10 (Verurteilungen / Straftaten) verlangt erhoehten Schutz;
+      GDPR Art.10 (Verurteilungen / Straftaten) verlangt erhöhten Schutz;
       operationelle Umsetzung im 27018-A.10.*-Block.
 
   - source: 'Art.11'
@@ -172,11 +172,11 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      GDPR Art.12 "Transparente Information, Kommunikation und Modalitaeten"
+      GDPR Art.12 "Transparente Information, Kommunikation und Modalitäten"
       entspricht ISO 27018 A.1.1 "Obligation to co-operate regarding PII
-      principals' rights" — Processor unterstuetzt Controller bei der
-      Erfuellung der Modalitaeten.
-    audit_evidence_hint: 'Workflow zur Subject-Request-Bearbeitung mit Processor-Unterstuetzung.'
+      principals' rights" — Processor unterstützt Controller bei der
+      Erfüllung der Modalitäten.
+    audit_evidence_hint: 'Workflow zur Subject-Request-Bearbeitung mit Processor-Unterstützung.'
 
   - source: 'GDPR-13'
     target: 'A.7.1'
@@ -217,8 +217,8 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      GDPR Art.17 "Recht auf Loeschung (Recht auf Vergessenwerden)" entspricht
-      ISO 27018 A.5.2 (Recording of PII disclosures + Loeschung) plus A.4.1
+      GDPR Art.17 "Recht auf Löschung (Recht auf Vergessenwerden)" entspricht
+      ISO 27018 A.5.2 (Recording of PII disclosures + Löschung) plus A.4.1
       (Secure erasure of temp files) und 27002:2013 8.3.2.
     cross_refs: ['A.4.1', '8.3.2']
     audit_evidence_hint: 'Loeschkonzept, Loeschprotokolle, Tempdaten/Cache-Cleanup.'
@@ -228,7 +228,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      GDPR Art.18 "Recht auf Einschraenkung der Verarbeitung" entspricht
+      GDPR Art.18 "Recht auf Einschränkung der Verarbeitung" entspricht
       ISO 27018 A.6.2 (Restriction-Aspekt im Cloud-Processor-Kontext).
     audit_evidence_hint: 'Technische Implementierung von Restriction-Flags pro PII-Datensatz.'
 
@@ -237,7 +237,7 @@ mappings:
     relationship: 'subset'
     confidence: 'medium'
     rationale: |
-      GDPR Art.19 "Mitteilungspflicht bei Berichtigung/Loeschung/Einschraenkung"
+      GDPR Art.19 "Mitteilungspflicht bei Berichtigung/Löschung/Einschränkung"
       Teil von A.1.1 (Co-operation Pflicht).
 
   - source: 'GDPR-20'
@@ -245,7 +245,7 @@ mappings:
     relationship: 'subset'
     confidence: 'high'
     rationale: |
-      GDPR Art.20 "Recht auf Datenuebertragbarkeit" Teil von A.1.1 — Cloud-
+      GDPR Art.20 "Recht auf Datenübertragbarkeit" Teil von A.1.1 — Cloud-
       Processor muss Export-Format/API bereitstellen.
     audit_evidence_hint: 'Datenexport-API, strukturiertes maschinenlesbares Format.'
 
@@ -261,16 +261,16 @@ mappings:
     relationship: 'subset'
     confidence: 'medium'
     rationale: |
-      GDPR Art.22 "Automatisierte Entscheidungen im Einzelfall einschliesslich
-      Profiling" Teil von A.1.1; primaer Controller-Pflicht.
-    gap_warning: 'Primaer Controller-Pflicht; Cloud-Processor liefert nur Verarbeitungs-Plattform.'
+      GDPR Art.22 "Automatisierte Entscheidungen im Einzelfall einschließlich
+      Profiling" Teil von A.1.1; primär Controller-Pflicht.
+    gap_warning: 'Primär Controller-Pflicht; Cloud-Processor liefert nur Verarbeitungs-Plattform.'
 
   - source: 'Art.23'
     target: null
     relationship: 'related'
     confidence: 'low'
     rationale: |
-      GDPR Art.23 "Beschraenkungen" ist mitgliedstaatliche Spezialregelung;
+      GDPR Art.23 "Beschränkungen" ist mitgliedstaatliche Spezialregelung;
       kein direktes 27018-Pendant.
 
   # ===== Chapter IV — Controller and processor (Art.24-43) =====
@@ -292,7 +292,7 @@ mappings:
       datenschutzfreundliche Voreinstellungen" thematisch zu 27002:2013
       14.1.1 (Security Requirements Analysis) plus A.10.* (TOMs).
     cross_refs: ['14.2.5']
-    gap_warning: 'PbD/PbDef ist primaer Controller-Pflicht; Processor liefert technische Bausteine.'
+    gap_warning: 'PbD/PbDef ist primär Controller-Pflicht; Processor liefert technische Bausteine.'
 
   - source: 'GDPR-26'
     target: null
@@ -336,7 +336,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      GDPR Art.30 "Verzeichnis von Verarbeitungstaetigkeiten" entspricht
+      GDPR Art.30 "Verzeichnis von Verarbeitungstätigkeiten" entspricht
       ISO 27018 A.4.1 (Records-Anteil) plus A.5.1 (Disclosure Records) plus
       27002:2013 12.4.1 (Event Logging).
     cross_refs: ['A.5.1', '12.4.1']
@@ -347,8 +347,8 @@ mappings:
     relationship: 'related'
     confidence: 'low'
     rationale: |
-      GDPR Art.31 "Zusammenarbeit mit der Aufsichtsbehoerde" Teil von 27018
-      A.5.1 (Government Disclosures); ueberwiegend prozessual.
+      GDPR Art.31 "Zusammenarbeit mit der Aufsichtsbehörde" Teil von 27018
+      A.5.1 (Government Disclosures); überwiegend prozessual.
     cross_refs: ['A.5.1']
 
   - source: 'GDPR-32'
@@ -357,8 +357,8 @@ mappings:
     confidence: 'high'
     rationale: |
       GDPR Art.32 "Sicherheit der Verarbeitung" entspricht ISO 27018 A.10.*
-      (TOMs-Block) — Verschluesselung, Pseudonymisierung, Vertraulichkeit,
-      Verfuegbarkeit, Wiederherstellbarkeit. Anker A.10.6 (Encryption in
+      (TOMs-Block) — Verschlüsselung, Pseudonymisierung, Vertraulichkeit,
+      Verfügbarkeit, Wiederherstellbarkeit. Anker A.10.6 (Encryption in
       Transit) plus 27002:2013 9-13 (Access Control, Crypto, Network).
     cross_refs: ['A.10.1', 'A.10.2', 'A.10.3', 'A.10.4', 'A.10.5', 'A.10.7', 'A.10.8', 'A.10.9', 'A.10.10', 'A.10.11', 'A.10.12', 'A.10.13', '9.1.1', '10.1.1', '12.3.1', '13.1.1']
     audit_evidence_hint: 'Kryptokonzept, TOMs-Beschreibung, Pentest-Reports, Backup/Restore-Tests.'
@@ -369,9 +369,9 @@ mappings:
     confidence: 'high'
     rationale: |
       GDPR Art.33 "Meldung von Verletzungen des Schutzes personenbezogener
-      Daten an die Aufsichtsbehoerde" entspricht ISO 27018 A.8.1
+      Daten an die Aufsichtsbehörde" entspricht ISO 27018 A.8.1
       "Notification of a data breach involving PII" — Processor meldet an
-      Controller (Art.33(2)), Controller meldet an Aufsichtsbehoerde
+      Controller (Art.33(2)), Controller meldet an Aufsichtsbehörde
       (Art.33(1)).
     cross_refs: ['16.1.1', '16.1.2']
     audit_evidence_hint: 'Breach-Notification-Workflow mit 24h-SLA, Breach-Register, Mustertexte.'
@@ -383,7 +383,7 @@ mappings:
     rationale: |
       GDPR Art.34 "Benachrichtigung der von einer Verletzung des Schutzes
       personenbezogener Daten betroffenen Person" entspricht 27018 A.8.1
-      operativ; Processor unterstuetzt Controller mit den noetigen
+      operativ; Processor unterstützt Controller mit den nötigen
       Informationen.
 
   - source: 'GDPR-35'
@@ -391,10 +391,10 @@ mappings:
     relationship: 'related'
     confidence: 'medium'
     rationale: |
-      GDPR Art.35 "Datenschutz-Folgenabschaetzung (DPIA)" ist primaer
+      GDPR Art.35 "Datenschutz-Folgenabschätzung (DPIA)" ist primär
       Controller-Pflicht; Cloud-Processor liefert Input. Kein direktes
       ISO 27018-Pendant; ISO 27701 deckt PIA explizit.
-    gap_warning: 'DPIA ist Controller-Pflicht. Vollstaendige Abdeckung erfordert ISO 27701 oder ISO 29134.'
+    gap_warning: 'DPIA ist Controller-Pflicht. Vollständige Abdeckung erfordert ISO 27701 oder ISO 29134.'
 
   - source: 'GDPR-36'
     target: null
@@ -442,7 +442,7 @@ mappings:
     relationship: 'related'
     confidence: 'low'
     rationale: |
-      GDPR Art.41 (Ueberwachung genehmigter Verhaltensregeln) ohne
+      GDPR Art.41 (Überwachung genehmigter Verhaltensregeln) ohne
       27018-Pendant.
 
   - source: 'Art.42'
@@ -467,7 +467,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      GDPR Art.44 "Allgemeine Grundsaetze fuer Datenuebermittlungen"
+      GDPR Art.44 "Allgemeine Grundsätze für Datenübermittlungen"
       entspricht ISO 27018 A.7.1 "Geographic location of PII" — geografische
       Transparenz und Schutzgarantien.
     cross_refs: ['A.7.2', 'A.11.1']
@@ -477,7 +477,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      GDPR Art.45 "Datenuebermittlung auf der Grundlage eines
+      GDPR Art.45 "Datenübermittlung auf der Grundlage eines
       Angemessenheitsbeschlusses" entspricht ISO 27018 A.11.1 plus
       27002:2013 18.1.1 (Identification of Legislation).
     cross_refs: ['A.7.1', '18.1.1']
@@ -488,7 +488,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      GDPR Art.46 "Datenuebermittlung vorbehaltlich geeigneter Garantien"
+      GDPR Art.46 "Datenübermittlung vorbehaltlich geeigneter Garantien"
       entspricht ISO 27018 A.7.2 (Intended Destination of PII) plus A.11.1
       (Geographical Location).
     cross_refs: ['A.11.1']
@@ -507,18 +507,18 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      GDPR Art.48 "Nach dem Unionsrecht nicht zulaessige Uebermittlung oder
+      GDPR Art.48 "Nach dem Unionsrecht nicht zulässige Übermittlung oder
       Offenlegung" entspricht direkt ISO 27018 A.5.1 (PII disclosure
       notification + Government Request Handling).
-    audit_evidence_hint: 'Government-Request-Workflow, Disclosure-Logs, Refusal-Templates fuer rechtswidrige Anordnungen.'
+    audit_evidence_hint: 'Government-Request-Workflow, Disclosure-Logs, Refusal-Templates für rechtswidrige Anordnungen.'
 
   - source: 'Art.49'
     target: 'A.7.1'
     relationship: 'subset'
     confidence: 'medium'
     rationale: |
-      GDPR Art.49 "Ausnahmen fuer bestimmte Faelle" Teil von A.7.1 — sehr
-      enge Ausnahmetatbestaende (Einwilligung, Vertragserfuellung, etc.).
+      GDPR Art.49 "Ausnahmen für bestimmte Fälle" Teil von A.7.1 — sehr
+      enge Ausnahmetatbestände (Einwilligung, Vertragserfüllung, etc.).
 
   - source: 'Art.50'
     target: null
@@ -526,7 +526,7 @@ mappings:
     confidence: 'low'
     rationale: |
       GDPR Art.50 "Internationale Zusammenarbeit zum Schutz personenbezogener
-      Daten" ohne 27018-Control-Pfad — Aufsichtsbehoerden-Kooperation.
+      Daten" ohne 27018-Control-Pfad — Aufsichtsbehörden-Kooperation.
 
   # ===== Chapter VI-VIII — Supervisory authorities, cooperation,
   #       remedies, liability and penalties (Art.51-84) — out of scope =====
@@ -534,8 +534,8 @@ mappings:
     target: null
     relationship: 'related'
     confidence: 'low'
-    rationale: 'GDPR Kapitel VI Aufsichtsbehoerden — Out-of-Scope fuer ISO 27018.'
-    gap_warning: 'GDPR Art.51-76 (Aufsichtsbehoerden, Kooperation) operationalisieren keine ISO-Controls.'
+    rationale: 'GDPR Kapitel VI Aufsichtsbehörden — Out-of-Scope für ISO 27018.'
+    gap_warning: 'GDPR Art.51-76 (Aufsichtsbehörden, Kooperation) operationalisieren keine ISO-Controls.'
 
   - source: 'Art.77'
     target: null
@@ -554,7 +554,7 @@ mappings:
     target: null
     relationship: 'related'
     confidence: 'low'
-    rationale: 'GDPR Art.83 (Bussgelder) — Out-of-Scope; AVV-Klauseln zu Haftung in A.3.1.'
+    rationale: 'GDPR Art.83 (Bußgelder) — Out-of-Scope; AVV-Klauseln zu Haftung in A.3.1.'
     cross_refs: ['A.3.1']
 
   - source: 'Art.84'

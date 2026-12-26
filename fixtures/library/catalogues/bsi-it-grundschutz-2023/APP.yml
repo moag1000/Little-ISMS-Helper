@@ -1,10 +1,10 @@
 # BSI IT-Grundschutz-Kompendium 2023 — Schicht APP (Anwendungen)
-# Quelle: BSI Bundesamt fuer Sicherheit in der Informationstechnik
+# Quelle: BSI Bundesamt für Sicherheit in der Informationstechnik
 # https://www.bsi.bund.de/IT-Grundschutz-Kompendium
 
 layer: APP
 title: 'Anwendungen'
-description: 'Schicht fuer Anwendungssoftware: Office, Webbrowser, Verzeichnisdienste, Webserver, Datenbanken, Mailserver, Kommunikationssoftware sowie Eigen- und Standardsoftware.'
+description: 'Schicht für Anwendungssoftware: Office, Webbrowser, Verzeichnisdienste, Webserver, Datenbanken, Mailserver, Kommunikationssoftware sowie Eigen- und Standardsoftware.'
 bausteine:
   - id: APP.1.1
     title: 'Office-Produkte'
@@ -921,7 +921,7 @@ bausteine:
 
   - id: APP.5.4
     title: 'Unified Communications und Collaboration (UCC)'
-    description: 'Anforderungen an Auswahl, Konfiguration und Betrieb von Unified-Communications- und Collaboration-Loesungen.'
+    description: 'Anforderungen an Auswahl, Konfiguration und Betrieb von Unified-Communications- und Collaboration-Lösungen.'
     anforderungen:
       basis:
         - id: APP.5.4.A1

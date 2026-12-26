@@ -77,7 +77,7 @@ policy:
 
                     ## 9. Prüf- und Änderungszyklus
 
-                    Diese Leitlinie wird mindestens alle 12 Monate sowie ausserplanmäßig auf folgende Trigger geprüft: neue Verarbeitungstätigkeit mit hohem Risiko, neuer Auftragsverarbeiter in einem Drittland ohne Angemessenheitsbeschluss, Änderung sektoraler Vorgaben, neue Leitlinien der federführenden Aufsichtsbehörde oder des Europäischen Datenschutzausschusses (EDSA), wesentliche organisatorische Änderung. Änderungen unterliegen der Genehmigungskette {{ approval.chain }} mit zwingender Sondergenehmigung des DSB (DSB-Veto i.S.d. ISO 27701:2025 Cl. 5.1).
+                    Diese Leitlinie wird mindestens alle 12 Monate sowie außerplanmäßig auf folgende Trigger geprüft: neue Verarbeitungstätigkeit mit hohem Risiko, neuer Auftragsverarbeiter in einem Drittland ohne Angemessenheitsbeschluss, Änderung sektoraler Vorgaben, neue Leitlinien der federführenden Aufsichtsbehörde oder des Europäischen Datenschutzausschusses (EDSA), wesentliche organisatorische Änderung. Änderungen unterliegen der Genehmigungskette {{ approval.chain }} mit zwingender Sondergenehmigung des DSB (DSB-Veto i.S.d. ISO 27701:2025 Cl. 5.1).
 
                     ## 10. Cross-Reference zu weiteren Frameworks
 
@@ -512,7 +512,7 @@ policy:
                     - **E-Mail** an {{ gdpr.dsr_email }} (Default-Kanal, von DSGVO-Auskunfts-Postfach getrennt);
                     - **Postalisch** an die Anschrift der Organisation;
                     - **Self-Service** im Kunden-/Mitarbeiter-Account (sofern technisch implementiert);
-                    - **Telefonisch** unter {{ gdpr.dsr_phone }} (mit anschliessender schriftlicher Bestätigung);
+                    - **Telefonisch** unter {{ gdpr.dsr_phone }} (mit anschließender schriftlicher Bestätigung);
                     - **Persönlich** bei der Vertretung des Verantwortlichen.
 
                     Anträge werden formlos angenommen — die Organisation darf keine bestimmte Form (z. B. eigenes Formular) zur Wirksamkeitsvoraussetzung machen.
@@ -607,8 +607,8 @@ policy:
                     1. **Profiling und Scoring** (Bewertung oder Einstufung mit rechtlicher / ähnlich erheblicher Wirkung — Art. 35 Abs. 3 lit. a, EDSA #1);
                     2. **Automatisierte Entscheidungen** mit rechtlicher Wirkung (Art. 22 DSGVO Bezug);
                     3. **Systematische Überwachung** (z. B. Videoüberwachung, Mitarbeiter-Monitoring — Art. 35 Abs. 3 lit. c, EDSA #3);
-                    4. **Besondere Kategorien** (Art. 9) oder **strafrechtliche Daten** (Art. 10) in grossem Umfang (Art. 35 Abs. 3 lit. b, EDSA #4);
-                    5. **Daten in grossem Umfang** verarbeitet (EDSA #5);
+                    4. **Besondere Kategorien** (Art. 9) oder **strafrechtliche Daten** (Art. 10) in großem Umfang (Art. 35 Abs. 3 lit. b, EDSA #4);
+                    5. **Daten in großem Umfang** verarbeitet (EDSA #5);
                     6. **Datensätze, die abgeglichen oder zusammengeführt werden** (EDSA #6);
                     7. **Daten zu schutzbedürftigen Betroffenen** (Kinder, Patienten, Beschäftigte, Ausländerbehörden-Klienten — EDSA #7);
                     8. **Innovative Nutzung neuer technologischer Lösungen** (KI, Biometrie, IoT — EDSA #8);
@@ -642,7 +642,7 @@ policy:
 
                     ## 6. DPO-Konsultation (Art. 35 Abs. 2 — PFLICHT)
 
-                    Der DSB ist **verpflichtend** in jeder DSFA zu konsultieren. Die DPO-Konsultation kann nicht übersprungen oder durch einen anderen Sign-off ersetzt werden. Konsultation umfasst Bewertung der Methodikangemessenheit, Risikobewertung, Massnahmenangemessenheit. DSB-Veto-Recht: bei Nicht-Berücksichtigung der DPO-Empfehlung schriftliche Begründung des Verantwortlichen erforderlich.
+                    Der DSB ist **verpflichtend** in jeder DSFA zu konsultieren. Die DPO-Konsultation kann nicht übersprungen oder durch einen anderen Sign-off ersetzt werden. Konsultation umfasst Bewertung der Methodikangemessenheit, Risikobewertung, Maßnahmenangemessenheit. DSB-Veto-Recht: bei Nicht-Berücksichtigung der DPO-Empfehlung schriftliche Begründung des Verantwortlichen erforderlich.
 
                     ## 7. Vorabkonsultation Aufsichtsbehörde (Art. 36 + ISO 27701:2025 Cl. 7.2.5)
 

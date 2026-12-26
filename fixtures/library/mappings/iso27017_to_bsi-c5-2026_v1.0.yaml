@@ -88,7 +88,7 @@ mappings:
       schriftliche Vereinbarungen mit Sub-Servicern sowie Verantwortungs-
       Schnittstellen.
     cross_refs: ['SSO-02', 'SSO-03', 'OIS-03']
-    audit_evidence_hint: 'Shared-Responsibility-Matrix, Sub-Provider-Vertraege, RACI mit CSP/Tenant-Spalten.'
+    audit_evidence_hint: 'Shared-Responsibility-Matrix, Sub-Provider-Verträge, RACI mit CSP/Tenant-Spalten.'
 
   - source: 'CLD.8.1.5'
     target: 'AM-07'
@@ -96,12 +96,12 @@ mappings:
     confidence: 'high'
     rationale: |
       ISO 27017 CLD.8.1.5 "Removal of cloud service customer assets"
-      verlangt sicheres Loeschen / Rueckgabe von Kundendaten und Konfig-
+      verlangt sicheres Löschen / Rückgabe von Kundendaten und Konfig-
       Artefakten bei Vertragsende. C5:2026 AM-07 "Decommissioning of
       Hardware" plus AM-08 (Data Disposal) decken Cloud-Asset-Lifecycle-Ende
-      mit forensisch sicherer Daten-Loeschung ab.
+      mit forensisch sicherer Daten-Löschung ab.
     cross_refs: ['AM-08', 'OPS-29']
-    audit_evidence_hint: 'Decommissioning-Protokolle, Data-Disposal-Zertifikate, Loesch-Bestaetigungen pro Tenant-Offboarding.'
+    audit_evidence_hint: 'Decommissioning-Protokolle, Data-Disposal-Zertifikate, Loesch-Bestätigungen pro Tenant-Offboarding.'
 
   - source: 'CLD.9.5.1'
     target: 'OPS-30'
@@ -115,9 +115,9 @@ mappings:
       Multi-Tenant-Isolation als Kernpflicht ab.
     cross_refs: ['PSS-11', 'COS-08', 'IAM-04']
     gap_warning: |
-      C5:2026 verlangt zusaetzlich nachweisliches Test- und Penetrationstest-
-      Programm fuer Tenant-Isolation. ISO 27017 spezifiziert kein Test-
-      Vorgehen; ergaenzende Evidence ueber OPS-19 (Pentest) erforderlich.
+      C5:2026 verlangt zusätzlich nachweisliches Test- und Penetrationstest-
+      Programm für Tenant-Isolation. ISO 27017 spezifiziert kein Test-
+      Vorgehen; ergänzende Evidence über OPS-19 (Pentest) erforderlich.
     audit_evidence_hint: 'Tenant-Isolation-Architektur-Doku, Pentest-Reports zur Tenant-Boundary, Hypervisor-Hardening-Baselines.'
 
   - source: 'CLD.9.5.2'
@@ -125,8 +125,8 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      ISO 27017 CLD.9.5.2 "Virtual machine hardening" verlangt gehaertete
-      VM-Templates und Konfig-Baselines fuer Cloud-Compute. C5:2026 OPS-26
+      ISO 27017 CLD.9.5.2 "Virtual machine hardening" verlangt gehärtete
+      VM-Templates und Konfig-Baselines für Cloud-Compute. C5:2026 OPS-26
       "System Hardening" plus PSS-11 "Images for Virtual Machines and
       Containers" decken VM- und Container-Image-Hardening inhaltsgleich ab.
     cross_refs: ['PSS-11', 'OPS-27']
@@ -138,9 +138,9 @@ mappings:
     confidence: 'high'
     rationale: |
       ISO 27017 CLD.12.1.5 "Administrator's operational security" verlangt
-      privilegierte Verwaltung mit Sicherheitsmassnahmen (Bastion-Hosts,
+      privilegierte Verwaltung mit Sicherheitsmaßnahmen (Bastion-Hosts,
       Session-Aufzeichnung, Just-in-Time-Privilegien). C5:2026 IAM-06
-      "Privileged Access Management" deckt PAM-Anforderungen fuer
+      "Privileged Access Management" deckt PAM-Anforderungen für
       Cloud-Administratoren als Pflicht ab.
     cross_refs: ['IAM-07', 'OPS-13']
     audit_evidence_hint: 'PAM-Tool-Logs, Bastion-Host-Architektur, Session-Recording-Stichproben, JIT-Access-Workflows.'
@@ -153,7 +153,7 @@ mappings:
       ISO 27017 CLD.12.4.5 "Monitoring of cloud services" verlangt
       kontinuierliches Monitoring der Cloud-Plattform mit Anomalie-Detection.
       C5:2026 OPS-13 "Detection of Security Incidents (SIEM)" entspricht
-      direkt — zentrales SIEM mit Use-Cases fuer Cloud-Komponenten und
+      direkt — zentrales SIEM mit Use-Cases für Cloud-Komponenten und
       24/7-Alarmierung.
     cross_refs: ['OPS-14', 'OPS-15', 'OPS-16']
     audit_evidence_hint: 'SIEM-Use-Cases-Katalog, Alert-Statistiken, SOC-Schichtprotokolle, MTTR-KPIs.'
@@ -165,12 +165,12 @@ mappings:
     rationale: |
       ISO 27017 CLD.13.1.4 "Alignment of security management for virtual
       and physical networks" verlangt einheitliche Netzwerksicherheits-
-      Steuerung fuer virtuelle (Overlay, SDN) und physische Netze.
+      Steuerung für virtuelle (Overlay, SDN) und physische Netze.
       C5:2026 COS-01 "Technical Safeguards" und COS-02..COS-08 decken den
       gesamten Netzwerk-Sicherheits-Bereich (Segmentierung, Firewall,
-      VPN, Wireless) inhaltsgleich plus zusaetzlich.
+      VPN, Wireless) inhaltsgleich plus zusätzlich.
     cross_refs: ['COS-02', 'COS-03', 'COS-04', 'COS-05', 'COS-06', 'COS-07', 'COS-08']
-    audit_evidence_hint: 'Netzwerk-Topologie inkl. Overlay/SDN, einheitliche Firewall-Policy, Konfig-Mgmt fuer phys.+virt. Switches.'
+    audit_evidence_hint: 'Netzwerk-Topologie inkl. Overlay/SDN, einheitliche Firewall-Policy, Konfig-Mgmt für phys.+virt. Switches.'
 
   # ===== ISO 27002:2013 Carryover (114 Controls) =====
   # --- 5 Information Security Policies ---
@@ -244,7 +244,7 @@ mappings:
     rationale: |
       27002:2013 6.2.1 "Mobile device policy" thematisch mit BCM-04 oder
       OPS-Bereich verwandt; C5:2026 hat keine dedizierte Mobile-Device-
-      Pflicht (Cloud-Provider-Fokus). Empfehlung: ueber HR-08 abdecken.
+      Pflicht (Cloud-Provider-Fokus). Empfehlung: über HR-08 abdecken.
     cross_refs: ['HR-08']
 
   - source: '6.2.2'
@@ -253,7 +253,7 @@ mappings:
     confidence: 'low'
     rationale: |
       27002:2013 6.2.2 "Teleworking" thematisch mit OPS-23 (Remote-Access)
-      verwandt; C5:2026 fokussiert primaer Cloud-Provider-Mitarbeiter mit
+      verwandt; C5:2026 fokussiert primär Cloud-Provider-Mitarbeiter mit
       VPN/MFA-Pflicht in IAM-04.
     cross_refs: ['IAM-04']
 
@@ -319,7 +319,7 @@ mappings:
     confidence: 'high'
     rationale: |
       27002:2013 8.1.1 "Inventory of assets" entspricht C5:2026 AM-01
-      "Asset Inventory" — vollstaendiges Inventar inkl. Cloud-Komponenten.
+      "Asset Inventory" — vollständiges Inventar inkl. Cloud-Komponenten.
     cross_refs: ['AM-02']
     audit_evidence_hint: 'Asset-Register/CMDB, Owner-Zuordnung, Klassifikation.'
 
@@ -387,7 +387,7 @@ mappings:
     confidence: 'high'
     rationale: |
       27002:2013 8.3.2 "Disposal of media" entspricht C5:2026 AM-08
-      "Data Disposal" inkl. forensisch sicheres Loeschen.
+      "Data Disposal" inkl. forensisch sicheres Löschen.
 
   - source: '8.3.3'
     target: 'OPS-29'
@@ -395,7 +395,7 @@ mappings:
     confidence: 'medium'
     rationale: |
       27002:2013 8.3.3 "Physical media transfer" Teil von C5:2026 OPS-29
-      (Storage-Media-Transport mit Verschluesselung).
+      (Storage-Media-Transport mit Verschlüsselung).
 
   # --- 9 Access Control ---
   - source: '9.1.1'
@@ -459,7 +459,7 @@ mappings:
     rationale: |
       27002:2013 9.2.5 "Review of user access rights" entspricht C5:2026
       IAM-05 "Regular Review of Access Rights".
-    audit_evidence_hint: 'Access-Review-Reports (mind. halbjaehrlich), Rezertifizierungs-Tracking.'
+    audit_evidence_hint: 'Access-Review-Reports (mind. halbjährlich), Rezertifizierungs-Tracking.'
 
   - source: '9.2.6'
     target: 'IAM-03'
@@ -529,7 +529,7 @@ mappings:
       entspricht direkt C5:2026 CRY-01 "Policies for Encryption of Data
       and Cryptographic Key Management".
     cross_refs: ['CRY-02', 'CRY-03', 'CRY-04']
-    audit_evidence_hint: 'Krypto-Policy mit zugelassenen Algorithmen, Schluessel-Lebensdauer, PQC-Migrationspfad.'
+    audit_evidence_hint: 'Krypto-Policy mit zugelassenen Algorithmen, Schlüssel-Lebensdauer, PQC-Migrationspfad.'
 
   - source: '10.1.2'
     target: 'CRY-04'
@@ -614,7 +614,7 @@ mappings:
     confidence: 'medium'
     rationale: |
       27002:2013 11.2.3 "Cabling security" Teil von C5:2026 PS-08
-      (geschuetzte Verkabelung im RZ).
+      (geschützte Verkabelung im RZ).
 
   - source: '11.2.4'
     target: 'PS-08'
@@ -838,7 +838,7 @@ mappings:
     confidence: 'high'
     rationale: |
       27002:2013 13.2.2 "Agreements on information transfer" Teil von
-      C5:2026 CRY-19 plus SSO-* (Sub-Service-Vertraege).
+      C5:2026 CRY-19 plus SSO-* (Sub-Service-Verträge).
 
   - source: '13.2.3'
     target: 'CRY-19'
@@ -846,7 +846,7 @@ mappings:
     confidence: 'medium'
     rationale: |
       27002:2013 13.2.3 "Electronic messaging" Teil von C5:2026 CRY-19
-      (E-Mail-Verschluesselung) plus COS-* (Mail-Gateway-Sicherheit).
+      (E-Mail-Verschlüsselung) plus COS-* (Mail-Gateway-Sicherheit).
 
   - source: '13.2.4'
     target: 'HR-02'
@@ -1007,7 +1007,7 @@ mappings:
     confidence: 'high'
     rationale: |
       27002:2013 15.2.2 "Managing changes to supplier services" entspricht
-      C5:2026 SSO-07 (Change Mgmt fuer Sub-Service).
+      C5:2026 SSO-07 (Change Mgmt für Sub-Service).
 
   # --- 16 Information Security Incident Management ---
   - source: '16.1.1'
@@ -1094,7 +1094,7 @@ mappings:
     rationale: |
       27002:2013 17.1.3 "Verify, review and evaluate information security
       continuity" entspricht C5:2026 BCM-03 (BC-Tests).
-    audit_evidence_hint: 'Uebungsprotokolle, Test-Zeitplan, Lessons-Learned.'
+    audit_evidence_hint: 'Übungsprotokolle, Test-Zeitplan, Lessons-Learned.'
 
   - source: '17.2.1'
     target: 'BCM-04'
@@ -1140,8 +1140,8 @@ mappings:
       information" Teil von C5:2026 COM-01 (Datenschutz-Regulierung) plus
       Bezug zu ISO 27018.
     gap_warning: |
-      Vollstaendiger PII-Schutz erfordert ISO 27018 oder GDPR-Mapping
-      zusaetzlich; C5:2026 hat keinen dedizierten PII-Bereich.
+      Vollständiger PII-Schutz erfordert ISO 27018 oder GDPR-Mapping
+      zusätzlich; C5:2026 hat keinen dedizierten PII-Bereich.
 
   - source: '18.1.5'
     target: 'CRY-01'

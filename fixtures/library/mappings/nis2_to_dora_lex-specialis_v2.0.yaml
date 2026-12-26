@@ -41,31 +41,31 @@ library:
   methodology:
     type: 'published_official_mapping'
     description: |
-      Diese Mappings dokumentieren die DORA-Aequivalenz zu NIS2-Pflichten gemaess Artikel 4(1)
-      NIS2-Richtlinie. Finanz-Unternehmen im DORA-Scope koennen die jeweilige NIS2-Pflicht ueber
-      die korrespondierende DORA-Bestimmung erfuellen. Die Reporting-Pflicht zu sektoral
-      zustaendigen CSIRTs bleibt nach Art. 4(2) NIS2 bestehen (z.B. Doppelmeldung an Bundesbank/
-      BaFin nach DORA Art. 19 + zusaetzlich an BSI/BSI-CERT nach NIS2 Art. 23).
+      Diese Mappings dokumentieren die DORA-Äquivalenz zu NIS2-Pflichten gemäß Artikel 4(1)
+      NIS2-Richtlinie. Finanz-Unternehmen im DORA-Scope können die jeweilige NIS2-Pflicht über
+      die korrespondierende DORA-Bestimmung erfüllen. Die Reporting-Pflicht zu sektoral
+      zuständigen CSIRTs bleibt nach Art. 4(2) NIS2 bestehen (z.B. Doppelmeldung an Bundesbank/
+      BaFin nach DORA Art. 19 + zusätzlich an BSI/BSI-CERT nach NIS2 Art. 23).
 
       Rechtsstatus: DORA (Verordnung EU 2022/2554) ist seit 17.01.2025 unmittelbar anwendbar
-      und ausdruecklich lex specialis zu NIS2 (Richtlinie EU 2022/2555) gemaess NIS2 Art. 4(1).
+      und ausdrücklich lex specialis zu NIS2 (Richtlinie EU 2022/2555) gemäß NIS2 Art. 4(1).
       Wo DORA-Anforderungen "at least equivalent in effect" zu NIS2 sind (Commission Communication
-      2023/C 328/02), gelten die entsprechenden NIS2-Bestimmungen NICHT mehr fuer das
-      Finanz-Unternehmen — DORA ueberlagert. Das Mapping macht diese Substitution explizit
-      fuer Audit-Zwecke.
+      2023/C 328/02), gelten die entsprechenden NIS2-Bestimmungen NICHT mehr für das
+      Finanz-Unternehmen — DORA überlagert. Das Mapping macht diese Substitution explizit
+      für Audit-Zwecke.
 
       Diese Datei ist die Inverse von 'dora_to_nis2_lex-specialis_v2.0.yaml' und beschreibt
-      aus NIS2-Perspektive: "Wenn ich NIS2 Art. X erfuellen muss — welche DORA-Bestimmung
-      substituiert das fuer DORA-Scope-Unternehmen?". Da DORA detaillierter und
+      aus NIS2-Perspektive: "Wenn ich NIS2 Art. X erfüllen muss — welche DORA-Bestimmung
+      substituiert das für DORA-Scope-Unternehmen?". Da DORA detaillierter und
       quantitativ stringenter ist als NIS2, kehren sich die superset-Beziehungen
       (DORA ⊇ NIS2) hier zu subset-Beziehungen (NIS2 ⊆ DORA) um.
 
-      NIS2-Source-IDs (PFLICHT vollstaendig genutzt):
+      NIS2-Source-IDs (PFLICHT vollständig genutzt):
       - 'Art.20.1' = Mgmt-Body Genehmigung + Supervision
       - 'Art.20.2' = Cybersicherheits-Schulung Leitungsorgane
-      - 'Art.21.2.a' bis 'Art.21.2.j' = 10 Risikomgmt-Massnahmen
-      - 'Art.23.1' = Unverzuegliche Meldung
-      - 'Art.23.2' = 24h-Fruehwarnung
+      - 'Art.21.2.a' bis 'Art.21.2.j' = 10 Risikomgmt-Maßnahmen
+      - 'Art.23.1' = Unverzügliche Meldung
+      - 'Art.23.2' = 24h-Frühwarnung
       - 'Art.23.3' = 72h-Meldung
       - 'Art.23.4' = 1-Monat-Abschlussbericht
 
@@ -81,7 +81,7 @@ library:
 
       Methodik je NIS2-Sub-Item:
       1. Volltext-Lesung NIS2-Norm
-      2. EU-Commission-Communication 2023/C 328/02 als Aequivalenz-Anker
+      2. EU-Commission-Communication 2023/C 328/02 als Äquivalenz-Anker
       3. ENISA TIG v1.0 (June 2025) als technische Konkretisierung
       4. Identifikation der substituierenden DORA-Article (1-3 pro NIS2-Sub-Item)
       5. Relationship: 'subset' (NIS2 ⊆ DORA, Standard-Fall), 'equivalent' (selten),
@@ -95,12 +95,12 @@ library:
         Schulung weniger explizit als in NIS2 erwartet.
       - NIS2 Art. 21(2)(i) Personalsicherheit (HR-Aspekte) — DORA Art. 9
         adressiert Zugriff/IAM, HR-Aspekte (Background-Checks, NDA, On-/Offboarding)
-        nur indirekt; ergaenzende HR-Policy noetig.
+        nur indirekt; ergänzende HR-Policy nötig.
 
       Confidence-Verteilung (Soll):
-      - high (~70%): EU-Commission/ENISA-Aequivalenz, voll abgedeckt
-      - medium (~25%): partielle Aequivalenz, gap_warning empfohlen
-      - low (~5%): interpretative Aequivalenz, gap_warning Pflicht
+      - high (~70%): EU-Commission/ENISA-Äquivalenz, voll abgedeckt
+      - medium (~25%): partielle Äquivalenz, gap_warning empfohlen
+      - low (~5%): interpretative Äquivalenz, gap_warning Pflicht
 
   lifecycle:
     state: 'published'
@@ -121,17 +121,17 @@ mappings:
     relationship: 'subset'
     confidence: 'high'
     rationale: |
-      NIS2 Art. 20(1) verlangt, dass Leitungsorgane Risikomanagement-Massnahmen
+      NIS2 Art. 20(1) verlangt, dass Leitungsorgane Risikomanagement-Maßnahmen
       genehmigen UND ihre Umsetzung supervisionieren. DORA Art. 5(1)-(2)
-      konkretisiert dies fuer Finanzunternehmen: Letztverantwortung des Leitungs-
-      organs fuer das ICT-Risk-Mgmt-Framework, Genehmigung der ICT-Strategie,
-      jaehrliche Review, dokumentierte Verantwortlichkeiten. DORA geht ueber
-      NIS2 hinaus (jaehrliche Review-Frequenz, dokumentierte Risk-Tolerance).
-      Finanzdienstleister im DORA-Scope erfuellen NIS2 Art. 20(1) durch DORA Art. 5;
+      konkretisiert dies für Finanzunternehmen: Letztverantwortung des Leitungs-
+      organs für das ICT-Risk-Mgmt-Framework, Genehmigung der ICT-Strategie,
+      jährliche Review, dokumentierte Verantwortlichkeiten. DORA geht über
+      NIS2 hinaus (jährliche Review-Frequenz, dokumentierte Risk-Tolerance).
+      Finanzdienstleister im DORA-Scope erfüllen NIS2 Art. 20(1) durch DORA Art. 5;
       doppelte Reporting-Pflicht zu CSIRT bleibt jedoch nach Art. 4(2) NIS2
       (sektorale Harmonisierung) bestehen.
     cross_refs: ['Art.6']
-    audit_evidence_hint: 'Board-Genehmigungs-Protokoll der ICT-Strategie, jaehrliche Review-Berichte des ICT-Risk-Frameworks, Mgmt-Verantwortlichkeits-Matrix.'
+    audit_evidence_hint: 'Board-Genehmigungs-Protokoll der ICT-Strategie, jährliche Review-Berichte des ICT-Risk-Frameworks, Mgmt-Verantwortlichkeits-Matrix.'
 
   # ----- Art. 20.2 — Mgmt body training -----
   - source: 'Art.20.1'
@@ -139,17 +139,17 @@ mappings:
     relationship: 'subset'
     confidence: 'high'
     rationale: |
-      NIS2 Art. 20(1) verlangt, dass Leitungsorgane Risikomanagement-Massnahmen
+      NIS2 Art. 20(1) verlangt, dass Leitungsorgane Risikomanagement-Maßnahmen
       genehmigen UND ihre Umsetzung supervisionieren. DORA Art. 5(1)-(2)
-      konkretisiert dies fuer Finanzunternehmen: Letztverantwortung des Leitungs-
-      organs fuer das ICT-Risk-Mgmt-Framework, Genehmigung der ICT-Strategie,
-      jaehrliche Review, dokumentierte Verantwortlichkeiten. DORA geht ueber
-      NIS2 hinaus (jaehrliche Review-Frequenz, dokumentierte Risk-Tolerance).
-      Finanzdienstleister im DORA-Scope erfuellen NIS2 Art. 20(1) durch DORA Art. 5;
+      konkretisiert dies für Finanzunternehmen: Letztverantwortung des Leitungs-
+      organs für das ICT-Risk-Mgmt-Framework, Genehmigung der ICT-Strategie,
+      jährliche Review, dokumentierte Verantwortlichkeiten. DORA geht über
+      NIS2 hinaus (jährliche Review-Frequenz, dokumentierte Risk-Tolerance).
+      Finanzdienstleister im DORA-Scope erfüllen NIS2 Art. 20(1) durch DORA Art. 5;
       doppelte Reporting-Pflicht zu CSIRT bleibt jedoch nach Art. 4(2) NIS2
       (sektorale Harmonisierung) bestehen.
     cross_refs: ['Art.6']
-    audit_evidence_hint: 'Board-Genehmigungs-Protokoll der ICT-Strategie, jaehrliche Review-Berichte des ICT-Risk-Frameworks, Mgmt-Verantwortlichkeits-Matrix.'
+    audit_evidence_hint: 'Board-Genehmigungs-Protokoll der ICT-Strategie, jährliche Review-Berichte des ICT-Risk-Frameworks, Mgmt-Verantwortlichkeits-Matrix.'
 
   # ----- Art. 20.2 — Mgmt body training -----
   - source: 'Art.20.2'
@@ -157,13 +157,13 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      NIS2 Art. 20(2) verlangt Cybersicherheits-Schulungen fuer Mitglieder
+      NIS2 Art. 20(2) verlangt Cybersicherheits-Schulungen für Mitglieder
       der Leitungsorgane. DORA Art. 5(4) verpflichtet die Mitglieder zu
-      regelmaessiger spezifischer Schulung im ICT-Bereich. Inhaltlich nahezu
-      deckungsgleich; DORA setzt zusaetzlich auf Themen wie ICT-Third-Party-Risk
+      regelmäßiger spezifischer Schulung im ICT-Bereich. Inhaltlich nahezu
+      deckungsgleich; DORA setzt zusätzlich auf Themen wie ICT-Third-Party-Risk
       und Digital Operational Resilience. EU-Commission Communication
-      2023/C 328/02 bestaetigt Aequivalenz fuer Finanzdienstleister.
-      Finanzdienstleister im DORA-Scope erfuellen NIS2 Art. 20(2) durch DORA Art. 5(4).
+      2023/C 328/02 bestätigt Äquivalenz für Finanzdienstleister.
+      Finanzdienstleister im DORA-Scope erfüllen NIS2 Art. 20(2) durch DORA Art. 5(4).
     audit_evidence_hint: 'Schulungsplan Leitungsorgan mit ICT/Cyber-Themen, Teilnahmenachweise letzte 12 Monate, Curriculum mit DORA-spezifischen Inhalten.'
 
   # ============================================================================
@@ -176,38 +176,38 @@ mappings:
     relationship: 'subset'
     confidence: 'high'
     rationale: |
-      NIS2 Art. 21(2)(a) verlangt allgemein "Konzepte fuer Risikoanalyse und
-      Sicherheit der Informationssysteme". DORA Art. 6 konkretisiert dies fuer
+      NIS2 Art. 21(2)(a) verlangt allgemein "Konzepte für Risikoanalyse und
+      Sicherheit der Informationssysteme". DORA Art. 6 konkretisiert dies für
       Finanzunternehmen mit Pflicht zu dokumentiertem ICT-Risk-Mgmt-Framework
-      (jaehrlich review-pflichtig + nach jedem schweren Incident). DORA-RTS
-      JC 2023 86 spezifiziert Mindestinhalte. DORA geht damit deutlich ueber
-      NIS2 hinaus. Finanzdienstleister im DORA-Scope erfuellen NIS2 Art. 21(2)(a)
+      (jährlich review-pflichtig + nach jedem schweren Incident). DORA-RTS
+      JC 2023 86 spezifiziert Mindestinhalte. DORA geht damit deutlich über
+      NIS2 hinaus. Finanzdienstleister im DORA-Scope erfüllen NIS2 Art. 21(2)(a)
       durch DORA Art. 6; doppelte Reporting-Pflicht zu CSIRT bleibt jedoch
       nach Art. 4(2) NIS2 bestehen.
     cross_refs: ['Art.5', 'Art.8']
-    audit_evidence_hint: 'ICT-Risk-Management-Framework-Dokument mit Board-Approval, jaehrlicher Review-Bericht, RTS-JC-2023-86-Compliance-Nachweis.'
+    audit_evidence_hint: 'ICT-Risk-Management-Framework-Dokument mit Board-Approval, jährlicher Review-Bericht, RTS-JC-2023-86-Compliance-Nachweis.'
   - source: 'Art.21.2.a'
     target: 'DORA-6.2'
     relationship: 'subset'
     confidence: 'high'
     rationale: |
-      NIS2 Art. 21(2)(a) verlangt allgemein "Konzepte fuer Risikoanalyse und
-      Sicherheit der Informationssysteme". DORA Art. 6 konkretisiert dies fuer
+      NIS2 Art. 21(2)(a) verlangt allgemein "Konzepte für Risikoanalyse und
+      Sicherheit der Informationssysteme". DORA Art. 6 konkretisiert dies für
       Finanzunternehmen mit Pflicht zu dokumentiertem ICT-Risk-Mgmt-Framework
-      (jaehrlich review-pflichtig + nach jedem schweren Incident). DORA-RTS
-      JC 2023 86 spezifiziert Mindestinhalte. DORA geht damit deutlich ueber
-      NIS2 hinaus. Finanzdienstleister im DORA-Scope erfuellen NIS2 Art. 21(2)(a)
+      (jährlich review-pflichtig + nach jedem schweren Incident). DORA-RTS
+      JC 2023 86 spezifiziert Mindestinhalte. DORA geht damit deutlich über
+      NIS2 hinaus. Finanzdienstleister im DORA-Scope erfüllen NIS2 Art. 21(2)(a)
       durch DORA Art. 6; doppelte Reporting-Pflicht zu CSIRT bleibt jedoch
       nach Art. 4(2) NIS2 bestehen.
     cross_refs: ['Art.5', 'Art.8']
-    audit_evidence_hint: 'ICT-Risk-Management-Framework-Dokument mit Board-Approval, jaehrlicher Review-Bericht, RTS-JC-2023-86-Compliance-Nachweis.'
+    audit_evidence_hint: 'ICT-Risk-Management-Framework-Dokument mit Board-Approval, jährlicher Review-Bericht, RTS-JC-2023-86-Compliance-Nachweis.'
   - source: 'Art.21.2.a'
     target: 'DORA-8.1'
     relationship: 'subset'
     confidence: 'high'
     rationale: |
-      NIS2 Art. 21(2)(a) Risikoanalyse setzt vollstaendige Asset-Identifikation
-      voraus. DORA Art. 8 ist der dafuer relevante Article: Pflicht zu
+      NIS2 Art. 21(2)(a) Risikoanalyse setzt vollständige Asset-Identifikation
+      voraus. DORA Art. 8 ist der dafür relevante Article: Pflicht zu
       kontinuierlicher Identifikation aller ICT-Risks (intern + extern) und
       Klassifikation von Funktionen ("critical or important"). Damit ist der
       Identifikations-Anteil der NIS2-Risikoanalyse durch DORA Art. 8 abgedeckt.
@@ -220,8 +220,8 @@ mappings:
     relationship: 'subset'
     confidence: 'high'
     rationale: |
-      NIS2 Art. 21(2)(a) Risikoanalyse setzt vollstaendige Asset-Identifikation
-      voraus. DORA Art. 8 ist der dafuer relevante Article: Pflicht zu
+      NIS2 Art. 21(2)(a) Risikoanalyse setzt vollständige Asset-Identifikation
+      voraus. DORA Art. 8 ist der dafür relevante Article: Pflicht zu
       kontinuierlicher Identifikation aller ICT-Risks (intern + extern) und
       Klassifikation von Funktionen ("critical or important"). Damit ist der
       Identifikations-Anteil der NIS2-Risikoanalyse durch DORA Art. 8 abgedeckt.
@@ -234,8 +234,8 @@ mappings:
     relationship: 'subset'
     confidence: 'high'
     rationale: |
-      NIS2 Art. 21(2)(a) Risikoanalyse setzt vollstaendige Asset-Identifikation
-      voraus. DORA Art. 8 ist der dafuer relevante Article: Pflicht zu
+      NIS2 Art. 21(2)(a) Risikoanalyse setzt vollständige Asset-Identifikation
+      voraus. DORA Art. 8 ist der dafür relevante Article: Pflicht zu
       kontinuierlicher Identifikation aller ICT-Risks (intern + extern) und
       Klassifikation von Funktionen ("critical or important"). Damit ist der
       Identifikations-Anteil der NIS2-Risikoanalyse durch DORA Art. 8 abgedeckt.
@@ -248,51 +248,51 @@ mappings:
     relationship: 'subset'
     confidence: 'high'
     rationale: |
-      NIS2 Art. 21(2)(b) verlangt "Bewaeltigung von Sicherheitsvorfaellen". DORA
+      NIS2 Art. 21(2)(b) verlangt "Bewältigung von Sicherheitsvorfällen". DORA
       Art. 17 verpflichtet zu dokumentiertem Incident-Mgmt-Prozess (Detection,
       Response, Recovery, Lessons-Learned, Rollen, Verantwortlichkeiten). DORA
-      Art. 17 wird ergaenzt durch Art. 18 (Klassifizierung) und Art. 19 (Reporting).
-      Finanzdienstleister im DORA-Scope erfuellen NIS2 Art. 21(2)(b) durch
+      Art. 17 wird ergänzt durch Art. 18 (Klassifizierung) und Art. 19 (Reporting).
+      Finanzdienstleister im DORA-Scope erfüllen NIS2 Art. 21(2)(b) durch
       DORA Art. 17; doppelte Reporting-Pflicht zu CSIRT bleibt jedoch nach
       Art. 4(2) NIS2 bestehen.
     cross_refs: ['Art.10', 'Art.11', 'Art.18']
-    audit_evidence_hint: 'Incident-Response-Plan, Rollen-Matrix (CSIRT/IR-Team), Eskalations-Verfahren, IR-Uebungen letzte 12 Monate.'
+    audit_evidence_hint: 'Incident-Response-Plan, Rollen-Matrix (CSIRT/IR-Team), Eskalations-Verfahren, IR-Übungen letzte 12 Monate.'
   - source: 'Art.21.2.b'
     target: 'DORA-17.2'
     relationship: 'subset'
     confidence: 'high'
     rationale: |
-      NIS2 Art. 21(2)(b) verlangt "Bewaeltigung von Sicherheitsvorfaellen". DORA
+      NIS2 Art. 21(2)(b) verlangt "Bewältigung von Sicherheitsvorfällen". DORA
       Art. 17 verpflichtet zu dokumentiertem Incident-Mgmt-Prozess (Detection,
       Response, Recovery, Lessons-Learned, Rollen, Verantwortlichkeiten). DORA
-      Art. 17 wird ergaenzt durch Art. 18 (Klassifizierung) und Art. 19 (Reporting).
-      Finanzdienstleister im DORA-Scope erfuellen NIS2 Art. 21(2)(b) durch
+      Art. 17 wird ergänzt durch Art. 18 (Klassifizierung) und Art. 19 (Reporting).
+      Finanzdienstleister im DORA-Scope erfüllen NIS2 Art. 21(2)(b) durch
       DORA Art. 17; doppelte Reporting-Pflicht zu CSIRT bleibt jedoch nach
       Art. 4(2) NIS2 bestehen.
     cross_refs: ['Art.10', 'Art.11', 'Art.18']
-    audit_evidence_hint: 'Incident-Response-Plan, Rollen-Matrix (CSIRT/IR-Team), Eskalations-Verfahren, IR-Uebungen letzte 12 Monate.'
+    audit_evidence_hint: 'Incident-Response-Plan, Rollen-Matrix (CSIRT/IR-Team), Eskalations-Verfahren, IR-Übungen letzte 12 Monate.'
   - source: 'Art.21.2.b'
     target: 'DORA-17.3'
     relationship: 'subset'
     confidence: 'high'
     rationale: |
-      NIS2 Art. 21(2)(b) verlangt "Bewaeltigung von Sicherheitsvorfaellen". DORA
+      NIS2 Art. 21(2)(b) verlangt "Bewältigung von Sicherheitsvorfällen". DORA
       Art. 17 verpflichtet zu dokumentiertem Incident-Mgmt-Prozess (Detection,
       Response, Recovery, Lessons-Learned, Rollen, Verantwortlichkeiten). DORA
-      Art. 17 wird ergaenzt durch Art. 18 (Klassifizierung) und Art. 19 (Reporting).
-      Finanzdienstleister im DORA-Scope erfuellen NIS2 Art. 21(2)(b) durch
+      Art. 17 wird ergänzt durch Art. 18 (Klassifizierung) und Art. 19 (Reporting).
+      Finanzdienstleister im DORA-Scope erfüllen NIS2 Art. 21(2)(b) durch
       DORA Art. 17; doppelte Reporting-Pflicht zu CSIRT bleibt jedoch nach
       Art. 4(2) NIS2 bestehen.
     cross_refs: ['Art.10', 'Art.11', 'Art.18']
-    audit_evidence_hint: 'Incident-Response-Plan, Rollen-Matrix (CSIRT/IR-Team), Eskalations-Verfahren, IR-Uebungen letzte 12 Monate.'
+    audit_evidence_hint: 'Incident-Response-Plan, Rollen-Matrix (CSIRT/IR-Team), Eskalations-Verfahren, IR-Übungen letzte 12 Monate.'
   - source: 'Art.21.2.b'
     target: 'DORA-10.1'
     relationship: 'subset'
     confidence: 'high'
     rationale: |
-      NIS2 Art. 21(2)(b) Bewaeltigung von Sicherheitsvorfaellen umfasst Detection
+      NIS2 Art. 21(2)(b) Bewältigung von Sicherheitsvorfällen umfasst Detection
       als Voraussetzung. DORA Art. 10 verpflichtet zu Mechanismen zur zeitnahen
-      Erkennung anormaler Aktivitaeten und ICT-Incidents (Performance-Monitoring,
+      Erkennung anormaler Aktivitäten und ICT-Incidents (Performance-Monitoring,
       Multi-Layer-Defense, automatisierte Alerts). DORA-Detection ist deutlich
       konkreter als NIS2.
     cross_refs: ['Art.17']
@@ -302,13 +302,13 @@ mappings:
     relationship: 'subset'
     confidence: 'high'
     rationale: |
-      NIS2 Art. 21(2)(b) Bewaeltigung umfasst Response und Recovery. DORA Art. 11
+      NIS2 Art. 21(2)(b) Bewältigung umfasst Response und Recovery. DORA Art. 11
       verpflichtet zu dokumentierter ICT-Business-Continuity-Policy mit Response-/
-      Recovery-Plaenen, jaehrlichen Tests und Severe-Scenario-Testing. Quantitative
-      RTO/RPO-Pflicht. Finanzdienstleister erfuellen den Response-/Recovery-Anteil
+      Recovery-Plänen, jährlichen Tests und Severe-Scenario-Testing. Quantitative
+      RTO/RPO-Pflicht. Finanzdienstleister erfüllen den Response-/Recovery-Anteil
       von NIS2 21(2)(b) durch DORA Art. 11.
     cross_refs: ['Art.12', 'Art.17']
-    audit_evidence_hint: 'BC-Policy, jaehrliche BC-Test-Berichte, Severe-Scenario-Test-Report, RTO/RPO-Tabelle.'
+    audit_evidence_hint: 'BC-Policy, jährliche BC-Test-Berichte, Severe-Scenario-Test-Report, RTO/RPO-Tabelle.'
 
   # ----- Art. 21.2.c — Business continuity, backup, crisis mgmt -----
   - source: 'Art.21.2.c'
@@ -319,13 +319,13 @@ mappings:
       NIS2 Art. 21(2)(c) verlangt Aufrechterhaltung des Betriebs, Backup-Mgmt,
       Disaster-Recovery und Krisenmanagement. DORA Art. 11 (ICT-Business-Continuity-
       Policy) plus Art. 11(6) (Krisenkommunikationsplan) decken NIS2 ab durch
-      verbindliche jaehrliche Tests, definierte RTO/RPO und Pflicht zur
-      Krisenkommunikation. Finanzdienstleister im DORA-Scope erfuellen NIS2
+      verbindliche jährliche Tests, definierte RTO/RPO und Pflicht zur
+      Krisenkommunikation. Finanzdienstleister im DORA-Scope erfüllen NIS2
       Art. 21(2)(c) durch DORA Art. 11+12.
     gap_warning: |
-      DORA Art. 11(6) deckt Krisenkommunikationsplan ab, aber Behoerden-Meldewege
-      an das BSI/CSIRT nach NIS2 Art. 23 sind in BC-Plaenen oft nicht explizit
-      dokumentiert. NIS2-Erfuellung folgt aus DORA NUR, wenn BSI/CSIRT als
+      DORA Art. 11(6) deckt Krisenkommunikationsplan ab, aber Behörden-Meldewege
+      an das BSI/CSIRT nach NIS2 Art. 23 sind in BC-Plänen oft nicht explizit
+      dokumentiert. NIS2-Erfüllung folgt aus DORA NUR, wenn BSI/CSIRT als
       Stakeholder im Krisenkommunikationsplan steht (Doppelmeldung-Pflicht
       nach Art. 4(2) NIS2).
     cross_refs: ['Art.12']
@@ -340,8 +340,8 @@ mappings:
       explizite Backup-Policies (Scope, Frequenz, Storage, Retention) und
       Restoration-/Recovery-Verfahren mit Pflicht zur physischen + logischen
       Trennung kritischer Backup-Systeme von Produktivumgebungen vor.
-      Jaehrliche Restoration-Tests sind verpflichtend. Finanzdienstleister
-      im DORA-Scope erfuellen den Backup-Anteil von NIS2 21(2)(c) durch DORA Art. 12.
+      Jährliche Restoration-Tests sind verpflichtend. Finanzdienstleister
+      im DORA-Scope erfüllen den Backup-Anteil von NIS2 21(2)(c) durch DORA Art. 12.
     cross_refs: ['Art.11']
     audit_evidence_hint: 'Backup-Policy, Restoration-Test-Berichte, Trennungs-Architektur-Doku, Recovery-Time-Objective-Kataster.'
 
@@ -351,12 +351,12 @@ mappings:
     relationship: 'subset'
     confidence: 'high'
     rationale: |
-      NIS2 Art. 21(2)(d) verlangt Sicherheit der Lieferkette einschliesslich
+      NIS2 Art. 21(2)(d) verlangt Sicherheit der Lieferkette einschließlich
       sicherheitsbezogener Aspekte zwischen Einrichtung und ihren Lieferanten/
       Dienstleistern. DORA Art. 28 etabliert das umfassendste ICT-TPP-Risk-
       Management-Regime weltweit: Strategie, Politik, Verfahren, Pre-Contractual-
       Assessment, Register of Information. Finanzdienstleister im DORA-Scope
-      erfuellen NIS2 Art. 21(2)(d) durch DORA Art. 28-30.
+      erfüllen NIS2 Art. 21(2)(d) durch DORA Art. 28-30.
     cross_refs: ['Art.29', 'Art.30']
     audit_evidence_hint: 'TPP-Strategie + Policy mit Board-Approval, Pre-Contractual-Assessment-Reports, Register of Information.'
   - source: 'Art.21.2.d'
@@ -364,12 +364,12 @@ mappings:
     relationship: 'subset'
     confidence: 'high'
     rationale: |
-      NIS2 Art. 21(2)(d) verlangt Sicherheit der Lieferkette einschliesslich
+      NIS2 Art. 21(2)(d) verlangt Sicherheit der Lieferkette einschließlich
       sicherheitsbezogener Aspekte zwischen Einrichtung und ihren Lieferanten/
       Dienstleistern. DORA Art. 28 etabliert das umfassendste ICT-TPP-Risk-
       Management-Regime weltweit: Strategie, Politik, Verfahren, Pre-Contractual-
       Assessment, Register of Information. Finanzdienstleister im DORA-Scope
-      erfuellen NIS2 Art. 21(2)(d) durch DORA Art. 28-30.
+      erfüllen NIS2 Art. 21(2)(d) durch DORA Art. 28-30.
     cross_refs: ['Art.29', 'Art.30']
     audit_evidence_hint: 'TPP-Strategie + Policy mit Board-Approval, Pre-Contractual-Assessment-Reports, Register of Information.'
   - source: 'Art.21.2.d'
@@ -377,12 +377,12 @@ mappings:
     relationship: 'subset'
     confidence: 'high'
     rationale: |
-      NIS2 Art. 21(2)(d) verlangt Sicherheit der Lieferkette einschliesslich
+      NIS2 Art. 21(2)(d) verlangt Sicherheit der Lieferkette einschließlich
       sicherheitsbezogener Aspekte zwischen Einrichtung und ihren Lieferanten/
       Dienstleistern. DORA Art. 28 etabliert das umfassendste ICT-TPP-Risk-
       Management-Regime weltweit: Strategie, Politik, Verfahren, Pre-Contractual-
       Assessment, Register of Information. Finanzdienstleister im DORA-Scope
-      erfuellen NIS2 Art. 21(2)(d) durch DORA Art. 28-30.
+      erfüllen NIS2 Art. 21(2)(d) durch DORA Art. 28-30.
     cross_refs: ['Art.29', 'Art.30']
     audit_evidence_hint: 'TPP-Strategie + Policy mit Board-Approval, Pre-Contractual-Assessment-Reports, Register of Information.'
   - source: 'Art.21.2.d'
@@ -392,11 +392,11 @@ mappings:
     rationale: |
       NIS2 Art. 21(2)(d) Lieferketten-Sicherheit erfasst auch Vertrags-Anteil.
       DORA Art. 30 plus RTS 2024/1773 schreibt verpflichtende Vertragsklauseln
-      fuer ALLE ICT-TPP-Vertraege vor (Beschreibung, SLA, Audit-Rechte,
+      für ALLE ICT-TPP-Verträge vor (Beschreibung, SLA, Audit-Rechte,
       Sub-Contracting-Regeln, Exit-Strategie, Service-Level, Datenschutz).
-      Finanzdienstleister erfuellen den Vertrags-Anteil durch DORA Art. 30.
+      Finanzdienstleister erfüllen den Vertrags-Anteil durch DORA Art. 30.
     cross_refs: ['Art.28']
-    audit_evidence_hint: 'TPP-Vertragstexte mit Art. 30-Klauseln, Exit-Strategien fuer kritische TPPs, Audit-Rights-Nachweise.'
+    audit_evidence_hint: 'TPP-Vertragstexte mit Art. 30-Klauseln, Exit-Strategien für kritische TPPs, Audit-Rights-Nachweise.'
   - source: 'Art.21.2.d'
     target: 'DORA-29.1'
     relationship: 'subset'
@@ -405,7 +405,7 @@ mappings:
       NIS2 Art. 21(2)(d) Lieferketten-Sicherheit umfasst Konzentrationsrisiken
       bei kritischen Anbietern. DORA Art. 29 verpflichtet Finanzunternehmen
       zur kontinuierlichen Bewertung von Konzentrationsrisiken bei ICT-TPPs.
-      DORA geht damit ueber NIS2 hinaus.
+      DORA geht damit über NIS2 hinaus.
     cross_refs: ['Art.28']
     audit_evidence_hint: 'Konzentrationsrisiko-Assessment, TPP-Diversifikations-Strategie, Substitutionsanalysen.'
 
@@ -416,11 +416,11 @@ mappings:
     confidence: 'high'
     rationale: |
       NIS2 Art. 21(2)(e) verlangt Sicherheit beim Erwerb, der Entwicklung und
-      Wartung von Netz- und Informationssystemen. DORA Art. 7 verlangt zuverlaessige,
+      Wartung von Netz- und Informationssystemen. DORA Art. 7 verlangt zuverlässige,
       ausreichend dimensionierte ICT-Systeme, Tools und Protokolle, die Volumen,
-      Komplexitaet und Geschwindigkeit der Geschaeftstaetigkeit unterstuetzen.
+      Komplexität und Geschwindigkeit der Geschäftstätigkeit unterstützen.
       DORA Art. 7 ist explizit qualitativer (Reliability + Capacity + Resiliency).
-      Finanzdienstleister im DORA-Scope erfuellen den System-Reliability-Anteil
+      Finanzdienstleister im DORA-Scope erfüllen den System-Reliability-Anteil
       von NIS2 21(2)(e) durch DORA Art. 7.
     cross_refs: ['Art.8', 'Art.9']
     audit_evidence_hint: 'Capacity-Planning-Reports, ICT-System-Inventar, Reliability-/Latency-KPIs, Architektur-Reviews.'
@@ -431,8 +431,8 @@ mappings:
     rationale: |
       NIS2 Art. 21(2)(e) umfasst Wartungssicherheit (inkl. Patch-/Vulnerability-
       Mgmt). DORA Art. 9(2) verlangt Implementierung von Sicherheits-Tools und
-      -Verfahren, einschliesslich Patch-/Vulnerability-Mgmt. SDLC-Anforderungen
-      ergaenzend ueber DORA Art. 8 + RTS Art. 16 (Change-Mgmt).
+      -Verfahren, einschließlich Patch-/Vulnerability-Mgmt. SDLC-Anforderungen
+      ergänzend über DORA Art. 8 + RTS Art. 16 (Change-Mgmt).
     cross_refs: ['Art.8']
     audit_evidence_hint: 'Patch-Mgmt-Policy, Vulnerability-Scanning-Reports, Change-Mgmt-Tickets, SDLC-Dokumentation.'
 
@@ -444,8 +444,8 @@ mappings:
     rationale: |
       NIS2 Art. 21(2)(e) umfasst Wartungssicherheit (inkl. Patch-/Vulnerability-
       Mgmt). DORA Art. 9(2) verlangt Implementierung von Sicherheits-Tools und
-      -Verfahren, einschliesslich Patch-/Vulnerability-Mgmt. SDLC-Anforderungen
-      ergaenzend ueber DORA Art. 8 + RTS Art. 16 (Change-Mgmt).
+      -Verfahren, einschließlich Patch-/Vulnerability-Mgmt. SDLC-Anforderungen
+      ergänzend über DORA Art. 8 + RTS Art. 16 (Change-Mgmt).
     cross_refs: ['Art.8']
     audit_evidence_hint: 'Patch-Mgmt-Policy, Vulnerability-Scanning-Reports, Change-Mgmt-Tickets, SDLC-Dokumentation.'
 
@@ -457,8 +457,8 @@ mappings:
     rationale: |
       NIS2 Art. 21(2)(e) umfasst Wartungssicherheit (inkl. Patch-/Vulnerability-
       Mgmt). DORA Art. 9(2) verlangt Implementierung von Sicherheits-Tools und
-      -Verfahren, einschliesslich Patch-/Vulnerability-Mgmt. SDLC-Anforderungen
-      ergaenzend ueber DORA Art. 8 + RTS Art. 16 (Change-Mgmt).
+      -Verfahren, einschließlich Patch-/Vulnerability-Mgmt. SDLC-Anforderungen
+      ergänzend über DORA Art. 8 + RTS Art. 16 (Change-Mgmt).
     cross_refs: ['Art.8']
     audit_evidence_hint: 'Patch-Mgmt-Policy, Vulnerability-Scanning-Reports, Change-Mgmt-Tickets, SDLC-Dokumentation.'
 
@@ -470,8 +470,8 @@ mappings:
     rationale: |
       NIS2 Art. 21(2)(e) umfasst Wartungssicherheit (inkl. Patch-/Vulnerability-
       Mgmt). DORA Art. 9(2) verlangt Implementierung von Sicherheits-Tools und
-      -Verfahren, einschliesslich Patch-/Vulnerability-Mgmt. SDLC-Anforderungen
-      ergaenzend ueber DORA Art. 8 + RTS Art. 16 (Change-Mgmt).
+      -Verfahren, einschließlich Patch-/Vulnerability-Mgmt. SDLC-Anforderungen
+      ergänzend über DORA Art. 8 + RTS Art. 16 (Change-Mgmt).
     cross_refs: ['Art.8']
     audit_evidence_hint: 'Patch-Mgmt-Policy, Vulnerability-Scanning-Reports, Change-Mgmt-Tickets, SDLC-Dokumentation.'
 
@@ -482,24 +482,24 @@ mappings:
     confidence: 'high'
     rationale: |
       NIS2 Art. 21(2)(f) verlangt Konzepte und Verfahren zur Bewertung der
-      Wirksamkeit von Risikomanagement-Massnahmen. DORA Art. 24 verlangt ein
+      Wirksamkeit von Risikomanagement-Maßnahmen. DORA Art. 24 verlangt ein
       umfassendes Digital-Operational-Resilience-Testing-Programm (DORT) mit
-      jaehrlichen Tests aller kritischen ICT-Systeme. Finanzdienstleister im
-      DORA-Scope erfuellen NIS2 Art. 21(2)(f) durch DORA Art. 24-25.
+      jährlichen Tests aller kritischen ICT-Systeme. Finanzdienstleister im
+      DORA-Scope erfüllen NIS2 Art. 21(2)(f) durch DORA Art. 24-25.
     cross_refs: ['Art.25', 'Art.26']
-    audit_evidence_hint: 'DORT-Test-Plan, jaehrliche Test-Berichte, Vulnerability-Assessment-Reports, Pen-Test-Reports.'
+    audit_evidence_hint: 'DORT-Test-Plan, jährliche Test-Berichte, Vulnerability-Assessment-Reports, Pen-Test-Reports.'
   - source: 'Art.21.2.f'
     target: 'DORA-24.2'
     relationship: 'subset'
     confidence: 'high'
     rationale: |
       NIS2 Art. 21(2)(f) verlangt Konzepte und Verfahren zur Bewertung der
-      Wirksamkeit von Risikomanagement-Massnahmen. DORA Art. 24 verlangt ein
+      Wirksamkeit von Risikomanagement-Maßnahmen. DORA Art. 24 verlangt ein
       umfassendes Digital-Operational-Resilience-Testing-Programm (DORT) mit
-      jaehrlichen Tests aller kritischen ICT-Systeme. Finanzdienstleister im
-      DORA-Scope erfuellen NIS2 Art. 21(2)(f) durch DORA Art. 24-25.
+      jährlichen Tests aller kritischen ICT-Systeme. Finanzdienstleister im
+      DORA-Scope erfüllen NIS2 Art. 21(2)(f) durch DORA Art. 24-25.
     cross_refs: ['Art.25', 'Art.26']
-    audit_evidence_hint: 'DORT-Test-Plan, jaehrliche Test-Berichte, Vulnerability-Assessment-Reports, Pen-Test-Reports.'
+    audit_evidence_hint: 'DORT-Test-Plan, jährliche Test-Berichte, Vulnerability-Assessment-Reports, Pen-Test-Reports.'
 
   - source: 'Art.21.2.f'
     target: 'DORA-25'
@@ -518,10 +518,10 @@ mappings:
     confidence: 'high'
     rationale: |
       NIS2 Art. 21(2)(f) Wirksamkeits-Bewertung wird durch DORA Art. 26
-      (TLPT alle 3 Jahre nach TIBER-EU-Methodik) deutlich uebererfuellt.
-      Finanzdienstleister erfuellen damit NIS2 21(2)(f) plus extra TLPT-Standard.
+      (TLPT alle 3 Jahre nach TIBER-EU-Methodik) deutlich übererfüllt.
+      Finanzdienstleister erfüllen damit NIS2 21(2)(f) plus extra TLPT-Standard.
     cross_refs: ['Art.27']
-    audit_evidence_hint: 'TLPT-Test-Plan nach TIBER-EU, Red-Team-Reports, Threat-Intel-Provider-Vertraege.'
+    audit_evidence_hint: 'TLPT-Test-Plan nach TIBER-EU, Red-Team-Reports, Threat-Intel-Provider-Verträge.'
   - source: 'Art.21.2.f'
     target: 'DORA-13.1'
     relationship: 'subset'
@@ -530,11 +530,11 @@ mappings:
       NIS2 Art. 21(2)(f) Wirksamkeits-Bewertung umfasst Lessons-Learned-Loop.
       DORA Art. 13 ("Learning and Evolving") verlangt Post-Incident-Reviews,
       Threat-Intelligence-Integration und kontinuierliche Verbesserung.
-      Aequivalent fuer Lessons-Learned-Anteil.
+      Äquivalent für Lessons-Learned-Anteil.
     gap_warning: |
       DORA Art. 13 deckt Lessons-Learned prozessual; NIS2 21(2)(f) erwartet
-      zusaetzlich quantitative KPIs (MTTD/MTTR, Patch-Compliance, Schulungsquote).
-      Bestandsanwender sollten KPI-Dashboard ergaenzen.
+      zusätzlich quantitative KPIs (MTTD/MTTR, Patch-Compliance, Schulungsquote).
+      Bestandsanwender sollten KPI-Dashboard ergänzen.
     cross_refs: ['Art.6.5']
     audit_evidence_hint: 'Post-Incident-Review-Berichte, Lessons-Learned-Tracking, KPI-Dashboards.'
 
@@ -547,11 +547,11 @@ mappings:
       NIS2 Art. 21(2)(f) Wirksamkeits-Bewertung umfasst Lessons-Learned-Loop.
       DORA Art. 13 ("Learning and Evolving") verlangt Post-Incident-Reviews,
       Threat-Intelligence-Integration und kontinuierliche Verbesserung.
-      Aequivalent fuer Lessons-Learned-Anteil.
+      Äquivalent für Lessons-Learned-Anteil.
     gap_warning: |
       DORA Art. 13 deckt Lessons-Learned prozessual; NIS2 21(2)(f) erwartet
-      zusaetzlich quantitative KPIs (MTTD/MTTR, Patch-Compliance, Schulungsquote).
-      Bestandsanwender sollten KPI-Dashboard ergaenzen.
+      zusätzlich quantitative KPIs (MTTD/MTTR, Patch-Compliance, Schulungsquote).
+      Bestandsanwender sollten KPI-Dashboard ergänzen.
     cross_refs: ['Art.6.5']
     audit_evidence_hint: 'Post-Incident-Review-Berichte, Lessons-Learned-Tracking, KPI-Dashboards.'
 
@@ -564,11 +564,11 @@ mappings:
       NIS2 Art. 21(2)(f) Wirksamkeits-Bewertung umfasst Lessons-Learned-Loop.
       DORA Art. 13 ("Learning and Evolving") verlangt Post-Incident-Reviews,
       Threat-Intelligence-Integration und kontinuierliche Verbesserung.
-      Aequivalent fuer Lessons-Learned-Anteil.
+      Äquivalent für Lessons-Learned-Anteil.
     gap_warning: |
       DORA Art. 13 deckt Lessons-Learned prozessual; NIS2 21(2)(f) erwartet
-      zusaetzlich quantitative KPIs (MTTD/MTTR, Patch-Compliance, Schulungsquote).
-      Bestandsanwender sollten KPI-Dashboard ergaenzen.
+      zusätzlich quantitative KPIs (MTTD/MTTR, Patch-Compliance, Schulungsquote).
+      Bestandsanwender sollten KPI-Dashboard ergänzen.
     cross_refs: ['Art.6.5']
     audit_evidence_hint: 'Post-Incident-Review-Berichte, Lessons-Learned-Tracking, KPI-Dashboards.'
 
@@ -581,11 +581,11 @@ mappings:
       NIS2 Art. 21(2)(f) Wirksamkeits-Bewertung umfasst Lessons-Learned-Loop.
       DORA Art. 13 ("Learning and Evolving") verlangt Post-Incident-Reviews,
       Threat-Intelligence-Integration und kontinuierliche Verbesserung.
-      Aequivalent fuer Lessons-Learned-Anteil.
+      Äquivalent für Lessons-Learned-Anteil.
     gap_warning: |
       DORA Art. 13 deckt Lessons-Learned prozessual; NIS2 21(2)(f) erwartet
-      zusaetzlich quantitative KPIs (MTTD/MTTR, Patch-Compliance, Schulungsquote).
-      Bestandsanwender sollten KPI-Dashboard ergaenzen.
+      zusätzlich quantitative KPIs (MTTD/MTTR, Patch-Compliance, Schulungsquote).
+      Bestandsanwender sollten KPI-Dashboard ergänzen.
     cross_refs: ['Art.6.5']
     audit_evidence_hint: 'Post-Incident-Review-Berichte, Lessons-Learned-Tracking, KPI-Dashboards.'
 
@@ -598,11 +598,11 @@ mappings:
       NIS2 Art. 21(2)(f) Wirksamkeits-Bewertung umfasst Lessons-Learned-Loop.
       DORA Art. 13 ("Learning and Evolving") verlangt Post-Incident-Reviews,
       Threat-Intelligence-Integration und kontinuierliche Verbesserung.
-      Aequivalent fuer Lessons-Learned-Anteil.
+      Äquivalent für Lessons-Learned-Anteil.
     gap_warning: |
       DORA Art. 13 deckt Lessons-Learned prozessual; NIS2 21(2)(f) erwartet
-      zusaetzlich quantitative KPIs (MTTD/MTTR, Patch-Compliance, Schulungsquote).
-      Bestandsanwender sollten KPI-Dashboard ergaenzen.
+      zusätzlich quantitative KPIs (MTTD/MTTR, Patch-Compliance, Schulungsquote).
+      Bestandsanwender sollten KPI-Dashboard ergänzen.
     cross_refs: ['Art.6.5']
     audit_evidence_hint: 'Post-Incident-Review-Berichte, Lessons-Learned-Tracking, KPI-Dashboards.'
 
@@ -615,11 +615,11 @@ mappings:
       NIS2 Art. 21(2)(f) Wirksamkeits-Bewertung umfasst Lessons-Learned-Loop.
       DORA Art. 13 ("Learning and Evolving") verlangt Post-Incident-Reviews,
       Threat-Intelligence-Integration und kontinuierliche Verbesserung.
-      Aequivalent fuer Lessons-Learned-Anteil.
+      Äquivalent für Lessons-Learned-Anteil.
     gap_warning: |
       DORA Art. 13 deckt Lessons-Learned prozessual; NIS2 21(2)(f) erwartet
-      zusaetzlich quantitative KPIs (MTTD/MTTR, Patch-Compliance, Schulungsquote).
-      Bestandsanwender sollten KPI-Dashboard ergaenzen.
+      zusätzlich quantitative KPIs (MTTD/MTTR, Patch-Compliance, Schulungsquote).
+      Bestandsanwender sollten KPI-Dashboard ergänzen.
     cross_refs: ['Art.6.5']
     audit_evidence_hint: 'Post-Incident-Review-Berichte, Lessons-Learned-Tracking, KPI-Dashboards.'
 
@@ -629,17 +629,17 @@ mappings:
     relationship: 'partial_overlap'
     confidence: 'medium'
     rationale: |
-      NIS2 Art. 21(2)(g) verlangt grundlegende Cyberhygiene-Massnahmen und
-      Schulung in Cybersicherheit fuer ALLE Beschaeftigten. DORA Art. 13(6)
+      NIS2 Art. 21(2)(g) verlangt grundlegende Cyberhygiene-Maßnahmen und
+      Schulung in Cybersicherheit für ALLE Beschäftigten. DORA Art. 13(6)
       verpflichtet zu ICT-Security-Awareness-Programmen und Digital-Operational-
       Resilience-Trainings. RTS spezifiziert Mindestthemen (Phishing,
-      Social-Engineering). Aequivalent fuer Schulungs-Anteil; Cyberhygiene-
-      Massnahmen (z.B. Patch-Mgmt) gehen ueber DORA Art. 9 ein.
+      Social-Engineering). Äquivalent für Schulungs-Anteil; Cyberhygiene-
+      Maßnahmen (z.B. Patch-Mgmt) gehen über DORA Art. 9 ein.
     gap_warning: |
       NIS2 Art. 21(2)(g) erwartet Schulung breiter (alle Mitarbeiter); DORA
       Art. 13(6) fokussiert auf ICT-Personal und Mgmt. Bestandsanwender sollten
       Schulungs-Curriculum auf alle Mitarbeiter ausweiten und dokumentieren.
-      Cyberhygiene-Massnahmen sind DORA-seitig nicht in einem Block geregelt
+      Cyberhygiene-Maßnahmen sind DORA-seitig nicht in einem Block geregelt
       (Art. 9 + Art. 13(6) kombiniert).
     cross_refs: ['Art.9', 'Art.5.4']
     audit_evidence_hint: 'Schulungs-Curriculum mit allen Mitarbeitern als Zielgruppe, Phishing-Simulationen mit Klickraten, Schulungsquote pro Mitarbeiter, Patch-Mgmt-Policy.'
@@ -650,11 +650,11 @@ mappings:
     relationship: 'subset'
     confidence: 'high'
     rationale: |
-      NIS2 Art. 21(2)(h) verlangt Konzepte und Verfahren fuer Kryptografie und
-      Verschluesselung. DORA Art. 9(2) verpflichtet zur Implementierung von
-      Sicherheits-Mechanismen, einschliesslich Kryptografie. DORA-RTS JC 2023 86
+      NIS2 Art. 21(2)(h) verlangt Konzepte und Verfahren für Kryptografie und
+      Verschlüsselung. DORA Art. 9(2) verpflichtet zur Implementierung von
+      Sicherheits-Mechanismen, einschließlich Kryptografie. DORA-RTS JC 2023 86
       spezifiziert Krypto-Lifecycle (Key-Mgmt, Algorithmen-Whitelist, HSM).
-      Finanzdienstleister im DORA-Scope erfuellen NIS2 Art. 21(2)(h) durch
+      Finanzdienstleister im DORA-Scope erfüllen NIS2 Art. 21(2)(h) durch
       DORA Art. 9 + RTS.
     audit_evidence_hint: 'Krypto-Policy mit Algorithmus-Whitelist, Key-Management-Verfahren (Generation/Storage/Rotation/Revocation), HSM-Inventar, RTS-Compliance-Nachweis.'
 
@@ -664,11 +664,11 @@ mappings:
     relationship: 'subset'
     confidence: 'high'
     rationale: |
-      NIS2 Art. 21(2)(h) verlangt Konzepte und Verfahren fuer Kryptografie und
-      Verschluesselung. DORA Art. 9(2) verpflichtet zur Implementierung von
-      Sicherheits-Mechanismen, einschliesslich Kryptografie. DORA-RTS JC 2023 86
+      NIS2 Art. 21(2)(h) verlangt Konzepte und Verfahren für Kryptografie und
+      Verschlüsselung. DORA Art. 9(2) verpflichtet zur Implementierung von
+      Sicherheits-Mechanismen, einschließlich Kryptografie. DORA-RTS JC 2023 86
       spezifiziert Krypto-Lifecycle (Key-Mgmt, Algorithmen-Whitelist, HSM).
-      Finanzdienstleister im DORA-Scope erfuellen NIS2 Art. 21(2)(h) durch
+      Finanzdienstleister im DORA-Scope erfüllen NIS2 Art. 21(2)(h) durch
       DORA Art. 9 + RTS.
     audit_evidence_hint: 'Krypto-Policy mit Algorithmus-Whitelist, Key-Management-Verfahren (Generation/Storage/Rotation/Revocation), HSM-Inventar, RTS-Compliance-Nachweis.'
 
@@ -678,11 +678,11 @@ mappings:
     relationship: 'subset'
     confidence: 'high'
     rationale: |
-      NIS2 Art. 21(2)(h) verlangt Konzepte und Verfahren fuer Kryptografie und
-      Verschluesselung. DORA Art. 9(2) verpflichtet zur Implementierung von
-      Sicherheits-Mechanismen, einschliesslich Kryptografie. DORA-RTS JC 2023 86
+      NIS2 Art. 21(2)(h) verlangt Konzepte und Verfahren für Kryptografie und
+      Verschlüsselung. DORA Art. 9(2) verpflichtet zur Implementierung von
+      Sicherheits-Mechanismen, einschließlich Kryptografie. DORA-RTS JC 2023 86
       spezifiziert Krypto-Lifecycle (Key-Mgmt, Algorithmen-Whitelist, HSM).
-      Finanzdienstleister im DORA-Scope erfuellen NIS2 Art. 21(2)(h) durch
+      Finanzdienstleister im DORA-Scope erfüllen NIS2 Art. 21(2)(h) durch
       DORA Art. 9 + RTS.
     audit_evidence_hint: 'Krypto-Policy mit Algorithmus-Whitelist, Key-Management-Verfahren (Generation/Storage/Rotation/Revocation), HSM-Inventar, RTS-Compliance-Nachweis.'
 
@@ -692,11 +692,11 @@ mappings:
     relationship: 'subset'
     confidence: 'high'
     rationale: |
-      NIS2 Art. 21(2)(h) verlangt Konzepte und Verfahren fuer Kryptografie und
-      Verschluesselung. DORA Art. 9(2) verpflichtet zur Implementierung von
-      Sicherheits-Mechanismen, einschliesslich Kryptografie. DORA-RTS JC 2023 86
+      NIS2 Art. 21(2)(h) verlangt Konzepte und Verfahren für Kryptografie und
+      Verschlüsselung. DORA Art. 9(2) verpflichtet zur Implementierung von
+      Sicherheits-Mechanismen, einschließlich Kryptografie. DORA-RTS JC 2023 86
       spezifiziert Krypto-Lifecycle (Key-Mgmt, Algorithmen-Whitelist, HSM).
-      Finanzdienstleister im DORA-Scope erfuellen NIS2 Art. 21(2)(h) durch
+      Finanzdienstleister im DORA-Scope erfüllen NIS2 Art. 21(2)(h) durch
       DORA Art. 9 + RTS.
     audit_evidence_hint: 'Krypto-Policy mit Algorithmus-Whitelist, Key-Management-Verfahren (Generation/Storage/Rotation/Revocation), HSM-Inventar, RTS-Compliance-Nachweis.'
 
@@ -707,39 +707,39 @@ mappings:
     confidence: 'high'
     rationale: |
       NIS2 Art. 21(2)(i) verlangt u.a. Asset-Mgmt als Teil eines breiteren Spektrums.
-      DORA Art. 8 verpflichtet zu vollstaendiger Identifikation und Klassifizierung
-      aller ICT-Assets, ICT-supported Business-Funktionen und ihrer Abhaengigkeiten,
-      mindestens jaehrlich. DORA-Asset-Inventar ist deutlich detaillierter
+      DORA Art. 8 verpflichtet zu vollständiger Identifikation und Klassifizierung
+      aller ICT-Assets, ICT-supported Business-Funktionen und ihrer Abhängigkeiten,
+      mindestens jährlich. DORA-Asset-Inventar ist deutlich detaillierter
       (Funktionsklassifikation "critical or important"). Finanzdienstleister
-      erfuellen den Asset-Mgmt-Anteil von NIS2 21(2)(i) durch DORA Art. 8.
+      erfüllen den Asset-Mgmt-Anteil von NIS2 21(2)(i) durch DORA Art. 8.
     cross_refs: ['Art.9']
-    audit_evidence_hint: 'Asset-Inventar mit DORA-Klassifizierung "critical or important", Dependency-Map, jaehrlicher Re-Assessment-Bericht.'
+    audit_evidence_hint: 'Asset-Inventar mit DORA-Klassifizierung "critical or important", Dependency-Map, jährlicher Re-Assessment-Bericht.'
   - source: 'Art.21.2.i'
     target: 'DORA-8.2'
     relationship: 'subset'
     confidence: 'high'
     rationale: |
       NIS2 Art. 21(2)(i) verlangt u.a. Asset-Mgmt als Teil eines breiteren Spektrums.
-      DORA Art. 8 verpflichtet zu vollstaendiger Identifikation und Klassifizierung
-      aller ICT-Assets, ICT-supported Business-Funktionen und ihrer Abhaengigkeiten,
-      mindestens jaehrlich. DORA-Asset-Inventar ist deutlich detaillierter
+      DORA Art. 8 verpflichtet zu vollständiger Identifikation und Klassifizierung
+      aller ICT-Assets, ICT-supported Business-Funktionen und ihrer Abhängigkeiten,
+      mindestens jährlich. DORA-Asset-Inventar ist deutlich detaillierter
       (Funktionsklassifikation "critical or important"). Finanzdienstleister
-      erfuellen den Asset-Mgmt-Anteil von NIS2 21(2)(i) durch DORA Art. 8.
+      erfüllen den Asset-Mgmt-Anteil von NIS2 21(2)(i) durch DORA Art. 8.
     cross_refs: ['Art.9']
-    audit_evidence_hint: 'Asset-Inventar mit DORA-Klassifizierung "critical or important", Dependency-Map, jaehrlicher Re-Assessment-Bericht.'
+    audit_evidence_hint: 'Asset-Inventar mit DORA-Klassifizierung "critical or important", Dependency-Map, jährlicher Re-Assessment-Bericht.'
   - source: 'Art.21.2.i'
     target: 'DORA-8.3'
     relationship: 'subset'
     confidence: 'high'
     rationale: |
       NIS2 Art. 21(2)(i) verlangt u.a. Asset-Mgmt als Teil eines breiteren Spektrums.
-      DORA Art. 8 verpflichtet zu vollstaendiger Identifikation und Klassifizierung
-      aller ICT-Assets, ICT-supported Business-Funktionen und ihrer Abhaengigkeiten,
-      mindestens jaehrlich. DORA-Asset-Inventar ist deutlich detaillierter
+      DORA Art. 8 verpflichtet zu vollständiger Identifikation und Klassifizierung
+      aller ICT-Assets, ICT-supported Business-Funktionen und ihrer Abhängigkeiten,
+      mindestens jährlich. DORA-Asset-Inventar ist deutlich detaillierter
       (Funktionsklassifikation "critical or important"). Finanzdienstleister
-      erfuellen den Asset-Mgmt-Anteil von NIS2 21(2)(i) durch DORA Art. 8.
+      erfüllen den Asset-Mgmt-Anteil von NIS2 21(2)(i) durch DORA Art. 8.
     cross_refs: ['Art.9']
-    audit_evidence_hint: 'Asset-Inventar mit DORA-Klassifizierung "critical or important", Dependency-Map, jaehrlicher Re-Assessment-Bericht.'
+    audit_evidence_hint: 'Asset-Inventar mit DORA-Klassifizierung "critical or important", Dependency-Map, jährlicher Re-Assessment-Bericht.'
   - source: 'Art.21.2.i'
     target: 'DORA-9.1'
     relationship: 'partial_overlap'
@@ -750,9 +750,9 @@ mappings:
       Least-Privilege) und physische Sicherheit kritischer ICT-Assets ab,
       adressiert aber Personalsicherheit (HR-Aspekte) nur indirekt.
     gap_warning: |
-      KRITISCH: Wer NUR DORA Art. 9 nachweist, hat NIS2 21(2)(i) NICHT vollstaendig
+      KRITISCH: Wer NUR DORA Art. 9 nachweist, hat NIS2 21(2)(i) NICHT vollständig
       abgedeckt. HR-Aspekte (Background-Checks, NDA, Onboarding/Offboarding)
-      muessen ueber MaRisk AT 7.1 oder ergaenzende Personalrichtlinien
+      müssen über MaRisk AT 7.1 oder ergänzende Personalrichtlinien
       nachgewiesen werden. Empfehlung: DORA Art. 9 + dokumentierte
       HR-Sicherheitsrichtlinien.
     cross_refs: ['Art.8']
@@ -769,9 +769,9 @@ mappings:
       Least-Privilege) und physische Sicherheit kritischer ICT-Assets ab,
       adressiert aber Personalsicherheit (HR-Aspekte) nur indirekt.
     gap_warning: |
-      KRITISCH: Wer NUR DORA Art. 9 nachweist, hat NIS2 21(2)(i) NICHT vollstaendig
+      KRITISCH: Wer NUR DORA Art. 9 nachweist, hat NIS2 21(2)(i) NICHT vollständig
       abgedeckt. HR-Aspekte (Background-Checks, NDA, Onboarding/Offboarding)
-      muessen ueber MaRisk AT 7.1 oder ergaenzende Personalrichtlinien
+      müssen über MaRisk AT 7.1 oder ergänzende Personalrichtlinien
       nachgewiesen werden. Empfehlung: DORA Art. 9 + dokumentierte
       HR-Sicherheitsrichtlinien.
     cross_refs: ['Art.8']
@@ -788,9 +788,9 @@ mappings:
       Least-Privilege) und physische Sicherheit kritischer ICT-Assets ab,
       adressiert aber Personalsicherheit (HR-Aspekte) nur indirekt.
     gap_warning: |
-      KRITISCH: Wer NUR DORA Art. 9 nachweist, hat NIS2 21(2)(i) NICHT vollstaendig
+      KRITISCH: Wer NUR DORA Art. 9 nachweist, hat NIS2 21(2)(i) NICHT vollständig
       abgedeckt. HR-Aspekte (Background-Checks, NDA, Onboarding/Offboarding)
-      muessen ueber MaRisk AT 7.1 oder ergaenzende Personalrichtlinien
+      müssen über MaRisk AT 7.1 oder ergänzende Personalrichtlinien
       nachgewiesen werden. Empfehlung: DORA Art. 9 + dokumentierte
       HR-Sicherheitsrichtlinien.
     cross_refs: ['Art.8']
@@ -807,9 +807,9 @@ mappings:
       Least-Privilege) und physische Sicherheit kritischer ICT-Assets ab,
       adressiert aber Personalsicherheit (HR-Aspekte) nur indirekt.
     gap_warning: |
-      KRITISCH: Wer NUR DORA Art. 9 nachweist, hat NIS2 21(2)(i) NICHT vollstaendig
+      KRITISCH: Wer NUR DORA Art. 9 nachweist, hat NIS2 21(2)(i) NICHT vollständig
       abgedeckt. HR-Aspekte (Background-Checks, NDA, Onboarding/Offboarding)
-      muessen ueber MaRisk AT 7.1 oder ergaenzende Personalrichtlinien
+      müssen über MaRisk AT 7.1 oder ergänzende Personalrichtlinien
       nachgewiesen werden. Empfehlung: DORA Art. 9 + dokumentierte
       HR-Sicherheitsrichtlinien.
     cross_refs: ['Art.8']
@@ -823,13 +823,13 @@ mappings:
     rationale: |
       NIS2 Art. 21(2)(j) verlangt MFA/kontinuierliche Authentifizierung sowie
       gesicherte Sprach-, Video- und Textkommunikation und ggf. Notfallkommunikation.
-      DORA Art. 9(4)(d) verlangt strong-authentication fuer Zugriffe auf
-      kritische ICT-Assets, plus Identitaets-Mgmt-Loesungen mit MFA gemaess RTS.
-      Finanzdienstleister im DORA-Scope erfuellen den MFA-Anteil von NIS2
+      DORA Art. 9(4)(d) verlangt strong-authentication für Zugriffe auf
+      kritische ICT-Assets, plus Identitäts-Mgmt-Lösungen mit MFA gemäß RTS.
+      Finanzdienstleister im DORA-Scope erfüllen den MFA-Anteil von NIS2
       Art. 21(2)(j) durch DORA Art. 9.
     gap_warning: |
-      DORA fordert MFA primaer fuer privilegierte Konten (RTS); NIS2 21(2)(j)
-      erwartet MFA breiter ("wo angemessen"). Out-of-Band-Notfallkanaele
+      DORA fordert MFA primär für privilegierte Konten (RTS); NIS2 21(2)(j)
+      erwartet MFA breiter ("wo angemessen"). Out-of-Band-Notfallkanäle
       (z.B. Satelliten-Telefonie, separate Messenger) sind in DORA Art. 11(6)
       und Art. 14 implizit; sollten explizit dokumentiert werden.
     cross_refs: ['Art.14', 'Art.11']
@@ -841,13 +841,13 @@ mappings:
     rationale: |
       NIS2 Art. 21(2)(j) verlangt MFA/kontinuierliche Authentifizierung sowie
       gesicherte Sprach-, Video- und Textkommunikation und ggf. Notfallkommunikation.
-      DORA Art. 9(4)(d) verlangt strong-authentication fuer Zugriffe auf
-      kritische ICT-Assets, plus Identitaets-Mgmt-Loesungen mit MFA gemaess RTS.
-      Finanzdienstleister im DORA-Scope erfuellen den MFA-Anteil von NIS2
+      DORA Art. 9(4)(d) verlangt strong-authentication für Zugriffe auf
+      kritische ICT-Assets, plus Identitäts-Mgmt-Lösungen mit MFA gemäß RTS.
+      Finanzdienstleister im DORA-Scope erfüllen den MFA-Anteil von NIS2
       Art. 21(2)(j) durch DORA Art. 9.
     gap_warning: |
-      DORA fordert MFA primaer fuer privilegierte Konten (RTS); NIS2 21(2)(j)
-      erwartet MFA breiter ("wo angemessen"). Out-of-Band-Notfallkanaele
+      DORA fordert MFA primär für privilegierte Konten (RTS); NIS2 21(2)(j)
+      erwartet MFA breiter ("wo angemessen"). Out-of-Band-Notfallkanäle
       (z.B. Satelliten-Telefonie, separate Messenger) sind in DORA Art. 11(6)
       und Art. 14 implizit; sollten explizit dokumentiert werden.
     cross_refs: ['Art.14', 'Art.11']
@@ -859,13 +859,13 @@ mappings:
     rationale: |
       NIS2 Art. 21(2)(j) verlangt MFA/kontinuierliche Authentifizierung sowie
       gesicherte Sprach-, Video- und Textkommunikation und ggf. Notfallkommunikation.
-      DORA Art. 9(4)(d) verlangt strong-authentication fuer Zugriffe auf
-      kritische ICT-Assets, plus Identitaets-Mgmt-Loesungen mit MFA gemaess RTS.
-      Finanzdienstleister im DORA-Scope erfuellen den MFA-Anteil von NIS2
+      DORA Art. 9(4)(d) verlangt strong-authentication für Zugriffe auf
+      kritische ICT-Assets, plus Identitäts-Mgmt-Lösungen mit MFA gemäß RTS.
+      Finanzdienstleister im DORA-Scope erfüllen den MFA-Anteil von NIS2
       Art. 21(2)(j) durch DORA Art. 9.
     gap_warning: |
-      DORA fordert MFA primaer fuer privilegierte Konten (RTS); NIS2 21(2)(j)
-      erwartet MFA breiter ("wo angemessen"). Out-of-Band-Notfallkanaele
+      DORA fordert MFA primär für privilegierte Konten (RTS); NIS2 21(2)(j)
+      erwartet MFA breiter ("wo angemessen"). Out-of-Band-Notfallkanäle
       (z.B. Satelliten-Telefonie, separate Messenger) sind in DORA Art. 11(6)
       und Art. 14 implizit; sollten explizit dokumentiert werden.
     cross_refs: ['Art.14', 'Art.11']
@@ -877,13 +877,13 @@ mappings:
     rationale: |
       NIS2 Art. 21(2)(j) verlangt MFA/kontinuierliche Authentifizierung sowie
       gesicherte Sprach-, Video- und Textkommunikation und ggf. Notfallkommunikation.
-      DORA Art. 9(4)(d) verlangt strong-authentication fuer Zugriffe auf
-      kritische ICT-Assets, plus Identitaets-Mgmt-Loesungen mit MFA gemaess RTS.
-      Finanzdienstleister im DORA-Scope erfuellen den MFA-Anteil von NIS2
+      DORA Art. 9(4)(d) verlangt strong-authentication für Zugriffe auf
+      kritische ICT-Assets, plus Identitäts-Mgmt-Lösungen mit MFA gemäß RTS.
+      Finanzdienstleister im DORA-Scope erfüllen den MFA-Anteil von NIS2
       Art. 21(2)(j) durch DORA Art. 9.
     gap_warning: |
-      DORA fordert MFA primaer fuer privilegierte Konten (RTS); NIS2 21(2)(j)
-      erwartet MFA breiter ("wo angemessen"). Out-of-Band-Notfallkanaele
+      DORA fordert MFA primär für privilegierte Konten (RTS); NIS2 21(2)(j)
+      erwartet MFA breiter ("wo angemessen"). Out-of-Band-Notfallkanäle
       (z.B. Satelliten-Telefonie, separate Messenger) sind in DORA Art. 11(6)
       und Art. 14 implizit; sollten explizit dokumentiert werden.
     cross_refs: ['Art.14', 'Art.11']
@@ -895,31 +895,31 @@ mappings:
     rationale: |
       NIS2 Art. 21(2)(j) verlangt u.a. gesicherte Kommunikation und Notfall-
       kommunikation. DORA Art. 14 verlangt eine Krisen-Kommunikationsstrategie
-      fuer ICT-Incidents gegenueber Kunden, Gegenparteien und der Oeffentlichkeit.
-      Aequivalent fuer den Krisen-Kommunikations-Anteil; technische Kanal-
-      Sicherheit (gesicherte Sprach-/Video-Kommunikation) ueber DORA Art. 9 +
+      für ICT-Incidents gegenüber Kunden, Gegenparteien und der Öffentlichkeit.
+      Äquivalent für den Krisen-Kommunikations-Anteil; technische Kanal-
+      Sicherheit (gesicherte Sprach-/Video-Kommunikation) über DORA Art. 9 +
       RTS Identity-Mgmt.
     gap_warning: |
       DORA Art. 14 deckt Stakeholder-Kommunikationsstrategie; technische
-      Sicherheit der Kommunikationskanaele (E2E-Encryption Sprach/Video) erfordert
-      ergaenzende Massnahmen (DORA Art. 9 + Krypto-RTS).
+      Sicherheit der Kommunikationskanäle (E2E-Encryption Sprach/Video) erfordert
+      ergänzende Maßnahmen (DORA Art. 9 + Krypto-RTS).
     cross_refs: ['Art.9']
-    audit_evidence_hint: 'Krisen-Kommunikationsstrategie, Out-of-Band-Kanaele dokumentiert, Test-Protokolle.'
+    audit_evidence_hint: 'Krisen-Kommunikationsstrategie, Out-of-Band-Kanäle dokumentiert, Test-Protokolle.'
 
   # ============================================================================
   # NIS2 Art. 23 — Reporting Obligations
   # ============================================================================
 
-  # ----- Art. 23.1 — Unverzuegliche Meldung -----
+  # ----- Art. 23.1 — Unverzügliche Meldung -----
   - source: 'Art.23.1'
     target: 'DORA-19.1'
     relationship: 'subset'
     confidence: 'high'
     rationale: |
-      NIS2 Art. 23(1) etabliert die grundsaetzliche Meldepflicht "unverzueglich".
-      DORA Art. 19(1) verlangt analog Meldungen "ohne unnoetige Verzoegerung".
+      NIS2 Art. 23(1) etabliert die grundsätzliche Meldepflicht "unverzüglich".
+      DORA Art. 19(1) verlangt analog Meldungen "ohne unnötige Verzögerung".
       DORA-RTS/ITS spezifiziert konkrete Meldeprozesse. Finanzdienstleister
-      im DORA-Scope erfuellen die grundsaetzliche Meldepflicht von NIS2 Art. 23(1)
+      im DORA-Scope erfüllen die grundsätzliche Meldepflicht von NIS2 Art. 23(1)
       durch DORA Art. 19; doppelte Reporting-Pflicht zu CSIRT bleibt jedoch
       nach Art. 4(2) NIS2 (sektorale Harmonisierung) bestehen.
     cross_refs: ['Art.18']
@@ -932,43 +932,43 @@ mappings:
     rationale: |
       NIS2 Art. 23(1) Meldepflicht setzt Klassifizierungs-Kriterien voraus
       ("erheblicher Sicherheitsvorfall"). DORA Art. 18 plus RTS 2024/1772
-      spezifizieren quantitative Klassifizierungs-Kriterien fuer "major
+      spezifizieren quantitative Klassifizierungs-Kriterien für "major
       ICT-related incidents". Damit ist der Klassifizierungs-Anteil der
       NIS2-Meldepflicht durch DORA Art. 18 abgedeckt.
     cross_refs: ['Art.19']
     audit_evidence_hint: 'Klassifizierungs-Matrix nach RTS 2024/1772, dokumentierte Schwellwerte, klassifizierte Incidents letzte 12 Monate.'
 
-  # ----- Art. 23.2 — 24h Fruehwarnung -----
+  # ----- Art. 23.2 — 24h Frühwarnung -----
   - source: 'Art.23.2'
     target: 'DORA-19.1'
     relationship: 'subset'
     confidence: 'high'
     rationale: |
-      NIS2 Art. 23(2) verlangt Fruehwarnung an CSIRT/zustaendige Behoerde
+      NIS2 Art. 23(2) verlangt Frühwarnung an CSIRT/zuständige Behörde
       innerhalb 24 Stunden nach Kenntnisnahme. DORA Art. 19(4)(a) verlangt
       die Initial-Meldung innerhalb von 4 Stunden ab Klassifizierung als
-      major incident (gemaess ITS 2024/1773). DORA-Frist ist deutlich strenger.
-      Finanzdienstleister im DORA-Scope erfuellen NIS2 Art. 23(2) durch DORA Art. 19.
+      major incident (gemäß ITS 2024/1773). DORA-Frist ist deutlich strenger.
+      Finanzdienstleister im DORA-Scope erfüllen NIS2 Art. 23(2) durch DORA Art. 19.
     gap_warning: |
-      KRITISCH: DORA-Meldungen gehen an BaFin/Bundesbank (zustaendige Behoerde
-      nach DORA), NIS2-Meldungen an BSI/CSIRT. Fuer DORA-pflichtige Finanz-
+      KRITISCH: DORA-Meldungen gehen an BaFin/Bundesbank (zuständige Behörde
+      nach DORA), NIS2-Meldungen an BSI/CSIRT. Für DORA-pflichtige Finanz-
       unternehmen, die auch NIS2-pflichtig sind, ist Doppelmeldung Pflicht
       (Art. 4(2) NIS2). Single-Reporting reicht NICHT.
     cross_refs: ['Art.20']
-    audit_evidence_hint: 'Incident-Meldeprotokolle mit Zeitstempeln, parallele BaFin/Bundesbank- und BSI-Meldungen, Eskalationsplan inkl. Behoerden-Kontakte.'
+    audit_evidence_hint: 'Incident-Meldeprotokolle mit Zeitstempeln, parallele BaFin/Bundesbank- und BSI-Meldungen, Eskalationsplan inkl. Behörden-Kontakte.'
 
-  # ----- Art. 23.3 — 72h Meldung mit erster Einschaetzung -----
+  # ----- Art. 23.3 — 72h Meldung mit erster Einschätzung -----
   - source: 'Art.23.3'
     target: 'DORA-19.1'
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      NIS2 Art. 23(3) verlangt 72h-Meldung mit erster Einschaetzung. DORA Art.
+      NIS2 Art. 23(3) verlangt 72h-Meldung mit erster Einschätzung. DORA Art.
       19(4)(b) verlangt analog die Intermediate-Meldung innerhalb von 72 Stunden
       nach Einreichung der initialen Meldung mit Status-Updates und ersten
       Befunden. Frist ist identisch (72h); DORA-Inhalte sind detaillierter
       (RTS-Mindestfelder).
-      Finanzdienstleister im DORA-Scope erfuellen NIS2 Art. 23(3) durch DORA
+      Finanzdienstleister im DORA-Scope erfüllen NIS2 Art. 23(3) durch DORA
       Art. 19; Doppelmeldung Pflicht bleibt nach Art. 4(2) NIS2.
     cross_refs: ['Art.20']
     audit_evidence_hint: 'Intermediate-Reports nach RTS-Format, parallele BaFin- und BSI-Meldungen.'
@@ -981,9 +981,9 @@ mappings:
     rationale: |
       NIS2 Art. 23(4) verlangt Abschlussbericht binnen 1 Monat (oder Zwischen-
       bericht bei laufender Behandlung). DORA Art. 19(4)(c) verlangt analog
-      den Final-Report spaetestens 1 Monat nach Einreichung der initialen
+      den Final-Report spätestens 1 Monat nach Einreichung der initialen
       Meldung (oder Intermediate, falls Vorfall anhaltend). DORA-Inhalte sind
       detaillierter (RTS-Mindestfelder, Root-Cause-Analyse Pflicht).
-      Finanzdienstleister im DORA-Scope erfuellen NIS2 Art. 23(4) durch DORA Art. 19.
+      Finanzdienstleister im DORA-Scope erfüllen NIS2 Art. 23(4) durch DORA Art. 19.
     cross_refs: ['Art.13']
     audit_evidence_hint: 'Final-Reports nach RTS-Format mit Root-Cause-Analyse, parallele BaFin- und BSI-Final-Reports.'

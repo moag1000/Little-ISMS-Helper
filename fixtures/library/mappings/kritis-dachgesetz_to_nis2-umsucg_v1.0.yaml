@@ -46,25 +46,6 @@ library:
       - { state: 'published', date: '2025-02-01', actor: 'ciso-signoff' }
 
 mappings:
-  - source: '§ 5'
-    target: '§30'
-    relationship: 'related'
-    confidence: 'medium'
-    rationale: |
-      KRITIS-DachG § 5 "Resilienzmaßnahmen" verlangt einen All-Hazards-Ansatz
-      inklusive physischer Sicherheit, Naturgefahren, Sabotage und
-      Versorgungssicherheit. NIS2-UmsuCG § 30 "Risikomanagementmaßnahmen"
-      adressiert dagegen ausschließlich Cybersicherheit. Es gibt einen
-      gemeinsamen Risikomanagement-Methodenrahmen, aber unterschiedliche
-      Schutzgüter und Bedrohungsmodelle.
-    gap_warning: |
-      KRITIS § 5 fordert explizit physische Schutzmaßnahmen, Perimeter-
-      sicherung, Schutz vor Naturgefahren und Personalsicherheit jenseits
-      Cyber. Diese Aspekte werden durch NIS2-UmsuCG § 30 NICHT abgedeckt.
-      Wer KRITIS-pflichtig ist, benötigt zusätzlich ein physisches
-      Resilienzkonzept (z.B. nach BSI 200-4 ergänzt um Site-Hardening).
-    cross_refs: ['§ 6', '§ 9']
-    audit_evidence_hint: 'Resilienzkonzept mit All-Hazards-Risikoanalyse, physische Sicherheitsmaßnahmen-Katalog, Cyber-Risikomanagement-Doku, Trennung der Zuständigkeiten zwischen physischer Sicherheit und ISB.'
 
   - source: '§ 6'
     target: '§30'

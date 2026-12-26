@@ -9,7 +9,7 @@ policy:
                     *Dokumentenklasse: Themenrichtlinie | Norm-Anker: BSI ORP.3 (Sensibilisierung und Schulung) + ISO/IEC 27001:2022 Annex A.6.3 + DSGVO Art. 39 Abs. 1 lit. b | Kompendium: IT-Grundschutz-Kompendium {{ bsi.kompendium_edition }} | Prüfintervall: 24 Monate, anlassbezogen bei wesentlichen Bedrohungslage-Änderungen*
 
                     ## 1. Zweck
-                    Diese Richtlinie regelt die systematische Planung, Durchführung und Wirksamkeitsmessung von Sensibilisierungs-, Aus- und Weiterbildungsmassnahmen zur Informationssicherheit für alle Beschäftigten der {{ tenant.legal_name }}. Sie setzt die Anforderungen des Bausteins ORP.3 vollständig um und ergänzt die übergeordnete IT-Sicherheitsleitlinie (ISMS.1.A4). Ziel ist, dass jede Person, die Informationen oder IT-Verfahren der {{ tenant.legal_name }} verarbeitet, ihre rollenbezogenen Sicherheitspflichten kennt, versteht und im Arbeitsalltag anwendet.
+                    Diese Richtlinie regelt die systematische Planung, Durchführung und Wirksamkeitsmessung von Sensibilisierungs-, Aus- und Weiterbildungsmaßnahmen zur Informationssicherheit für alle Beschäftigten der {{ tenant.legal_name }}. Sie setzt die Anforderungen des Bausteins ORP.3 vollständig um und ergänzt die übergeordnete IT-Sicherheitsleitlinie (ISMS.1.A4). Ziel ist, dass jede Person, die Informationen oder IT-Verfahren der {{ tenant.legal_name }} verarbeitet, ihre rollenbezogenen Sicherheitspflichten kennt, versteht und im Arbeitsalltag anwendet.
 
                     ## 2. Geltungsbereich
                     Diese Richtlinie gilt für:
@@ -44,13 +44,13 @@ policy:
                     - **Onboarding (ORP.3.A6):** Verpflichtende Schulung innerhalb der ersten 14 Kalendertage; Zugriff auf produktive IT-Verfahren erst nach Absolvierung und dokumentierter Bestätigung der Vertraulichkeitsverpflichtung (Cross-Ref ORP.2.A3).
                     - **Wiederholungsschulung:** Mindestens jährlich für alle Beschäftigten; Inhalte werden auf Basis der aktuellen Bedrohungslage (BSI-Lagebericht, CERT-Bund-Warnungen) aktualisiert.
                     - **Awareness-Kampagnen:** Mindestens quartalsweise themenbezogene Aktionen (Phishing-Simulationen, Plakate, Intranet-Beiträge, Lunch-and-Learn-Sessions). Ziel: laufende Präsenz des Themas.
-                    - **Anlassbezogene Sondermassnahmen:** Bei wesentlichen Vorfällen oder neuen Bedrohungen (z. B. Zero-Day mit hoher Tragweite) sind ad-hoc-Briefings innerhalb von 5 Arbeitstagen zu publizieren.
+                    - **Anlassbezogene Sondermaßnahmen:** Bei wesentlichen Vorfällen oder neuen Bedrohungen (z. B. Zero-Day mit hoher Tragweite) sind ad-hoc-Briefings innerhalb von 5 Arbeitstagen zu publizieren.
 
                     ## 6. Phishing-Simulationen
                     Mindestens zweimal jährlich werden kontrollierte Phishing-Simulationen durchgeführt. Erfasste Metriken: Click-Rate, Report-Rate, Wiederholungstäter-Quote. Klick auf simulierte Phishing-Mails führt nicht zu disziplinarischen Maßnahmen, sondern zu einem sofortigen Lernmodul (Just-in-Time-Training). Ergebnisse fließen in die Wirksamkeitsmessung (Abschnitt 9) ein. Schwellwert für Eskalation an Leitungsebene: Click-Rate > {{ awareness.phishing_threshold }}% oder Report-Rate < 30%.
 
                     ## 7. Lernerfolgskontrolle und Dokumentation
-                    Jede Schulungsmassnahme schließt mit einem Wissenstest ab (Mindest-Score 80%). Wiederholte Nicht-Bestehen führt zu Präsenzschulung. Dokumentation umfasst (ORP.3.A7):
+                    Jede Schulungsmaßnahme schließt mit einem Wissenstest ab (Mindest-Score 80%). Wiederholte Nicht-Bestehen führt zu Präsenzschulung. Dokumentation umfasst (ORP.3.A7):
 
                     - Teilnehmerliste mit Datum und Score;
                     - Schulungsinhalt mit Versionsnummer und Norm-Anker;
@@ -399,10 +399,10 @@ policy:
                     Ergebnisse werden in der BIA-Dokumentation geführt; Updates bei wesentlichen Prozessänderungen.
 
                     ## 6. Risikoanalyse-Notfall (BSI 200-4 Kap. 8)
-                    Auf Basis der BIA werden Bedrohungsszenarien analysiert: Brand, Stromausfall, Wasserschaden, Pandemie, Cyber-Angriff (Ransomware, DDoS), Lieferantenausfall, Personalausfall, Geo-politische Krise. Pro Szenario werden Eintrittswahrscheinlichkeit, Schadenshöhe und Massnahmenoptionen bewertet. Risiken oberhalb der Akzeptanzschwelle erfordern Vorsorgemassnahmen.
+                    Auf Basis der BIA werden Bedrohungsszenarien analysiert: Brand, Stromausfall, Wasserschaden, Pandemie, Cyber-Angriff (Ransomware, DDoS), Lieferantenausfall, Personalausfall, Geo-politische Krise. Pro Szenario werden Eintrittswahrscheinlichkeit, Schadenshöhe und Maßnahmenoptionen bewertet. Risiken oberhalb der Akzeptanzschwelle erfordern Vorsorgemaßnahmen.
 
-                    ## 7. Vorsorgemassnahmen
-                    Mindestens folgende Vorsorgemassnahmen sind zu treffen:
+                    ## 7. Vorsorgemaßnahmen
+                    Mindestens folgende Vorsorgemaßnahmen sind zu treffen:
 
                     - **Daten-Backup gemäß CON.3:** mind. 3-2-1-Regel (3 Kopien, 2 Medien, 1 offsite/offline-immutable);
                     - **Redundanzen** kritischer IT-Systeme (HA-Cluster, Failover-Standort);
@@ -418,7 +418,7 @@ policy:
                     2. **IT-Wiederanlaufplan (ITDRP / DR-Plan)** je IT-Verfahren: technische Recovery, Reihenfolge, Validierung;
                     3. **Krisenkommunikationsplan:** Stakeholder-Matrix, Eskalation, Sprecher-Regelung, Templates für Statements;
                     4. **Cyber-Incident-Response-Plan** (verzahnt mit Incident-Response-Richtlinie): Ransomware-Playbook, Datenschutzvorfall-Playbook;
-                    5. **Notfallhandbuch:** übergeordnetes Dokument mit Aktivierungsregeln, Rollen, Telefonliste, Aussenkontakten (BSI, BfDI, BaFin, Versicherer).
+                    5. **Notfallhandbuch:** übergeordnetes Dokument mit Aktivierungsregeln, Rollen, Telefonliste, Außenkontakten (BSI, BfDI, BaFin, Versicherer).
 
                     ## 9. Übungen und Tests
                     Verbindliche Übungsfrequenzen (DER.4.A8, ISO 22301 Kap. 8.5):
@@ -585,7 +585,7 @@ policy:
                     |---|---|---|
                     | Onboarding (Joiner) | Provisionierung VOR Arbeitsbeginn | Basis-Profil + rollenbezogene Berechtigungen via Rollenmodell |
                     | Funktions-/Bereichswechsel (Mover) | binnen 5 Arbeitstagen | Alte Berechtigungen entziehen, neue erteilen, KEIN reines Hinzufügen |
-                    | Austritt (Leaver) | regulär: am Austrittstag, ausserordentlich: sofort | Sperrung sämtlicher Konten + Token + Hardware-Rückgabe |
+                    | Austritt (Leaver) | regulär: am Austrittstag, außerordentlich: sofort | Sperrung sämtlicher Konten + Token + Hardware-Rückgabe |
                     | Lange Abwesenheit (> 30 Tage) | nach Frist | Konto deaktivieren, Privileged Access entziehen, Reaktivierung mit Genehmigung |
                     | Externe Mitarbeiter | Konto-Verfallsdatum verpflichtend | max. 12 Monate, danach Verlängerung mit Begründung |
 
@@ -763,7 +763,7 @@ policy:
 
                     - Root-Cause-Analyse (5-Why oder Ishikawa);
                     - Bewertung der Erkennung, Reaktion, Kommunikation, Recovery (was lief gut/schlecht);
-                    - Konkrete Korrektur- und Vorbeugungsmassnahmen mit Verantwortlichem und Frist;
+                    - Konkrete Korrektur- und Vorbeugungsmaßnahmen mit Verantwortlichem und Frist;
                     - Tracking der Maßnahmen im KVP-Tool, monatliches Reporting an ISB.
 
                     Aggregierte Auswertung quartalsweise im ISMS-Lenkungsausschuss; jährlich in Managementbewertung. Lessons-Learned fließen in Detektion (neue Use-Cases), Awareness (neue Inhalte), Architektur (Hardening) und Notfallmanagement zurück (Cross-Ref Sensibilisierungs-, Detektions-, Notfallmanagement-Richtlinie).
@@ -808,8 +808,8 @@ policy:
 
                     - **Öffentlich:** Alle Kanäle zulässig, sofern keine Integritätsanforderung besteht.
                     - **Intern:** Nur autorisierte interne Kanäle; bei externer Übermittlung Verschlüsselung gemäß CON.1.
-                    - **Vertraulich:** Ausschliesslich Ende-zu-Ende-verschlüsselte Kanäle; Schlüssellänge und Verfahren gemäß Kryptokonzept ({{ crypto.algorithms }}); Empfänger-Authentizität ist nachweispflichtig.
-                    - **Streng vertraulich / VS-NfD oder höher:** Ausschliesslich freigegebene Verfahren gemäß BSI-Empfehlung TR-03116 bzw. VSA. Versand nur durch namentlich Berechtigte; Doppelkontrolle bei Erstübermittlung.
+                    - **Vertraulich:** Ausschließlich Ende-zu-Ende-verschlüsselte Kanäle; Schlüssellänge und Verfahren gemäß Kryptokonzept ({{ crypto.algorithms }}); Empfänger-Authentizität ist nachweispflichtig.
+                    - **Streng vertraulich / VS-NfD oder höher:** Ausschließlich freigegebene Verfahren gemäß BSI-Empfehlung TR-03116 bzw. VSA. Versand nur durch namentlich Berechtigte; Doppelkontrolle bei Erstübermittlung.
 
                     Die Matrix ist als Anlage A dokumentiert und durch den ISB {{ roles.isb.fullName }} jährlich zu prüfen.
 
@@ -968,7 +968,7 @@ policy:
                     - Verträge mit externen Forensik-Dienstleistern sind vorab abgeschlossen, inkl. Reaktionszeit (Ziel: kleiner 8 Stunden), Geheimhaltung und Gerichtsstandvereinbarung.
 
                     ## 6. Beweissicherungs-Verfahren
-                    Sämtliche Sicherungen erfolgen schreibgeschützt; bei Datenträgern werden bit-genaue Images mit anschliessender Hashbildung (SHA-256 und SHA-512) erzeugt. Die Hash-Werte werden in einem revisionssicheren Beweismittelregister hinterlegt. Originale werden versiegelt und in einem zugriffsbeschränkten Asservatenraum gemäß INF.1.A4 verwahrt. Die Chain-of-Custody (Datum, Uhrzeit, Person, Maßnahme, Ergebnis) wird lückenlos dokumentiert.
+                    Sämtliche Sicherungen erfolgen schreibgeschützt; bei Datenträgern werden bit-genaue Images mit anschließender Hashbildung (SHA-256 und SHA-512) erzeugt. Die Hash-Werte werden in einem revisionssicheren Beweismittelregister hinterlegt. Originale werden versiegelt und in einem zugriffsbeschränkten Asservatenraum gemäß INF.1.A4 verwahrt. Die Chain-of-Custody (Datum, Uhrzeit, Person, Maßnahme, Ergebnis) wird lückenlos dokumentiert.
 
                     ## 7. Cloud-Forensik
                     In Cloud-Umgebungen werden Snapshots über API-gestützte, signierte Verfahren erstellt. Es ist sicherzustellen, dass die zugrundeliegenden Cloud-Verträge (Cross-Ref OPS.2.2) Forensik-Klauseln enthalten, die Image-Bezug, Region-Spezifikation und Reaktionszeiten regeln. Auf gemeinsam genutzten Plattformen wird ausschließlich auf die eigenen Daten zugegriffen; Daten anderer Organisationen sind aus dem Beweismaterial zu entfernen.
@@ -1410,7 +1410,7 @@ policy:
                     | Hintergrundprüfung | HR | Compliance | Justiziariat | – |
                     | Onboarding-Schulung | HR | ISB | Datenschutz | Beschäftigte |
                     | Berechtigungsvergabe | IAM-Team | Vorgesetzter | ISB | Beschäftigte |
-                    | Disziplinarmassnahmen | HR | Leitungsebene | Justiziariat, Betriebsrat | Beschäftigte |
+                    | Disziplinarmaßnahmen | HR | Leitungsebene | Justiziariat, Betriebsrat | Beschäftigte |
                     | Offboarding | HR | Vorgesetzter | IAM, IT-Betrieb, ISB | Beschäftigte |
 
                     ## 6. Während der Beschäftigung
@@ -1496,7 +1496,7 @@ policy:
                     Die {{ tenant.legal_name }} führt ein vollständiges Verzeichnis der Verarbeitungstätigkeiten (VVT). Jede neue oder geänderte Verarbeitung wird vor Inbetriebnahme erfasst und vom DSB freigegeben. Mindestinhalte: Zweck, Rechtsgrundlage, Kategorien Betroffener und Daten, Empfänger, Drittlandtransfers, Löschfristen, TOM-Kurzbeschreibung mit Verweis auf umgesetzte BSI-Bausteine.
 
                     ## 6. Datenschutz-Folgenabschätzung (DSFA, Art. 35)
-                    Eine DSFA wird zwingend durchgeführt bei: Profiling mit erheblichen Auswirkungen, Verarbeitung besonderer Kategorien gemäß Art. 9 in grossem Umfang, systematischer umfangreicher Überwachung öffentlich zugänglicher Bereiche sowie bei Verarbeitungen der Positivliste der Aufsichtsbehörde. Die Methodik orientiert sich an BSI 200-3 (Risikoanalyse) und ist im DSFA-Verfahren dokumentiert. Bei verbleibendem hohem Risiko ist die Aufsichtsbehörde nach Art. 36 zu konsultieren.
+                    Eine DSFA wird zwingend durchgeführt bei: Profiling mit erheblichen Auswirkungen, Verarbeitung besonderer Kategorien gemäß Art. 9 in großem Umfang, systematischer umfangreicher Überwachung öffentlich zugänglicher Bereiche sowie bei Verarbeitungen der Positivliste der Aufsichtsbehörde. Die Methodik orientiert sich an BSI 200-3 (Risikoanalyse) und ist im DSFA-Verfahren dokumentiert. Bei verbleibendem hohem Risiko ist die Aufsichtsbehörde nach Art. 36 zu konsultieren.
 
                     ## 7. Technisch-organisatorische Maßnahmen (Art. 32)
                     Die TOM-Auswahl basiert auf dem aktuellen Stand der Technik und berücksichtigt den Risikoappetit, wie er im Risikoregister festgelegt ist. Verbindliche Mindeststandards:
@@ -1532,7 +1532,7 @@ policy:
                     Verstöße werden gemäß Personalrichtlinie (ORP.2) sanktioniert. Schwere Verstöße können disziplinarische, arbeits-, zivil- oder strafrechtliche Konsequenzen (BDSG §§ 42, 43) nach sich ziehen. Aufsichtsbehördliche Bußgelder nach Art. 83 können die Organisation und ggf. persönlich Verantwortliche treffen.
 
                     ## 14. Prüfintervall und Genehmigung
-                    Diese Richtlinie wird mindestens alle 12 Monate sowie anlassbezogen überprüft (Änderung der Rechtslage, neue Verarbeitungsarten, signifikante Vorfälle, Aufsichtsmassnahmen). Genehmigungskette: {{ approval.chain }}.
+                    Diese Richtlinie wird mindestens alle 12 Monate sowie anlassbezogen überprüft (Änderung der Rechtslage, neue Verarbeitungsarten, signifikante Vorfälle, Aufsichtsmaßnahmen). Genehmigungskette: {{ approval.chain }}.
 
                     ---
                     *Cross-Ref: BSI CON.2.A1-A18, ORP.5, ISO/IEC 27001:2022 A.5.34, DSGVO Art. 5, 24, 25, 28, 30, 32, 33, 34, 35, BDSG §§ 38, 53.*
@@ -1558,7 +1558,7 @@ policy:
                     |---|---|---|
                     | **Normal** | Schadensauswirkungen sind begrenzt und überschaubar. | Finanzschaden < {{ org.normal_threshold }}, kein nachhaltiger Reputationsschaden, keine personenbezogenen Daten besonderer Kategorien. |
                     | **Hoch** | Schadensauswirkungen können beträchtlich sein. | Finanzschaden bis {{ org.hoch_threshold }}, regionale Reputationswirkung, Verstöße gegen DSGVO mit Bußgeldrisiko, Beeinträchtigung kritischer Geschäftsprozesse. |
-                    | **Sehr hoch** | Schadensauswirkungen können ein existenziell bedrohliches, katastrophales Ausmass erreichen. | Existenzbedrohung, schwere Verletzung Schutzgütern Betroffener, KRITIS-Ausfall, Verlust amtlicher Verschlusssachen. |
+                    | **Sehr hoch** | Schadensauswirkungen können ein existenziell bedrohliches, katastrophales Ausmaß erreichen. | Existenzbedrohung, schwere Verletzung Schutzgütern Betroffener, KRITIS-Ausfall, Verlust amtlicher Verschlusssachen. |
 
                     Die quantitativen Schwellwerte sind tenant-spezifisch in der Risk-Appetite-Erklärung im Risikoregister verankert.
 
@@ -1977,7 +1977,7 @@ policy:
                     ## 6. Organisatorische Anforderungen
                     - Vertrauliche Informationen nicht in Anwesenheit Dritter (Familie, Mitbewohner, Cafe).
                     - Telefonate über sensible Inhalte nur in geschlossenen Räumen.
-                    - Papier-Unterlagen sind beim Verlassen des Arbeitsplatzes zu verschliessen (Clean-Desk).
+                    - Papier-Unterlagen sind beim Verlassen des Arbeitsplatzes zu verschließen (Clean-Desk).
                     - Vernichtung gemäß Löschrichtlinie (Schredder mind. P-4 für vertrauliche Dokumente).
                     - Sofortige Meldung bei Verlust oder Diebstahl an IT-Service-Desk und ISB.
                     - Keine Verarbeitung besonderer Kategorien personenbezogener Daten außerhalb gesicherter Umgebung ohne explizite Genehmigung DSB {{ roles.dpo.fullName }}.

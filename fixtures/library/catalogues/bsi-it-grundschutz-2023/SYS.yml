@@ -1,14 +1,14 @@
 # BSI IT-Grundschutz-Kompendium 2023 — Schicht SYS (IT-Systeme)
-# Quelle: BSI Bundesamt fuer Sicherheit in der Informationstechnik
+# Quelle: BSI Bundesamt für Sicherheit in der Informationstechnik
 # https://www.bsi.bund.de/IT-Grundschutz-Kompendium
 
 layer: SYS
 title: 'IT-Systeme'
-description: 'Schicht fuer Bausteine zu Servern, Clients, mobilen Geraeten, Speicherloesungen, Druckern und sonstigen Endgeraeten.'
+description: 'Schicht für Bausteine zu Servern, Clients, mobilen Geräten, Speicherlösungen, Druckern und sonstigen Endgeräten.'
 bausteine:
   - id: SYS.1.1
     title: 'Allgemeiner Server'
-    description: 'Anforderungen an allgemeine Serversysteme unabhaengig vom Betriebssystem.'
+    description: 'Anforderungen an allgemeine Serversysteme unabhängig vom Betriebssystem.'
     anforderungen:
       basis:
         - id: SYS.1.1.A1
@@ -208,7 +208,7 @@ bausteine:
 
   - id: SYS.1.5
     title: 'Virtualisierung'
-    description: 'Anforderungen an Auswahl, Konfiguration und Betrieb von Virtualisierungsloesungen.'
+    description: 'Anforderungen an Auswahl, Konfiguration und Betrieb von Virtualisierungslösungen.'
     anforderungen:
       basis:
         - id: SYS.1.5.A2
@@ -490,7 +490,7 @@ bausteine:
 
   - id: SYS.1.8
     title: 'Speicherlösungen'
-    description: 'Anforderungen an Auswahl, Konfiguration und Betrieb zentraler Speicherloesungen (SAN/NAS/Object Storage).'
+    description: 'Anforderungen an Auswahl, Konfiguration und Betrieb zentraler Speicherlösungen (SAN/NAS/Object Storage).'
     anforderungen:
       basis:
         - id: SYS.1.8.A1
@@ -641,7 +641,7 @@ bausteine:
 
   - id: SYS.2.1
     title: 'Allgemeiner Client'
-    description: 'Anforderungen an allgemeine Clientsysteme unabhaengig vom Betriebssystem.'
+    description: 'Anforderungen an allgemeine Clientsysteme unabhängig vom Betriebssystem.'
     anforderungen:
       basis:
         - id: SYS.2.1.A1
@@ -925,7 +925,7 @@ bausteine:
 
   - id: SYS.2.5
     title: 'Client-Virtualisierung'
-    description: 'Anforderungen an den sicheren Einsatz von Client-Virtualisierungsloesungen.'
+    description: 'Anforderungen an den sicheren Einsatz von Client-Virtualisierungslösungen.'
     anforderungen:
       basis:
         - id: SYS.2.5.A1
@@ -1188,7 +1188,7 @@ bausteine:
 
   - id: SYS.3.2.2
     title: 'Mobile Device Management (MDM)'
-    description: 'Anforderungen an Auswahl und Betrieb einer MDM-Loesung fuer mobile Endgeraete.'
+    description: 'Anforderungen an Auswahl und Betrieb einer MDM-Lösung für mobile Endgeräte.'
     anforderungen:
       basis:
         - id: SYS.3.2.2.A1
@@ -1241,7 +1241,7 @@ bausteine:
 
   - id: SYS.3.2.3
     title: 'iOS (for Enterprise)'
-    description: 'Anforderungen an die sichere Konfiguration und den Betrieb von iOS-Geraeten im Unternehmenseinsatz.'
+    description: 'Anforderungen an die sichere Konfiguration und den Betrieb von iOS-Geräten im Unternehmenseinsatz.'
     anforderungen:
       basis:
         - id: SYS.3.2.3.A1
@@ -1288,7 +1288,7 @@ bausteine:
 
   - id: SYS.3.2.4
     title: 'Android'
-    description: 'Anforderungen an die sichere Konfiguration und den Betrieb von Android-Geraeten im Unternehmenseinsatz.'
+    description: 'Anforderungen an die sichere Konfiguration und den Betrieb von Android-Geräten im Unternehmenseinsatz.'
     anforderungen:
       basis: []
       standard:
@@ -1305,7 +1305,7 @@ bausteine:
 
   - id: SYS.3.3
     title: 'Mobiltelefon'
-    description: 'Anforderungen an die geregelte Nutzung klassischer Mobiltelefone (Feature-Phones) ohne Smartphone-Funktionalitaet.'
+    description: 'Anforderungen an die geregelte Nutzung klassischer Mobiltelefone (Feature-Phones) ohne Smartphone-Funktionalität.'
     anforderungen:
       basis:
         - id: SYS.3.3.A1
@@ -1358,7 +1358,7 @@ bausteine:
 
   - id: SYS.4.1
     title: 'Drucker, Kopierer und Multifunktionsgeräte'
-    description: 'Anforderungen an die sichere Konfiguration und Nutzung von Druckern, Kopierern und Multifunktionsgeraeten.'
+    description: 'Anforderungen an die sichere Konfiguration und Nutzung von Druckern, Kopierern und Multifunktionsgeräten.'
     anforderungen:
       basis:
         - id: SYS.4.1.A1
@@ -1470,7 +1470,7 @@ bausteine:
 
   - id: SYS.4.4
     title: 'Allgemeines IoT-Gerät'
-    description: 'Anforderungen an die sichere Beschaffung, Konfiguration und Nutzung allgemeiner IoT-Geraete.'
+    description: 'Anforderungen an die sichere Beschaffung, Konfiguration und Nutzung allgemeiner IoT-Geräte.'
     anforderungen:
       basis:
         - id: SYS.4.4.A1
@@ -1538,7 +1538,7 @@ bausteine:
 
   - id: SYS.4.5
     title: 'Wechseldatenträger'
-    description: 'Anforderungen an die geregelte und sichere Nutzung von Wechseldatentraegern.'
+    description: 'Anforderungen an die geregelte und sichere Nutzung von Wechseldatenträgern.'
     anforderungen:
       basis:
         - id: SYS.4.5.A1

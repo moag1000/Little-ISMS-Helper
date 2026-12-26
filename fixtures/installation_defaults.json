@@ -2347,7 +2347,7 @@
             "annex_a_applicability_overrides": "{\"A.5.7\": \"applicable\", \"A.5.30\": \"applicable\", \"A.7.1\": \"applicable\", \"A.7.2\": \"applicable\", \"A.7.4\": \"applicable\", \"A.8.14\": \"applicable\", \"A.8.16\": \"applicable\"}",
             "topic_audience_overrides": "{}",
             "dpo_sections_auto_enabled": 0,
-            "regulatory_references": "[\"BSI-KritisV\", \"BSIG § 8a / § 8b\", \"EnWG § 11 Abs. 1b\", \"IT-Sicherheitskatalog Strom/Gas\", \"EU 2022/2555 (NIS-2)\", \"B3S Energie\"]",
+            "regulatory_references": "[\"BSI-KritisV\", \"BSIG §§ 30, 31, 32\", \"EnWG § 11 Abs. 1b\", \"IT-Sicherheitskatalog Strom/Gas\", \"EU 2022/2555 (NIS-2)\", \"B3S Energie\"]",
             "is_active": 1,
             "version": 1
         },
@@ -2381,7 +2381,7 @@
             "annex_a_applicability_overrides": "{}",
             "topic_audience_overrides": "{}",
             "dpo_sections_auto_enabled": 0,
-            "regulatory_references": "[\"BSIG § 8a\", \"BSI 200-1/2/3\", \"OZG\"]",
+            "regulatory_references": "[\"BSIG §§ 30, 31\", \"BSI 200-1/2/3\", \"OZG\"]",
             "is_active": 1,
             "version": 1
         }

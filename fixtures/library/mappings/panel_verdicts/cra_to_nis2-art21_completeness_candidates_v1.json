@@ -23,7 +23,7 @@
     {
       "target": "NIS2 21.2.f",
       "mappingPercentage": 45,
-      "rationale": "EU-CRA CRA-Annex-I-1.1: 'Appropriate level of cybersecurity' is an adequacy/effectiveness judgement, not a one-time design act. NIS2 Art. 21(2)(f) (Wirksamkeitsbewertung der Cybersicherheits-Massnahmen) requires periodic assessment of whether measures actually deliver the intended protection level. Demonstrating that a product meets an appropriate level over its lifecycle corresponds to the effectiveness-evaluation duty, making this a defensible secondary mapping."
+      "rationale": "EU-CRA CRA-Annex-I-1.1: 'Appropriate level of cybersecurity' is an adequacy/effectiveness judgement, not a one-time design act. NIS2 Art. 21(2)(f) (Wirksamkeitsbewertung der Cybersicherheits-Maßnahmen) requires periodic assessment of whether measures actually deliver the intended protection level. Demonstrating that a product meets an appropriate level over its lifecycle corresponds to the effectiveness-evaluation duty, making this a defensible secondary mapping."
     },
     {
       "target": "NIS2 21.2.g",
@@ -138,7 +138,7 @@
     {
       "target": "21.2.b",
       "mappingPercentage": 45,
-      "rationale": "EU-CRA CRA-Art-14.2: The 72h follow-up reports severity, impact and corrective measures taken. That content is operationally the substance of an incident-handling record. NIS2 21.2.b 'Behandlung von Sicherheitsvorfaellen' (detection/analysis/containment/response) is fed directly by this manufacturer follow-up when the operator runs the affected product. The forward mapping already accepts addressee-shift for reporting items, so the IR-input dimension is a defensible additional correspondence beyond the 23.2 deadline chain. partial_overlap, medium-low confidence."
+      "rationale": "EU-CRA CRA-Art-14.2: The 72h follow-up reports severity, impact and corrective measures taken. That content is operationally the substance of an incident-handling record. NIS2 21.2.b 'Behandlung von Sicherheitsvorfällen' (detection/analysis/containment/response) is fed directly by this manufacturer follow-up when the operator runs the affected product. The forward mapping already accepts addressee-shift for reporting items, so the IR-input dimension is a defensible additional correspondence beyond the 23.2 deadline chain. partial_overlap, medium-low confidence."
     },
     {
       "target": "21.2.e",

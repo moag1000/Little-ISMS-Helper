@@ -1,10 +1,10 @@
 # BSI IT-Grundschutz-Kompendium 2023 — Schicht DER (Detektion und Reaktion)
-# Quelle: BSI Bundesamt fuer Sicherheit in der Informationstechnik
+# Quelle: BSI Bundesamt für Sicherheit in der Informationstechnik
 # https://www.bsi.bund.de/IT-Grundschutz-Kompendium
 
 layer: DER
 title: 'Detektion und Reaktion'
-description: 'Schicht fuer Detektion sicherheitsrelevanter Ereignisse, Behandlung von Sicherheitsvorfaellen, IT-Forensik, Audits und Notfallmanagement.'
+description: 'Schicht für Detektion sicherheitsrelevanter Ereignisse, Behandlung von Sicherheitsvorfällen, IT-Forensik, Audits und Notfallmanagement.'
 bausteine:
   - id: DER.1
     title: 'Detektion von sicherheitsrelevanten Ereignissen'
@@ -67,7 +67,7 @@ bausteine:
 
   - id: DER.2.1
     title: 'Behandlung von Sicherheitsvorfällen'
-    description: 'Anforderungen an die strukturierte Behandlung von Sicherheitsvorfaellen.'
+    description: 'Anforderungen an die strukturierte Behandlung von Sicherheitsvorfällen.'
     anforderungen:
       basis:
         - id: DER.2.1.A1
@@ -141,7 +141,7 @@ bausteine:
 
   - id: DER.2.2
     title: 'Vorsorge für die IT-Forensik'
-    description: 'Anforderungen an organisatorische und technische Vorsorge fuer forensische Ermittlungen nach Sicherheitsvorfaellen.'
+    description: 'Anforderungen an organisatorische und technische Vorsorge für forensische Ermittlungen nach Sicherheitsvorfällen.'
     anforderungen:
       basis:
         - id: DER.2.2.A1
@@ -194,7 +194,7 @@ bausteine:
 
   - id: DER.2.3
     title: 'Bereinigung weitreichender Sicherheitsvorfälle'
-    description: 'Anforderungen an die strukturierte Bereinigung schwerwiegender Sicherheitsvorfaelle (APT, weitreichender Kompromittierungen).'
+    description: 'Anforderungen an die strukturierte Bereinigung schwerwiegender Sicherheitsvorfälle (APT, weitreichender Kompromittierungen).'
     anforderungen:
       basis:
         - id: DER.2.3.A1
@@ -232,7 +232,7 @@ bausteine:
 
   - id: DER.3.1
     title: 'Audits und Revisionen'
-    description: 'Anforderungen an Planung und Durchfuehrung interner Audits und Revisionen der Informationssicherheit.'
+    description: 'Anforderungen an Planung und Durchführung interner Audits und Revisionen der Informationssicherheit.'
     anforderungen:
       basis:
         - id: DER.3.1.A1
@@ -321,7 +321,7 @@ bausteine:
 
   - id: DER.3.2
     title: 'Revisionen auf Basis des Leitfadens IS-Revision'
-    description: 'Anforderungen an die Durchfuehrung von IS-Revisionen nach BSI-Leitfaden.'
+    description: 'Anforderungen an die Durchführung von IS-Revisionen nach BSI-Leitfaden.'
     anforderungen:
       basis:
         - id: DER.3.2.A1
@@ -395,7 +395,7 @@ bausteine:
 
   - id: DER.4
     title: 'Notfallmanagement'
-    description: 'Anforderungen an Aufbau und Betrieb eines Notfallmanagements (BCM) gemaess BSI-Standard 200-4.'
+    description: 'Anforderungen an Aufbau und Betrieb eines Notfallmanagements (BCM) gemäß BSI-Standard 200-4.'
     anforderungen:
       basis: []
       standard:

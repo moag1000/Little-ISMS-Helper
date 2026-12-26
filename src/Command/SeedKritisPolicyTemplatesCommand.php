@@ -19,16 +19,16 @@ use Symfony\Component\Console\Style\SymfonyStyle;
  * Policy-Wizard — seed 8 KRITIS-sektorspezifische
  * B3S-PolicyTemplates (Branchenspezifische Sicherheits-Standards).
  *
- * Adressiert Betreiber kritischer Anlagen, die nach BSIG § 39 (frueher § 8a
- * Abs. 3) alle drei Jahre gegenueber dem BSI nachweisen muessen, dass sie angemessene Vorkehrungen
- * zur Vermeidung von Stoerungen der Verfuegbarkeit, Integritaet, Authenti-
+ * Adressiert Betreiber kritischer Anlagen, die nach BSIG § 39 (früher § 8a
+ * Abs. 3) alle drei Jahre gegenüber dem BSI nachweisen müssen, dass sie angemessene Vorkehrungen
+ * zur Vermeidung von Störungen der Verfügbarkeit, Integrität, Authenti-
  * zitaet und Vertraulichkeit ihrer informationstechnischen Systeme,
  * Komponenten oder Prozesse getroffen haben — sektorspezifisch operatio-
  * nalisiert via B3S (vom BSI nach BSIG § 30 Abs. 9 anerkannt) und
- * ergaenzt um die Aufsicht der Sektorbehoerden (BNetzA, BaFin, BfArM,
+ * ergänzt um die Aufsicht der Sektorbehörden (BNetzA, BaFin, BfArM,
  * BBK, BLE).
  *
- * Die 8 Templates decken vollstaendig die KRITIS-Sektoren der
+ * Die 8 Templates decken vollständig die KRITIS-Sektoren der
  * BSI-KritisV §§ 2-9 (Stand 2026-12, am Text) bzw. BSIG ab:
  *   1. Energie       (BSI-KritisV § 2 + EnWG § 11 Abs. 1b)
  *   2. Wasser        (BSI-KritisV § 3 + DVGW-W 1060/1100)
@@ -36,19 +36,19 @@ use Symfony\Component\Console\Style\SymfonyStyle;
  *   4. Finanz/Vers.  (KWG § 25a/b + DORA + MaRisk AT 11.2)
  *   5. Gesundheit    (BSI-KritisV § 6 + KHZG + DigiG + § 75c SGB V)
  *   6. Transport     (BSI-KritisV § 9)
- *   7. Ernaehrung    (BSI-KritisV § 4)
+ *   7. Ernährung    (BSI-KritisV § 4)
  *   8. Staat/Verw.   (BSIG § 8 + UP Bund + IT-Konsolidierung Bund)
  *
- * Jeder Template-Row traegt:
+ * Jeder Template-Row trägt:
  *   • `standard='kritis'`
  *   • `bsi_tier` — i.d.R. 'standard' (KRITIS = hoher Schutzbedarf)
- *   • `linked_bsi_bausteine` — IT-Grundschutz Bausteine inkl. IND.* fuer OT
+ *   • `linked_bsi_bausteine` — IT-Grundschutz Bausteine inkl. IND.* für OT
  *   • `linked_annex_a_controls` — ISO 27001:2022 Annex A Cross-Mapping
  *   • `review_interval_months=36` — Nachweisintervall BSIG § 39 (3 Jahre); Staat/Verwaltung 24 (UP Bund)
  *
- * Idempotent: Re-Run ohne `--force` ist No-Op fuer existierende Rows.
+ * Idempotent: Re-Run ohne `--force` ist No-Op für existierende Rows.
  * Mit `--force` werden bestehende Rows aktualisiert.
- * `--dry-run` meldet Aenderungen ohne DB-Write.
+ * `--dry-run` meldet Änderungen ohne DB-Write.
  *
  * Run nach Deploy:
  *   php bin/console app:policy-wizard:seed-kritis
@@ -57,7 +57,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
  *
  * Spiegelt the removed SeedBsiPolicyTemplatesCommand in der Form,
  * sodass Wizard-Tooling beide Standards uniform behandeln kann.
- * Trennung als eigener Standard `kritis` (statt BSI-Sub-Standard) waehlt
+ * Trennung als eigener Standard `kritis` (statt BSI-Sub-Standard) wählt
  * klare Sektor-Aktivierung via IndustryPresetBundle (z.B. preset
  * `kritis_energie` aktiviert sowohl `bsi` Pflicht-Set als auch
  * `kritis_energie_b3s`-Topic).
@@ -77,8 +77,8 @@ final class SeedKritisPolicyTemplatesCommand extends Command
      *
      * Pflicht-Niveau: KRITIS-Betreiber MUESSEN nach §§ 30, 31 BSIG den "Stand
      * der Technik" einhalten — das entspricht regelhaft der Standard-
-     * Absicherung (oder Kern-Absicherung fuer besonders schutzbeduerftige
-     * Zielobjekte). Daher tier='standard' fuer alle Sektor-Profile.
+     * Absicherung (oder Kern-Absicherung für besonders schutzbedürftige
+     * Zielobjekte). Daher tier='standard' für alle Sektor-Profile.
      *
      * @var list<array{
      *     key: string,
@@ -231,7 +231,7 @@ final class SeedKritisPolicyTemplatesCommand extends Command
             'approval_chain' => ['ROLE_CISO', 'ROLE_BCM_OFFICER', 'ROLE_TOP_MGMT'],
             'dpo_section_required' => false,
         ],
-        // 7 — Sektor Ernaehrung (BSI-KritisV § 4)
+        // 7 — Sektor Ernährung (BSI-KritisV § 4)
         [
             'key' => 'kritis.kritis_ernaehrung_b3s',
             'topic' => 'kritis_ernaehrung_b3s',
