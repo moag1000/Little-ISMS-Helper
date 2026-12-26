@@ -25,6 +25,7 @@ final class ComplianceMappingType extends AbstractType implements SectionMapInte
             ->add('sourceRequirement', EntityType::class, [
                 'label' => 'compliance_mapping.field.source_requirement',
                 'class' => ComplianceRequirement::class,
+                'placeholder' => 'common.please_select',
                 'choice_label' => fn (ComplianceRequirement $complianceRequirement): string => $complianceRequirement->getFramework()->getCode() . ' - ' . $complianceRequirement->getRequirementId() . ': ' . $complianceRequirement->getTitle(),
                                 'constraints' => [
                     new Assert\NotBlank(message: 'compliance_mapping.validation.source_requirement_required')
@@ -34,6 +35,7 @@ final class ComplianceMappingType extends AbstractType implements SectionMapInte
             ->add('targetRequirement', EntityType::class, [
                 'label' => 'compliance_mapping.field.target_requirement',
                 'class' => ComplianceRequirement::class,
+                'placeholder' => 'common.please_select',
                 'choice_label' => fn (ComplianceRequirement $complianceRequirement): string => $complianceRequirement->getFramework()->getCode() . ' - ' . $complianceRequirement->getRequirementId() . ': ' . $complianceRequirement->getTitle(),
                                 'constraints' => [
                     new Assert\NotBlank(message: 'compliance_mapping.validation.target_requirement_required')
@@ -62,6 +64,7 @@ final class ComplianceMappingType extends AbstractType implements SectionMapInte
                     'compliance_mapping.mapping_type.exceeds' => 'exceeds',
                 ],
                 'choice_translation_domain' => 'compliance',
+                'placeholder' => 'common.please_select',
                                 'constraints' => [
                     new Assert\NotBlank(message: 'compliance_mapping.validation.mapping_type_required')
                 ],
