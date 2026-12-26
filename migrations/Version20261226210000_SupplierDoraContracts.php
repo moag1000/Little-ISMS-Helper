@@ -21,7 +21,6 @@ final class Version20261226210000_SupplierDoraContracts extends AbstractMigratio
         'dora_arrangement_type' => 'arrangement_type',
         'dora_annual_cost' => 'annual_cost',
         'dora_service_type' => 'service_type',
-        'dora_termination_reason' => 'termination_reason',
         'dora_notice_days_entity' => 'notice_days_entity',
         'dora_notice_days_provider' => 'notice_days_provider',
         'dora_governing_law_country' => 'governing_law_country',
@@ -52,7 +51,7 @@ final class Version20261226210000_SupplierDoraContracts extends AbstractMigratio
     public function up(Schema $schema): void
     {
         if (!$schema->hasTable('supplier_dora_contract')) {
-            $this->addSql('CREATE TABLE supplier_dora_contract (id INT AUTO_INCREMENT NOT NULL, tenant_id INT DEFAULT NULL, supplier_id INT NOT NULL, legacy_supplier_id INT DEFAULT NULL, start_date DATE DEFAULT NULL, end_date DATE DEFAULT NULL, reference VARCHAR(50) DEFAULT NULL, arrangement_type VARCHAR(20) DEFAULT NULL, annual_cost NUMERIC(20, 2) DEFAULT NULL, service_type VARCHAR(20) DEFAULT NULL, termination_reason VARCHAR(20) DEFAULT NULL, notice_days_entity INT DEFAULT NULL, notice_days_provider INT DEFAULT NULL, governing_law_country VARCHAR(2) DEFAULT NULL, service_country VARCHAR(2) DEFAULT NULL, data_stored TINYINT(1) DEFAULT NULL, data_storage_country VARCHAR(2) DEFAULT NULL, data_management_country VARCHAR(2) DEFAULT NULL, data_sensitivity VARCHAR(10) DEFAULT NULL, reliance VARCHAR(20) DEFAULT NULL, substitutability VARCHAR(20) DEFAULT NULL, substitutability_reason VARCHAR(20) DEFAULT NULL, reintegration VARCHAR(20) DEFAULT NULL, alternatives_identified TINYINT(1) DEFAULT NULL, alternatives VARCHAR(255) DEFAULT NULL, INDEX IDX_3008781F9033212A (tenant_id), INDEX IDX_3008781F2ADD6D8C (supplier_id), PRIMARY KEY (id)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci`');
+            $this->addSql('CREATE TABLE supplier_dora_contract (id INT AUTO_INCREMENT NOT NULL, tenant_id INT DEFAULT NULL, supplier_id INT NOT NULL, legacy_supplier_id INT DEFAULT NULL, start_date DATE DEFAULT NULL, end_date DATE DEFAULT NULL, reference VARCHAR(50) DEFAULT NULL, arrangement_type VARCHAR(20) DEFAULT NULL, annual_cost NUMERIC(20, 2) DEFAULT NULL, service_type VARCHAR(20) DEFAULT NULL, notice_days_entity INT DEFAULT NULL, notice_days_provider INT DEFAULT NULL, governing_law_country VARCHAR(2) DEFAULT NULL, service_country VARCHAR(2) DEFAULT NULL, data_stored TINYINT(1) DEFAULT NULL, data_storage_country VARCHAR(2) DEFAULT NULL, data_management_country VARCHAR(2) DEFAULT NULL, data_sensitivity VARCHAR(10) DEFAULT NULL, reliance VARCHAR(20) DEFAULT NULL, substitutability VARCHAR(20) DEFAULT NULL, substitutability_reason VARCHAR(20) DEFAULT NULL, reintegration VARCHAR(20) DEFAULT NULL, alternatives_identified TINYINT(1) DEFAULT NULL, alternatives VARCHAR(255) DEFAULT NULL, INDEX IDX_3008781F9033212A (tenant_id), INDEX IDX_3008781F2ADD6D8C (supplier_id), PRIMARY KEY (id)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci`');
             $this->addSql('ALTER TABLE supplier_dora_contract ADD CONSTRAINT FK_3008781F9033212A FOREIGN KEY (tenant_id) REFERENCES tenant (id) ON DELETE CASCADE');
             $this->addSql('ALTER TABLE supplier_dora_contract ADD CONSTRAINT FK_3008781F2ADD6D8C FOREIGN KEY (supplier_id) REFERENCES supplier (id) ON DELETE CASCADE');
             $this->addSql('CREATE TABLE supplier_dora_contract_function (supplier_dora_contract_id INT NOT NULL, business_process_id INT NOT NULL, INDEX IDX_DF371D1298065A81 (supplier_dora_contract_id), INDEX IDX_DF371D12BE61FDDF (business_process_id), PRIMARY KEY (supplier_dora_contract_id, business_process_id)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci`');
@@ -77,7 +76,8 @@ final class Version20261226210000_SupplierDoraContracts extends AbstractMigratio
             $this->addSql('DROP TABLE supplier_dora_function');
         }
         $this->addSql('ALTER TABLE supplier_dora_contract DROP COLUMN legacy_supplier_id');
-        foreach (array_keys(self::MOVED) as $column) {
+        // The reason for a termination is not moved: ended contracts are not part of the register, and the register leaves it empty.
+        foreach ([...array_keys(self::MOVED), 'dora_termination_reason'] as $column) {
             $this->addSql(sprintf('ALTER TABLE supplier DROP COLUMN %s', $column));
         }
     }

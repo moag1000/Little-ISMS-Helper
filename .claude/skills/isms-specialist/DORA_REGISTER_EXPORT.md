@@ -73,7 +73,7 @@ Codes (Ja/Nein, Folgen) nur über die Bezeichnung der Liste (`codeByLabel`), nic
 Quelle sind die Zeilen `SupplierDoraContract` (Tabelle `supplier_dora_contract`, beliebig viele je `Supplier`, Beginn und Ende je Vertrag), umgesetzt in
 `DoraRoiContractTables`. Kennnummer ist der Schlüssel aller Vertragsvorlagen, ohne sie entsteht keine Zeile; ein Lieferant ohne Vertrag ist eine Lücke
 (`missing_contract`). Die Kette (B_05.02) hängt am Lieferanten und wird je Vertrag mit dessen Dienstart geschrieben. B_03.01 und B_04.01 tragen die LEI der Organisation, B_04.01 „not a branch“ (über die Bezeichnung).
-Die Auswahllisten für Art, Dienstleistung (Anhang III) und Kündigungsgrund liegen als Konstanten an der Entity; ein Test hält sie gleich der Taxonomie.
+Die Auswahllisten für Art, Dienstleistung (Anhang III) liegen als Konstanten an der Entity; ein Test hält sie gleich der Taxonomie.
 Die Pflichtfelder „bei kritischer oder wichtiger Funktion“ (Fristen, Länder, Speicherung, Abhängigkeit) sind nur dann Lücke, wenn eine unterstützte
 Funktion als kritisch bewertet ist. Art „nachfolgend oder zugehörig“ braucht die übergeordnete Kennnummer, die nicht erfasst wird: Lücke.
 

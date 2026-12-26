@@ -35,7 +35,7 @@ class SupplierDoraContractType extends AbstractType implements SectionMapInterfa
     public static function getSectionMap(): array
     {
         return [
-            'contract' => ['reference', 'arrangementType', 'serviceType', 'startDate', 'endDate', 'annualCost', 'terminationReason', 'noticeDaysEntity', 'noticeDaysProvider', 'supportedFunctions'],
+            'contract' => ['reference', 'arrangementType', 'serviceType', 'startDate', 'endDate', 'annualCost', 'noticeDaysEntity', 'noticeDaysProvider', 'supportedFunctions'],
             'locations' => ['governingLawCountry', 'serviceCountry', 'dataStored', 'dataStorageCountry', 'dataManagementCountry', 'dataSensitivity', 'reliance'],
             'assessment' => ['substitutability', 'substitutabilityReason', 'reintegration', 'alternativesIdentified', 'alternatives'],
         ];
@@ -58,7 +58,6 @@ class SupplierDoraContractType extends AbstractType implements SectionMapInterfa
             ->add('arrangementType', ChoiceType::class, ['label' => 'supplier.field.dora_arrangement_type', 'choices' => array_flip($this->doraCodeLists->allowedValues('B_02.01', 'c0020')), 'placeholder' => 'supplier.placeholder.dora_not_stated', 'required' => false])
             ->add('serviceType', ChoiceType::class, ['label' => 'supplier.field.dora_service_type', 'choices' => $list('c0060'), 'placeholder' => 'supplier.placeholder.dora_not_stated', 'required' => false, 'attr' => ['data-controller' => 'tom-select']])
             ->add('annualCost', NumberType::class, ['label' => 'supplier.field.dora_annual_cost', 'help' => 'supplier.help.dora_annual_cost', 'required' => false, 'scale' => 2, 'html5' => true])
-            ->add('terminationReason', ChoiceType::class, ['label' => 'supplier.field.dora_termination_reason', 'help' => 'supplier.help.dora_termination_reason', 'choices' => $list('c0090'), 'placeholder' => 'supplier.placeholder.dora_not_stated', 'required' => false])
             ->add('noticeDaysEntity', IntegerType::class, ['label' => 'supplier.field.dora_notice_days_entity', 'required' => false, 'attr' => ['min' => 0]])
             ->add('noticeDaysProvider', IntegerType::class, ['label' => 'supplier.field.dora_notice_days_provider', 'required' => false, 'attr' => ['min' => 0]])
             ->add('governingLawCountry', CountryType::class, $country('dora_governing_law_country'))

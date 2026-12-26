@@ -233,6 +233,7 @@ und die unterstützten Funktionen. Die Kennnummer ist der Schlüssel aller Vertr
 Dienstleister und wird je Vertrag mit dessen Dienstart geschrieben. Unterzeichnendes und nutzendes Unternehmen sind die Organisation selbst,
 B_03.01, B_03.02 und B_04.01 entstehen ohne eigene Eingabe. Hat ein Dienstleister keinen Vertrag, steht das als Lücke. Die Pflichtfelder bei kritischen oder wichtigen
 Funktionen (Fristen, Länder, Abhängigkeit, Speicherung) meldet der Export nur dann als Lücke, wenn eine unterstützte Funktion so bewertet ist.
+Ein Vertrag, der vor dem Stand endete, gehört nicht ins Register (EBA-Fragen und Antworten vom 28.03.2025, Nr. 52) und wird übersprungen; ein Kündigungsgrund wird nicht erfasst, B_02.02.0090 bleibt leer. Die Unterauftragnehmerkette wird nur für Dienste geschrieben, die eine kritische oder wichtige Funktion tragen (dort Nr. 70, 79, 110).
 
 **Lieferkette (B_05.02) und Bewertung (B_07.01):** Die Kette ist die Liste der Unterauftragnehmer am Lieferanten (Rang = Stufe, Empfänger = übergeordneter
 Unterauftragnehmer oder der direkte Dienstleister); ohne LEI kann ein Unterauftragnehmer nicht geschrieben werden und steht als Lücke. Die Art der
@@ -241,6 +242,8 @@ Letzte Prüfung und Ausstiegsplan sind die vorhandenen Lieferantendaten; die Aus
 Funktionen bewertete. Die frühere Einstufung „einfach/mittel/schwer“ der Substituierbarkeit gilt nur für „einfach“ und „mittel“; „schwer“ lässt
 sich nicht auf einen Listenwert abbilden (nicht substituierbar oder äußerst kompliziert) und verlangt die Auswahl.
 
+
+**Gemessen (2026-12-26):** Ein vollständiger Testdatensatz wurde als Paket erzeugt und gegen 181 Prüfungen aus den technischen Prüfungen der EBA (Dateinamen, Kopfzeilen, Pflichtfelder, Schlüssel eindeutig und nie leer, Fremdschlüssel zwischen den Vorlagen aus `config/dora_roi/keys.csv`, Auswahllisten) und das Beispielpaket der EBA (ältere DPM-Fassung 3.5) gehalten. Dabei gefunden und behoben: Apostroph vor `-3` in `parameters.csv`, fehlende Unterauftragnehmer in B_05.01, leere Schlüsselspalten (B_04.01.0040, B_02.02.0130/0150/0160, B_05.02.0060, B_02.01.0030), leere Link-Spalte in B_03.01, B_01.02.0060 ohne Mutter, keine Prüfziffer der LEI (jetzt Lücke `invalid_lei`). **Nicht belegt, nur die Aufsicht bestätigt:** die gültige Taxonomie-Fassung für den Stand 31.12.2026; ob der von der EBA-FAQ vorgeschriebene Text „Not applicable“ in B_02.01.0030 die Fremdschlüsselprüfung besteht (formal schlägt sie in unserer Prüfung an); ob eine LEI bei GLEIF existiert; die Annahme der Link-Zeilen in B_03.01; kein Lauf mit Arelle oder dem Prüfwerkzeug der Aufsicht; B_07.01-Auswirkung (höchste Funktion) und B_05.02-Dienstart (die des Vertrags) sind unsere Auslegung.
 
 ### 9.4 LEI-Verwaltung
 

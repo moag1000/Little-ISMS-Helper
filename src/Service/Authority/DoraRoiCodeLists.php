@@ -25,6 +25,9 @@ final class DoraRoiCodeLists
     /** @var array<string, array<string, array<string, string>>>|null table => column => code => label */
     private ?array $values = null;
 
+    /** @var array<string, array{primary: list<string>, references: list<array{columns: list<string>, target: string}>}>|null */
+    private ?array $keys = null;
+
     public function __construct(private readonly string $directory)
     {
     }
@@ -50,6 +53,29 @@ final class DoraRoiCodeLists
     public function allowedValues(string $table, string $column): array
     {
         return $this->values()[$table][$column] ?? [];
+    }
+
+    /**
+     * The primary key of a template (columns whose cells may never be empty or repeated) and its references to other
+     * templates: the columns of this template point at the primary key of the target, in order (taxonomy `tc:keys`).
+     *
+     * @return array{primary: list<string>, references: list<array{columns: list<string>, target: string}>}
+     */
+    public function keys(string $table): array
+    {
+        if ($this->keys === null) {
+            $this->keys = [];
+            foreach ($this->read('keys.csv') as $row) {
+                $references = [];
+                foreach (array_filter(explode(';', $row['references'])) as $reference) {
+                    [$columns, $target] = explode('>', $reference);
+                    $references[] = ['columns' => explode('+', $columns), 'target' => $target];
+                }
+                $this->keys[$row['table']] = ['primary' => array_values(array_filter(explode(' ', $row['primary_key']))), 'references' => $references];
+            }
+        }
+
+        return $this->keys[$table] ?? throw new \App\Exception\InvalidArgument\InvalidArgumentException('Unknown DORA template ' . $table, 'table');
     }
 
     /** @return array<string, list<string>> */

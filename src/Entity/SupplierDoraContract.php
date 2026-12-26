@@ -55,16 +55,6 @@ class SupplierDoraContract
         'eba_TA:S19',
     ];
 
-    /** Reason for termination or ending (B_02.02.0090). */
-    public const array TERMINATION_REASONS = [
-        'eba_CO:x4',
-        'eba_CO:x5',
-        'eba_CO:x6',
-        'eba_CO:x7',
-        'eba_CO:x8',
-        'eba_CO:x9',
-    ];
-
     /** Substitutability of the provider (B_07.01.0050). */
     public const array SUBSTITUTABILITIES = [
         'eba_ZZ:x959',
@@ -131,10 +121,6 @@ class SupplierDoraContract
     #[ORM\Column(length: 20, nullable: true)]
     #[Assert\Choice(choices: self::SERVICE_TYPES)]
     private ?string $serviceType = null;
-
-    #[ORM\Column(length: 20, nullable: true)]
-    #[Assert\Choice(choices: self::TERMINATION_REASONS)]
-    private ?string $terminationReason = null;
 
     /** Notice period of the financial entity, in calendar days (B_02.02.0100). */
     #[ORM\Column(type: Types::INTEGER, nullable: true)]
@@ -304,18 +290,6 @@ class SupplierDoraContract
     public function setServiceType(?string $v): static
     {
         $this->serviceType = $v === '' ? null : $v;
-
-        return $this;
-    }
-
-    public function getTerminationReason(): ?string
-    {
-        return $this->terminationReason;
-    }
-
-    public function setTerminationReason(?string $v): static
-    {
-        $this->terminationReason = $v === '' ? null : $v;
 
         return $this;
     }
