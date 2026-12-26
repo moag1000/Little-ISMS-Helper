@@ -226,6 +226,7 @@ class BackupService
         'DoraDataFlow',
         'DoraExitPlan',
         'DoraSubcontractor',
+        'SupplierDoraContract',     // FK: Tenant, Supplier — DORA register contracts of a provider
 
         // Audit-Program (ISO 19011 §5.4 Jahresplan)
         'AuditProgram',             // FK: Tenant, User — links to InternalAudit children

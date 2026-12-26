@@ -226,11 +226,12 @@ zählt als 1) kommen aus dem Prozess; neu sind nur die zugelassene Tätigkeit, k
 letzten Bewertung und Folgen eines Ausfalls. Die Funktions-ID ist „F“ plus Prozessnummer. Ein nicht bewertetes Feld bleibt leer und erscheint als
 Lücke (`missing_function_*`), es wird nie als „Nein“ geschrieben.
 
-**Verträge (B_02.01 bis B_04.01):** Der Vertrag steht am Lieferanten (Abschnitt „DORA-Register: Vertrag“, nur Organisationen mit
-DORA-Kategorie): Kennnummer, Art, Dienstleistungsart (Anhang III), Kosten, Fristen, Länder, Datenspeicherung, Sensibilität, Abhängigkeit und die
-unterstützten Funktionen. Beginn und Ende sind die vorhandenen Vertragsdaten (offenes Ende → `9999-12-31`). Unterzeichnendes und nutzendes
-Unternehmen sind die Organisation selbst, B_03.01, B_03.02 und B_04.01 entstehen ohne eigene Eingabe. Grenze: **ein Vertrag je Lieferant**;
-mehrere Verträge desselben Dienstleisters braucht eine eigene Tabelle und ist noch nicht gebaut. Die Pflichtfelder bei kritischen oder wichtigen
+**Verträge (B_02.01 bis B_04.01):** Die Verträge stehen am Lieferanten (Liste „DORA-Register: Vertrag“, nur Organisationen mit
+DORA-Kategorie, beliebig viele je Dienstleister, Tabelle `supplier_dora_contract`): Kennnummer, Beginn und Ende (leer = unbefristet →
+`9999-12-31`), Art, Dienstleistungsart (Anhang III), Kosten, Fristen, Länder, Datenspeicherung, Sensibilität, Abhängigkeit, Bewertung (B_07.01)
+und die unterstützten Funktionen. Die Kennnummer ist der Schlüssel aller Vertragsvorlagen; die Unterauftragnehmerkette (B_05.02) gehört dem
+Dienstleister und wird je Vertrag mit dessen Dienstart geschrieben. Unterzeichnendes und nutzendes Unternehmen sind die Organisation selbst,
+B_03.01, B_03.02 und B_04.01 entstehen ohne eigene Eingabe. Hat ein Dienstleister keinen Vertrag, steht das als Lücke. Die Pflichtfelder bei kritischen oder wichtigen
 Funktionen (Fristen, Länder, Abhängigkeit, Speicherung) meldet der Export nur dann als Lücke, wenn eine unterstützte Funktion so bewertet ist.
 
 **Lieferkette (B_05.02) und Bewertung (B_07.01):** Die Kette ist die Liste der Unterauftragnehmer am Lieferanten (Rang = Stufe, Empfänger = übergeordneter

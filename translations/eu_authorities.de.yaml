@@ -432,6 +432,7 @@ dora:
             missing_function_assessment: 'Die Funktion ist noch nicht als kritisch oder wichtig bewertet.'
             missing_function_assessment_date: 'Der Funktion fehlt das Datum der letzten Bewertung.'
             missing_function_impact: 'Der Funktion fehlen die Folgen eines Ausfalls.'
+            missing_contract: 'Für den Dienstleister ist kein Vertrag erfasst; ohne Vertrag entstehen keine Zeilen in den Vertragsvorlagen.'
             missing_contract_reference: 'Dem Vertrag fehlt die Kennnummer; ohne sie entsteht keine Zeile.'
             missing_arrangement_type: 'Die Art der vertraglichen Vereinbarung fehlt.'
             overarching_reference_not_captured: 'Ein nachfolgender oder zugehöriger Vertrag braucht die Kennnummer des übergeordneten Vertrags; sie wird nicht erfasst.'

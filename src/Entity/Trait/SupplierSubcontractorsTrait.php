@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Entity\Trait;
 
 use App\Entity\DoraSubcontractor;
+use App\Entity\SupplierDoraContract;
+use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -16,8 +18,38 @@ use Doctrine\ORM\Mapping as ORM;
  */
 trait SupplierSubcontractorsTrait
 {
-    // The provider's contract data for the register of information sits with the provider's own parts (Gate 25 keeps Supplier.php from growing).
-    use SupplierDoraContractTrait;
+    // The provider's contracts for the register of information sit with the provider's own parts (Gate 25 keeps Supplier.php from growing).
+    /**
+     * Lazy (null until first use): the audit logger reads every property, so it must never be uninitialised.
+     *
+     * @var Collection<int, SupplierDoraContract>|null
+     */
+    #[ORM\OneToMany(targetEntity: SupplierDoraContract::class, mappedBy: 'supplier', cascade: ['persist', 'remove'], orphanRemoval: true)]
+    #[ORM\OrderBy(['reference' => \SortDirection::Ascending])]
+    private ?Collection $doraContracts = null;
+
+    /** @return Collection<int, SupplierDoraContract> */
+    public function getDoraContracts(): Collection
+    {
+        return $this->doraContracts ??= new ArrayCollection();
+    }
+
+    public function addDoraContract(SupplierDoraContract $contract): static
+    {
+        if (!$this->getDoraContracts()->contains($contract)) {
+            $this->getDoraContracts()->add($contract);
+            $contract->setSupplier($this);
+        }
+
+        return $this;
+    }
+
+    public function removeDoraContract(SupplierDoraContract $contract): static
+    {
+        $this->getDoraContracts()->removeElement($contract);
+
+        return $this;
+    }
 
     /**
      * @var Collection<int, DoraSubcontractor>

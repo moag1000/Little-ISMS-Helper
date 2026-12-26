@@ -47,11 +47,11 @@
         }
     }) %}
 {% endif %}
-{% if form.doraContractReference is defined %}
+{% if form.doraContracts is defined %}
     {% set form_sections = form_sections|merge({
         'dora_contract': {
             'label': 'supplier.section.dora_contract'|trans({}, 'suppliers'),
-            'fields': ['doraContractReference', 'doraArrangementType', 'doraServiceType', 'doraAnnualCost', 'doraTerminationReason', 'doraNoticeDaysEntity', 'doraNoticeDaysProvider', 'doraGoverningLawCountry', 'doraServiceCountry', 'doraDataStored', 'doraDataStorageCountry', 'doraDataManagementCountry', 'doraDataSensitivity', 'doraReliance', 'doraSubstitutability', 'doraSubstitutabilityReason', 'doraReintegration', 'doraAlternativesIdentified', 'doraAlternatives', 'doraSupportedFunctions']
+            'fields': ['doraContracts']
         }
     }) %}
 {% endif %}
@@ -96,6 +96,7 @@
         'nextAssessmentDate': 6,
         'assessmentFindings': 12,
         'nonConformities': 12,
+        'doraContracts': 12,
         'contractStartDate': 6,
         'contractEndDate': 6,
         'securityRequirements': 12,

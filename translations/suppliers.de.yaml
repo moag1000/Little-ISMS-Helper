@@ -62,6 +62,8 @@ supplier:
         new_title: 'Neuen Lieferanten anlegen'
         edit_title: 'Lieferant bearbeiten: %name%'
     action:
+        dora_contract_add: 'Vertrag hinzufügen'
+        dora_contract_remove: 'Vertrag entfernen'
         add_new: 'Neuen Lieferanten anlegen'
         view: Anzeigen
         edit: Bearbeiten
@@ -111,6 +113,8 @@ supplier:
         linkage: 'Asset-Verlinkung'
         dora: 'DORA Register of Information (Art. 28)'
     field:
+        dora_contract_start: 'Vertragsbeginn'
+        dora_contract_end: 'Vertragsende'
         dora_contract_reference: 'Vertragskennnummer'
         dora_arrangement_type: 'Art der vertraglichen Vereinbarung'
         dora_service_type: 'Art der IKT-Dienstleistung (Anhang III)'
@@ -218,7 +222,8 @@ supplier:
         security_score: 'Sicherheitsbewertung 0–100 (siehe Bewertungsrahmen).'
         criticality: 'Kritikalität des Lieferanten für Ihren Geschäftsbetrieb.'
     help:
-        dora_contract_reference: 'Eindeutig je Vertrag. Beginn und Ende des Vertrags stehen im Abschnitt Vertrag.'
+        dora_contract_end: 'Leer lassen bei unbefristeten Verträgen.'
+        dora_contract_reference: 'Eindeutig je Vertrag. Jeder Vertrag hat seine eigene Nummer.'
         dora_annual_cost: 'Betrag des Vorjahres in der Berichtswährung der Organisation, ohne Nachkommastellen im Register.'
         dora_termination_reason: 'Nur ausfüllen, wenn der Vertrag gekündigt oder beendet wurde.'
         dora_substitutability: 'Die frühere Einstufung „einfach/mittel/schwer“ wird nur für „einfach“ und „mittel“ übernommen; für „schwer“ ist hier zu wählen, ob nicht substituierbar oder äußerst kompliziert. Letzte Prüfung und Ausstiegsplan stehen im Abschnitt DORA-Einstufung.'
