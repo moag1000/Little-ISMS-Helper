@@ -615,7 +615,7 @@ final class ReportBuilderService
     private function frameworks(): array
     {
         // @bounded-load: global catalogue of compliance frameworks (a few dozen rows)
-        return $this->once('frameworks', fn (): array => $this->frameworkRepository->findAll());
+        return $this->once('frameworks', fn (): array => array_values($this->frameworkRepository->findAll()));
     }
 
     /** Rows of a table widget: 1 to MAX_TABLE_ROWS, whatever the stored config says. */

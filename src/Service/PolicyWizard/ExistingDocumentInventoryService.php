@@ -138,7 +138,7 @@ class ExistingDocumentInventoryService
         if (!$tag instanceof Tag) {
             return [];
         }
-        return $this->entityTagRepository->findEntityIdsWithTag($tag, Document::class);
+        return array_values($this->entityTagRepository->findEntityIdsWithTag($tag, Document::class));
     }
 
     private function extractTitle(Document $document): string

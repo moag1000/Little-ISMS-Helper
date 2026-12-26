@@ -23,7 +23,7 @@ final class IsmsScopeFilter
     {
         $result = [];
         foreach ($items as $item) {
-            if ($item->isInIsmsScope()) {
+            if (method_exists($item, 'isInIsmsScope') && $item->isInIsmsScope()) {
                 $result[] = $item;
             }
         }
@@ -45,7 +45,7 @@ final class IsmsScopeFilter
 
         return array_values(array_filter(
             $items,
-            static fn (object $e): bool => $e->isInIsmsScope() === ($scope === 'in'),
+            static fn (object $e): bool => method_exists($e, 'isInIsmsScope') && $e->isInIsmsScope() === ($scope === 'in'),
         ));
     }
 }

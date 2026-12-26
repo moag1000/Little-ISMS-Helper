@@ -62,7 +62,7 @@ final readonly class CorporateStructureChange
             if ($errors !== []) {
                 $tenant->setParent($oldParent);
 
-                return $errors;
+                return array_values($errors);
             }
             $this->entityManager->flush();
             $this->log(self::ACTION_PARENT_REMOVED, $tenant, ['parent_id' => $oldParent?->getId(), 'governance_model' => $oldModel?->value], ['parent_id' => null]);
@@ -96,7 +96,7 @@ final readonly class CorporateStructureChange
             $tenant->setParent($oldParent);
             $this->entityManager->detach($rule);
 
-            return $errors;
+            return array_values($errors);
         }
         $this->entityManager->flush();
         $this->log(

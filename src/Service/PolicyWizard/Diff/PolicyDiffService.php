@@ -176,7 +176,7 @@ final class PolicyDiffService
         if ($this->documentSectionRepository === null) {
             return [];
         }
-        return $this->documentSectionRepository->findByDocument($document);
+        return array_values($this->documentSectionRepository->findByDocument($document));
     }
 
     /**

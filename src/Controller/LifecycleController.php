@@ -127,7 +127,7 @@ class LifecycleController extends AbstractController
                 );
 
                 return new JsonResponse([
-                    'status' => $entity->getStatus(),
+                    'status' => (method_exists($entity, 'getStatus') ? $entity->getStatus() : null),
                     'countersign_requested' => true,
                     'request_id' => $countersign->getId(),
                     'message' => self::COUNTERSIGN_MESSAGE,
@@ -163,7 +163,7 @@ class LifecycleController extends AbstractController
         $allowedNext = array_map(static fn ($t) => $t->getName(), $workflow->getEnabledTransitions($entity));
 
         return new JsonResponse([
-            'status' => $entity->getStatus(),
+            'status' => (method_exists($entity, 'getStatus') ? $entity->getStatus() : null),
             'lock_version' => method_exists($entity, 'getLockVersion') ? $entity->getLockVersion() : null,
             'allowed_next' => $allowedNext,
         ]);
@@ -252,7 +252,7 @@ class LifecycleController extends AbstractController
                 $perEntityData[] = [
                     'action' => 'update',
                     'entity_id' => (int) $id,
-                    'new_values' => ['status' => $entity->getStatus(), 'transition' => $transitionName],
+                    'new_values' => ['status' => (method_exists($entity, 'getStatus') ? $entity->getStatus() : null), 'transition' => $transitionName],
                 ];
             } catch (\Throwable $e) {
                 $failed[(string) $id] = substr($e->getMessage(), 0, 200);
@@ -309,7 +309,7 @@ class LifecycleController extends AbstractController
         }
 
         $workflow = $this->workflowRegistry->get($entity, $mapping['workflow']);
-        $current = (string) $entity->getStatus();
+        $current = (string) (method_exists($entity, 'getStatus') ? $entity->getStatus() : null);
         // A running approval chain offers no status buttons: its steps are decided in the approval (S27).
         $candidates = $mapping['workflow'] === self::APPROVAL_CHAIN_WORKFLOW ? [] : $workflow->getEnabledTransitions($entity);
 

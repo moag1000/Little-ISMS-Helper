@@ -324,8 +324,8 @@ class ComplianceRequirementController extends AbstractController
             return $this->redirectToRoute('app_compliance_requirement_show', ['id' => $complianceRequirement->getId()]);
         }
 
-        $current = $request->request->get('maturity_current');
-        $target  = $request->request->get('maturity_target');
+        $current = $request->request->getString('maturity_current');
+        $target  = $request->request->getString('maturity_target');
         $current = $current === '' ? null : $current;
         $target  = $target === '' ? null : $target;
 

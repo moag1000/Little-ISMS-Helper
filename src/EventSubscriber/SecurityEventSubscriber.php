@@ -84,10 +84,10 @@ final class SecurityEventSubscriber
         // If still unknown, try to get from request
         if ($username === 'unknown') {
             $request = $loginFailureEvent->getRequest();
-            $username = $request->request->get('_username')
+            $username = (string) ($request->request->get('_username')
                 ?? $request->request->get('email')
                 ?? $request->request->get('username')
-                ?? 'unknown';
+                ?? 'unknown');
         }
 
         $authenticationException = $loginFailureEvent->getException();

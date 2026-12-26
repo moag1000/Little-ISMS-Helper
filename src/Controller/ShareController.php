@@ -57,8 +57,8 @@ class ShareController extends AbstractController
     #[IsGranted('IS_AUTHENTICATED_REMEMBERED')]
     public function handleShare(Request $request): Response
     {
-        $title = $request->request->get('title') ?? $request->query->get('title', '');
-        $text = $request->request->get('text') ?? $request->query->get('text', '');
+        $title = (string) ($request->request->get('title') ?? $request->query->get('title', ''));
+        $text = (string) ($request->request->get('text') ?? $request->query->get('text', ''));
         $url = self::webUrlOrEmpty($request->request->get('url') ?? $request->query->get('url', ''));
 
         // Handle uploaded files

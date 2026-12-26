@@ -182,7 +182,7 @@ final class CrossFrameworkLookupService
         ComplianceRequirement $req,
         int $maxDepth = 2,
     ): array {
-        $visited = [$req->getId() => true];
+        $visited = [(int) $req->getId() => true];
         return $this->walkTransitive($req, $maxDepth, 0, [], $visited);
     }
 
@@ -250,7 +250,7 @@ final class CrossFrameworkLookupService
             }
         }
 
-        return array_unique($tags);
+        return array_values(array_unique($tags));
     }
 
     /**
@@ -276,7 +276,7 @@ final class CrossFrameworkLookupService
 
         foreach ($directEquivalents as $entry) {
             $otherReq = $entry['requirement'];
-            $otherId  = $otherReq->getId();
+            $otherId  = (int) $otherReq->getId();
 
             if (isset($visited[$otherId])) {
                 continue; // cycle guard

@@ -111,22 +111,22 @@ class LocationPostureService implements ResetInterface
 
         $byId = [];
         foreach ($locations as $location) {
-            $byId[$location->getId()] = $location;
+            $byId[(int) $location->getId()] = $location;
         }
         $rootOf = [];
         foreach ($locations as $location) {
-            $rootOf[$location->getId()] = $this->rootId($location, $byId);
+            $rootOf[(int) $location->getId()] = $this->rootId($location, $byId);
         }
         $this->roots[(int) $tenant->getId()] = $rootOf;
 
         $sites = [];
         foreach ($locations as $location) {
-            if ($rootOf[$location->getId()] === $location->getId()) {
-                $sites[$location->getId()] = $this->emptySite($location);
+            if ($rootOf[(int) $location->getId()] === $location->getId()) {
+                $sites[(int) $location->getId()] = $this->emptySite($location);
             }
         }
         foreach ($locations as $location) {
-            $this->addLocationFacts($sites[$rootOf[$location->getId()]], $location, $viewer);
+            $this->addLocationFacts($sites[$rootOf[(int) $location->getId()]], $location, $viewer);
         }
 
         $assetSite = $this->collectAssets($tenant, $rootOf, $sites);

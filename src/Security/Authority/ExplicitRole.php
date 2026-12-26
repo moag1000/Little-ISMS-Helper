@@ -55,7 +55,7 @@ final class ExplicitRole
     }
 
     /**
-     * @param list<string>|User $assigned the assigned roles (token role names or the user)
+     * @param array<string>|User $assigned the assigned roles (token role names or the user)
      * @param list<string>      $notVia   roles whose inheritance does not count
      */
     public function reaches(array|User $assigned, string $role, array $notVia = []): bool

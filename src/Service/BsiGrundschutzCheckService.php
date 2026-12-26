@@ -375,7 +375,7 @@ final class BsiGrundschutzCheckService
         foreach ($fulfillments as $fulfillment) {
             $requirement = $fulfillment->getRequirement();
             if ($requirement instanceof ComplianceRequirement) {
-                $map[$requirement->getId()] = $fulfillment;
+                $map[(int) $requirement->getId()] = $fulfillment;
             }
         }
         return $map;

@@ -17,7 +17,7 @@ use Symfony\Component\Security\Core\Role\RoleHierarchyInterface;
  *  - TAG_APPLY       → MANAGER+ (bulk or single apply).
  *  - TAG_REMOVE      → MANAGER+ (single soft-delete).
  *  - TAG_REMOVE_BULK → MANAGER+ *and* 4-eyes-required (handled by
- *    `FourEyesApprovalService` per DATA_REUSE_IMPROVEMENT_PLAN Anhang A).
+ *    `FourEyesApprovalService` per docs/archive/DATA_REUSE_IMPROVEMENT_PLAN.md Anhang A).
  *    The voter only confirms the role precondition; the controller must
  *    route bulk-remove requests through the 4-eyes workflow.
  *  - TAG_MANAGE      → ADMIN+ (CRUD on Tag master data).

@@ -401,7 +401,7 @@ class BulkImportOrchestrator
                     $this->em->persist($existing);
 
                     $bulkRow = $this->buildBulkRow($batch, $rowNumber, BulkImportRow::STATUS_UPDATED, BulkImportRow::ACTION_UPDATE, $updateRow['data'], $updateRow['oldValues'], $entityData);
-                    $bulkRow->setEntityId($existing->getId());
+                    $bulkRow->setEntityId(\App\Util\EntityId::of($existing));
                     $this->em->persist($bulkRow);
 
                     $rowCountUpdated++;
@@ -409,7 +409,7 @@ class BulkImportOrchestrator
 
                     $perEntityForAudit[] = [
                         'action'     => 'update',
-                        'entity_id'  => $existing->getId(),
+                        'entity_id'  => \App\Util\EntityId::of($existing),
                         'new_values' => $entityData,
                         'old_values' => $updateRow['oldValues'],
                     ];

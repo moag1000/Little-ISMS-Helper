@@ -1549,12 +1549,6 @@ parameters:
 			path: src/Service/ControlEffectivenessService.php
 
 		-
-			message: '#^Parameter &\$visited by\-ref type of method App\\Service\\CrossFrameworkLookupService\:\:walkTransitive\(\) expects array\<int, true\>, non\-empty\-array\<''''\|int, true\> given\.$#'
-			identifier: parameterByRef.type
-			count: 1
-			path: src/Service/CrossFrameworkLookupService.php
-
-		-
 			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
 			identifier: function.alreadyNarrowedType
 			count: 1

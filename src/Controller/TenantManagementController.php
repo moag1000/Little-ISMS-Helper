@@ -607,9 +607,9 @@ class TenantManagementController extends AbstractController
             return $this->redirectToRoute('tenant_management_corporate_structure');
         }
 
-        $governanceModel = $request->request->get('governance_model');
+        $governanceModel = $request->request->getString('governance_model');
 
-        if (!$governanceModel || !in_array($governanceModel, ['hierarchical', 'shared', 'independent'])) {
+        if (!in_array($governanceModel, ['hierarchical', 'shared', 'independent'], true)) {
             $this->addFlash('danger', 'corporate.flash.invalid_governance');
             return $this->redirectToRoute('tenant_management_corporate_structure');
         }

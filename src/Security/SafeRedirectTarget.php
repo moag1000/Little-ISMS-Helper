@@ -39,6 +39,6 @@ final class SafeRedirectTarget
         return in_array(strtolower((string) ($parts['scheme'] ?? '')), ['http', 'https'], true)
             && strtolower((string) ($parts['scheme'] ?? '')) === $request->getScheme()
             && strtolower((string) ($parts['host'] ?? '')) === strtolower($request->getHost())
-            && (int) ($parts['port'] ?? (strtolower((string) $parts['scheme']) === 'https' ? 443 : 80)) === $request->getPort();
+            && (int) ($parts['port'] ?? (strtolower((string) ($parts['scheme'] ?? '')) === 'https' ? 443 : 80)) === $request->getPort();
     }
 }

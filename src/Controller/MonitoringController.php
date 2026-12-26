@@ -98,7 +98,7 @@ class MonitoringController extends AbstractController
         ];
 
         // 5. Cache Check
-        $cacheDir = $this->getParameter('kernel.cache_dir');
+        $cacheDir = \App\Util\Param::string($this->getParameter('kernel.cache_dir'));
         $cacheWritable = is_writable($cacheDir);
 
         $healthChecks['cache'] = [
@@ -108,7 +108,7 @@ class MonitoringController extends AbstractController
         ];
 
         // 6. Log Directory Check
-        $logDir = $this->getParameter('kernel.logs_dir');
+        $logDir = \App\Util\Param::string($this->getParameter('kernel.logs_dir'));
         $logWritable = is_writable($logDir);
 
         $healthChecks['logs'] = [
@@ -355,8 +355,8 @@ class MonitoringController extends AbstractController
     #[IsGranted('MONITORING_VIEW')]
     public function errors(Request $request): Response
     {
-        $logDir = $this->getParameter('kernel.logs_dir');
-        $environment = $this->getParameter('kernel.environment');
+        $logDir = \App\Util\Param::string($this->getParameter('kernel.logs_dir'));
+        $environment = \App\Util\Param::string($this->getParameter('kernel.environment'));
         $logFile = $logDir . '/' . $environment . '.log';
 
         $errors = [];
@@ -551,7 +551,7 @@ class MonitoringController extends AbstractController
         $units = ['B', 'KB', 'MB', 'GB', 'TB'];
 
         $bytes = max($bytes, 0);
-        $pow = floor(($bytes ? log($bytes) : 0) / log(1024));
+        $pow = (int) floor(($bytes ? log($bytes) : 0) / log(1024));
         $pow = min($pow, count($units) - 1);
 
         $bytes /= (1 << (10 * $pow));

@@ -115,6 +115,7 @@ class MappingValidatorService
         return is_scalar($v) ? (string) $v : get_debug_type($v);
     }
 
+    /** @return array{errors: list<string>, warnings: list<string>, missing_frameworks?: list<string>} */
     public function validate(array $payload): array
     {
         $errors = [];

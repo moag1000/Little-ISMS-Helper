@@ -128,10 +128,11 @@ class HoldingScope
         if ($stored === null) {
             return null;
         }
-        $type = is_object($stored) ? $stored->type : ($stored['type'] ?? null);
+        $parameter = (array) $stored;
+        $type = $parameter['type'] ?? null;
 
         return [
-            'value' => is_object($stored) ? $stored->value : ($stored['value'] ?? null),
+            'value' => $parameter['value'] ?? null,
             'type' => is_string($type) ? $type : null,
         ];
     }
