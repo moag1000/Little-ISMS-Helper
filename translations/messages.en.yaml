@@ -1127,6 +1127,7 @@ form:
         owner: 'Process Owner'
         criticality: 'Criticality'
         dependencies: 'Dependencies'
+        dora_function: 'DORA function'
         recovery_targets: 'Recovery Targets'
         treatment_option: 'Treatment Option'
         residual_risk: 'Residual Risk'

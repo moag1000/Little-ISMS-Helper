@@ -57,4 +57,21 @@ final class UserCheckerOrganisationTest extends TestCase
 
         self::assertSame('Account is disabled.', UserChecker::refusal($user));
     }
+
+    #[Test]
+    public function anAccountWithAPassedTimeLimitIsRefusedOnEveryWayIn(): void
+    {
+        $user = $this->member(true)->setAccessExpiresAt(new \DateTimeImmutable('-1 minute'));
+
+        self::assertSame('Account has expired.', UserChecker::refusal($user));
+        $this->expectException(DisabledException::class);
+        (new UserChecker())->checkPostAuth($user);
+    }
+
+    #[Test]
+    public function anAccountBeforeItsTimeLimitOrWithoutOneIsLetIn(): void
+    {
+        self::assertNull(UserChecker::refusal($this->member(true)->setAccessExpiresAt(new \DateTimeImmutable('+1 day'))));
+        self::assertNull(UserChecker::refusal($this->member(true)));
+    }
 }

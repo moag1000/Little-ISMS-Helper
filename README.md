@@ -97,7 +97,7 @@ Optionale Bereiche sind Module, die jede Organisation selbst einschaltet. Wer ke
 | **BCM** | Business-Impact-Analyse, Notfallpläne, Übungen, Krisenstab |
 | **Lieferanten und Standorte** | Lieferantenbewertung per Fragebogen, Unterauftragnehmer, DORA-Informationsregister (Export), [Standortkarte](docs/user-guide/STANDORTKARTE.md) |
 | **Konzern** | Organisationen mit getrennten Daten, Mutter-/Tochter-Struktur, lesende Konzernberichte ([Konzernstruktur](docs/CORPORATE_STRUCTURE.md)) |
-| **Audit** | Audit-Log mit HMAC-Kette, Audit-Freeze zum Stichtag, Audit-Paket als ZIP, nur lesende Auditor-Rolle |
+| **Audit** | Audit-Log mit HMAC-Kette, Audit-Freeze zum Stichtag, Audit-Paket als ZIP, nur lesende Auditor-Rolle, Konto auf ein Datum befristbar |
 | **Anbindung** | Import aus Excel/CSV, [GSTOOL](docs/features/GSTOOL_IMPORT.md) und TISAX-Workbook; [REST-API](docs/setup/API_SETUP.md) zum Lesen; [KI-Assistenten über MCP](docs/user-guide/KI_ASSISTENT_MCP.md) (standardmäßig aus); Anmeldung lokal, per OIDC, Azure oder SAML, TOTP als zweiter Faktor |
 
 Jede Rolle (CISO, ISB, Risikomanagement, Datenschutz, Compliance, BCM, Auditor, Leitung) hat ein

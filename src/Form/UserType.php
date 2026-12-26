@@ -15,6 +15,7 @@ use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\CollectionType;
+use Symfony\Component\Form\Extension\Core\Type\DateTimeType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\FileType;
 use Symfony\Component\Form\Extension\Core\Type\PasswordType;
@@ -286,6 +287,13 @@ final class UserType extends AbstractType implements SectionMapInterface
                 'help' => 'Nur aktive Benutzer können sich anmelden',
                 'attr' => ['class' => 'form-check-input'],
             ])
+            ->add('accessExpiresAt', DateTimeType::class, [
+                'label' => 'user.field.access_expires_at',
+                'required' => false,
+                'widget' => 'single_text',
+                'input' => 'datetime_immutable',
+                'help' => 'user.field.access_expires_at_help',
+            ])
             ->add('isVerified', CheckboxType::class, [
                 'label' => 'user.field.email_verified',
                 'required' => false,
@@ -369,7 +377,7 @@ final class UserType extends AbstractType implements SectionMapInterface
             'contact'          => ['phoneNumber'],
             'branding'         => ['avatarFile'],
             'access_control'   => ['plainPassword', 'currentPassword', 'mfaCode', 'roles', 'customRoles'],
-            'lifecycle_status' => ['isActive', 'isVerified'],
+            'lifecycle_status' => ['isActive', 'accessExpiresAt', 'isVerified'],
             'details'          => ['competencies', 'previousQmsBackground'],
         ];
     }

@@ -36,6 +36,12 @@ business_process:
     recovery: Recovery
     supporting_resources: 'Supporting Resources and Assets'
   field:
+    dora_function: 'Function in the DORA register of information'
+    dora_licensed_activity: 'Licensed activity (EBA list)'
+    dora_critical_or_important: 'Critical or important'
+    dora_criticality_reasons: 'Reasons (at most 300 characters)'
+    dora_last_assessment_at: 'Date of the last assessment'
+    dora_discontinuation_impact: 'Impact of discontinuing the function'
     in_isms_scope: 'In ISMS scope'
     name: Name
     process_owner: Process Owner
@@ -59,6 +65,7 @@ business_process:
     process_owner_person: 'Process Owner (Person from master data)'
     process_owner_deputies: 'Deputies (Persons)'
   help:
+    dora_function: 'The process supports a function of the financial entity and belongs in the register of information (template B_06.01). RTO and RPO come from the recovery targets.'
     in_isms_scope: 'ISO 27001 clause 4.3: scope of the ISMS.'
     bia_optional: 'BIA impact scores (Reputational/Regulatory/Operational) are optional — save the process first and complete the rating later. ISO 22301 Cl. 8.2.2 recommends rating all three dimensions before the BIA is signed off.'
     name: Unique name of the business process
@@ -112,6 +119,7 @@ business_process:
     regulatory_impact: '<strong>Regulatory Impact (1-5)</strong><br>1=no regulatory concern · 2=advisory · 3=formal deficiency notice · 4=fine/sanction · 5=licence revocation possible'
     operational_impact: '<strong>Operational Impact (1-5)</strong><br>1=no other processes affected · 2=1-2 processes impaired · 3=department impaired · 4=multiple departments · 5=entire operation at risk'
   placeholder:
+    dora_not_assessed: 'Not assessed'
     name: 'e.g. Order Fulfillment, Order-to-Cash, Payment Processing'
     rto: e.g. 4 (hours)
     rpo: e.g. 2 (hours)
@@ -200,6 +208,13 @@ business_process:
   validator:
     rpo_greater_than_rto: 'RPO must not exceed RTO (Recovery chain: RPO ≤ RTO ≤ MTPD)'
     rto_greater_than_mtpd: 'RTO must not exceed MTPD (Recovery chain: RPO ≤ RTO ≤ MTPD)'
+  choice:
+    'yes': 'Yes'
+    'no': 'No'
+  impact:
+    low: Low
+    medium: Medium
+    high: High
 
 # Junior-ISB-Audit-2026-05-22 P-12 rollout — 9001-bridge keys for BP forms.
 iso_9001_bridge:

@@ -36,6 +36,12 @@ business_process:
     recovery: Wiederherstellungsstrategie
     supporting_resources: Unterstützende Ressourcen und Assets
   field:
+    dora_function: 'Funktion im DORA-Informationsregister'
+    dora_licensed_activity: 'Zugelassene Tätigkeit (Liste der EBA, englisch)'
+    dora_critical_or_important: 'Kritisch oder wichtig'
+    dora_criticality_reasons: 'Begründung (höchstens 300 Zeichen)'
+    dora_last_assessment_at: 'Datum der letzten Bewertung'
+    dora_discontinuation_impact: 'Folgen eines Ausfalls der Funktion'
     in_isms_scope: 'Im ISMS-Geltungsbereich'
     name: Prozessname
     process_owner: Prozessverantwortlicher
@@ -60,6 +66,7 @@ business_process:
     process_owner_person: 'Prozessverantwortlich (Person aus Stammdaten)'
     process_owner_deputies: 'Vertretungen (Personen)'
   help:
+    dora_function: 'Der Prozess unterstützt eine Funktion des Finanzunternehmens und gehört in das Informationsregister (Vorlage B_06.01). RTO und RPO kommen aus den Wiederherstellungszielen.'
     in_isms_scope: 'ISO 27001 Kap. 4.3: Geltungsbereich des ISMS.'
     bia_optional: 'BIA-Impact-Werte (Reputational/Regulatory/Operational) sind optional — Sie können den Prozess zunächst speichern und die Bewertung später ergänzen. Empfehlung ISO 22301 Cl. 8.2.2: alle drei Dimensionen vor der Abnahme der BIA bewerten.'
     name: Eindeutiger Name des Geschäftsprozesses (z.B. "Kundenauftragsabwicklung")
@@ -117,6 +124,7 @@ business_process:
     regulatory_impact: '<strong>Regulatorische Auswirkung (1-5)</strong><br>1=keine Aufsicht · 2=Hinweis/Empfehlung · 3=formelle Mängelanzeige · 4=Bußgeld/Sanktion · 5=Lizenzentzug möglich'
     operational_impact: '<strong>Operative Auswirkung (1-5)</strong><br>1=keine anderen Prozesse betroffen · 2=1-2 Prozesse eingeschränkt · 3=Abteilung eingeschränkt · 4=mehrere Abteilungen · 5=Gesamtbetrieb gefährdet'
   placeholder:
+    dora_not_assessed: 'Nicht bewertet'
     name: 'z.B. Kundenauftragsabwicklung, Order-to-Cash, Zahlungsabwicklung'
     rto: z.B. 4 (Stunden)
     rpo: z.B. 2 (Stunden)
@@ -205,6 +213,13 @@ business_process:
   validator:
     rpo_greater_than_rto: 'RPO darf nicht größer als RTO sein (Recovery-Kette: RPO ≤ RTO ≤ MTPD)'
     rto_greater_than_mtpd: 'RTO darf nicht größer als MTPD sein (Recovery-Kette: RPO ≤ RTO ≤ MTPD)'
+  choice:
+    'yes': Ja
+    'no': Nein
+  impact:
+    low: Gering
+    medium: Mittel
+    high: Hoch
 
 # Junior-ISB-Audit-2026-05-22 P-12 rollout — 9001-bridge keys for BP forms.
 iso_9001_bridge:

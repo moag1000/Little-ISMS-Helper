@@ -14,7 +14,9 @@ use Symfony\Component\Security\Core\User\UserInterface;
  * The one account-status check for every way in: form login, SSO (Azure
  * OAuth/SAML, generic OIDC), remember-me, API token and impersonation. A
  * deactivated user — or a member of a deactivated organisation — is refused
- * everywhere ("Account is disabled." / "Organisation is disabled."). A browser
+ * everywhere ("Account is disabled." / "Account has expired." / "Organisation is disabled.").
+ * An account with a time limit (external auditor) stops working at that moment, also for open
+ * sessions and API tokens, with no job in between. A browser
  * session that was open when the account was deactivated is ended by
  * {@see \App\EventSubscriber\DeactivatedUserSubscriber}; the user's API tokens
  * are revoked on deactivation by {@see \App\EventListener\RevokeApiTokensOnDeactivationListener}.
@@ -54,6 +56,9 @@ final class UserChecker implements UserCheckerInterface
         }
         if (!$user->isActive()) {
             return 'Account is disabled.';
+        }
+        if ($user->hasAccessExpired()) {
+            return 'Account has expired.';
         }
         $tenant = $user->getTenant();
         if ($tenant !== null && !$tenant->isActive() && !in_array('ROLE_SUPER_ADMIN', $user->getRoles(), true)) {

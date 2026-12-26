@@ -66,6 +66,22 @@ final class OwnerPickerAdoptionTest extends KernelTestCase
     }
 
     #[Test]
+    public function businessProcessFormShowsDoraFunctionFieldsOnlyToDoraOrganisations(): void
+    {
+        $context = static::getContainer()->get(\App\Service\TenantContext::class);
+        $tenant = new \App\Entity\Tenant();
+        $context->setCurrentTenant($tenant);
+        $plain = $this->formFactory->create(BusinessProcessType::class, new BusinessProcess(), ['csrf_protection' => false]);
+        self::assertFalse($plain->has('doraFunction'));
+
+        $tenant->setDoraEntityCategory(\App\Entity\Tenant::DORA_FINANCIAL_ENTITY);
+        $dora = $this->formFactory->create(BusinessProcessType::class, new BusinessProcess(), ['csrf_protection' => false]);
+        self::assertTrue($dora->has('doraFunction'));
+        self::assertTrue($dora->has('doraLicensedActivity'));
+        self::assertTrue($dora->has('doraDiscontinuationImpact'));
+    }
+
+    #[Test]
     public function riskFormExposesRiskOwnerClusterWithoutLegacy(): void
     {
         $form = $this->formFactory->create(RiskType::class, new Risk(), [

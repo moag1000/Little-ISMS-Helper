@@ -81,6 +81,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(type: Types::BOOLEAN)]
     private bool $isActive = true;
 
+    /** Last moment the account may sign in (e.g. an external auditor); null = no limit. */
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    private ?DateTimeImmutable $accessExpiresAt = null;
+
     #[ORM\Column(type: Types::BOOLEAN)]
     private bool $isVerified = false;
 
@@ -515,6 +519,23 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     {
         $this->createdAt = $createdAt;
         return $this;
+    }
+
+    public function getAccessExpiresAt(): ?DateTimeImmutable
+    {
+        return $this->accessExpiresAt;
+    }
+
+    public function setAccessExpiresAt(?DateTimeImmutable $accessExpiresAt): static
+    {
+        $this->accessExpiresAt = $accessExpiresAt;
+        return $this;
+    }
+
+    /** True once the time limit is over; the one place that compares it (UserChecker refuses on it). */
+    public function hasAccessExpired(?DateTimeImmutable $now = null): bool
+    {
+        return $this->accessExpiresAt !== null && $this->accessExpiresAt <= ($now ?? new DateTimeImmutable());
     }
 
     public function getLastLoginAt(): ?DateTimeImmutable
