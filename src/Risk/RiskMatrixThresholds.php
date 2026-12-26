@@ -77,6 +77,8 @@ final class RiskMatrixThresholds
      * Classify a numeric risk score into a band identifier. Pass the record's
      * organisation where it is known: the scale is the record's, not the
      * viewer's (holding views, commands and workers without a tenant context).
+     *
+     * @return 'critical'|'high'|'medium'|'low'
      */
     public static function classify(int $score, ?Tenant $tenant = null): string
     {

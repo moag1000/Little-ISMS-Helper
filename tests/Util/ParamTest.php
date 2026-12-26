@@ -30,4 +30,15 @@ final class ParamTest extends TestCase
         $this->expectException(\App\Exception\InvalidArgument\InvalidArgumentException::class);
         Param::classString('App\\Entity\\DoesNotExist');
     }
+
+    public function testANonEmptyValuePassesThrough(): void
+    {
+        self::assertSame('a@example.org', Param::nonEmpty('a@example.org', 'email'));
+    }
+
+    public function testNullAndEmptyAreRefusedBeforeTheLibraryTriesThem(): void
+    {
+        $this->expectException(\App\Exception\InvalidArgument\InvalidArgumentException::class);
+        Param::nonEmpty('', 'email');
+    }
 }

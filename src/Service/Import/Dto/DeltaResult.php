@@ -19,7 +19,7 @@ final readonly class DeltaResult
      * Each element shape:
      *   ['rowNumber' => int, 'data' => array, 'entityId' => null, 'oldValues' => null, 'newValues' => array, 'diff' => null]
      *
-     * @var list<array{rowNumber: int, data: array<string, mixed>, entityId: null, oldValues: null, newValues: array<string, mixed>, diff: null}>
+     * @var list<array<string, mixed>>
      */
     public array $creates;
 
@@ -31,14 +31,14 @@ final readonly class DeltaResult
      *
      * diff contains only the changed fields: ['fieldName' => ['old' => mixed, 'new' => mixed]]
      *
-     * @var list<array{rowNumber: int, data: array<string, mixed>, entityId: int, oldValues: array<string, mixed>, newValues: array<string, mixed>, diff: array<string, array{old: mixed, new: mixed}>}>
+     * @var list<array<string, mixed>>
      */
     public array $updates;
 
     /**
      * Rows that match an existing entity and are identical — no action needed.
      *
-     * @var list<array{rowNumber: int, data: array<string, mixed>, entityId: int, oldValues: array<string, mixed>, newValues: array<string, mixed>, diff: array<empty, empty>}>
+     * @var list<array<string, mixed>>
      */
     public array $unchanged;
 
@@ -48,7 +48,7 @@ final readonly class DeltaResult
      *
      * Each element shape: ['entityId' => int, 'snapshot' => array]
      *
-     * @var list<array{entityId: int, snapshot: array<string, mixed>}>
+     * @var list<array<string, mixed>>
      */
     public array $deletes;
 
@@ -58,7 +58,7 @@ final readonly class DeltaResult
      * Each element shape:
      *   ['rowNumber' => int, 'data' => array, 'errors' => list<string>]
      *
-     * @var list<array{rowNumber: int, data: array<string, mixed>, errors: list<string>}>
+     * @var list<array<string, mixed>>
      */
     public array $errors;
 

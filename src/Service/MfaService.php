@@ -58,8 +58,8 @@ final class MfaService
 
         // Create TOTP instance with a fresh base32-encoded secret (otphp handles encoding)
         $totp = TOTP::generate();
-        $totp->setLabel($user->getEmail());
-        $totp->setIssuer($this->appName);
+        $totp->setLabel(\App\Util\Param::nonEmpty($user->getEmail(), 'email'));
+        $totp->setIssuer(\App\Util\Param::nonEmpty($this->appName, 'appName'));
 
         // Create MFA token entity
         $mfaToken = new MfaToken();
@@ -110,9 +110,9 @@ final class MfaService
         }
 
         $user = $mfaToken->getUser();
-        $totp = TOTP::createFromSecret($this->decryptAndMigrate($mfaToken));
-        $totp->setLabel($user->getEmail());
-        $totp->setIssuer($this->appName);
+        $totp = TOTP::createFromSecret(\App\Util\Param::nonEmpty($this->decryptAndMigrate($mfaToken), 'secret'));
+        $totp->setLabel(\App\Util\Param::nonEmpty($user->getEmail(), 'email'));
+        $totp->setIssuer(\App\Util\Param::nonEmpty($this->appName, 'appName'));
 
         $provisioningUri = $totp->getProvisioningUri();
 
@@ -144,7 +144,7 @@ final class MfaService
         // Rate limiting check
         $this->checkRateLimit($mfaToken);
 
-        $totp = TOTP::createFromSecret($this->decryptAndMigrate($mfaToken));
+        $totp = TOTP::createFromSecret(\App\Util\Param::nonEmpty($this->decryptAndMigrate($mfaToken), 'secret'));
 
         // Same acceptance window as before (otphp leeway of 1 s), but a code counts once: the time
         // step it belongs to must be later than the last accepted one (NIS-2 Art. 21(2)(j)).
