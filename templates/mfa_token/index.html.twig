@@ -49,16 +49,6 @@
             {% embed '_components/_card.html.twig' %}
                 {% block card_body %}
                     <div class="text-center">
-                        <h3 class="text-info">{{ webauthn_count }}</h3>
-                        <p class="mb-0"><i class="fa-icon fa-icon--nav-key" aria-hidden="true"></i> WebAuthn</p>
-                    </div>
-                {% endblock %}
-            {% endembed %}
-        </div>
-        <div class="col-md-3">
-            {% embed '_components/_card.html.twig' %}
-                {% block card_body %}
-                    <div class="text-center">
                         <h3 class="text-secondary">{{ tokens_by_user|length }}</h3>
                         <p class="mb-0"><i class="fa-icon fa-icon--group" aria-hidden="true"></i> {{ 'mfa_token.kpi.users'|trans({}, 'mfa') }}</p>
                     </div>

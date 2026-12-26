@@ -51,6 +51,7 @@ class NotificationChannel
     private ?Tenant $tenant = null;
 
     #[ORM\Column(length: 120)]
+    #[Assert\NotBlank]
     private string $name = '';
 
     /** One of: email, webhook, in_app */

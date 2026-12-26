@@ -755,3 +755,4 @@ workflow_instance.validation.entity_id_positive: 'Die Entitäts-ID muss eine pos
 form:
     error:
         stale_version: 'Der Datensatz wurde inzwischen von jemand anderem geändert. Ihre Eingaben sind erhalten; bitte laden Sie die aktuelle Fassung in einem neuen Tab, gleichen Sie ab und speichern Sie erneut.'
+'document.file_required': 'Bitte wählen Sie eine Datei aus.'
