@@ -67,6 +67,8 @@ trait BulkActionTrait
     }
 
     /**
+     * @template T of object
+     *
      * Canonical bulk-delete endpoint body (CSRF + id sanitising + tenant /
      * voter / guard checks + one transaction incl. AuditLogger::logBulk()).
      *
@@ -74,13 +76,13 @@ trait BulkActionTrait
      * delegate here. See BulkDeleteService for the per-entity rules and the
      * transaction.
      *
-     * @param callable(int): ?object           $finder
-     * @param (callable(object): void)|null    $deleter Domain delete; must NOT flush — use the
+     * @param callable(int): ?T           $finder
+     * @param (callable(T): void)|null    $deleter Domain delete; must NOT flush — use the
      *                                                  service's no-flush path (`flush: false`).
      *                                                  null → EntityManager::remove().
-     * @param (callable(object): ?string)|null $guard
-     * @param (callable(object): void)|null    $afterFlush Runs after the commit (e.g. unlink a file).
-     * @param (callable(object): array<string, mixed>)|null $auditValues Domain snapshot for the
+     * @param (callable(T): ?string)|null $guard
+     * @param (callable(T): void)|null    $afterFlush Runs after the commit (e.g. unlink a file).
+     * @param (callable(T): array<string, mixed>)|null $auditValues Domain snapshot for the
      *                                                  per-entity audit row (the service's
      *                                                  deletionAuditValues()).
      */
@@ -180,7 +182,7 @@ trait BulkActionTrait
             }
             $label = method_exists($entity, $labelGetter)
                 ? (string) $entity->{$labelGetter}()
-                : (string) ($entity->getId() ?? '?');
+                : (string) (method_exists($entity, 'getId') ? ($entity->getId() ?? '?') : '?');
             foreach ($dependencyMap as $checker) {
                 $check = ($checker)($entity);
                 if ($check !== null && isset($check['message']) && $check['message'] !== '') {

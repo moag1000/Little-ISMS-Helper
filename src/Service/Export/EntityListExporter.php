@@ -4,6 +4,14 @@ declare(strict_types=1);
 
 namespace App\Service\Export;
 
+use App\Entity\Asset;
+use App\Entity\Risk;
+use App\Entity\Supplier;
+use App\Entity\Control;
+use App\Entity\BusinessProcess;
+use App\Entity\Document;
+use App\Entity\Incident;
+use App\Entity\AuditFinding;
 use App\Entity\Tenant;
 use App\Repository\AssetRepository;
 use App\Repository\AuditFindingRepository;
@@ -121,7 +129,7 @@ final class EntityListExporter
     private function fetchAssets(Tenant $tenant, array $filters): array
     {
         $entities = $this->assetRepository->findByTenant($tenant);
-        return array_map(static fn ($e) => [
+        return array_map(static fn (Asset $e) => [
             'id' => $e->getId(),
             'name' => $e->getName(),
             'assetType' => $e->getAssetType(),
@@ -137,13 +145,13 @@ final class EntityListExporter
     private function fetchRisks(Tenant $tenant, array $filters): array
     {
         $entities = $this->riskRepository->findByTenant($tenant);
-        return array_map(static fn ($e) => [
+        return array_map(static fn (Risk $e) => [
             'id' => $e->getId(),
             'title' => $e->getTitle(),
             'status' => $e->getStatus(),
-            'likelihood' => $e->getLikelihood(),
+            'likelihood' => $e->getProbability(),
             'impact' => $e->getImpact(),
-            'inherentScore' => $e->getInherentScore(),
+            'inherentScore' => $e->getInherentRiskLevel(),
             'owner' => $e->getEffectiveRiskOwner(),
         ], $this->applyFilters($entities, $filters));
     }
@@ -152,7 +160,7 @@ final class EntityListExporter
     private function fetchSuppliers(Tenant $tenant, array $filters): array
     {
         $entities = $this->supplierRepository->findByTenant($tenant);
-        return array_map(static fn ($e) => [
+        return array_map(static fn (Supplier $e) => [
             'id' => $e->getId(),
             'name' => $e->getName(),
             'status' => $e->getStatus(),
@@ -165,12 +173,12 @@ final class EntityListExporter
     private function fetchControls(Tenant $tenant, array $filters): array
     {
         $entities = $this->controlRepository->findByTenant($tenant);
-        return array_map(static fn ($e) => [
+        return array_map(static fn (Control $e) => [
             'id' => $e->getId(),
             'controlId' => $e->getControlId(),
             'name' => $e->getName(),
             'implementationStatus' => $e->getImplementationStatus(),
-            'owner' => $e->getEffectiveOwnerName(),
+            'owner' => $e->getEffectiveResponsiblePerson(),
         ], $this->applyFilters($entities, $filters));
     }
 
@@ -178,7 +186,7 @@ final class EntityListExporter
     private function fetchBusinessProcesses(Tenant $tenant, array $filters): array
     {
         $entities = $this->businessProcessRepository->findByTenant($tenant);
-        return array_map(static fn ($e) => [
+        return array_map(static fn (BusinessProcess $e) => [
             'id' => $e->getId(),
             'name' => $e->getName(),
             'criticality' => $e->getCriticality(),
@@ -192,7 +200,7 @@ final class EntityListExporter
     private function fetchDocuments(Tenant $tenant, array $filters): array
     {
         $entities = $this->documentRepository->findByTenant($tenant);
-        return array_map(static fn ($e) => [
+        return array_map(static fn (Document $e) => [
             'id' => $e->getId(),
             'filename' => $e->getOriginalFilename(),
             'status' => $e->getStatus(),
@@ -205,7 +213,7 @@ final class EntityListExporter
     private function fetchIncidents(Tenant $tenant, array $filters): array
     {
         $entities = $this->incidentRepository->findBy(['tenant' => $tenant], ['detectedAt' => 'DESC']);
-        return array_map(static fn ($e) => [
+        return array_map(static fn (Incident $e) => [
             'id' => $e->getId(),
             'incidentNumber' => $e->getIncidentNumber(),
             'title' => $e->getTitle(),
@@ -219,7 +227,7 @@ final class EntityListExporter
     private function fetchAuditFindings(Tenant $tenant, array $filters): array
     {
         $entities = $this->auditFindingRepository->findOpenByTenant($tenant);
-        return array_map(static fn ($e) => [
+        return array_map(static fn (AuditFinding $e) => [
             'id' => $e->getId(),
             'findingNumber' => $e->getFindingNumber(),
             'title' => $e->getTitle(),
@@ -235,9 +243,10 @@ final class EntityListExporter
     /**
      * Basic in-memory filter application. Filters by 'status' if provided.
      *
-     * @param object[] $entities
+     * @template T of object
+     * @param array<T> $entities
      * @param array<string, string|array<string>> $filters
-     * @return object[]
+     * @return array<T>
      */
     private function applyFilters(array $entities, array $filters): array
     {
