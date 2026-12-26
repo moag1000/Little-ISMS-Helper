@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Service\Evidence;
 
+use App\Entity\ComplianceRequirementFulfillment;
 use App\Entity\Control;
 use App\Entity\Document;
 use App\Entity\Suggestion;
@@ -13,6 +14,7 @@ use App\Repository\SuggestionRepository;
 use App\Service\Deadline\DeadlineProfile;
 use App\Service\Deadline\DeadlineSource;
 use App\Service\Deadline\RecordLink;
+use App\Service\ModuleConfigurationService;
 use App\Service\Responsibility\Responsibility;
 use App\Service\Suggestion\Kind\EvidenceOfferKind;
 use App\Service\Suggestion\SuggestionText;
@@ -38,6 +40,7 @@ final class DeliveredEvidenceSource implements DeadlineSource
         private readonly DocumentRepository $documents,
         private readonly EntityManagerInterface $entityManager,
         private readonly TranslatorInterface $translator,
+        private readonly ModuleConfigurationService $modules,
     ) {
     }
 
@@ -66,10 +69,12 @@ final class DeliveredEvidenceSource implements DeadlineSource
         $latest = [];
         foreach ($this->suggestions->findAcceptedByKind($tenant, EvidenceOfferKind::KEY) as $suggestion) {
             $observed = self::observedAt($suggestion);
-            if ($observed === null || $suggestion->getSubjectId() === null) {
+            if ($observed === null || $suggestion->getSubjectId() === null
+                || ($suggestion->getSubjectClass() === ComplianceRequirementFulfillment::class
+                    && !$this->modules->isModuleActiveForTenant('compliance', $tenant))) {
                 continue;
             }
-            $key = $suggestion->getSubjectId() . '|' . (string) ($suggestion->getPayload()['source'] ?? '');
+            $key = $suggestion->getSubjectClass() . '#' . $suggestion->getSubjectId() . '|' . (string) ($suggestion->getPayload()['source'] ?? '');
             if (!isset($latest[$key]) || $observed > $latest[$key][0]) {
                 $latest[$key] = [$observed, $suggestion];
             }
@@ -99,10 +104,10 @@ final class DeliveredEvidenceSource implements DeadlineSource
     public function titleOf(object $item): string
     {
         assert($item instanceof Suggestion);
-        $control = $this->controlOf($item);
+        $subject = $this->subjectOf($item);
 
         return $this->translator->trans('suggestions.text.evidence_offer.expired_title', [
-            '%control%' => $control?->getControlId() ?? '',
+            '%control%' => $subject !== null ? (EvidenceOfferKind::labelOf($subject) ?? '') : '',
             '%source%' => (string) ($item->getPayload()['source'] ?? ''),
             '%date%' => (string) ($item->getPayload()['observed_at'] ?? ''),
         ], 'suggestions', SuggestionText::locale($item->getTenant()));
@@ -133,15 +138,20 @@ final class DeliveredEvidenceSource implements DeadlineSource
     {
         assert($item instanceof Suggestion);
 
-        return Responsibility::ofRecord($this->controlOf($item))->orRoles('ROLE_ISB', 'ROLE_CISO');
+        return Responsibility::ofRecord($this->subjectOf($item))->orRoles('ROLE_ISB', 'ROLE_CISO');
     }
 
     public function linkOf(object $item): ?RecordLink
     {
         assert($item instanceof Suggestion);
-        $id = $item->getSubjectId();
+        if ($item->getSubjectClass() === Control::class && $item->getSubjectId() !== null) {
+            return new RecordLink('app_soa_show', ['id' => $item->getSubjectId()]);
+        }
+        $subject = $this->subjectOf($item);
 
-        return $id !== null ? new RecordLink('app_soa_show', ['id' => $id]) : null;
+        $requirementId = $subject instanceof ComplianceRequirementFulfillment ? $subject->getRequirement()?->getId() : null;
+
+        return $requirementId !== null ? new RecordLink('app_compliance_requirement_show', ['id' => $requirementId]) : null;
     }
 
     public function profile(): DeadlineProfile
@@ -149,13 +159,15 @@ final class DeliveredEvidenceSource implements DeadlineSource
         return new DeadlineProfile(bucket: 'evidence_reverification_due', leadDays: 30, normReference: 'ISO 27001 7.5.3');
     }
 
-    private function controlOf(Suggestion $item): ?Control
+    /** The control or the organisation's fulfilment row the delivery is about (only in the delivery's own organisation). */
+    private function subjectOf(Suggestion $item): Control|ComplianceRequirementFulfillment|null
     {
-        $control = $item->getSubjectClass() === Control::class && $item->getSubjectId() !== null
-            ? $this->entityManager->find(Control::class, $item->getSubjectId())
+        $class = $item->getSubjectClass();
+        $subject = in_array($class, [Control::class, ComplianceRequirementFulfillment::class], true) && $item->getSubjectId() !== null
+            ? $this->entityManager->find($class, $item->getSubjectId())
             : null;
 
-        return $control instanceof Control && $control->getTenant() === $item->getTenant() ? $control : null;
+        return ($subject instanceof Control || $subject instanceof ComplianceRequirementFulfillment) && $subject->getTenant() === $item->getTenant() ? $subject : null;
     }
 
     private static function observedAt(Suggestion $suggestion): ?DateTimeImmutable

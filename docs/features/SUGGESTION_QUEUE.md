@@ -63,7 +63,7 @@ maintaining persona). The register page and the queue write through the same
 ## Evidence delivery (`evidence.offer`, roadmap 1)
 
 `Kind\EvidenceOfferKind` is the inbox for evidence that a system or script of the organisation delivers over the MCP
-connection (`propose_draft`, kind `evidence.offer`, subject: a control). Like `record.transition` it is an
+connection (`propose_draft`, kind `evidence.offer`, subject: a control, or the organisation's fulfilment row of one requirement, `ComplianceRequirementFulfillment`, whose id the `compliance_fulfillment` tool names as `fulfillment_id`; the latter only while the compliance module is on). Like `record.transition` it is an
 `AssistantOnlyKind`: no button, no nightly run, and the tool never fetches from foreign systems — the sender delivers.
 `data` carries `source`, `summary`, `observed_at` (YYYY-MM-DD, not in the future, at most 13 months old), `result`
 (`ok`/`deviation`/`info`) and optionally an `https` `reference`; anything else makes the draft incomplete. The
@@ -74,7 +74,7 @@ Accepting (`ISB`/`CISO` or the control's responsible person) writes the statemen
 `var/uploads/documents` (`ProtectedUploads`, with its SHA-256) and an evidence `Document` linked to the control, uploaded
 by the accepting person — the same result as the upload on the control, so the audit package, the coverage report and
 `RequirementEvidence` read it without a second path. It never changes status, implementation or effectiveness of the
-control and fulfils no requirement: fulfilment stays derived (`FulfillmentDerivationService`), overrides and approvals
+control and fulfils no requirement (for a requirement the document is linked to the organisation's own fulfilment row — never to the global requirement, so no other organisation sees it). The one effect beyond storing: an accepted `deviation` flags the record `evidenceOutdated` through `EvidenceCascadeInvalidationService::flagDeliveredDeviation` (audit-logged, idempotent, no task as there is no document version), the same signal a changed document version gives; `ok`/`info` clear nothing, only a person's re-verification does. Delivered files are immutable, so a new statement is a new delivery, never a new document version: fulfilment stays derived (`FulfillmentDerivationService`), overrides and approvals
 stay with the people responsible. Repeated deliveries (a monthly script): dedup key = control, source, date and statement — the same statement is one entry
 (a pending one is returned, an accepted one is refused with "already accepted", a rejected one stays rejected). A newer
 statement of the **same source** replaces that source's still pending one; statements of **other sources** for the same
