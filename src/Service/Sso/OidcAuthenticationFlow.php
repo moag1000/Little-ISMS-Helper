@@ -509,6 +509,7 @@ final class OidcAuthenticationFlow
         return null;
     }
 
+    /** @param positive-int $length */
     private function randomUrlSafe(int $length): string
     {
         $bytes = random_bytes($length);

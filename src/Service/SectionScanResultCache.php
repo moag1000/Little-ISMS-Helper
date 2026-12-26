@@ -86,10 +86,15 @@ final class SectionScanResultCache
         } catch (\JsonException) {
             return null;
         }
-        if (!is_array($data) || !isset($data['completed_at']) || !isset($data['payload'])) {
+        if (!is_array($data) || !isset($data['completed_at']) || !is_array($data['payload'] ?? null)) {
             return null;
         }
-        return $data;
+        return [
+            'section' => is_string($data['section'] ?? null) ? $data['section'] : $section,
+            'completed_at' => (int) $data['completed_at'],
+            'duration_ms' => (int) ($data['duration_ms'] ?? 0),
+            'payload' => $data['payload'],
+        ];
     }
 
     /**

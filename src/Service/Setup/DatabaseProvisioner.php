@@ -107,10 +107,10 @@ final class DatabaseProvisioner
                     // loop if the user lacks DROP/CREATE DATABASE privileges
                     // (managed-DB scenarios).
                     $tDrop = microtime(true);
-                    $dbName = (string) $nativeConn->query('SELECT DATABASE()')->fetchColumn();
+                    $dbName = (string) \App\Util\PdoQuery::statement($nativeConn, 'SELECT DATABASE()')->fetchColumn();
                     $dropMode = 'per_table';
-                    $charset = (string) ($nativeConn->query("SELECT @@character_set_database")->fetchColumn() ?: 'utf8mb4');
-                    $collation = (string) ($nativeConn->query("SELECT @@collation_database")->fetchColumn() ?: 'utf8mb4_unicode_ci');
+                    $charset = (string) (\App\Util\PdoQuery::statement($nativeConn, "SELECT @@character_set_database")->fetchColumn() ?: 'utf8mb4');
+                    $collation = (string) (\App\Util\PdoQuery::statement($nativeConn, "SELECT @@collation_database")->fetchColumn() ?: 'utf8mb4_unicode_ci');
                     if ($dbName !== '') {
                         try {
                             $nativeConn->exec(sprintf('DROP DATABASE `%s`', str_replace('`', '', $dbName)));
@@ -301,14 +301,14 @@ final class DatabaseProvisioner
             $type = $config['type'] ?? 'mysql';
 
             if ($type === 'postgresql') {
-                $stmt = $pdo->query("SELECT tablename FROM pg_tables WHERE schemaname = 'public'");
+                $stmt = \App\Util\PdoQuery::statement($pdo, "SELECT tablename FROM pg_tables WHERE schemaname = 'public'");
                 $tables = $stmt->fetchAll(PDO::FETCH_COLUMN);
                 foreach ($tables as $table) {
                     $pdo->exec("TRUNCATE TABLE \"{$table}\" CASCADE");
                 }
             } else {
                 $pdo->exec("SET FOREIGN_KEY_CHECKS = 0");
-                $stmt = $pdo->query("SHOW TABLES");
+                $stmt = \App\Util\PdoQuery::statement($pdo, "SHOW TABLES");
                 $tables = $stmt->fetchAll(PDO::FETCH_COLUMN);
                 foreach ($tables as $table) {
                     $pdo->exec("DROP TABLE IF EXISTS `{$table}`");

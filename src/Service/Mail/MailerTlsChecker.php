@@ -81,7 +81,7 @@ final class MailerTlsChecker
                 return false;
             }
             parse_str($query, $params);
-            $encryption = isset($params['encryption']) ? strtolower((string) $params['encryption']) : '';
+            $encryption = isset($params['encryption']) && is_string($params['encryption']) ? strtolower((string) $params['encryption']) : '';
             return in_array($encryption, ['tls', 'ssl'], true);
         }
 
