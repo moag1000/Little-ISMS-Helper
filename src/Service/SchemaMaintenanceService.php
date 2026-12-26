@@ -886,10 +886,10 @@ class SchemaMaintenanceService
             return [];
         }
 
-        return array_map(
+        return array_values(array_map(
             static fn (MigrationPlan $p): string => (string) $p->getVersion(),
             $plan->getItems(),
-        );
+        ));
     }
 
     private function isPlanEmpty(MigrationPlanList $plan): bool

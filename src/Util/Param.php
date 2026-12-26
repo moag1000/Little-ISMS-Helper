@@ -30,4 +30,18 @@ final class Param
 
         return $value;
     }
+
+    /**
+     * A value that an external library (OTP, mailer, …) refuses to take empty.
+     *
+     * @return non-empty-string
+     */
+    public static function nonEmpty(?string $value, string $name): string
+    {
+        if ($value === null || $value === '') {
+            throw new \App\Exception\InvalidArgument\InvalidArgumentException(sprintf('%s must not be empty.', $name), $name);
+        }
+
+        return $value;
+    }
 }

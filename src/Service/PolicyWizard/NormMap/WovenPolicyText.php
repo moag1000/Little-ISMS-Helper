@@ -48,7 +48,7 @@ final readonly class WovenPolicyText
      * Keeps the blocks of adopted norms (without their markers) and drops the others. A block
      * that is a whole line (a list item) goes with its line break.
      *
-     * @param list<string> $adopted
+     * @param array<string> $adopted
      */
     public static function resolveBlocks(string $body, array $adopted): string
     {
@@ -68,7 +68,7 @@ final readonly class WovenPolicyText
      * stacking them would give a financial entity duties it does not have (two reporting chains, § 30 measures).
      * `nis2_reporting` is derived for the NIS-2 text that holds the national reporting chain.
      *
-     * @param list<string> $adopted
+     * @param array<string> $adopted
      * @return list<string>
      */
     public static function withDerived(array $adopted): array

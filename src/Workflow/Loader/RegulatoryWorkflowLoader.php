@@ -34,7 +34,7 @@ use Symfony\Component\Workflow\Registry;
  */
 class RegulatoryWorkflowLoader
 {
-    /** @var array<string, array<int, array<string, mixed>>> Cache: workflow_name → steps */
+    /** @var array<string, list<array<string, mixed>>> Cache: workflow_name → steps */
     private array $cache = [];
 
     public function __construct(

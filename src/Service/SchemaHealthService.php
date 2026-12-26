@@ -668,6 +668,7 @@ class SchemaHealthService
         return $this->pendingMigrationVersions();
     }
 
+    /** @return list<string> */
     protected function pendingMigrationVersions(): array
     {
         /** @var Connection $conn */

@@ -71,7 +71,7 @@ final class TisaxImportSupportService
             return null;
         }
 
-        return array_map(
+        return array_values(array_map(
             static fn (array $d): VdaIsaControlRow => new VdaIsaControlRow(
                 controlId: $d['controlId'],
                 title: $d['title'],
@@ -87,7 +87,7 @@ final class TisaxImportSupportService
                 maturityCurrent: $d['maturityCurrent'] ?? null,
             ),
             $serialised,
-        );
+        ));
     }
 
     /**
@@ -117,7 +117,7 @@ final class TisaxImportSupportService
      * selected control IDs. Resolves each control ID to its requirement PK and
      * delegates to the tenant-scoped, validating bulk setter.
      *
-     * @param list<string>           $applyControlIds
+     * @param array<string>           $applyControlIds
      * @param list<VdaIsaControlRow> $controls
      * @return int  number of requirements whose Reifegrad was overwritten
      */
