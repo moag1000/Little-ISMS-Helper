@@ -209,7 +209,7 @@ Generiert ueber `src/Command/SeedDoraPolicyTemplatesCommand.php`.
 ## 9. Register of Information Export
 
 DORA Art. 28 Abs. 3 lit. a verlangt ein Register der IKT-Drittdienstleister. Es gibt einen Einreichungsweg:
-der xBRL-CSV-Paket-Export unter `/authority/dora-roi`. Der frühere XBRL-XML-Export und der 19-Spalten-CSV-Export des Lieferantenbereichs sind entfallen (sie folgten den Vorlagen der Durchführungsverordnung nicht); die Seite zeigt vor dem Download, was noch fehlt, und verlinkt jede Lücke auf die Stelle, an der sie gepflegt wird. `DoraRegisterOfInformationExporter` bleibt nur als Gegenstück des Befehls `app:import-dora-register` bestehen.
+der xBRL-CSV-Paket-Export unter `/authority/dora-roi`. Der frühere XBRL-XML-Export und der 19-Spalten-CSV-Export des Lieferantenbereichs sind entfallen (sie folgten den Vorlagen der Durchführungsverordnung nicht); die Seite zeigt vor dem Download, was noch fehlt, und verlinkt jede Lücke auf die Stelle, an der sie gepflegt wird. Es gibt keinen zweiten Exportweg mehr. Der Befehl `app:import-dora-register` bleibt, weil es denselben Import nicht in der Oberfläche gibt; er liest eine flache 19-Spalten-Datei und schreibt nur Lieferantenstammdaten.
 
 ### 9.1 xBRL-CSV-Paket (Einreichungsformat)
 
@@ -226,12 +226,14 @@ zählt als 1) kommen aus dem Prozess; neu sind nur die zugelassene Tätigkeit, k
 letzten Bewertung und Folgen eines Ausfalls. Die Funktions-ID ist „F“ plus Prozessnummer. Ein nicht bewertetes Feld bleibt leer und erscheint als
 Lücke (`missing_function_*`), es wird nie als „Nein“ geschrieben.
 
-**Verträge (B_02.01 bis B_04.01):** Der Vertrag steht am Lieferanten (Abschnitt „DORA-Register: Vertrag“, nur Organisationen mit
-DORA-Kategorie): Kennnummer, Art, Dienstleistungsart (Anhang III), Kosten, Fristen, Länder, Datenspeicherung, Sensibilität, Abhängigkeit und die
-unterstützten Funktionen. Beginn und Ende sind die vorhandenen Vertragsdaten (offenes Ende → `9999-12-31`). Unterzeichnendes und nutzendes
-Unternehmen sind die Organisation selbst, B_03.01, B_03.02 und B_04.01 entstehen ohne eigene Eingabe. Grenze: **ein Vertrag je Lieferant**;
-mehrere Verträge desselben Dienstleisters braucht eine eigene Tabelle und ist noch nicht gebaut. Die Pflichtfelder bei kritischen oder wichtigen
+**Verträge (B_02.01 bis B_04.01):** Die Verträge stehen am Lieferanten (Liste „DORA-Register: Vertrag“, nur Organisationen mit
+DORA-Kategorie, beliebig viele je Dienstleister, Tabelle `supplier_dora_contract`): Kennnummer, Beginn und Ende (leer = unbefristet →
+`9999-12-31`), Art, Dienstleistungsart (Anhang III), Kosten, Fristen, Länder, Datenspeicherung, Sensibilität, Abhängigkeit, Bewertung (B_07.01)
+und die unterstützten Funktionen. Die Kennnummer ist der Schlüssel aller Vertragsvorlagen; die Unterauftragnehmerkette (B_05.02) gehört dem
+Dienstleister und wird je Vertrag mit dessen Dienstart geschrieben. Unterzeichnendes und nutzendes Unternehmen sind die Organisation selbst,
+B_03.01, B_03.02 und B_04.01 entstehen ohne eigene Eingabe. Hat ein Dienstleister keinen Vertrag, steht das als Lücke. Die Pflichtfelder bei kritischen oder wichtigen
 Funktionen (Fristen, Länder, Abhängigkeit, Speicherung) meldet der Export nur dann als Lücke, wenn eine unterstützte Funktion so bewertet ist.
+Ein Vertrag, der vor dem Stand endete, gehört nicht ins Register (EBA-Fragen und Antworten vom 28.03.2025, Nr. 52) und wird übersprungen; ein Kündigungsgrund wird nicht erfasst, B_02.02.0090 bleibt leer. Die Unterauftragnehmerkette wird nur für Dienste geschrieben, die eine kritische oder wichtige Funktion tragen (dort Nr. 70, 79, 110).
 
 **Lieferkette (B_05.02) und Bewertung (B_07.01):** Die Kette ist die Liste der Unterauftragnehmer am Lieferanten (Rang = Stufe, Empfänger = übergeordneter
 Unterauftragnehmer oder der direkte Dienstleister); ohne LEI kann ein Unterauftragnehmer nicht geschrieben werden und steht als Lücke. Die Art der
@@ -240,6 +242,8 @@ Letzte Prüfung und Ausstiegsplan sind die vorhandenen Lieferantendaten; die Aus
 Funktionen bewertete. Die frühere Einstufung „einfach/mittel/schwer“ der Substituierbarkeit gilt nur für „einfach“ und „mittel“; „schwer“ lässt
 sich nicht auf einen Listenwert abbilden (nicht substituierbar oder äußerst kompliziert) und verlangt die Auswahl.
 
+
+**Gemessen (2026-12-26):** Ein vollständiger Testdatensatz wurde als Paket erzeugt und gegen 181 Prüfungen aus den technischen Prüfungen der EBA (Dateinamen, Kopfzeilen, Pflichtfelder, Schlüssel eindeutig und nie leer, Fremdschlüssel zwischen den Vorlagen aus `config/dora_roi/keys.csv`, Auswahllisten) und das Beispielpaket der EBA (ältere DPM-Fassung 3.5) gehalten. Dabei gefunden und behoben: Apostroph vor `-3` in `parameters.csv`, fehlende Unterauftragnehmer in B_05.01, leere Schlüsselspalten (B_04.01.0040, B_02.02.0130/0150/0160, B_05.02.0060, B_02.01.0030), leere Link-Spalte in B_03.01, B_01.02.0060 ohne Mutter, keine Prüfziffer der LEI (jetzt Lücke `invalid_lei`). **Nicht belegt, nur die Aufsicht bestätigt:** die gültige Taxonomie-Fassung für den Stand 31.12.2026; ob der von der EBA-FAQ vorgeschriebene Text „Not applicable“ in B_02.01.0030 die Fremdschlüsselprüfung besteht (formal schlägt sie in unserer Prüfung an); ob eine LEI bei GLEIF existiert; die Annahme der Link-Zeilen in B_03.01; kein Lauf mit Arelle oder dem Prüfwerkzeug der Aufsicht; B_07.01-Auswirkung (höchste Funktion) und B_05.02-Dienstart (die des Vertrags) sind unsere Auslegung.
 
 ### 9.4 LEI-Verwaltung
 

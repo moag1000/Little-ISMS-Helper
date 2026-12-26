@@ -9,3 +9,5 @@ Die Taxonomie selbst, die Anleitungen und die Beispielpakete der EBA liegen nich
 
 Welche Fassung für den Stichtag 31.12.2026 gilt, bestätigt die zuständige Behörde. Die Version steht an einer
 Stelle: `DoraRoiCodeLists::MODULE_VERSION` und `PACKAGE_MODULE_CODE`.
+
+`keys.csv`: Primärschlüssel und Verweise je Vorlage, aus den `tc:keys` der Tabellen-JSON derselben Taxonomie (Spalte `references`: `Spalten>Zielvorlage`, in der Reihenfolge des Primärschlüssels der Zielvorlage). Ein Test prüft damit, dass das Paket keine leeren oder doppelten Schlüssel und keine Verweise ins Leere enthält.

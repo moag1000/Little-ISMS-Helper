@@ -49,6 +49,8 @@ final class DoraRoiCsvExporter
         $lei = (string) $tenant->getLeiCode();
         if ($lei === '') {
             $gaps[] = $this->gap('B_01.01', 'c0010', 'missing_lei', (string) $tenant->getName());
+        } elseif (!Iso17442::isValid(strtoupper($lei))) {
+            $gaps[] = $this->gap('B_01.01', 'c0010', 'invalid_lei', (string) $tenant->getName());
         }
         $country = $this->country($tenant->getAddressCountry());
         if ($country === '') {
@@ -79,7 +81,8 @@ final class DoraRoiCsvExporter
             'c0010' => $lei, 'c0020' => $name, 'c0030' => $country, 'c0040' => $type,
             // Instructions option 4 (no group) ↔ list label "Entities other than entities of the group". Matched by label,
             // not by position; the DPM glossary 2.4.0 lists x21 with exactly this label in the hierarchy list.
-            'c0050' => 'eba_RP:x21', 'c0060' => '',
+            // c0060 (direct parent) is mandatory: an entity without a direct parent repeats its own LEI (EBA Q&A of 28.03.2025).
+            'c0050' => 'eba_RP:x21', 'c0060' => $lei,
             'c0070' => $stand, 'c0080' => $this->integrationDate($tenant, $standDay),
             'c0090' => '9999-12-31', // the instructions prescribe this value for an entity not deleted
             'c0100' => $this->currency($tenant), 'c0110' => $assets === '' ? '' : (string) (int) round((float) $assets),
@@ -92,23 +95,33 @@ final class DoraRoiCsvExporter
                 $gaps[] = $this->gap('B_05.01', 'c0010', 'missing_provider_lei', (string) $supplier->getName(), 'supplier:' . $supplier->getId());
                 continue;
             }
+            if (!Iso17442::isValid($code)) {
+                $gaps[] = $this->gap('B_05.01', 'c0010', 'invalid_lei', (string) $supplier->getName(), 'supplier:' . $supplier->getId());
+            }
             $headCountry = $this->country($supplier->getCountryOfHeadOffice());
             if ($headCountry === '') {
                 $gaps[] = $this->gap('B_05.01', 'c0080', 'missing_provider_country', (string) $supplier->getName(), 'supplier:' . $supplier->getId());
             }
             $name = (string) $supplier->getName();
-            $tables['B_05.01'][] = [
-                'c0010' => $code, 'c0020' => 'eba_qCO:qx2000', 'c0030' => '', 'c0040' => '',
-                'c0050' => $name, 'c0060' => $name, 'c0070' => 'eba_CT:x212', 'c0080' => $headCountry,
-                'c0090' => '', 'c0100' => '', 'c0110' => '', 'c0120' => '',
-            ];
+            $tables['B_05.01'][] = $this->contractTables->providerRow($code, $name, $headCountry);
 
-            $contract = $this->contractTables->forSupplier($supplier, $code, $lei, $this->currency($tenant), new DateTimeImmutable('today'));
+            $contract = $this->contractTables->forSupplier($supplier, $code, $lei, $this->currency($tenant), $standDay);
             foreach ($contract['tables'] as $template => $rows) {
                 array_push($tables[$template], ...$rows);
             }
             array_push($gaps, ...$contract['gaps']);
         }
+
+        // A provider that is also a subcontractor (or a subcontractor in several chains) is one row: the identification code is the key.
+        $seen = [];
+        $tables['B_05.01'] = array_values(array_filter($tables['B_05.01'], static function (array $row) use (&$seen): bool {
+            if (isset($seen[$row['c0010']])) {
+                return false;
+            }
+            $seen[$row['c0010']] = true;
+
+            return true;
+        }));
 
         $references = array_count_values(array_column($tables['B_02.01'], 'c0010'));
         foreach ($references as $reference => $count) {
@@ -214,7 +227,7 @@ final class DoraRoiCsvExporter
                 ['baseCurrency', 'iso4217:' . $this->currency($tenant, false)],
                 ['decimalsInteger', '0'],
                 ['decimalsMonetary', '-3'],
-            ]),
+            ], false),
         ];
         $indicators = [];
         foreach ($tables as $template => $rows) {
@@ -240,13 +253,15 @@ final class DoraRoiCsvExporter
     /**
      * @param list<string> $header
      * @param list<list<string>> $rows
+     * @param bool $sanitize prefix cells that a spreadsheet would read as a formula; off for the fixed parameters, whose
+     *                       "-3" the authority reads as a number
      */
-    private function csv(array $header, array $rows): string
+    private function csv(array $header, array $rows, bool $sanitize = true): string
     {
         $lines = [];
         foreach ([$header, ...$rows] as $cells) {
-            $lines[] = implode(',', array_map(static function (string $cell): string {
-                $cell = (string) CsvSanitizer::sanitize($cell);
+            $lines[] = implode(',', array_map(static function (string $cell) use ($sanitize): string {
+                $cell = $sanitize ? (string) CsvSanitizer::sanitize($cell) : $cell;
 
                 return preg_match('/[",\r\n]/', $cell) === 1 ? '"' . str_replace('"', '""', $cell) . '"' : $cell;
             }, $cells));

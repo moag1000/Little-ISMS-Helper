@@ -9,15 +9,13 @@ use App\Entity\Supplier;
 use App\Entity\Tenant;
 use App\Exception\Import\ImportFailedException;
 use App\Repository\SupplierRepository;
-use App\Service\Export\DoraRegisterOfInformationExporter;
 use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
 
 /**
- * DORA Register of Information (ROI) CSV importer — symmetric to
- * {@see DoraRegisterOfInformationExporter}.
- *
- * Consumes the same ITS-mandated 19-column format the exporter produces:
+ * DORA Register of Information (ROI) CSV importer for a flat 19-column file
+ * (no longer produced by the application; the ITS package is exported by
+ * DoraRoiCsvExporter):
  * UTF-8 BOM optional, comma separator, RFC 4180 quoting. Rows are matched
  * against existing Suppliers by `leiCode`; matching rows get patched,
  * unknown LEIs become new Supplier records inside the given Tenant scope.
@@ -28,6 +26,40 @@ use Doctrine\ORM\EntityManagerInterface;
  */
 final class DoraRegisterOfInformationImporter
 {
+    /**
+     * UTF-8 byte-order mark. Written as the first three bytes so Excel detects
+     * the encoding and renders umlauts / non-ASCII characters correctly.
+     */
+    public const string UTF8_BOM = "\xEF\xBB\xBF";
+
+    /**
+     * Column names of the flat import file (not the ITS templates; the ITS package is
+     * written by DoraRoiCsvExporter).
+     *
+     * @var list<string>
+     */
+    public const array COLUMNS = [
+        'entity_lei',
+        'ict_third_party_service_provider_lei',
+        'ict_third_party_service_provider_name',
+        'nace_code',
+        'country_of_head_office',
+        'ict_function_type',
+        'ict_criticality',
+        'substitutability',
+        'data_processing_locations',
+        'has_subcontractors',
+        'subcontractor_chain_depth',
+        'subcontractor_chain',
+        'has_exit_strategy',
+        'exit_strategy_document_ref',
+        'last_dora_audit_date',
+        'gdpr_processor_status',
+        'gdpr_transfer_mechanism',
+        'gdpr_av_contract_signed',
+        'gdpr_av_contract_date',
+    ];
+
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
         private readonly SupplierRepository $supplierRepository,
@@ -56,7 +88,7 @@ final class DoraRegisterOfInformationImporter
 
         $header = array_shift($rows);
         $headerMap = $this->headerMap($header);
-        $missing = array_diff(DoraRegisterOfInformationExporter::COLUMNS, array_keys($headerMap));
+        $missing = array_diff(self::COLUMNS, array_keys($headerMap));
         if ($missing !== []) {
             return [
                 'processed' => 0,
@@ -257,8 +289,8 @@ final class DoraRegisterOfInformationImporter
 
     private function stripBom(string $s): string
     {
-        if (str_starts_with($s, DoraRegisterOfInformationExporter::UTF8_BOM)) {
-            return substr($s, strlen(DoraRegisterOfInformationExporter::UTF8_BOM));
+        if (str_starts_with($s, self::UTF8_BOM)) {
+            return substr($s, strlen(self::UTF8_BOM));
         }
         return $s;
     }

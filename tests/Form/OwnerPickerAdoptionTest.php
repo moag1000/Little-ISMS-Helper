@@ -91,12 +91,12 @@ final class OwnerPickerAdoptionTest extends KernelTestCase
         $tenant = new \App\Entity\Tenant();
         (new \ReflectionProperty(\App\Entity\Tenant::class, 'id'))->setValue($tenant, 999001);
         $context->setCurrentTenant($tenant);
-        self::assertFalse($this->formFactory->create(\App\Form\SupplierType::class, new \App\Entity\Supplier(), ['csrf_protection' => false])->has('doraContractReference'));
+        self::assertFalse($this->formFactory->create(\App\Form\SupplierType::class, new \App\Entity\Supplier(), ['csrf_protection' => false])->has('doraContracts'));
 
         $tenant->setDoraEntityCategory(\App\Entity\Tenant::DORA_FINANCIAL_ENTITY);
         $form = $this->formFactory->create(\App\Form\SupplierType::class, new \App\Entity\Supplier(), ['csrf_protection' => false]);
-        self::assertTrue($form->has('doraContractReference'));
-        self::assertTrue($form->has('doraSupportedFunctions'));
+        self::assertTrue($form->has('doraContracts'));
+        self::assertFalse($form->get('doraContracts')->getConfig()->getOption('by_reference'), 'rows are added through addDoraContract(), which sets the supplier');
     }
 
     #[Test]

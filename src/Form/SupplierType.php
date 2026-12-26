@@ -5,14 +5,11 @@ declare(strict_types=1);
 namespace App\Form;
 
 use App\Entity\Asset;
-use App\Entity\BusinessProcess;
 use App\Entity\Supplier;
 use App\Form\DataTransformer\CommaOrLinesListTransformer;
 use App\Form\Trait\ModuleAwareFormTrait;
 use App\Form\Type\JsonOrLinesTextareaType;
 use App\Repository\AssetRepository;
-use App\Repository\BusinessProcessRepository;
-use App\Service\Authority\DoraRoiCodeLists;
 use App\Service\Supplier\SupplierCriticalityLabels;
 use App\Service\ModuleConfigurationService;
 use App\Service\TenantContext;
@@ -20,18 +17,18 @@ use App\Form\Trait\OwnerPickerFormTrait;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
+use Symfony\Component\Form\Extension\Core\Type\CollectionType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
-use Symfony\Component\Form\Extension\Core\Type\CountryType;
 use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
-use Symfony\Component\Form\Extension\Core\Type\NumberType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormEvent;
 use Symfony\Component\Form\FormEvents;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 final class SupplierType extends AbstractType implements SectionMapInterface
 {
@@ -43,7 +40,7 @@ final class SupplierType extends AbstractType implements SectionMapInterface
         private readonly SupplierCriticalityLabels $criticalityLabels,
         private readonly TenantContext $tenantContext,
         private readonly ModuleConfigurationService $moduleConfiguration,
-        private readonly DoraRoiCodeLists $doraCodeLists,
+        private readonly TranslatorInterface $translator,
     ) {
     }
 
@@ -306,7 +303,21 @@ final class SupplierType extends AbstractType implements SectionMapInterface
             $this->addDoraFields($builder);
             // The register of information is the financial entity's own: only organisations with a DORA category maintain the contract.
             if ($tenant?->isDoraObligated() === true) {
-                $this->addDoraContractFields($builder, $tenant);
+                // @no-module-gate-required: built only inside the nis2_dora block, for organisations with a DORA category.
+                $builder->add('doraContracts', CollectionType::class, [
+                    'entry_type' => SupplierDoraContractType::class,
+                    'allow_add' => true,
+                    'allow_delete' => true,
+                    'by_reference' => false,
+                    'required' => false,
+                    'label' => 'supplier.section.dora_contract',
+                    'entry_options' => ['label' => false],
+                    'attr' => [
+                        'data-controller' => 'form-collection',
+                        'data-form-collection-add-label-value' => $this->translator->trans('supplier.action.dora_contract_add', [], 'suppliers'),
+                        'data-form-collection-remove-label-value' => $this->translator->trans('supplier.action.dora_contract_remove', [], 'suppliers'),
+                    ],
+                ]);
             }
         }
 
@@ -327,73 +338,6 @@ final class SupplierType extends AbstractType implements SectionMapInterface
         if ($builder->has('processingLocations')) {
             $builder->get('processingLocations')->addModelTransformer(new CommaOrLinesListTransformer());
         }
-    }
-
-    /**
-     * Contract data of the DORA register of information (B_02.01 to B_04.01). Codes come from the EBA lists
-     * (English labels); start and end date are the supplier's own contract dates above.
-     */
-    private function addDoraContractFields(FormBuilderInterface $builder, \App\Entity\Tenant $tenant): void
-    {
-        $list = fn (string $column): array => array_flip($this->doraCodeLists->allowedValues('B_02.02', $column));
-        $country = static fn (string $key): array => [
-            'label' => 'supplier.field.' . $key,
-            'required' => false,
-            'placeholder' => 'supplier.placeholder.dora_not_stated',
-            'attr' => ['data-controller' => 'tom-select'],
-        ];
-        $builder
-            // @no-module-gate-required: built only inside the nis2_dora block, for organisations with a DORA category.
-            ->add('doraContractReference', TextType::class, ['label' => 'supplier.field.dora_contract_reference', 'help' => 'supplier.help.dora_contract_reference', 'required' => false, 'attr' => ['maxlength' => 50]])
-            // @no-module-gate-required: see above.
-            ->add('doraArrangementType', ChoiceType::class, ['label' => 'supplier.field.dora_arrangement_type', 'choices' => array_flip($this->doraCodeLists->allowedValues('B_02.01', 'c0020')), 'placeholder' => 'supplier.placeholder.dora_not_stated', 'required' => false])
-            // @no-module-gate-required: see above.
-            ->add('doraServiceType', ChoiceType::class, ['label' => 'supplier.field.dora_service_type', 'choices' => $list('c0060'), 'placeholder' => 'supplier.placeholder.dora_not_stated', 'required' => false, 'attr' => ['data-controller' => 'tom-select']])
-            // @no-module-gate-required: see above.
-            ->add('doraAnnualCost', NumberType::class, ['label' => 'supplier.field.dora_annual_cost', 'help' => 'supplier.help.dora_annual_cost', 'required' => false, 'scale' => 2, 'html5' => true])
-            // @no-module-gate-required: see above.
-            ->add('doraTerminationReason', ChoiceType::class, ['label' => 'supplier.field.dora_termination_reason', 'help' => 'supplier.help.dora_termination_reason', 'choices' => $list('c0090'), 'placeholder' => 'supplier.placeholder.dora_not_stated', 'required' => false])
-            // @no-module-gate-required: see above.
-            ->add('doraNoticeDaysEntity', IntegerType::class, ['label' => 'supplier.field.dora_notice_days_entity', 'required' => false, 'attr' => ['min' => 0]])
-            // @no-module-gate-required: see above.
-            ->add('doraNoticeDaysProvider', IntegerType::class, ['label' => 'supplier.field.dora_notice_days_provider', 'required' => false, 'attr' => ['min' => 0]])
-            // @no-module-gate-required: see above.
-            ->add('doraGoverningLawCountry', CountryType::class, $country('dora_governing_law_country'))
-            // @no-module-gate-required: see above.
-            ->add('doraServiceCountry', CountryType::class, $country('dora_service_country'))
-            // @no-module-gate-required: see above.
-            ->add('doraDataStored', ChoiceType::class, ['label' => 'supplier.field.dora_data_stored', 'choices' => ['supplier.choice.yes' => true, 'supplier.choice.no' => false], 'placeholder' => 'supplier.placeholder.dora_not_stated', 'required' => false])
-            // @no-module-gate-required: see above.
-            ->add('doraDataStorageCountry', CountryType::class, $country('dora_data_storage_country'))
-            // @no-module-gate-required: see above.
-            ->add('doraDataManagementCountry', CountryType::class, $country('dora_data_management_country'))
-            // @no-module-gate-required: see above.
-            ->add('doraDataSensitivity', ChoiceType::class, ['label' => 'supplier.field.dora_data_sensitivity', 'choices' => ['supplier.dora_level.low' => 'low', 'supplier.dora_level.medium' => 'medium', 'supplier.dora_level.high' => 'high'], 'placeholder' => 'supplier.placeholder.dora_not_stated', 'required' => false])
-            // @no-module-gate-required: see above.
-            ->add('doraReliance', ChoiceType::class, ['label' => 'supplier.field.dora_reliance', 'choices' => ['supplier.dora_reliance.not_significant' => 'not_significant', 'supplier.dora_reliance.low' => 'low', 'supplier.dora_reliance.material' => 'material', 'supplier.dora_reliance.full' => 'full'], 'placeholder' => 'supplier.placeholder.dora_not_stated', 'required' => false])
-            // @no-module-gate-required: see above.
-            ->add('doraSubstitutability', ChoiceType::class, ['label' => 'supplier.field.dora_substitutability', 'help' => 'supplier.help.dora_substitutability', 'choices' => array_flip($this->doraCodeLists->allowedValues('B_07.01', 'c0050')), 'placeholder' => 'supplier.placeholder.dora_not_stated', 'required' => false])
-            // @no-module-gate-required: see above.
-            ->add('doraSubstitutabilityReason', ChoiceType::class, ['label' => 'supplier.field.dora_substitutability_reason', 'choices' => array_flip($this->doraCodeLists->allowedValues('B_07.01', 'c0060')), 'placeholder' => 'supplier.placeholder.dora_not_stated', 'required' => false])
-            // @no-module-gate-required: see above.
-            ->add('doraReintegration', ChoiceType::class, ['label' => 'supplier.field.dora_reintegration', 'choices' => array_flip($this->doraCodeLists->allowedValues('B_07.01', 'c0090')), 'placeholder' => 'supplier.placeholder.dora_not_stated', 'required' => false])
-            // @no-module-gate-required: see above.
-            ->add('doraAlternativesIdentified', ChoiceType::class, ['label' => 'supplier.field.dora_alternatives_identified', 'choices' => ['supplier.choice.yes' => true, 'supplier.choice.no' => false], 'placeholder' => 'supplier.placeholder.dora_not_assessed', 'required' => false])
-            // @no-module-gate-required: see above.
-            ->add('doraAlternatives', TextType::class, ['label' => 'supplier.field.dora_alternatives', 'required' => false, 'attr' => ['maxlength' => 255]])
-            // @no-module-gate-required: see above.
-            ->add('doraSupportedFunctions', EntityType::class, [
-                'class' => BusinessProcess::class,
-                'choice_label' => 'name',
-                'multiple' => true,
-                'required' => false,
-                'label' => 'supplier.field.dora_supported_functions',
-                'help' => 'supplier.help.dora_supported_functions',
-                'attr' => ['data-controller' => 'tom-select'],
-                'query_builder' => static fn (BusinessProcessRepository $r) => $r->createQueryBuilder('p')
-                    ->where('p.tenant = :tenant')->andWhere('p.doraFunction = true')
-                    ->setParameter('tenant', $tenant)->orderBy('p.name', \SortDirection::Ascending),
-            ]);
     }
 
     /**
@@ -772,13 +716,7 @@ final class SupplierType extends AbstractType implements SectionMapInterface
                 'processingLocations',
                 'lastDoraAuditDate',
             ],
-            'dora_contract' => [
-                'doraContractReference', 'doraArrangementType', 'doraServiceType', 'doraAnnualCost', 'doraTerminationReason',
-                'doraNoticeDaysEntity', 'doraNoticeDaysProvider', 'doraGoverningLawCountry', 'doraServiceCountry',
-                'doraDataStored', 'doraDataStorageCountry', 'doraDataManagementCountry', 'doraDataSensitivity', 'doraReliance',
-                'doraSubstitutability', 'doraSubstitutabilityReason', 'doraReintegration', 'doraAlternativesIdentified', 'doraAlternatives',
-                'doraSupportedFunctions',
-            ],
+            'dora_contract' => ['doraContracts'],
             'lksg' => [
                 'lksgReportingObligation',
                 'lksgRiskCategory',

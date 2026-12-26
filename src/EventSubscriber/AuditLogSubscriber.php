@@ -383,6 +383,7 @@ final class AuditLogSubscriber implements ResetInterface
         'DoraExitPlan',
         'DoraRegisterOfInformation',
         'DoraSubcontractor',
+        'SupplierDoraContract',
         'FteCalibrationConstant',
         'Patch',
         'PrototypeProtectionAssessment',
