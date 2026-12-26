@@ -109,6 +109,8 @@ final class ComplianceReportPagesTest extends WebTestCase
         $this->client->request('GET', '/de/compliance/cross-framework');
 
         self::assertResponseIsSuccessful();
+        // The matrix scrolls sideways: its wrapper must be reachable by keyboard and named (WCAG 2.1.1, axe scrollable-region-focusable).
+        self::assertSelectorExists('.coverage-matrix .fa-table-wrap[role="region"][tabindex="0"][aria-label]');
     }
 
     #[Test]

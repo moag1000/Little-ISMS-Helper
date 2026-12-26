@@ -32,6 +32,7 @@
  * @param theadClass string Additional classes for thead (sticky markers map to fa-table--sticky-head)
  * @param class string Additional CSS classes for table element
  * @param wrapperClass string Additional CSS classes for wrapper element
+ * @param scrollLabel string Name of the scrollable region: makes the wrapper a keyboard-focusable region (WCAG 2.1.1) for tables that scroll sideways
  * @param id string HTML id attribute for table
  * @param rowClick bool Whole-row click opens the row's show link (default: true)
  *
@@ -149,7 +150,7 @@
 {% set hasWrapper = wrapperClasses|length > 0 or legacyRowClick %}
 
 {% if hasWrapper %}
-<div{% if wrapperClasses|length > 0 %} class="{{ wrapperClasses|join(' ') }}"{% endif %}{% if legacyRowClick %} data-controller="row-click" data-action="click->row-click#navigate"{% endif %}>
+<div{% if wrapperClasses|length > 0 %} class="{{ wrapperClasses|join(' ') }}"{% endif %}{% if legacyRowClick %} data-controller="row-click" data-action="click->row-click#navigate"{% endif %}{% if scrollLabel is defined and scrollLabel %} role="region" tabindex="0" aria-label="{{ scrollLabel }}"{% endif %}>
 {% endif %}
     <table class="{{ tableClasses|join(' ') }}"{% if id is defined %} id="{{ id }}"{% endif %}>
         {% if block('table_head') is defined %}
