@@ -30,7 +30,8 @@
     {# Floating Help Button #}
     <button class="keyboard-shortcuts-trigger"
             data-action="click->keyboard-shortcuts#show"
-            title="{{ 'ui.keyboard.shortcuts.trigger_title'|trans({}, 'ui') }}">
+            title="{{ 'ui.keyboard.shortcuts.trigger_title'|trans({}, 'ui') }}"
+            aria-label="{{ 'ui.keyboard.shortcuts.trigger_title'|trans({}, 'ui') }}">
         <i class="fa-icon fa-icon--nav-tools" aria-hidden="true"></i>
     </button>
 </div>

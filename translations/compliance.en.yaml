@@ -655,6 +655,12 @@ compliance:
             fulfillment_no_tenant: 'Cannot update fulfillment without organization assignment.'
             inherited_fulfillment_readonly: 'Cannot edit inherited fulfillment from parent organization.'
         details: 'Requirement Details'
+        show:
+            inherited: '(inherited)'
+            from_parent: '(from parent organisation)'
+            description: Description
+            applicability_justification: 'Applicability justification'
+            evidence_description: 'Evidence description'
         inherited_notice:
             title: 'Inherited from parent organisation'
             body: 'The parent organisation maintains this fulfillment status; it is read-only here.'

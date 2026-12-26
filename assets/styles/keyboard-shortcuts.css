@@ -40,6 +40,14 @@ body:has(.fa-alva-dock--pos-bottom-left) .keyboard-shortcuts-trigger {
     bottom: calc(var(--alva-dock-offset-y, 24px) + 96px);
 }
 
+/* Touch-Geräte haben keine Tastatur: Der Knopf öffnet dort nur eine Kürzelliste, verdeckt das Menü unten links und
+   sieht mit dem Stift-Symbol nach „Neu anlegen“ aus. */
+@media (hover: none) and (pointer: coarse) {
+    .keyboard-shortcuts-trigger {
+        display: none;
+    }
+}
+
 /* Modal */
 .keyboard-shortcuts-modal {
     position: fixed;

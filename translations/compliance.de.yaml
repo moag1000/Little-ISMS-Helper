@@ -655,6 +655,12 @@ compliance:
             fulfillment_no_tenant: 'Erfüllungsstatus kann ohne Organisationszuordnung nicht aktualisiert werden.'
             inherited_fulfillment_readonly: 'Vererbter Erfüllungsstatus von der übergeordneten Organisation kann nicht bearbeitet werden.'
         details: 'Anforderungsdetails'
+        show:
+            inherited: '(vererbt)'
+            from_parent: '(von der übergeordneten Organisation)'
+            description: Beschreibung
+            applicability_justification: 'Begründung der Anwendbarkeit'
+            evidence_description: 'Beschreibung der Nachweise'
         inherited_notice:
             title: 'Von der übergeordneten Organisation übernommen'
             body: 'Den Erfüllungsstatus pflegt die übergeordnete Organisation, hier ist er nur lesbar.'
