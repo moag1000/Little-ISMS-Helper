@@ -282,7 +282,7 @@ class DataBreachController extends AbstractController
     #[IsGranted('ROLE_MANAGER')]
     public function delete(Request $request, DataBreach $dataBreach): Response
     {
-        $token = $request->request->get('_token');
+        $token = $request->request->getString('_token');
         if (!$this->isCsrfTokenValid('delete' . $dataBreach->getId(), $token)) {
             $this->flashError('data_breach.error.invalid_csrf');
             return $this->redirectToRoute('app_data_breach_index');
@@ -306,7 +306,7 @@ class DataBreachController extends AbstractController
     #[IsGranted(new Expression(RecordResponsibleVoter::MANAGER_OR_RESPONSIBLE), subject: 'dataBreach')]
     public function submitForAssessment(Request $request, DataBreach $dataBreach): Response
     {
-        $token = $request->request->get('_token');
+        $token = $request->request->getString('_token');
         if (!$this->isCsrfTokenValid('submit' . $dataBreach->getId(), $token)) {
             $this->flashError('data_breach.error.invalid_csrf');
             return $this->redirectToRoute('app_data_breach_show', ['id' => $dataBreach->getId()]);
@@ -329,7 +329,7 @@ class DataBreachController extends AbstractController
     #[IsGranted(new Expression(RecordResponsibleVoter::MANAGER_OR_RESPONSIBLE), subject: 'dataBreach')]
     public function notifyAuthority(Request $request, DataBreach $dataBreach): Response
     {
-        $token = $request->request->get('_token');
+        $token = $request->request->getString('_token');
         if (!$this->isCsrfTokenValid('notify_authority' . $dataBreach->getId(), $token)) {
             $this->flashError('data_breach.error.invalid_csrf');
             return $this->redirectToRoute('app_data_breach_show', ['id' => $dataBreach->getId()]);
@@ -378,7 +378,7 @@ class DataBreachController extends AbstractController
     #[IsGranted(new Expression(RecordResponsibleVoter::MANAGER_OR_RESPONSIBLE), subject: 'dataBreach')]
     public function notifySubjects(Request $request, DataBreach $dataBreach): Response
     {
-        $token = $request->request->get('_token');
+        $token = $request->request->getString('_token');
         if (!$this->isCsrfTokenValid('notify_subjects' . $dataBreach->getId(), $token)) {
             $this->flashError('data_breach.error.invalid_csrf');
             return $this->redirectToRoute('app_data_breach_show', ['id' => $dataBreach->getId()]);
@@ -409,7 +409,7 @@ class DataBreachController extends AbstractController
     #[IsGranted(new Expression(RecordResponsibleVoter::MANAGER_OR_RESPONSIBLE), subject: 'dataBreach')]
     public function subjectNotificationExemption(Request $request, DataBreach $dataBreach): Response
     {
-        $token = $request->request->get('_token');
+        $token = $request->request->getString('_token');
         if (!$this->isCsrfTokenValid('exemption' . $dataBreach->getId(), $token)) {
             $this->flashError('data_breach.error.invalid_csrf');
             return $this->redirectToRoute('app_data_breach_show', ['id' => $dataBreach->getId()]);
@@ -437,7 +437,7 @@ class DataBreachController extends AbstractController
     #[IsGranted(new Expression(RecordResponsibleVoter::MANAGER_OR_RESPONSIBLE), subject: 'dataBreach')]
     public function close(Request $request, DataBreach $dataBreach): Response
     {
-        $token = $request->request->get('_token');
+        $token = $request->request->getString('_token');
         if (!$this->isCsrfTokenValid('close' . $dataBreach->getId(), $token)) {
             $this->flashError('data_breach.error.invalid_csrf');
             return $this->redirectToRoute('app_data_breach_show', ['id' => $dataBreach->getId()]);
@@ -460,7 +460,7 @@ class DataBreachController extends AbstractController
     #[IsGranted('ROLE_MANAGER')]
     public function reopen(Request $request, DataBreach $dataBreach): Response
     {
-        $token = $request->request->get('_token');
+        $token = $request->request->getString('_token');
         if (!$this->isCsrfTokenValid('reopen' . $dataBreach->getId(), $token)) {
             $this->flashError('data_breach.error.invalid_csrf');
             return $this->redirectToRoute('app_data_breach_show', ['id' => $dataBreach->getId()]);

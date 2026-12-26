@@ -180,7 +180,7 @@ class ChangeRequestController extends AbstractController
             return $redirect;
         }
 
-        if ($this->isCsrfTokenValid('delete'.$changeRequest->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('delete'.$changeRequest->getId(), $request->request->getString('_token'))) {
             $this->entityManager->remove($changeRequest);
             $this->entityManager->flush();
 

@@ -220,7 +220,7 @@ class BusinessContinuityPlanController extends AbstractController
             return $redirect;
         }
 
-        if ($this->isCsrfTokenValid('delete'.$businessContinuityPlan->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('delete'.$businessContinuityPlan->getId(), $request->request->getString('_token'))) {
             $this->businessContinuityPlanService->delete($businessContinuityPlan);
 
             $this->addFlash('success', $this->translator->trans('business_continuity_plan.success.deleted', [], 'messages'));

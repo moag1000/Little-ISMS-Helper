@@ -118,7 +118,7 @@ class AdminBackupController extends AbstractController
     #[IsGranted(TenantScopedAdminVoter::ADMIN_OWN_TENANT)]
     public function createBackup(Request $request): Response
     {
-        if (!$this->isCsrfTokenValid('data_backup_create', $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('data_backup_create', $request->request->getString('_token'))) {
             return new JsonResponse(['error' => 'Invalid CSRF token'], Response::HTTP_FORBIDDEN);
         }
 
@@ -258,7 +258,7 @@ class AdminBackupController extends AbstractController
     #[IsGranted(TenantScopedAdminVoter::ADMIN_OWN_TENANT)]
     public function uploadBackup(Request $request): Response
     {
-        if (!$this->isCsrfTokenValid('data_backup_upload', $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('data_backup_upload', $request->request->getString('_token'))) {
             return new JsonResponse(['error' => 'Invalid CSRF token'], Response::HTTP_FORBIDDEN);
         }
 
@@ -351,7 +351,7 @@ class AdminBackupController extends AbstractController
     #[IsGranted(TenantScopedAdminVoter::ADMIN_OWN_TENANT)]
     public function validateBackup(string $filename, Request $request): JsonResponse
     {
-        if (!$this->isCsrfTokenValid('data_backup_validate', $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('data_backup_validate', $request->request->getString('_token'))) {
             return new JsonResponse(['error' => 'Invalid CSRF token'], Response::HTTP_FORBIDDEN);
         }
 
@@ -452,7 +452,7 @@ class AdminBackupController extends AbstractController
     #[IsGranted(TenantScopedAdminVoter::ADMIN_OWN_TENANT)]
     public function restoreBackup(string $filename, Request $request): Response
     {
-        if (!$this->isCsrfTokenValid('data_backup_restore', $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('data_backup_restore', $request->request->getString('_token'))) {
             return new JsonResponse(['error' => 'Invalid CSRF token'], Response::HTTP_FORBIDDEN);
         }
 
@@ -545,7 +545,7 @@ class AdminBackupController extends AbstractController
     #[IsGranted(TenantScopedAdminVoter::ADMIN_OWN_TENANT)]
     public function deleteBackup(string $filename, Request $request): JsonResponse
     {
-        if (!$this->isCsrfTokenValid('data_backup_delete', $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('data_backup_delete', $request->request->getString('_token'))) {
             return new JsonResponse(['error' => 'Invalid CSRF token'], Response::HTTP_FORBIDDEN);
         }
 
@@ -601,7 +601,7 @@ class AdminBackupController extends AbstractController
         Request $request,
         TranslatorInterface $translator
     ): Response {
-        if (!$this->isCsrfTokenValid('data_export', $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('data_export', $request->request->getString('_token'))) {
             $this->addFlash('error', $translator->trans('data.export.error.invalid_token', [], 'messages'));
             return $this->redirectToRoute('data_export_index');
         }

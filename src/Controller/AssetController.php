@@ -500,7 +500,7 @@ class AssetController extends AbstractController
 
         if (($refusal = $deletionPolicy->refusal($asset)) !== null) { // retire → dispose (4 eyes), then kept
             $this->addFlash('warning', $this->translator->trans($refusal->translationKey, $refusal->parameters, 'lifecycle'));
-        } elseif ($this->isCsrfTokenValid('delete'.$asset->getId(), $request->request->get('_token'))) {
+        } elseif ($this->isCsrfTokenValid('delete'.$asset->getId(), $request->request->getString('_token'))) {
             $this->entityManager->remove($asset);
             $this->entityManager->flush();
 

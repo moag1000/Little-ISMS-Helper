@@ -170,7 +170,7 @@ class UserManagementController extends AbstractController
         TranslatorInterface $translator
     ): Response {
 
-        if (!$this->isCsrfTokenValid('bulk_actions', $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('bulk_actions', $request->request->getString('_token'))) {
             $this->addFlash('error', 'Invalid CSRF token');
             return $this->redirectToRoute('user_management_index');
         }
@@ -390,7 +390,7 @@ class UserManagementController extends AbstractController
         TranslatorInterface $translator
     ): Response {
         if ($request->isMethod('POST')) {
-            if (!$this->isCsrfTokenValid('user_import', $request->request->get('_token'))) {
+            if (!$this->isCsrfTokenValid('user_import', $request->request->getString('_token'))) {
                 $this->addFlash('danger', $translator->trans('common.csrf_error', [], 'messages'));
                 return $this->redirectToRoute('user_management_import');
             }
@@ -619,7 +619,7 @@ class UserManagementController extends AbstractController
             return $this->redirectToRoute('user_management_show', ['id' => $user->getId()]);
         }
 
-        if ($this->isCsrfTokenValid('delete' . $user->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('delete' . $user->getId(), $request->request->getString('_token'))) {
             // S29: erasure (GDPR Art. 17) — the evidence the person left stays with an anonymous author.
             $rowDeleted = $userErasure->erase($user);
             $this->addFlash('success', $translator->trans($rowDeleted ? 'user.success.deleted' : 'user.success.anonymised', [], 'messages'));
@@ -636,7 +636,7 @@ class UserManagementController extends AbstractController
     ): Response {
         $this->denyAccessUnlessGranted(UserVoter::EDIT, $user);
 
-        if ($this->isCsrfTokenValid('toggle-active' . $user->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('toggle-active' . $user->getId(), $request->request->getString('_token'))) {
             // Check if this is the initial setup admin
             $isInitialAdmin = $this->initialAdminService->isInitialAdmin($user);
 
@@ -763,7 +763,7 @@ class UserManagementController extends AbstractController
             return $this->redirectToRoute('user_management_mfa', ['id' => $user->getId()]);
         }
 
-        if ($this->isCsrfTokenValid('mfa_reset_' . $tokenId, $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('mfa_reset_' . $tokenId, $request->request->getString('_token'))) {
             $this->mfaService->resetByAdmin($token, $this->getUser());
 
             $this->addFlash('success', $translator->trans('mfa.success.token_reset', [], 'mfa'));

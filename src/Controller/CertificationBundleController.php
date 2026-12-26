@@ -123,7 +123,7 @@ class CertificationBundleController extends AbstractController
     #[Route('/export', name: 'export', methods: ['POST'])]
     public function export(Request $request): BinaryFileResponse
     {
-        $submittedToken = $request->request->get('_token');
+        $submittedToken = $request->request->getString('_token');
         if (!$this->isCsrfTokenValid('certification_bundle_export', $submittedToken)) {
             throw $this->createAccessDeniedException('Invalid CSRF token.');
         }
@@ -185,7 +185,7 @@ class CertificationBundleController extends AbstractController
         \App\Service\Job\JobDispatcher $jobDispatcher,
         TranslatorInterface $translator,
     ): Response {
-        $submittedToken = $request->request->get('_token');
+        $submittedToken = $request->request->getString('_token');
         if (!$this->isCsrfTokenValid('certification_bundle_export_dispatch', $submittedToken)) {
             throw $this->createAccessDeniedException('Invalid CSRF token.');
         }
@@ -371,7 +371,7 @@ class CertificationBundleController extends AbstractController
     ))]
     public function konzernExport(Request $request): Response
     {
-        $submittedToken = $request->request->get('_token');
+        $submittedToken = $request->request->getString('_token');
         if (!$this->isCsrfTokenValid('certification_bundle_konzern_export', $submittedToken)) {
             throw $this->createAccessDeniedException('Invalid CSRF token.');
         }
@@ -453,7 +453,7 @@ class CertificationBundleController extends AbstractController
         \App\Service\Job\JobDispatcher $jobDispatcher,
         TranslatorInterface $translator,
     ): Response {
-        $submittedToken = $request->request->get('_token');
+        $submittedToken = $request->request->getString('_token');
         if (!$this->isCsrfTokenValid('certification_bundle_konzern_export_dispatch', $submittedToken)) {
             throw $this->createAccessDeniedException('Invalid CSRF token.');
         }

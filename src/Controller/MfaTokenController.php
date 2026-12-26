@@ -133,7 +133,7 @@ class MfaTokenController extends AbstractController
             return $this->redirectToRoute('app_profile_mfa_show', ['id' => $mfaToken->getId()]);
         }
 
-        if (!$this->isCsrfTokenValid('disable_' . $mfaToken->getId(), $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('disable_' . $mfaToken->getId(), $request->request->getString('_token'))) {
             $this->flashError('mfa.token.error.invalid_csrf');
             return $this->redirectToRoute('admin_mfa_show', ['id' => $mfaToken->getId()]);
         }
@@ -163,7 +163,7 @@ class MfaTokenController extends AbstractController
             return $this->redirectToRoute('app_profile_mfa_show', ['id' => $mfaToken->getId()]);
         }
 
-        if (!$this->isCsrfTokenValid('delete_' . $mfaToken->getId(), $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('delete_' . $mfaToken->getId(), $request->request->getString('_token'))) {
             $this->flashError('mfa.token.error.invalid_csrf');
             return $this->redirectToRoute('admin_mfa_index');
         }

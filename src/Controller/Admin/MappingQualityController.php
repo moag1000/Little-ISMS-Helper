@@ -112,7 +112,7 @@ class MappingQualityController extends AbstractController
         int $id,
         #[CurrentUser] User $actor,
     ): Response {
-        if (!$this->isCsrfTokenValid('mapping_lifecycle_' . $id, $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('mapping_lifecycle_' . $id, $request->request->getString('_token'))) {
             $this->addFlash('error', 'common.csrf_invalid');
             return $this->redirectToRoute('admin_mapping_quality_show', ['id' => $id]);
         }

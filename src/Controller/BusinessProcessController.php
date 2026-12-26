@@ -231,7 +231,7 @@ class BusinessProcessController extends AbstractController
             return $redirect;
         }
 
-        if ($this->isCsrfTokenValid('delete'.$businessProcess->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('delete'.$businessProcess->getId(), $request->request->getString('_token'))) {
             $entityManager->remove($businessProcess);
             $entityManager->flush();
 

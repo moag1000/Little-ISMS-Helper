@@ -262,7 +262,7 @@ class ComplianceFrameworkController extends AbstractController
     #[IsGranted(TenantScopedAdminVoter::ADMIN_GLOBAL_OP)]
     public function delete(Request $request, ComplianceFramework $complianceFramework): Response
     {
-        if ($this->isCsrfTokenValid('delete' . $complianceFramework->id, $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('delete' . $complianceFramework->id, $request->request->getString('_token'))) {
             $frameworkName = $complianceFramework->getName();
 
             // Check if framework has requirements
@@ -289,7 +289,7 @@ class ComplianceFrameworkController extends AbstractController
     #[IsGranted(TenantScopedAdminVoter::ADMIN_GLOBAL_OP)]
     public function toggle(Request $request, ComplianceFramework $complianceFramework): Response
     {
-        if ($this->isCsrfTokenValid('toggle' . $complianceFramework->id, $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('toggle' . $complianceFramework->id, $request->request->getString('_token'))) {
             $complianceFramework->setActive(!$complianceFramework->isActive());
             $complianceFramework->setUpdatedAt(new DateTimeImmutable());
             $this->entityManager->flush();
@@ -306,7 +306,7 @@ class ComplianceFrameworkController extends AbstractController
     #[IsGranted(TenantScopedAdminVoter::ADMIN_GLOBAL_OP)]
     public function duplicate(Request $request, ComplianceFramework $complianceFramework): Response
     {
-        if ($this->isCsrfTokenValid('duplicate' . $complianceFramework->id, $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('duplicate' . $complianceFramework->id, $request->request->getString('_token'))) {
             $newFramework = new ComplianceFramework();
             // Codes are unique: probe _COPY, _COPY2, … until a free one is found (max length 100)
             $baseCode = (string) $complianceFramework->getCode();

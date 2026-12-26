@@ -259,7 +259,7 @@ class RiskController extends AbstractController
         \App\Service\Job\JobStatusService $jobStatusService,
         \App\Service\Job\JobDispatcher $jobDispatcher,
     ): Response {
-        if (!$this->isCsrfTokenValid('risk_export_dispatch', $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('risk_export_dispatch', $request->request->getString('_token'))) {
             $this->addFlash('error', $this->translator->trans('common.csrf_error', [], 'messages'));
             return $this->redirectToRoute('app_risk_index');
         }
@@ -627,7 +627,7 @@ class RiskController extends AbstractController
     #[IsGranted('ROLE_MANAGER')]
     public function linkIncident(Request $request, Risk $risk): Response
     {
-        if (!$this->isCsrfTokenValid('link_incident_' . $risk->getId(), $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('link_incident_' . $risk->getId(), $request->request->getString('_token'))) {
             $this->flashError('risk.link_incident.csrf_invalid');
             return $this->redirectToRoute('app_risk_show', ['id' => $risk->getId()]);
         }
@@ -663,7 +663,7 @@ class RiskController extends AbstractController
     #[IsGranted('ROLE_MANAGER')]
     public function unlinkIncident(Request $request, Risk $risk, int $linkId): Response
     {
-        if (!$this->isCsrfTokenValid('unlink_incident_' . $linkId, $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('unlink_incident_' . $linkId, $request->request->getString('_token'))) {
             $this->flashError('risk.link_incident.csrf_invalid');
             return $this->redirectToRoute('app_risk_show', ['id' => $risk->getId()]);
         }
@@ -783,7 +783,7 @@ class RiskController extends AbstractController
             return $this->redirectToRoute('app_risk_index');
         }
 
-        if ($this->isCsrfTokenValid('delete'.$risk->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('delete'.$risk->getId(), $request->request->getString('_token'))) {
             $this->entityManager->remove($risk);
             $this->entityManager->flush();
 
@@ -797,7 +797,7 @@ class RiskController extends AbstractController
     #[IsGranted(RiskAcceptanceVoter::APPROVE, subject: 'risk')]
     public function approveAcceptance(Request $request, Risk $risk): Response
     {
-        if (!$this->isCsrfTokenValid('approve-acceptance'.$risk->getId(), $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('approve-acceptance'.$risk->getId(), $request->request->getString('_token'))) {
             $this->addFlash('error', $this->translator->trans('security.csrf_token_invalid', [], 'messages'));
             return $this->redirectToRoute('app_risk_show', ['id' => $risk->getId()]);
         }
@@ -823,7 +823,7 @@ class RiskController extends AbstractController
     #[IsGranted(RiskAcceptanceVoter::APPROVE, subject: 'risk')]
     public function rejectAcceptance(Request $request, Risk $risk): Response
     {
-        if (!$this->isCsrfTokenValid('reject-acceptance'.$risk->getId(), $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('reject-acceptance'.$risk->getId(), $request->request->getString('_token'))) {
             $this->addFlash('error', $this->translator->trans('security.csrf_token_invalid', [], 'messages'));
             return $this->redirectToRoute('app_risk_show', ['id' => $risk->getId()]);
         }

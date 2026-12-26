@@ -126,7 +126,7 @@ class RoadmapTaskController extends AbstractController
             return $redirect;
         }
 
-        if ($this->isCsrfTokenValid('delete'.$roadmapTask->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('delete'.$roadmapTask->getId(), $request->request->getString('_token'))) {
             $this->entityManager->remove($roadmapTask);
             $this->entityManager->flush();
 

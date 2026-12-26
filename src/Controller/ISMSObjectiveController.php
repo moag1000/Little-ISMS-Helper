@@ -157,7 +157,7 @@ class ISMSObjectiveController extends AbstractController
     #[IsGranted(IsmsSteeringVoter::EDIT)]
     public function delete(Request $request, ISMSObjective $ismsObjective): Response
     {
-        if ($this->isCsrfTokenValid('delete'.$ismsObjective->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('delete'.$ismsObjective->getId(), $request->request->getString('_token'))) {
             $this->entityManager->remove($ismsObjective);
             $this->entityManager->flush();
 

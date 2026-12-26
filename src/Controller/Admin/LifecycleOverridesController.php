@@ -220,7 +220,7 @@ final class LifecycleOverridesController extends AbstractController
     #[Route('/{workflowName}/{transitionName}/reset', name: 'admin_lifecycle_overrides_reset', methods: ['POST'], requirements: ['workflowName' => '[a-z][a-z0-9_]*_lifecycle', 'transitionName' => '[a-z][a-z0-9_]*'])]
     public function reset(Request $request, string $workflowName, string $transitionName): Response
     {
-        if (!$this->isCsrfTokenValid('lifecycle_reset_' . $transitionName, $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('lifecycle_reset_' . $transitionName, $request->request->getString('_token'))) {
             $this->addFlash('error', 'common.csrf_invalid');
             return $this->redirectToRoute('admin_lifecycle_overrides_show', ['workflowName' => $workflowName]);
         }

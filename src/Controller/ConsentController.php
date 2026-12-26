@@ -275,7 +275,7 @@ class ConsentController extends AbstractController
             return $redirect;
         }
 
-        if (!$this->isCsrfTokenValid('verify' . $consent->getId(), $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('verify' . $consent->getId(), $request->request->getString('_token'))) {
             $this->addFlash('error', $this->translator->trans('consent.error.invalid_token', [], 'consent'));
             return $this->redirectToRoute('app_consent_show', ['id' => $consent->getId()]);
         }
@@ -311,7 +311,7 @@ class ConsentController extends AbstractController
             return $redirect;
         }
 
-        if (!$this->isCsrfTokenValid('revoke' . $consent->getId(), $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('revoke' . $consent->getId(), $request->request->getString('_token'))) {
             $this->addFlash('error', $this->translator->trans('consent.error.invalid_token', [], 'consent'));
             return $this->redirectToRoute('app_consent_show', ['id' => $consent->getId()]);
         }
@@ -371,7 +371,7 @@ class ConsentController extends AbstractController
             return $redirect;
         }
 
-        if (!$this->isCsrfTokenValid('delete' . $consent->getId(), $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('delete' . $consent->getId(), $request->request->getString('_token'))) {
             $this->addFlash('error', $this->translator->trans('consent.error.invalid_token', [], 'consent'));
             return $this->redirectToRoute('app_consent_show', ['id' => $consent->getId()]);
         }

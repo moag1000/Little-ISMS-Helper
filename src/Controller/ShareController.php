@@ -110,7 +110,7 @@ class ShareController extends AbstractController
     #[IsGranted('IS_AUTHENTICATED_REMEMBERED')]
     public function processShare(Request $request): Response
     {
-        if (!$this->isCsrfTokenValid('share_process', $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('share_process', $request->request->getString('_token'))) {
             $this->flashError('common.csrf_error');
             return $this->redirectToRoute('app_share_target', ['_locale' => $request->getLocale()]);
         }

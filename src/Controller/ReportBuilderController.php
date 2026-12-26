@@ -136,7 +136,7 @@ class ReportBuilderController extends AbstractController
         }
 
         if ($request->isMethod('POST')) {
-            if (!$this->isCsrfTokenValid('report_builder_new', $request->request->get('_token'))) {
+            if (!$this->isCsrfTokenValid('report_builder_new', $request->request->getString('_token'))) {
                 $this->addFlash('danger', $this->translator->trans('common.csrf_error', [], 'messages'));
                 return $this->redirectToRoute('report_builder_new');
             }

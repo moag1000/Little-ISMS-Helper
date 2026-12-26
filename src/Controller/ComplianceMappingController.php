@@ -409,7 +409,7 @@ class ComplianceMappingController extends AbstractController
     public function delete(Request $request, ComplianceMapping $complianceMapping): Response
     {
         $this->accessGuard->assertVisible($complianceMapping);
-        if ($this->isCsrfTokenValid('delete'.$complianceMapping->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('delete'.$complianceMapping->getId(), $request->request->getString('_token'))) {
             $this->entityManager->remove($complianceMapping);
             $this->entityManager->flush();
 
@@ -560,7 +560,7 @@ class ComplianceMappingController extends AbstractController
     public function analyze(Request $request, ComplianceMapping $complianceMapping): Response
     {
         $this->accessGuard->assertVisible($complianceMapping);
-        if (!$this->isCsrfTokenValid('analyze'.$complianceMapping->getId(), $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('analyze'.$complianceMapping->getId(), $request->request->getString('_token'))) {
             $this->addFlash('error', $this->translator?->trans('compliance.flash.error.invalid_csrf', [], 'compliance') ?? 'compliance.flash.error.invalid_csrf');
             return $this->redirectToRoute('app_compliance_mapping_show', ['id' => $complianceMapping->getId()]);
         }
