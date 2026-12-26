@@ -243,7 +243,7 @@ final class DoraRoiCsvExporter
             if (in_array(strtoupper((string) $key), ['BSI', 'CSIRT-BUND', 'ENISA', 'LDA'], true)) {
                 continue;
             }
-            $name = trim((string) ($authority['name'] ?? ''));
+            $name = trim($authority['name']);
 
             return $name !== '' ? $name : (string) $key;
         }
