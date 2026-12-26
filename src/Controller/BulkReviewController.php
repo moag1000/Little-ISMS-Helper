@@ -102,8 +102,13 @@ final class BulkReviewController extends AbstractController
     #[IsGranted(new Expression(RecordResponsibleVoter::EDIT_OR_RESPONSIBLE), subject: 'risk')]
     #[IsCsrfTokenValid(new Expression('"review_confirm_" ~ args["risk"].getId()'))]
     #[RequiresModule('risks')]
-    public function confirmRisk(Risk $risk): Response
+    public function confirmRisk(Risk $risk, Request $request): Response
     {
+        // Mein Tag confirms on the entry and wants to stay there; any other value means the risk page.
+        if ($request->request->get('return') === 'my_day') {
+            return $this->confirmOne($risk, 'Risk', 'app_my_day');
+        }
+
         return $this->confirmOne($risk, 'Risk', 'app_risk_show');
     }
 
@@ -115,7 +120,7 @@ final class BulkReviewController extends AbstractController
             $result['changed'] > 0 ? 'periodic_review.flash.confirmed' : 'periodic_review.flash.not_reviewable',
         );
 
-        return $this->redirectToRoute($showRoute, ['id' => $entity->getId()]);
+        return $this->redirectToRoute($showRoute, $showRoute === 'app_my_day' ? [] : ['id' => $entity->getId()]);
     }
 
     /**

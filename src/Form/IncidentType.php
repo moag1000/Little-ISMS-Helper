@@ -129,6 +129,8 @@ final class IncidentType extends AbstractType implements SectionMapInterface
                     'incident.category.other' => 'other',
                 ],
                 'required' => true,
+                // No silent first value: a reporter who skips the field would file a phishing mail as a data breach.
+                'placeholder' => 'incident.placeholder.category',
                     'choice_translation_domain' => 'incident',
             ])
             ->add('severity', EnumType::class, [

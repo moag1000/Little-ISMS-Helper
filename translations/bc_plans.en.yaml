@@ -128,7 +128,7 @@ bc_plans:
     next_review_date: Date of next scheduled review (at least annually per ISO 22301)
     review_notes: Notes from the last plan review (changes needed, improvements)
     plan_owner_user: Plan owner from user management.
-    plan_owner_person: 'Select a person without a system login as plan owner. Priority&#58; User &gt; Person &gt; legacy.'
+    plan_owner_person: 'Select a person without a system login as plan owner. Priority: User → Person → legacy.'
     plan_owner_deputies: Additional persons sharing plan ownership or deputising. Multiple selection possible.
     response_team_members_json: 'JSON array with response team roles per ISO 22301 §8.5.3. Roles: incident_commander, comms_lead, recovery_lead, technical_lead.'
     required_resources_json: 'JSON object with resource requirements: {"personnel": [], "equipment": [], "supplies": []}. ISO 22301 §8.1.'
