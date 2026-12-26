@@ -8,6 +8,10 @@ import { faT } from '../js/fa-i18n.js';
 export default class extends Controller {
     static values = {
         tenantId: Number,
+        contextUrl: String,
+        propagateUrl: String,
+        governanceUrl: String,
+        tenantUrlTemplate: String,
         hasParent: Boolean,
         noContextText: String,
         inheritedFromText: String,
@@ -45,7 +49,7 @@ export default class extends Controller {
         if (!this.hasEffectiveContextContainerTarget) return;
 
         try {
-            const r = await fetch(`/api/corporate-structure/effective-context/${this.tenantIdValue}`);
+            const r = await fetch(this.contextUrlValue);
 
             if (!r.ok) {
                 const msg = r.status === 403 ? faT('forbidden') : faT('error_status', { '%status%': r.status });
@@ -70,7 +74,7 @@ export default class extends Controller {
             if (data.context.isInherited) {
                 html += this.alertHtml('info', 'status-info',
                     `${this.escapeHtml(this.inheritedFromTextValue)}: `
-                    + `<a href="/admin/tenants/${data.context.inheritedFrom.id}">${this.escapeHtml(data.context.inheritedFrom.name)}</a>`);
+                    + `<a href="${this.tenantUrlTemplateValue.replace('__ID__', data.context.inheritedFrom.id)}">${this.escapeHtml(data.context.inheritedFrom.name)}</a>`);
             } else {
                 html += this.alertHtml('success', 'status-ok', this.escapeHtml(this.ownContextTextValue));
             }
@@ -93,7 +97,7 @@ export default class extends Controller {
             return;
         }
 
-        fetch(`/api/corporate-structure/propagate-context/${this.tenantIdValue}`, {
+        fetch(this.propagateUrlValue, {
             method: 'POST'
         })
         .then(r => r.json())
@@ -117,7 +121,7 @@ export default class extends Controller {
         if (!this.hasGovernanceRulesContainerTarget) return;
 
         try {
-            const r = await fetch(`/api/corporate-structure/${this.tenantIdValue}/governance`);
+            const r = await fetch(this.governanceUrlValue);
 
             if (!r.ok) {
                 const msg = r.status === 403 ? faT('forbidden') : faT('error_status', { '%status%': r.status });
@@ -195,7 +199,7 @@ export default class extends Controller {
         if (!scope || !governanceModel) return;
 
         try {
-            const r = await fetch(`/api/corporate-structure/${this.tenantIdValue}/governance/${scope}`, {
+            const r = await fetch(`${this.governanceUrlValue}/${scope}`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ scopeId, governanceModel })
@@ -236,7 +240,7 @@ export default class extends Controller {
         const scope = button.dataset.ruleScope;
         const scopeId = button.dataset.ruleScopeId || 'null';
 
-        const url = `/api/corporate-structure/${this.tenantIdValue}/governance/${scope}/${scopeId}`;
+        const url = `${this.governanceUrlValue}/${scope}/${scopeId}`;
 
         fetch(url, { method: 'DELETE' })
             .then(r => r.json())

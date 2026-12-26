@@ -225,7 +225,7 @@
         <p style="color: #666; margin-top: 5px;">{{ report.description }}</p>
         {% endif %}
         <div class="report-meta">
-            {% if report.styles.showGeneratedDate|default(true) %}
+            {% if (report.styles.showGeneratedDate ?? true) %}
             {{ 'report_builder.pdf.generated_at'|trans({}, 'report_builder') }}: {{ report_data.report.generated_at|fa_datetime }}
             {% endif %}
             | {{ 'report_builder.pdf.category'|trans({}, 'report_builder') }}: {{ report.category }}
@@ -358,7 +358,7 @@
     </div>
 
     {# Report Footer #}
-    {% if report.styles.showFooter|default(true) %}
+    {% if (report.styles.showFooter ?? true) %}
     <div class="report-footer">
         <div class="footer-left">
             {{ 'report_builder.pdf.generated_by'|trans({}, 'report_builder') }}: {{ app.user.fullName }}

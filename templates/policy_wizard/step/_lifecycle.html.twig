@@ -17,7 +17,7 @@
 {% set per_policy_default = defaults.per_policy_overrides|default({}) %}
 {% set approvers_default = defaults.approver_per_template|default({}) %}
 {% set default_approver_default = defaults.default_approver_user_id|default(null) %}
-{% set alva_default = defaults.alva_hint_on_review|default(true) %}
+{% set alva_default = (defaults.alva_hint_on_review ?? true) %}
 
 {# Beginner-friendly help-card. Aurora-DS: _fa_alert info-variant + bi-mortarboard icon. #}
 {% embed '_components/_fa_alert.html.twig' with { props: {

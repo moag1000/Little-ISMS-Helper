@@ -182,14 +182,14 @@
 
                     <div class="form-check mb-2">
                         <input class="form-check-input" type="checkbox" id="showLogo"
-                               {% if report.styles.headerLogo|default(true) %}checked{% endif %}
+                               {% if (report.styles.headerLogo ?? true) %}checked{% endif %}
                                data-report-designer-target="showLogo">
                         <label class="form-check-label small" for="showLogo">{{ 'report_builder.style.show_logo'|trans({}, 'report_builder') }}</label>
                     </div>
 
                     <div class="form-check mb-2">
                         <input class="form-check-input" type="checkbox" id="showDate"
-                               {% if report.styles.showGeneratedDate|default(true) %}checked{% endif %}
+                               {% if (report.styles.showGeneratedDate ?? true) %}checked{% endif %}
                                data-report-designer-target="showDate">
                         <label class="form-check-label small" for="showDate">{{ 'report_builder.style.show_date'|trans({}, 'report_builder') }}</label>
                     </div>
