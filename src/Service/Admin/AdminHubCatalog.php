@@ -628,6 +628,15 @@ final class AdminHubCatalog
                         'route' => 'admin_settings_ai',
                         'requiredAttribute' => 'ADMIN_OWN_TENANT',
                     ],
+                    // scope: own-tenant Entra evidence adapter (roadmap 7; off by default)
+                    [
+                        'key' => 'entra_settings',
+                        'icon' => 'fa-icon--nav-key',
+                        'label' => 'admin.hub.module.entra_settings.label',
+                        'description' => 'admin.hub.module.entra_settings.desc',
+                        'route' => 'admin_settings_entra',
+                        'requiredAttribute' => 'ADMIN_OWN_TENANT',
+                    ],
                     // scope: GLOBAL — instance-wide data retention defaults
                     [
                         'key' => 'data_retention_settings',

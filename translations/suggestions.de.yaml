@@ -250,6 +250,8 @@ suggestions:
                 ok: in Ordnung
                 deviation: Abweichung
                 info: Hinweis
+        entra_mfa:
+            summary: 'Von %members% Mitgliedskonten haben %registered% eine zweite Stufe registriert, bei den %admins% Administratorkonten sind es %admins_registered%. Gezählt ist die Registrierung, nicht die Durchsetzung durch bedingten Zugriff.'
         record_transition:
             title: 'Status ändern: %record% (%from% → %to%)'
             no_reason: 'Ohne Begründung vorgeschlagen.'

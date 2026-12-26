@@ -132,6 +132,9 @@ search_nav:
     admin_settings_ai:
         label: 'KI-Einstellungen'
         description: 'Lokales Modell oder Mistral-API für KI-Vorschläge, Assistenten-Zugang (MCP), Datenschutz'
+    admin_settings_entra:
+        label: 'Microsoft Entra ID'
+        description: 'MFA-Registrierung aus Entra abrufen und als Nachweis vorschlagen'
     app_dashboard_risk_manager:
         label: 'Risikomanager-Dashboard'
         description: 'Risikolage, Behandlungspläne und fällige Risikoakzeptanzen'

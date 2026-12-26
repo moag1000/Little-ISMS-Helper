@@ -200,6 +200,7 @@ admin:
             dora_roi: { label: 'DORA RoI XBRL-Export', desc: 'Register-of-Information XBRL/CSV-Export für die BaFin-Meldung' }
             # Sprint 6 System-Settings Folgeseiten
             ai_settings: { label: 'KI-Vorschläge', desc: 'Lokales Modell oder Mistral-API, Datenschutz, Anwendungsfälle' }
+            entra_settings: { label: 'Microsoft Entra ID', desc: 'MFA-Registrierung selbst abrufen, als Nachweis vorschlagen (aus bis zur Einrichtung)' }
             location_map_settings: { label: 'Standortkarte', desc: 'Standortvergleich, Prüfungen, Genauigkeit und Online-Nachschlagen' }
             data_retention_settings: { label: 'Aufbewahrungsfristen', desc: 'DSGVO-Löschfristen pro Datenkategorie' }
     section:

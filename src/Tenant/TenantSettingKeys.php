@@ -17,6 +17,7 @@ namespace App\Tenant;
 final class TenantSettingKeys
 {
     public const string AI = 'ai';
+    public const string ENTRA = 'entra';
     public const string MCP = 'mcp';
     public const string LOCATION_MAP = 'location_map';
     public const string MRIS = 'mris';
@@ -24,7 +25,7 @@ final class TenantSettingKeys
     public const string NIS2_SIGNIFICANCE = 'nis2_significance';
 
     /** Blocks that carry a switch with effect outside the organisation: never taken from a restore file. */
-    public const array SWITCHES = [self::AI, self::MCP, self::LOCATION_MAP, self::NIS2_SIGNIFICANCE];
+    public const array SWITCHES = [self::AI, self::ENTRA, self::MCP, self::LOCATION_MAP, self::NIS2_SIGNIFICANCE];
 
     /** Blocks of plain organisation data: taken from the file. */
     public const array DATA = [self::MRIS, self::ORGANISATION];

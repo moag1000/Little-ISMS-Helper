@@ -64,6 +64,8 @@ class Schedule implements ScheduleProviderInterface
         ['35 3 * * *', 'app:import:purge-abandoned'],
         ['15 2 * * 0', 'app:tisax:purge-old-ip-addresses'], // not at 02:00 with the backup (W12)
         ['30 5 * * *', 'app:suggestions:generate'],
+        // Evidence statements stay current 13 months; once a month is enough for the one retrieval adapter (roadmap 7).
+        ['50 5 1 * *', 'app:evidence:entra-fetch'],
         ['0 7 * * *', 'app:notification:send-digests'],
         ['10 5 * * *', 'app:evidence:expire'], // 05:00 is the EUVD feed (W12)
         ['20 5 * * *', 'app:risk:schedule-reviews'], // before the suggestions run at 05:30 (W12)

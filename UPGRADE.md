@@ -72,6 +72,12 @@ und stehen mit Administrator und Person im Audit-Log (`mfa_token_deleted`); den 
   Kette).
 - **Audit-Log: Einträge nach dem Speichern (S50): nichts zu tun.** Die automatischen Einträge einer Änderung werden erst nach dem Speichern gebündelt geschrieben (eine Transaktion, eine Kettensperre). Vorher schrieb jede Zeile mitten im Speichern einzeln; bei Freigabe einer Richtlinie mit Bestätigung für Hunderte Personen wuchs die Zeit quadratisch und endete in einem Serverfehler (800 Personen: 50 Sekunden, jetzt etwa eine). Inhalt und Kette der Einträge sind unverändert.
 - **Audit-Log: IP und Browserkennung (S46): nichts zu tun.** Beides bleibt wie bisher vollständig im Eintrag. Wer weniger speichern will, setzt je Organisation den Haken „IP-Adresse im Audit-Log kürzen, Browserkennung weglassen“ (Organisationseinstellungen › Standards); er gilt nur für neue Einträge, alte Zeilen und die Signaturkette bleiben unverändert.
+- **Neu, aus: Abruf der MFA-Registrierung aus Microsoft Entra ID.** Ohne Einrichtung ändert sich nichts. Wer ihn will, legt in Entra
+  eine App-Registrierung mit der Anwendungsberechtigung `AuditLog.Read.All` an (nur lesend, Administratorzustimmung) und trägt
+  unter Admin > Microsoft Entra ID Verzeichnis-ID, Anwendungs-ID, Clientgeheimnis und die zugehörige Maßnahme ein. Der Scheduler
+  holt dann am 1. jedes Monats die Zahlen und legt sie als Nachweis-Vorschlag in die Vorschlagsliste; eine Person nimmt ihn an.
+  Das Geheimnis wird mit dem Anwendungsschlüssel verschlüsselt (`APP_SECRET` nie ändern, sonst neu eintragen). Der Server braucht
+  ausgehend HTTPS zu `login.microsoftonline.com` und `graph.microsoft.com`.
 
 ### Geändertes Verhalten (5.x)
 

@@ -1,0 +1,38 @@
+entra:
+    title: Microsoft Entra ID
+    subtitle: Fetches the MFA registration itself and puts it into the suggestion queue as evidence. Off by default.
+    setup:
+        title: Set up access
+        intro: 'Create an app registration in Entra, give it the application permission "AuditLog.Read.All" (read only, admin consent) and enter directory ID, application ID and a client secret here. The retrieval needs nothing more.'
+        enabled: Switch the retrieval on for this organisation
+        directory: Directory ID (tenant)
+        directory_help: A GUID, as Entra shows it.
+        client: Application ID (client)
+        secret: Client secret
+        secret_stored: Stored, encrypted. Leave empty to keep it.
+        secret_missing: None stored yet.
+        clear_secret: Delete secret
+        control: Control the evidence belongs to
+        control_help: ID of a control of the organisation, for example the one for authentication.
+    run:
+        title: Retrieve
+        intro: 'The retrieval runs by itself once a month. Start it right away here.'
+        button: Retrieve now
+        last: 'Last retrieval: %date%.'
+        last_error: 'Error: %error%'
+    limits:
+        title: What the retrieval does
+        read_only: Read only; nothing in Entra is changed.
+        counts_only: Only numbers are stored, no names and no account lists.
+        queue: 'The result arrives as a suggestion in the queue; a person accepts it. The control''s status and effectiveness never change by themselves.'
+        registered_not_enforced: 'It counts who registered a second factor, not whether it is enforced (Conditional Access policies are a different report).'
+    flash:
+        saved: Saved.
+        guid_invalid: Directory ID and application ID must be GUIDs.
+        control_unknown: The organisation has no such control.
+        incomplete: Missing details to switch it on (directory, application, secret, control).
+        run_offered: Retrieved. The evidence is waiting in the suggestion queue.
+        run_unchanged: Retrieved. The same statement is already in the suggestion queue.
+        run_error: The retrieval failed. The reason is shown above under "Last retrieval".
+        run_no_control: The control that was entered no longer exists.
+        run_not_ready: The retrieval is not set up or not switched on.

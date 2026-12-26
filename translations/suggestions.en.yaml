@@ -250,6 +250,8 @@ suggestions:
                 ok: in order
                 deviation: deviation
                 info: note
+        entra_mfa:
+            summary: 'Of %members% member accounts, %registered% have registered a second factor; of the %admins% administrator accounts, %admins_registered%. This counts registration, not enforcement through Conditional Access.'
         record_transition:
             title: 'Change status: %record% (%from% → %to%)'
             no_reason: 'Proposed without a reason.'
