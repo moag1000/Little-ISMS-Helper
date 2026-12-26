@@ -13,78 +13,33 @@ eine Handlung verlangt oder Verhalten bricht.
 3. `/quick-fix` öffnen, als Super-Admin anmelden (oder den Quick-Fix-Link mit Token aus Admin > Quick-Fix
    benutzen) → „Ausstehende Migrationen anwenden“ ([Quick-Fix](docs/user-guide/QUICK_FIX.md)).
    Alle Migrationen sind wiederholbar: Bricht eine ab, den Knopf erneut drücken.
-4. Die Punkte des Abschnitts zur neuen Version abarbeiten.
+4. Die Punkte des Abschnitts zur neuen Version abarbeiten (5.x oben, 4.x darunter; von 3.16.1 beide).
 
-## Upgrade auf 4.x (von 3.16.1)
+## Upgrade auf 5.x (von 4.x)
 
-Gilt für jede Instanz, die von 3.16.1 (oder älter) auf 4.0.0, 4.1.0 oder den aktuellen Stand wechselt; in einem Zug
-und ohne Zwischenstopp. Wer schon auf 4.0.0 oder 4.1.0 läuft, liest nur die Einträge, die zu seiner Version
-dazugekommen sind (Stichwort unten). Die Abschnitte sind in der Reihenfolge angeordnet, in der Betreiber sie brauchen:
+Gilt für Instanzen, die von 4.x (4.0.0 bis 4.3.0) auf 5.0.0 und 5.1.0 wechseln; in einem Zug. Wer von 3.16.1 oder älter kommt, liest
+zusätzlich den Abschnitt „Upgrade auf 4.x“ darunter. Die Einträge folgen derselben Reihenfolge: vor dem Deploy, Überblick,
+direkt nach dem Update, geändertes Verhalten. Alle Migrationen laufen über `/quick-fix` oder automatisch nach dem Deploy.
 
-| Abschnitt | Wann | Inhalt |
-|---|---|---|
-| Überblick und Automatik | vor dem Update lesen | Migrationen, neue Funktionen, Update-Schritte ohne Klick |
-| Vor dem Update | vor dem Deploy | Quick-Fix-Link, Umgebungsvariablen, Webserver- und Docker-Regeln, Cron |
-| Direkt nach dem Update | nach dem Deploy | Neu anmelden, Rollen zuweisen, Einstellungen prüfen |
-| Brechende Änderungen | wenn REST, MCP oder API-Tokens genutzt werden | Clients und Integrationen anpassen |
-| Geändertes Verhalten | zur Kenntnis, bei Rückfragen von Anwendern | Rechte, Fristen, Exporte, Löschen, Berichte, Betrieb |
-| SSO | wenn Single Sign-on genutzt wird | `DEFAULT_URI`, Rollen-Mappings, Azure, SAML, OIDC |
+### Vor dem Update (5.x)
 
-Einträge nach Version: bis 4.0.0 sind es 35 Migrationen, bis 4.1.0 weitere 5, seitdem weitere 3
-(Mandanten-Kontakt, gehashte öffentliche Token, OAuth-Anschluss); insgesamt **44 neue Migrationen**, alle über `/quick-fix`
-oder automatisch nach dem Deploy (siehe „Update-Schritte laufen jetzt von selbst“).
+- **PHP 8.5 ist seit 5.0.0 Pflicht (bisher 8.4).** Vor dem Deploy die PHP-Version der Domain **und** der Cron-Aufgaben auf
+  8.5 oder 8.6 stellen (Plesk: Domain > PHP-Einstellungen; Cron: Pfad zu `php` anpassen). Mit PHP 8.4 startet die
+  Anwendung nicht. Docker: nichts zu tun, das Image läuft auf PHP 8.6.
+- **Eigenes Rollout-Skript (Worker stoppen, Checkout, Composer, Migrationen, Cache, Worker starten):** Der erste
+  Seitenaufruf nach einem Deploy startet den automatischen Update-Lauf jetzt erst, wenn sich zehn Minuten lang keine
+  Rollout-Datei mehr geändert hat (Checkout, `composer.lock`, `vendor/composer/installed.json`, `migrations/`); vorher
+  konnte er mitten im Rollout mit gemischtem Stand migrieren und scheitern. Wer sicher gehen will, setzt in `.env.local`
+  `POST_UPDATE_ON_REQUEST=0` und lässt das Skript `php bin/console app:update:run` statt `doctrine:migrations:migrate`
+  aufrufen (Snapshot und Schema-Abgleich inklusive, Sperre `var/post-update.lock` gemeinsam mit dem Scheduler). Der
+  Scheduler und „Update-Schritte jetzt ausführen“ unter `/quick-fix` bleiben unberührt; Näheres in
+  [DEPLOYMENT_PLESK.md](docs/deployment/DEPLOYMENT_PLESK.md).
+- **App-Icons liegen unter `/app-icons/` (bisher `/icons/`).** Apache bringt auf Debian/Ubuntu einen Alias `/icons/` auf
+  sein eigenes Verzeichnis mit, der den Ordner der Anwendung verdeckte: Die Icons aus Manifest, Startbildschirm und
+  Push-Meldungen lieferten dort 404. Wer in einer Webserver-Regel, im Proxy-Cache oder in einer CSP den Pfad `/icons/`
+  eigens behandelt, ändert ihn auf `/app-icons/`. Der Service-Worker-Cache erneuert sich selbst.
 
-### Überblick und Automatik
-
-44 neue Migrationen, alle über `/quick-fix`. Vier davon verändern Daten: Freitext-Verantwortliche
-werden Personen (`Version20261108100000_OwnerTextToPersons`, danach entfallen die Textspalten),
-Nachweisdateien ziehen aus dem Web-Root (`Version20261108140000_ProtectUploads`);
-`Version20261109020000_DropWorkflowStepOverlays` löscht die nie angewendeten Schritt-Overrides
-(`workflow:*`/`step:*`-Zeilen in `lifecycle_config`);
-`Version20261109010000_RequirementMaturityPerOrganisation` legt MRIS-Ist/Soll und das Soll aus
-Branchen-Baselines je Organisation an die Erfüllungszeile. Jede Organisation behält den Wert, den sie
-bisher sah; auf Mehr-Organisations-Instanzen sind die Werte danach getrennt. Die globale Anforderung
-behält nur das TISAX-Katalog-Soll; dafür ist kein Klick nötig.
-
-**Grunddaten für Installationen aus dem Einrichtungsassistenten.** Der Assistent legte das Datenbankschema an, ohne die Grunddaten
-der Migrationen zu schreiben, und lud die gewählten Rahmenwerke nicht. Neue Installationen bekommen jetzt beides, samt den 93 Maßnahmen
-aus Anhang A und der **MFA-Pflicht** für Admins, Super-Admins und Konzern-CISO. Bestehende Installationen: Richtlinien- und
-Benachrichtigungsvorlagen, Branchenpakete und Systemrollen, die ganz fehlen, ergänzt der automatische Update-Lauf (Schritt
-„installation_defaults“). Zwei Punkte bleiben Ihre Entscheidung: fehlende Rahmenwerke unter Admin > Compliance laden, und die
-MFA-Pflicht prüfen (Admin > Einstellungen > Sicherheit). Sie wird auf bestehenden Instanzen **nicht** von selbst eingeschaltet; nach dem
-Einschalten müssen die betroffenen Konten beim nächsten Aufruf einen zweiten Faktor einrichten. Installationen per Migration (Docker-Image, Plesk
-über die Kommandozeile) hatten die Grunddaten schon immer.
-
-**Update-Lauf auf Assistenten-Installationen.** Sechs Migrationen galten dort fälschlich als offen; jeder Update-Lauf brach mit
-„Duplicate column“ ab. Die Einträge werden beim nächsten Lauf (automatisch, `/quick-fix` oder `doctrine:migrations:migrate`) von selbst
-berichtigt. Außerdem liefen nach angewendeten Migrationen die übrigen automatischen Schritte nicht („unbuffered queries“); auch das ist
-behoben. Steht auf `/quick-fix` ein fehlgeschlagener Lauf, nach dem Update „Erneut ausführen“ drücken.
-
-**Update-Snapshots (S40).** Kein Klick. Der Datenbank-Abzug vor Migrationen (`var/quickfix-snapshots/`, auch der
-logische Ersatz, der früher in `var/backups/` lag) ist jetzt nur für den Web-/Worker-Benutzer lesbar (Ordner 0700,
-Dateien 0600) und wird nach 7 Tagen gelöscht (Scheduler `app:snapshots:purge` 03:25, zusätzlich vor jedem neuen
-Snapshot); bereits vorhandene alte Abzüge werden beim ersten Lauf abgesichert beziehungsweise entfernt. Wer einen
-Abzug länger aufheben will, kopiert ihn vorher weg. Ohne Scheduler räumt der nächste Update-Lauf auf.
-
-**Feststellungsnummer wird Pflicht.** Eine Audit-Feststellung braucht eine Nummer (bisher als „optional“ beschriftet, ein leeres Feld
-endete beim Speichern in einem Fehler). Beim Klonen bleibt das Feld leer, die Nummer wird neu eingetragen. Kein Klick nötig.
-
-**claude.ai-Connector (OAuth für MCP, O1).** Neu, standardmäßig aus. Migration
-`Version20261203150000_OAuthConnector` (zwei Tabellen, fünf Spalten an `api_tokens`), über `/quick-fix` oder automatisch.
-Einschalten: Admin > Einstellungen > KI, „Verbindung über claude.ai und andere Apps erlauben (OAuth)“ (setzt MCP voraus).
-Voraussetzung: `DEFAULT_URI` ist die öffentliche https-Adresse, `/.well-known/oauth-*`, `/oauth/register` und
-`/oauth/token` sind aus dem Netz erreichbar (Web Application Firewall, Plesk-Regeln). Apps dürfen sich nur mit
-Rücksprung-Adressen `https://claude.ai/api/mcp/auth_callback` (ebenso `claude.com`) oder Loopback registrieren; weitere Hosts über die Umgebungsvariable
-`OAUTH_ALLOWED_REDIRECT_HOSTS` (kommagetrennt). Die Zustimmungsseite verlangt wie alle Seiten den zweiten Faktor (der Pfad-Präfix `/oauth` ist nicht mehr von der MFA-Pflicht ausgenommen, nur `/oauth/azure`); während einer Benutzer-Übernahme (Impersonation) gibt es keine Zustimmung. OAuth-Zugriffs-Token gelten nur auf `/mcp`. Bestehende Tokens und Clients
-(Claude Code, Desktop) ändern sich nicht.
-Härtung der OAuth-Verbindung (S41): Migration `Version20261203210000_OAuthGrantAge` (Spalte `grant_started_at`; bestehende
-Verbindungen beginnen mit ihrem ältesten Token). Eine Verbindung endet **spätestens 365 Tage nach der Zustimmung**, auch wenn sie
-ständig erneuert wird; danach verbindet die Person die App neu. Ein **neues Passwort** (auch Reset, Admin, Import) oder ein
-**geänderter zweiter Faktor** (anlegen, entfernen, ersetzen) beendet alle OAuth-Verbindungen der Person, die App fragt neu nach
-der Zustimmung; ein erneutes Hashen des Passworts beim Login zählt mit. Von Hand angelegte Tokens bleiben. Das API-Limit zählt
-je Verbindung statt je Token. Registrierungen: IPv6 wird auf das /64-Netz zusammengefasst; bei 500 unbenutzten Clients
-verdrängen neue die ältesten, statt mit 503 zu antworten. Audit-Einträge `oauth.token_issued`, `oauth.token_refreshed` und
-`oauth.exchange_failed` tragen jetzt die Organisation der Person.
+### Überblick und Automatik (5.x)
 
 **Zugangsänderungen mit Nachweis (S45, ohne Migration).** Ein neues Passwort im Profil (und bei der eigenen Bearbeitung unter
 Benutzerverwaltung) verlangt das **aktuelle Passwort** oder einen **Code des zweiten Faktors** (Authenticator- oder Backup-Code);
@@ -102,105 +57,7 @@ noch mit aktuellem Passwort oder Faktor-Code ausgestellt (CI-Skripte, die Tokens
 unverändert). Der MFA-Reset durch SUPER_ADMIN (Benutzerverwaltung) und der auf der MFA-Admin-Seite laufen über denselben Schreibweg
 und stehen mit Administrator und Person im Audit-Log (`mfa_token_deleted`); den eigenen Faktor setzt niemand dort zurück.
 
-**Kryptoinventar (ohne Migration).** Neues Register „Kryptoinventar“ (ISMS > Register, ISO 27001 A.8.24,
-NIS-2 Art. 21 (2) h, DORA Art. 9 (4) d) mit Vorschlägen aus dem Protokoll der Schlüsseloperationen und den
-Cloud-Diensten, dazu die jährliche Pflicht „Kryptostrategie und Kryptoinventar prüfen“ und je eine Wizard-Prüfung
-für ISO, NIS-2 und DORA. Die Erfüllung von A.8.24 usw. kann dadurch neu abgeleitet werden (Nachtlauf). Der
-Kryptografie-Richtlinien-Text (Abschnitt 11) nennt Kryptoagilität; bereits veröffentlichte Richtlinien ändern sich nicht.
-
-**Last von „Mein Tag“ und Scheduler (W12).** Keine Migration, kein Klick. „Mein Tag“ braucht auf der Testinstanz
-statt 166–326 nun 104–113 Abfragen (kleine Organisation ≈ 45 statt ≈ 118), die Kennzahl
-„Frameworks im Vergleich“ (Dashboards, Berichte) eine statt rund 150 Abfragen. Geänderte Nachtzeiten (nur wenn eine eigene Cron-Zeile oder ein
-Monitoring daran hängt): `app:risk:schedule-reviews` 05:20 (vorher 05:30), `app:evidence:expire` 05:10 (vorher 05:00),
-`app:tisax:purge-old-ip-addresses` sonntags 02:15 (vorher 02:00). Der Scheduler startet eine Aufgabe nicht mehr, solange ihr
-voriger Lauf läuft (Sperrdateien in `var/lock/`, muss für den Web-/Worker-Benutzer beschreibbar sein wie der Rest von `var/`;
-ohne Sperrverzeichnis läuft alles wie bisher). Im Log erscheint dann „Scheduled task skipped: the previous run is still running“.
-Die Alva-Hinweise in „Mein Tag“ werden nur noch für Pflichthinweise (Stufe 1) ausgewertet; die Hinweisliste
-(`/alva-inbox`) zeigt weiter alle Stufen. `/asset/qr-labels` druckt höchstens 500 Etiketten je Blatt-Lauf und nur
-für die aktive Organisation.
-
-**Update-Schritte laufen jetzt von selbst.** Erkennt die Anwendung neuen Code (Version, neueste Migration
-oder Freigabeketten-YAML weichen vom letzten Lauf ab), führt sie aus: ausstehende Migrationen (vorher ein
-Snapshot, danach der nicht-destruktive Schema-Abgleich), „Workflow-Definitionen abgleichen“ und den
-Upload-Schutz. Auslöser: der Scheduler alle 15 Minuten (`app:update:run`), ohne Worker/Cron der erste
-Seitenaufruf nach dem Deploy (nach der Antwort). Ergebnis unter `/quick-fix` („Automatisches Update“) und im
-Audit-Log (`system.auto_update.completed|failed`). Ein Fehler wird nicht wiederholt, bis neuer Code kommt
-oder jemand dort „Update-Schritte jetzt ausführen“ drückt. **Das heißt: die Migrationen dieses Releases
-laufen beim ersten Aufruf nach dem Deploy ohne Klick — Backup vorher.** Wer vor jedem Update erst selbst
-bestätigen will, schaltet es unter Admin > Quick-Fix-Einstellungen aus („Update-Schritte nach Deploy
-automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderungen, Datenreparatur
-(Orphans, Mandanten-Abweichungen, Dubletten), „Als ausgeführt markieren“.
-
-### Vor dem Update
-
-- **PHP 8.5 ist jetzt Pflicht (bisher 8.4).** Vor dem Deploy die PHP-Version der Domain **und** der Cron-Aufgaben auf
-  8.5 oder 8.6 stellen (Plesk: Domain > PHP-Einstellungen; Cron: Pfad zu `php` anpassen). Mit PHP 8.4 startet die
-  Anwendung nicht. Docker: nichts zu tun, das Image läuft auf PHP 8.6.
-- **`docker-compose.yml` (App plus eigener Datenbank-Container): Dateien vor dem Update sichern.** Diese Datei hob bisher
-  nur Cache und Logs auf; hochgeladene Nachweise, Backups, `.env.local` und Logos lagen im Container und gingen beim
-  Neuanlegen verloren. Jetzt liegen sie in den Volumes `app_data` und `app_uploads`. Vor `docker compose up`, solange der
-  alte Container existiert: `docker cp isms-app:/var/www/html/var ./var-alt` und
-  `docker cp isms-app:/var/www/html/public/uploads ./uploads-alt`; danach `uploads`, `backups`, `.env.local` und
-  `setup_complete.lock` zurückkopieren. `docker-compose.prod.yml` und das einzelne Image sind nicht betroffen.
-
-- **Quick-Fix-Link sichern (S33):** Migrationen und Schema-Abgleich laufen nicht mehr ohne Anmeldung. Nach
-  dem Update als Super-Admin anmelden (Quick-Fix-Seite: „Als Super-Admin anmelden“, danach geht es zurück zum
-  Quick-Fix). Falls die Anmeldung nach dem Update scheitert: **vorher** unter Admin > Quick-Fix den
-  „Quick-Fix-Link mit Installer-Token“ kopieren (bei Docker „Link erzeugen“, dort gab es noch kein Token) und
-  aufbewahren; der Link öffnet den Quick-Fix auch ohne Anmeldung. Ohne Link: Token aus `var/setup-token`
-  (Plesk-Dateimanager) auf der Quick-Fix-Seite eingeben.
-
-- **nginx-Regel für alte Upload-Pfade** (Plesk mit „Statische Dateien über nginx“): Dokumente,
-  Versionen und Schulungsmaterial liegen jetzt unter `var/uploads/` und sind nur noch über den
-  Download mit Rechteprüfung erreichbar. Die Regel aus
-  [DEPLOYMENT_PLESK.md, Schritt 2b](docs/deployment/DEPLOYMENT_PLESK.md) jetzt eintragen; sie schadet
-  der laufenden Version nicht. Apache erledigt das über `public/.htaccess`.
-- **Docker:** `var/` muss ein persistentes Volume sein (`docker-compose.prod.yml`). Ist nur
-  `public/uploads` gemountet, verschiebt die Migration nichts und meldet das.
-- **Cron:** Alle Hintergrundaufgaben laufen über den Symfony-Scheduler. Alte Einzelzeilen
-  (`app:send-…`, `app:kpi-snapshot`, `app:backup:create` usw.) aus der Crontab löschen und durch die
-  eine Zeile aus [HOSTING_WORKER.md](docs/user-guide/HOSTING_WORKER.md) ersetzen, sonst laufen
-  Aufgaben doppelt.
-- **Worker beim Deploy:** Den Worker (`systemctl stop isms-worker`) **vor** `composer install` und
-  `cache:clear`/`cache:warmup` anhalten und danach starten. `messenger:stop-workers` nach dem Cache-Neubau kommt zu
-  spät; der Worker stürzt mit „Failed opening required var/cache/prod/Container…“ ab und eine laufende Aufgabe
-  scheitert. Ablauf: [HOSTING_WORKER.md](docs/user-guide/HOSTING_WORKER.md), „Beim Ausrollen“.
-- **Proxy:** Ohne `SYMFONY_TRUSTED_PROXIES` vertraut die Anwendung nur dem eigenen Rechner (Loopback) als
-  Proxy; bisher galten auch private Netze. Läuft der Proxy auf demselben Rechner (Plesk-nginx vor Apache) oder
-  erreicht die Anwendung die Besucher direkt, ändert sich nichts. Steht der Proxy auf einem anderen Rechner
-  (Traefik/nginx im Docker-Netz oder LAN, Load Balancer, CDN), seine Adresse oder sein Netz in
-  `SYMFONY_TRUSTED_PROXIES` in `.env.local` eintragen, z. B. `127.0.0.1,172.16.0.0/12`. Sonst sehen
-  Anmelde-Drosselung, Audit-Log und Sitzungsliste die Proxy-Adresse und HTTPS wird nicht erkannt. Admin >
-  Überwachung > Health, Karte „Umgebung“, Zeile „Proxy-Vertrauen“ nennt den Absender, dessen weitergeleitete
-  Header ignoriert wurden.
-- **`DEFAULT_URI`** auf die öffentliche Adresse setzen (`https://isms.example.com`). Alle Links,
-  die die Sitzung verlassen (Mails, Lieferantenfragebogen, Trust Center, QR-Labels), werden nur noch
-  daraus gebaut, nie aus dem Host-Header. Ohne Shell: Admin > Überwachung > Health, Karte „Umgebung“,
-  Knopf „… als öffentliche Adresse übernehmen“ (Super-Admin, schreibt `.env.local`).
-- **SSO braucht `DEFAULT_URI`:** Steht sie in Produktion noch auf `localhost` oder `http://`, verweigert der
-  SSO-Start mit einem Hinweis, statt dem Identity-Provider eine falsche Rücksprungadresse zu schicken; Alva
-  zeigt Admins „SSO aktiv, aber keine öffentliche Adresse“ (#1210). Adresse setzen wie oben.
-- **`SYMFONY_TRUSTED_HOSTS`** (neu) mit den eigenen Hostnamen als verankerte Muster setzen, z. B.
-  `'^isms\.example\.com$,^localhost$'` (localhost für Container-Healthchecks). Andere Host-Header
-  bekommen 400. Der Health-Knopf kann den Wert mitsetzen.
-- **Webhooks** brauchen ein HMAC-Secret: Kanäle ohne Secret senden nicht mehr (Fehler im
-  Zustellprotokoll). Am Kanal unter Benachrichtigungen ein Secret hinterlegen.
-- **Docker:** Der Worker im Image arbeitet jetzt auch die Queue `async` ab. Vorher blieben Mails
-  liegen; nach dem Update gehen auch die aufgestauten raus.
-- **Docker (`docker-compose.prod.yml`):** Was Setup-Assistent und Admin-Seiten in `.env.local`
-  schreiben (öffentliche Adresse, erlaubte Hostnamen, Mailversand), liegt jetzt auf dem Volume
-  (`var/.env.local`) und übersteht Updates. Bisher ging es beim Neuerstellen des Containers verloren:
-  nach diesem Update unter Admin > Überwachung > Health prüfen und fehlende Werte einmal neu setzen.
-  Alternativ `DEFAULT_URI` (und bei Bedarf `SYMFONY_TRUSTED_HOSTS`) in der `.env` neben der
-  Compose-Datei setzen; der Start übernimmt sie, die Hostnamen werden sonst aus der Adresse abgeleitet.
-  Logos und Profilbilder liegen jetzt im Volume `isms_uploads` (wer es schon per Override
-  eingebunden hat, behält es). Ohne Volume gingen sie bei jedem Neuerstellen verloren; fehlt ein Bild,
-  einmal neu hochladen.
-- **Docker (`docker-compose.yml`):** startet jetzt MariaDB 11.4 statt PostgreSQL (auf dem die
-  Migrationen ohnehin scheiterten). Variablen `DB_NAME`, `DB_USER`, `DB_PASSWORD` statt `POSTGRES_*`;
-  pgAdmin ist entfallen.
-
-### Direkt nach dem Update
+### Direkt nach dem Update (5.x)
 
 - **Neuer Katalog BSI AIC4 (optional).** Wer Cloud-Dienste mit maschinellem Lernen betreibt und nach AIC4 geprüft werden will,
   lädt ihn unter Admin > Compliance > Frameworks (41 Kriterien, Ausgabe Januar 2021, mit den C5:2020-Verweisen des BSI). Ohne
@@ -216,93 +73,7 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
 - **Audit-Log: Einträge nach dem Speichern (S50): nichts zu tun.** Die automatischen Einträge einer Änderung werden erst nach dem Speichern gebündelt geschrieben (eine Transaktion, eine Kettensperre). Vorher schrieb jede Zeile mitten im Speichern einzeln; bei Freigabe einer Richtlinie mit Bestätigung für Hunderte Personen wuchs die Zeit quadratisch und endete in einem Serverfehler (800 Personen: 50 Sekunden, jetzt etwa eine). Inhalt und Kette der Einträge sind unverändert.
 - **Audit-Log: IP und Browserkennung (S46): nichts zu tun.** Beides bleibt wie bisher vollständig im Eintrag. Wer weniger speichern will, setzt je Organisation den Haken „IP-Adresse im Audit-Log kürzen, Browserkennung weglassen“ (Organisationseinstellungen › Standards); er gilt nur für neue Einträge, alte Zeilen und die Signaturkette bleiben unverändert.
 
-- **Von 4.2.0 oder 4.2.1: ausstehende Migration anwenden.** In diesen Versionen fehlte nach einem Update über
-  Migrationen die Spalte `lock_version` bei Geschäftsprozessen, Frameworks, Anforderungen und Risikoappetit; diese
-  Seiten brachen mit „Unknown column“ ab. `Version20261220010000_MissingVersionColumns` ergänzt sie, Daten ändern
-  sich nicht. Neuinstallationen waren nicht betroffen.
-
-- **Alle melden sich einmal neu an.** Das Sitzungscookie hat einen neuen Namen, und alle
-  „Angemeldet bleiben“-Cookies sind ungültig. Wer TOTP nutzt, gibt in einer offenen Sitzung beim
-  nächsten Klick den Code ein.
-  Das gilt auch für den Wechsel von 4.0.0 bis 4.2.1: Symfony 7.4.27 bindet „Angemeldet bleiben“-Cookies an die
-  Benutzerquelle (CVE-2026-149632); ältere Cookies sind ungültig, offene Sitzungen laufen weiter.
-- **Leitung zuweisen:** Leitungsentscheidungen, Risikoakzeptanzen der Leitung und Workflow-Schritte
-  mit `ROLE_TOP_MGMT` gehen nicht mehr ersatzweise an Admins. Ohne Person mit dieser Rolle zeigt das
-  Entscheidungsregister „Rolle zuweisen“. `ROLE_ADMIN` erbt die Rolle nicht.
-  Alva meldet es zusätzlich auf Benutzerverwaltung und CISO-Dashboard („Keine Leitung benannt“), bis jemand
-  die Rolle hat (#1208).
-- **Verantwortlichen für das VVT vervollständigen (W13):** Admin > Organisation > Datenschutz hat drei neue Felder
-  (E-Mail, Telefon des Verantwortlichen, gesetzlicher Vertreter). Zusammen mit Anschrift, DSB und EU-Vertreter (Art. 27)
-  bilden sie den Kopf von VVT-PDF und BfDI-Export (Art. 30 Abs. 1 lit. a). Bestehende Organisationen starten leer
-  (Migration `Version20261203120000_TenantControllerContact`, läuft automatisch); fehlende Angaben stehen als „—“ im Export.
-- **Risikokriterien billigen:** Die Risikoskala gilt je Organisation (Admin > Risikokriterien,
-  Standard 20/12/6). Die automatische Risikoakzeptanz pausiert, bis die Leitung die Kriterien
-  gebilligt hat.
-- **Mapping-Hub → „Vorschläge importieren“** (bei mehreren Organisationen nur der Super-Admin): lädt
-  die neuen Grundschutz++-Paare. Framework laden und Starterpaket sind bei mehreren Organisationen
-  ebenfalls dem Super-Admin vorbehalten; Manager sehen einen Hinweis.
-- **Cloud-Lieferanten kennzeichnen:** Beim Lieferanten „Cloud-Dienst“ ankreuzen; die Prüfung zu
-  ISO 27001 A.5.23 zählt nur so markierte Lieferanten.
-- **Personen prüfen:** Einen Freitext-Verantwortlichen ohne passenden Benutzer oder Person legt die
-  Migration als neue Person an. Die Personenliste auf Dubletten durchsehen.
-
-- **Datenschutzbeauftragte zuweisen (S28):** `ROLE_ADMIN` erbt `ROLE_DPO` nicht mehr (wie schon
-  `ROLE_TOP_MGMT`). Behördenmeldung und Abschluss einer Datenpanne, Betroffenenanfragen bearbeiten und
-  abschließen, Einwilligungen prüfen, DSB-Dashboard und Datenschutz-Abschnitte von
-  Richtlinien brauchen die Rolle selbst. Admin > Benutzer: der Person, die DSB ist, die Rolle
-  „Datenschutzbeauftragte(r)“ geben (auch einem Admin, der das Amt innehat; die Vergabe steht im Audit-Log).
-- **Lebenszyklus-Rollen prüfen (S28):** Admin > Lebenszyklus-Overrides nimmt nur noch einen engeren Kreis als
-  die Workflow-Definition an (CISO statt Manager, nicht Manager statt CISO). Ältere Overrides, die den Kreis
-  erweitert haben, gelten nicht mehr; die Seite zeigt dann wieder die Rollen der Definition.
-
-- **Nachweis-Fremdschlüssel (S29):** `Version20261109210000_EvidenceForeignKeysRestrict` (Quick-Fix
-  „Ausstehende Migrationen anwenden“) stellt 22 Fremdschlüssel von `ON DELETE CASCADE` auf RESTRICT um
-  (Feststellungen am Audit, Teilnahmen, Kenntnisnahmen, Dokumentversionen, Behandlungspläne am Risiko u. a.).
-  Daten ändern sich nicht.
-
-### Brechende Änderungen
-
-- **REST-API und MCP:** Die alten Freitextfelder für Verantwortliche gibt es nicht mehr; Clients
-  schreiben die Benutzer-/Personen-Referenz. Schreibzugriff verlangt dieselbe Rolle wie das
-  Formular, Felder ausgeschalteter Module werden ignoriert. Melde-, Abschluss- und
-  Freigabezeitpunkte sowie `implementationStatus`/Umsetzungsgrad von Controls sind über API und MCP
-  nicht schreibbar (Formular, SoA und Massenimport bleiben).
-- **API-Tokens** gelten nur auf `/api` und `/mcp`, nie als Sitzung. Schreibende Bearer-Aufrufe
-  außerhalb von `/mcp` antworten 405. Ein Token schreibt nur mit „Assistent darf schreiben“, und
-  der KI-Assistent schreibt nur, wenn die Organisation es erlaubt
-  ([KI-Assistent](docs/user-guide/KI_ASSISTENT_MCP.md)). 20 Fehlversuche in 10 Minuten → 429.
-  Tokens laufen höchstens 365 Tage; Tokens ohne Ablauf enden ein Jahr nach Erstellung. Eine
-  Rollenänderung widerruft die Tokens der Person. Neue Tokens nur nach voller Anmeldung (nicht über
-  „Angemeldet bleiben“).
-- **REST-API und MCP, Datenminimierung (S24):** `?pagination=false` gilt nicht mehr — API-Clients
-  blättern (`hydra:view` → `next`, höchstens 100 je Seite mit `itemsPerPage`). Zutrittslog
-  (`/api/physical_access_logs`) und Krypto-Operationen (`/api/cryptographic_operations`) lesen nur
-  Admins; der KI-Assistent bekommt sie nie. Felder ausgeschalteter Module fehlen jetzt auch in der
-  Antwort, ein Filter oder eine Sortierung darauf antwortet 400. Der KI-Assistent bekommt Personen ohne
-  E-Mail, Telefon, Ausweis, Notizen und Zutrittszeitraum, Lieferanten und interessierte Parteien ohne
-  E-Mail und Telefon, und keine Datenpannen, Betroffenenanfragen
-  oder Einwilligungen (auch nicht in der Suche) — außer mit der Rolle Datenschutzbeauftragte(r).
-  Die Suche wertet `%` und `_` als normale Zeichen.
-- **Vier Augen und Freigabeketten über REST/JSON (S27):** `POST /lifecycle/{type}/{id}/transition` nimmt
-  `four_eyes_approver_id` nur noch als Wunsch, wen die Anfrage erreichen soll. Ein Vier-Augen-Schritt antwortet
-  jetzt **202** (`countersign_requested: true`, `request_id`) und ändert den Status erst, wenn die zweite Person
-  die Anfrage angemeldet im Vier-Augen-Posteingang bestätigt; die Sammelaktion meldet die Anfragen unter
-  `countersign_requested`. Schritte einer Freigabekette (`workflow_instance`) lehnt der Endpunkt mit 422 ab
-  (`approval_chain_step`) — sie werden in der Freigabe selbst entschieden („Mein Tag“, Workflow-Seite).
-- **Beim Anlegen festgelegte Werte über REST/MCP (S28):** Wann ein Vorfall oder eine Datenpanne bekannt wurde
-  und das Risiko eines Behandlungsplans korrigiert ein Manager nur mit Begründung: Header
-  `X-Correction-Reason: <Text>` am PATCH/PUT, sonst 403. Wer ohne Manager-Rolle einen Vorfall, ein Risiko, eine
-  Betroffenenanfrage o. Ä. anlegt und sich selbst als Verantwortliche(n) einträgt, bekommt 403 — das Feld leer
-  lassen, dann sind die zuständigen Rollen dran.
-- **Ausgehende Adressen:** Geokodierer, OIDC-Discovery und Webhooks erreichen keine internen
-  Adressen mehr. Ein eigener Nominatim-Dienst im LAN funktioniert deshalb nicht mehr; Web-Push nur zu
-  Browser-Push-Diensten (fremde Abos werden beim nächsten Versand abgeschaltet).
-- **Obergrenzen für Abfragen (S31):** `/analytics/api/trends?period=` nimmt 1 bis 36 Monate, sonst 400.
-  Ein Bericht im Report-Builder hat höchstens 30 Widgets (Speichern mit mehr → 422), Tabellen-Widgets
-  höchstens 50 Zeilen. Massenaktionen nehmen höchstens 500 Einträge (`ids`) je Aufruf, sonst 400.
-  `limit` der Monitoring- und Aktivitätsseiten liegt zwischen 1 und 1000.
-
-### Geändertes Verhalten
+### Geändertes Verhalten (5.x)
 
 - **Grundschutz++: Ergänzungspaare zählen nicht mehr in der Erfüllung.** Die 1012 Paare Kompendium → Grundschutz++ (Provenienz `derived_expert_review`) sind Vorschläge zur Prüfung und fließen wie die über ISO 27001 abgeleiteten Paare nur ein, wenn sie bestätigt sind. Die berechnete Erfüllung von Grundschutz++ kann bei Organisationen, die vom Kompendium profitiert haben, sichtbar sinken; das ist gewollt. Keine Migration.
 - **Vier-Augen-Übergänge in Ein-Personen-Organisationen (z. B. Richtlinie veröffentlichen).** Gibt es niemanden, der gegenzeichnen könnte, fragt das Aktionen-Menü jetzt „Wer hat außerhalb des Systems gegengezeichnet?“; die Antwort ist die Begründung. Vorher endete der Klick in einer englischen Fehlermeldung ohne Weg weiter. Die Sammelaktion in Listen nimmt die Begründung aus ihrem Feld.
@@ -312,6 +83,7 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
 - **Delta-Assessment:** Die Vergleichsbasis ist wählbar und mit ISO 27001 vorbelegt, sonst mit dem am weitesten umgesetzten aktiven Rahmenwerk (vorher das erste aktive Rahmenwerk nach Name).
 - **Korrekturen an der Anzeige:** „Pre-Audit-Check“, Fristen in „Mein Tag“ und Bearbeiten-Knöpfe der Dokumentseite, siehe oben.
 - **Resttage in „Mein Tag“ zählen Kalendertage** in der Zeitzone der Organisation: Eine Frist in vier Tagen heißt den ganzen Tag „in 4 Tg.“, am Fälligkeitstag „heute fällig“ (nicht mehr „überfällig“). Stundenfristen (NIS-2, DSGVO, DORA) bleiben.
+- **Beispiel-Vorfälle zeigen Namen statt Schlüssel.** Die Beispieldaten nutzten Kategorien, die das Formular nicht anbietet (`phishing`, `malware`, `data_loss`, `system_failure`, `unauthorized_access`); die Liste zeigte den rohen Schlüssel. Die Beispieldaten nutzen jetzt die erlaubten Werte, eine Migration (`Version20261226120000_IncidentSampleCategoriesToAllowedValues`, datenbewegend, kein Klick) stellt bereits geladene Zeilen um (Phishing, Schadsoftware und unbefugter Zugriff → Sicherheitsvorfall, Datenverlust → Datenschutzverletzung, Systemausfall → Ausfall). Nur diese fünf Werte werden angefasst; REST und Import nehmen weiter nur die sechs erlaubten Werte an.
 - **Pre-Audit-Check „Risikobeurteilung“ und Fristen in „Mein Tag“.** Als Datum der Beurteilung zählt je Risiko die letzte bestätigte Überprüfung, sonst das Anlegedatum (vorher: „zuletzt geändert“, bei neuen Risiken leer und damit „zu alt“). Der Check wird rot, sobald ein Risiko älter als 12 Monate ist, und nennt die Anzahl. Fristen mit Uhrzeit erscheinen in „Mein Tag“ und in der Workflow-Anzeige mit dem Tag der Organisations-Zeitzone, gleich der Detailseite. Keine Migration.
 - **Korrekturmaßnahmen bearbeiten (Entscheidung Michel, 25.12.):** Bearbeiten dürfen nur Manager (damit auch ISB, CISO, DSB, Risiko- und Compliance-Manager, Admins) und die verantwortliche Person der Maßnahme. Anlegen bleibt für alle offen. Eine Ein-Personen-Organisation braucht nichts einzustellen, weil ihre Rolle ohnehin Manager einschließt. Wer bisher mit der reinen Rolle Benutzer fremde Maßnahmen bearbeitet hat, sieht den Knopf nicht mehr; die Verantwortliche oder der Verantwortliche wird in der Maßnahme eingetragen. Keine Migration.
 - **Kennzahlen im Auditoren- und Leitungs-Dashboard.** „Nachweisabdeckung“ zählt Maßnahmen mit hinterlegtem Dokument (vorher:
@@ -445,6 +217,294 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   KI-Einstellung zeigt Vorher und Nachher, ein nach einem Restore nicht entschlüsselbarer KI-Schlüssel gilt als „nicht
   konfiguriert“, der externe KI-Abruf folgt keinen Weiterleitungen, und eine Backup-Datei bringt nur bekannte
   Unterschlüssel der Blöcke `organisation` und `mris` mit.
+  **S46:** Zwei Schreiber derselben Organisation können die Kette nicht mehr gabeln (Sperre je Kette, Signieren und
+  Einfügen in einer Transaktion), die Prüfung toleriert Verknüpfungen auf irgendeine ältere Zeile nur noch für Einträge
+  von vor S46, meldet Einträge ohne Signatur inmitten einer signierten Kette (`unsigned_row`), und Rollen- und
+  Rechteänderungen, Konto-Anlage und -Verknüpfung per Azure-Anmeldung sowie jede Löschung durch die Aufbewahrung
+  (`audit_log_purge`) stehen im Audit-Log. `app:audit-log:resign` prüft vorher die Ketten und bricht bei Brüchen ab;
+  nach einem Schlüsselwechsel mit `--accept-breaks` aufrufen (der Lauf steht als `audit_log_resigned` im Log). Geheime
+  Werte (Schlüssel, Secrets, verschlüsselte Felder, Webhook-Ziele) stehen auch in verschachtelten Feldern nur als `***`
+  im Log.
+  **S46 (Folge):** Das Audit-Log ist append-only (ein Eintrag wird nie geändert, nur durch die Aufbewahrung gelöscht);
+  Kontaktfelder von Lieferanten, Interessierten Parteien und Schulungsteilnehmern stehen nicht mehr im Log; die
+  Lifecycle-Historie von Datenschutzvorfällen und Betroffenenanfragen sehen nur noch, die den Datensatz selbst sehen
+  dürfen; der Schnellfilter „kritisch“ im Monitoring funktioniert wieder.
+  **S46 (Kettenende):** Die Nachtprüfung erkennt auch, wenn die neuesten Einträge einer Kette gelöscht wurden (Kopfmarke je
+  Kette, kein Betreiberschritt). Ketten ohne Marke bekommen sie bei der ersten sauberen Nachtprüfung nach dem Update.
+  **S46 (Abdeckung):** Änderungen an Benutzern, Rechte-Zuordnungen, API-Token, Benachrichtigungsregeln, Einstellungen,
+  Datenschutz-, Audit- und Dokumentakten stehen jetzt im Audit-Log (Passwörter, Token und Geheimnisse maskiert, beim Anmelden
+  entsteht kein Eintrag). Bei Sammellöschung schreibt nur noch der Stapel-Eintrag.
+- **S48 (Links ohne Anmeldung, keine Migration):**
+  - **Installer-Token:** Der Token in `var/setup-token` gilt 90 Tage ab Schreiben der Datei, danach öffnet er nichts mehr.
+    Ein älterer Token ist mit diesem Update sofort abgelaufen: als Super-Admin unter Administration → System →
+    Quick-Fix-Settings „Link erzeugen“ drücken und den neuen Link **vor dem nächsten Update** aufbewahren; „Token erneuern“
+    ersetzt ihn jederzeit. Jede Benutzung des Tokens für eine schreibende Quick-Fix-Aktion steht im Audit-Log
+    (`quick_fix.token_used`, Erneuern: `quick_fix.installer_token_rotated`). Der Link mit `?token=` setzt das Cookie und
+    leitet auf `/quick-fix` ohne Token um; ein Proxy kann den Token zusätzlich im Header `X-Quick-Fix-Token` mitgeben.
+  - **Trust-Center- und Fragebogen-Link** antworten 404, wenn die Organisation abgeschaltet ist oder das Modul fehlt
+    (Trust Center: `compliance`, Fragebogen: `suppliers`); jeder Zugriff steht als Zeile `public_link.access` im Anwendungslog
+    (ohne IP und Token). Ein offener Fragebogen hat die Aktion „Link ersetzen“: der alte Link gilt sofort nicht mehr, die
+    90 Tage beginnen neu.
+  - **Wiederherstellung** übernimmt nie einen Link aus der Datei, auch nicht die instanzweite: Trust-Center-Freigabe, Token
+    und Ablauf sowie Fragebogen-Token bleiben live; ein von der Wiederherstellung neu angelegter Fragebogen hat einen toten
+    Link („Link ersetzen“) und ein neu angelegtes Trust Center ist aus. Nach einer Komplettwiederherstellung auf leere
+    Datenbank Links neu ausgeben.
+
+## Upgrade auf 4.x (von 3.16.1)
+
+Gilt für jede Instanz, die von 3.16.1 (oder älter) auf 4.0.0, 4.1.0 oder den aktuellen Stand wechselt; in einem Zug
+und ohne Zwischenstopp. Wer schon auf 4.0.0 oder 4.1.0 läuft, liest nur die Einträge, die zu seiner Version
+dazugekommen sind (Stichwort unten). Die Abschnitte sind in der Reihenfolge angeordnet, in der Betreiber sie brauchen:
+
+| Abschnitt | Wann | Inhalt |
+|---|---|---|
+| Überblick und Automatik | vor dem Update lesen | Migrationen, neue Funktionen, Update-Schritte ohne Klick |
+| Vor dem Update | vor dem Deploy | Quick-Fix-Link, Umgebungsvariablen, Webserver- und Docker-Regeln, Cron |
+| Direkt nach dem Update | nach dem Deploy | Neu anmelden, Rollen zuweisen, Einstellungen prüfen |
+| Brechende Änderungen | wenn REST, MCP oder API-Tokens genutzt werden | Clients und Integrationen anpassen |
+| Geändertes Verhalten | zur Kenntnis, bei Rückfragen von Anwendern | Rechte, Fristen, Exporte, Löschen, Berichte, Betrieb |
+| SSO | wenn Single Sign-on genutzt wird | `DEFAULT_URI`, Rollen-Mappings, Azure, SAML, OIDC |
+
+Einträge nach Version: bis 4.0.0 sind es 35 Migrationen, bis 4.1.0 weitere 5, seitdem weitere 3
+(Mandanten-Kontakt, gehashte öffentliche Token, OAuth-Anschluss); insgesamt **44 neue Migrationen**, alle über `/quick-fix`
+oder automatisch nach dem Deploy (siehe „Update-Schritte laufen jetzt von selbst“).
+
+### Überblick und Automatik
+
+44 neue Migrationen, alle über `/quick-fix`. Vier davon verändern Daten: Freitext-Verantwortliche
+werden Personen (`Version20261108100000_OwnerTextToPersons`, danach entfallen die Textspalten),
+Nachweisdateien ziehen aus dem Web-Root (`Version20261108140000_ProtectUploads`);
+`Version20261109020000_DropWorkflowStepOverlays` löscht die nie angewendeten Schritt-Overrides
+(`workflow:*`/`step:*`-Zeilen in `lifecycle_config`);
+`Version20261109010000_RequirementMaturityPerOrganisation` legt MRIS-Ist/Soll und das Soll aus
+Branchen-Baselines je Organisation an die Erfüllungszeile. Jede Organisation behält den Wert, den sie
+bisher sah; auf Mehr-Organisations-Instanzen sind die Werte danach getrennt. Die globale Anforderung
+behält nur das TISAX-Katalog-Soll; dafür ist kein Klick nötig.
+
+**Grunddaten für Installationen aus dem Einrichtungsassistenten.** Der Assistent legte das Datenbankschema an, ohne die Grunddaten
+der Migrationen zu schreiben, und lud die gewählten Rahmenwerke nicht. Neue Installationen bekommen jetzt beides, samt den 93 Maßnahmen
+aus Anhang A und der **MFA-Pflicht** für Admins, Super-Admins und Konzern-CISO. Bestehende Installationen: Richtlinien- und
+Benachrichtigungsvorlagen, Branchenpakete und Systemrollen, die ganz fehlen, ergänzt der automatische Update-Lauf (Schritt
+„installation_defaults“). Zwei Punkte bleiben Ihre Entscheidung: fehlende Rahmenwerke unter Admin > Compliance laden, und die
+MFA-Pflicht prüfen (Admin > Einstellungen > Sicherheit). Sie wird auf bestehenden Instanzen **nicht** von selbst eingeschaltet; nach dem
+Einschalten müssen die betroffenen Konten beim nächsten Aufruf einen zweiten Faktor einrichten. Installationen per Migration (Docker-Image, Plesk
+über die Kommandozeile) hatten die Grunddaten schon immer.
+
+**Update-Lauf auf Assistenten-Installationen.** Sechs Migrationen galten dort fälschlich als offen; jeder Update-Lauf brach mit
+„Duplicate column“ ab. Die Einträge werden beim nächsten Lauf (automatisch, `/quick-fix` oder `doctrine:migrations:migrate`) von selbst
+berichtigt. Außerdem liefen nach angewendeten Migrationen die übrigen automatischen Schritte nicht („unbuffered queries“); auch das ist
+behoben. Steht auf `/quick-fix` ein fehlgeschlagener Lauf, nach dem Update „Erneut ausführen“ drücken.
+
+**Update-Snapshots (S40).** Kein Klick. Der Datenbank-Abzug vor Migrationen (`var/quickfix-snapshots/`, auch der
+logische Ersatz, der früher in `var/backups/` lag) ist jetzt nur für den Web-/Worker-Benutzer lesbar (Ordner 0700,
+Dateien 0600) und wird nach 7 Tagen gelöscht (Scheduler `app:snapshots:purge` 03:25, zusätzlich vor jedem neuen
+Snapshot); bereits vorhandene alte Abzüge werden beim ersten Lauf abgesichert beziehungsweise entfernt. Wer einen
+Abzug länger aufheben will, kopiert ihn vorher weg. Ohne Scheduler räumt der nächste Update-Lauf auf.
+
+**Feststellungsnummer wird Pflicht.** Eine Audit-Feststellung braucht eine Nummer (bisher als „optional“ beschriftet, ein leeres Feld
+endete beim Speichern in einem Fehler). Beim Klonen bleibt das Feld leer, die Nummer wird neu eingetragen. Kein Klick nötig.
+
+**claude.ai-Connector (OAuth für MCP, O1).** Neu, standardmäßig aus. Migration
+`Version20261203150000_OAuthConnector` (zwei Tabellen, fünf Spalten an `api_tokens`), über `/quick-fix` oder automatisch.
+Einschalten: Admin > Einstellungen > KI, „Verbindung über claude.ai und andere Apps erlauben (OAuth)“ (setzt MCP voraus).
+Voraussetzung: `DEFAULT_URI` ist die öffentliche https-Adresse, `/.well-known/oauth-*`, `/oauth/register` und
+`/oauth/token` sind aus dem Netz erreichbar (Web Application Firewall, Plesk-Regeln). Apps dürfen sich nur mit
+Rücksprung-Adressen `https://claude.ai/api/mcp/auth_callback` (ebenso `claude.com`) oder Loopback registrieren; weitere Hosts über die Umgebungsvariable
+`OAUTH_ALLOWED_REDIRECT_HOSTS` (kommagetrennt). Die Zustimmungsseite verlangt wie alle Seiten den zweiten Faktor (der Pfad-Präfix `/oauth` ist nicht mehr von der MFA-Pflicht ausgenommen, nur `/oauth/azure`); während einer Benutzer-Übernahme (Impersonation) gibt es keine Zustimmung. OAuth-Zugriffs-Token gelten nur auf `/mcp`. Bestehende Tokens und Clients
+(Claude Code, Desktop) ändern sich nicht.
+Härtung der OAuth-Verbindung (S41): Migration `Version20261203210000_OAuthGrantAge` (Spalte `grant_started_at`; bestehende
+Verbindungen beginnen mit ihrem ältesten Token). Eine Verbindung endet **spätestens 365 Tage nach der Zustimmung**, auch wenn sie
+ständig erneuert wird; danach verbindet die Person die App neu. Ein **neues Passwort** (auch Reset, Admin, Import) oder ein
+**geänderter zweiter Faktor** (anlegen, entfernen, ersetzen) beendet alle OAuth-Verbindungen der Person, die App fragt neu nach
+der Zustimmung; ein erneutes Hashen des Passworts beim Login zählt mit. Von Hand angelegte Tokens bleiben. Das API-Limit zählt
+je Verbindung statt je Token. Registrierungen: IPv6 wird auf das /64-Netz zusammengefasst; bei 500 unbenutzten Clients
+verdrängen neue die ältesten, statt mit 503 zu antworten. Audit-Einträge `oauth.token_issued`, `oauth.token_refreshed` und
+`oauth.exchange_failed` tragen jetzt die Organisation der Person.
+
+**Kryptoinventar (ohne Migration).** Neues Register „Kryptoinventar“ (ISMS > Register, ISO 27001 A.8.24,
+NIS-2 Art. 21 (2) h, DORA Art. 9 (4) d) mit Vorschlägen aus dem Protokoll der Schlüsseloperationen und den
+Cloud-Diensten, dazu die jährliche Pflicht „Kryptostrategie und Kryptoinventar prüfen“ und je eine Wizard-Prüfung
+für ISO, NIS-2 und DORA. Die Erfüllung von A.8.24 usw. kann dadurch neu abgeleitet werden (Nachtlauf). Der
+Kryptografie-Richtlinien-Text (Abschnitt 11) nennt Kryptoagilität; bereits veröffentlichte Richtlinien ändern sich nicht.
+
+**Last von „Mein Tag“ und Scheduler (W12).** Keine Migration, kein Klick. „Mein Tag“ braucht auf der Testinstanz
+statt 166–326 nun 104–113 Abfragen (kleine Organisation ≈ 45 statt ≈ 118), die Kennzahl
+„Frameworks im Vergleich“ (Dashboards, Berichte) eine statt rund 150 Abfragen. Geänderte Nachtzeiten (nur wenn eine eigene Cron-Zeile oder ein
+Monitoring daran hängt): `app:risk:schedule-reviews` 05:20 (vorher 05:30), `app:evidence:expire` 05:10 (vorher 05:00),
+`app:tisax:purge-old-ip-addresses` sonntags 02:15 (vorher 02:00). Der Scheduler startet eine Aufgabe nicht mehr, solange ihr
+voriger Lauf läuft (Sperrdateien in `var/lock/`, muss für den Web-/Worker-Benutzer beschreibbar sein wie der Rest von `var/`;
+ohne Sperrverzeichnis läuft alles wie bisher). Im Log erscheint dann „Scheduled task skipped: the previous run is still running“.
+Die Alva-Hinweise in „Mein Tag“ werden nur noch für Pflichthinweise (Stufe 1) ausgewertet; die Hinweisliste
+(`/alva-inbox`) zeigt weiter alle Stufen. `/asset/qr-labels` druckt höchstens 500 Etiketten je Blatt-Lauf und nur
+für die aktive Organisation.
+
+**Update-Schritte laufen jetzt von selbst.** Erkennt die Anwendung neuen Code (Version, neueste Migration
+oder Freigabeketten-YAML weichen vom letzten Lauf ab), führt sie aus: ausstehende Migrationen (vorher ein
+Snapshot, danach der nicht-destruktive Schema-Abgleich), „Workflow-Definitionen abgleichen“ und den
+Upload-Schutz. Auslöser: der Scheduler alle 15 Minuten (`app:update:run`), ohne Worker/Cron der erste
+Seitenaufruf nach dem Deploy (nach der Antwort). Ergebnis unter `/quick-fix` („Automatisches Update“) und im
+Audit-Log (`system.auto_update.completed|failed`). Ein Fehler wird nicht wiederholt, bis neuer Code kommt
+oder jemand dort „Update-Schritte jetzt ausführen“ drückt. **Das heißt: die Migrationen dieses Releases
+laufen beim ersten Aufruf nach dem Deploy ohne Klick — Backup vorher.** Wer vor jedem Update erst selbst
+bestätigen will, schaltet es unter Admin > Quick-Fix-Einstellungen aus („Update-Schritte nach Deploy
+automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderungen, Datenreparatur
+(Orphans, Mandanten-Abweichungen, Dubletten), „Als ausgeführt markieren“.
+
+### Vor dem Update
+
+- **`docker-compose.yml` (App plus eigener Datenbank-Container): Dateien vor dem Update sichern.** Diese Datei hob bisher
+  nur Cache und Logs auf; hochgeladene Nachweise, Backups, `.env.local` und Logos lagen im Container und gingen beim
+  Neuanlegen verloren. Jetzt liegen sie in den Volumes `app_data` und `app_uploads`. Vor `docker compose up`, solange der
+  alte Container existiert: `docker cp isms-app:/var/www/html/var ./var-alt` und
+  `docker cp isms-app:/var/www/html/public/uploads ./uploads-alt`; danach `uploads`, `backups`, `.env.local` und
+  `setup_complete.lock` zurückkopieren. `docker-compose.prod.yml` und das einzelne Image sind nicht betroffen.
+
+- **Quick-Fix-Link sichern (S33):** Migrationen und Schema-Abgleich laufen nicht mehr ohne Anmeldung. Nach
+  dem Update als Super-Admin anmelden (Quick-Fix-Seite: „Als Super-Admin anmelden“, danach geht es zurück zum
+  Quick-Fix). Falls die Anmeldung nach dem Update scheitert: **vorher** unter Admin > Quick-Fix den
+  „Quick-Fix-Link mit Installer-Token“ kopieren (bei Docker „Link erzeugen“, dort gab es noch kein Token) und
+  aufbewahren; der Link öffnet den Quick-Fix auch ohne Anmeldung. Ohne Link: Token aus `var/setup-token`
+  (Plesk-Dateimanager) auf der Quick-Fix-Seite eingeben.
+
+- **nginx-Regel für alte Upload-Pfade** (Plesk mit „Statische Dateien über nginx“): Dokumente,
+  Versionen und Schulungsmaterial liegen jetzt unter `var/uploads/` und sind nur noch über den
+  Download mit Rechteprüfung erreichbar. Die Regel aus
+  [DEPLOYMENT_PLESK.md, Schritt 2b](docs/deployment/DEPLOYMENT_PLESK.md) jetzt eintragen; sie schadet
+  der laufenden Version nicht. Apache erledigt das über `public/.htaccess`.
+- **Docker:** `var/` muss ein persistentes Volume sein (`docker-compose.prod.yml`). Ist nur
+  `public/uploads` gemountet, verschiebt die Migration nichts und meldet das.
+- **Cron:** Alle Hintergrundaufgaben laufen über den Symfony-Scheduler. Alte Einzelzeilen
+  (`app:send-…`, `app:kpi-snapshot`, `app:backup:create` usw.) aus der Crontab löschen und durch die
+  eine Zeile aus [HOSTING_WORKER.md](docs/user-guide/HOSTING_WORKER.md) ersetzen, sonst laufen
+  Aufgaben doppelt.
+- **Worker beim Deploy:** Den Worker (`systemctl stop isms-worker`) **vor** `composer install` und
+  `cache:clear`/`cache:warmup` anhalten und danach starten. `messenger:stop-workers` nach dem Cache-Neubau kommt zu
+  spät; der Worker stürzt mit „Failed opening required var/cache/prod/Container…“ ab und eine laufende Aufgabe
+  scheitert. Ablauf: [HOSTING_WORKER.md](docs/user-guide/HOSTING_WORKER.md), „Beim Ausrollen“.
+- **Proxy:** Ohne `SYMFONY_TRUSTED_PROXIES` vertraut die Anwendung nur dem eigenen Rechner (Loopback) als
+  Proxy; bisher galten auch private Netze. Läuft der Proxy auf demselben Rechner (Plesk-nginx vor Apache) oder
+  erreicht die Anwendung die Besucher direkt, ändert sich nichts. Steht der Proxy auf einem anderen Rechner
+  (Traefik/nginx im Docker-Netz oder LAN, Load Balancer, CDN), seine Adresse oder sein Netz in
+  `SYMFONY_TRUSTED_PROXIES` in `.env.local` eintragen, z. B. `127.0.0.1,172.16.0.0/12`. Sonst sehen
+  Anmelde-Drosselung, Audit-Log und Sitzungsliste die Proxy-Adresse und HTTPS wird nicht erkannt. Admin >
+  Überwachung > Health, Karte „Umgebung“, Zeile „Proxy-Vertrauen“ nennt den Absender, dessen weitergeleitete
+  Header ignoriert wurden.
+- **`DEFAULT_URI`** auf die öffentliche Adresse setzen (`https://isms.example.com`). Alle Links,
+  die die Sitzung verlassen (Mails, Lieferantenfragebogen, Trust Center, QR-Labels), werden nur noch
+  daraus gebaut, nie aus dem Host-Header. Ohne Shell: Admin > Überwachung > Health, Karte „Umgebung“,
+  Knopf „… als öffentliche Adresse übernehmen“ (Super-Admin, schreibt `.env.local`).
+- **SSO braucht `DEFAULT_URI`:** Steht sie in Produktion noch auf `localhost` oder `http://`, verweigert der
+  SSO-Start mit einem Hinweis, statt dem Identity-Provider eine falsche Rücksprungadresse zu schicken; Alva
+  zeigt Admins „SSO aktiv, aber keine öffentliche Adresse“ (#1210). Adresse setzen wie oben.
+- **`SYMFONY_TRUSTED_HOSTS`** (neu) mit den eigenen Hostnamen als verankerte Muster setzen, z. B.
+  `'^isms\.example\.com$,^localhost$'` (localhost für Container-Healthchecks). Andere Host-Header
+  bekommen 400. Der Health-Knopf kann den Wert mitsetzen.
+- **Webhooks** brauchen ein HMAC-Secret: Kanäle ohne Secret senden nicht mehr (Fehler im
+  Zustellprotokoll). Am Kanal unter Benachrichtigungen ein Secret hinterlegen.
+- **Docker:** Der Worker im Image arbeitet jetzt auch die Queue `async` ab. Vorher blieben Mails
+  liegen; nach dem Update gehen auch die aufgestauten raus.
+- **Docker (`docker-compose.prod.yml`):** Was Setup-Assistent und Admin-Seiten in `.env.local`
+  schreiben (öffentliche Adresse, erlaubte Hostnamen, Mailversand), liegt jetzt auf dem Volume
+  (`var/.env.local`) und übersteht Updates. Bisher ging es beim Neuerstellen des Containers verloren:
+  nach diesem Update unter Admin > Überwachung > Health prüfen und fehlende Werte einmal neu setzen.
+  Alternativ `DEFAULT_URI` (und bei Bedarf `SYMFONY_TRUSTED_HOSTS`) in der `.env` neben der
+  Compose-Datei setzen; der Start übernimmt sie, die Hostnamen werden sonst aus der Adresse abgeleitet.
+  Logos und Profilbilder liegen jetzt im Volume `isms_uploads` (wer es schon per Override
+  eingebunden hat, behält es). Ohne Volume gingen sie bei jedem Neuerstellen verloren; fehlt ein Bild,
+  einmal neu hochladen.
+- **Docker (`docker-compose.yml`):** startet jetzt MariaDB 11.4 statt PostgreSQL (auf dem die
+  Migrationen ohnehin scheiterten). Variablen `DB_NAME`, `DB_USER`, `DB_PASSWORD` statt `POSTGRES_*`;
+  pgAdmin ist entfallen.
+
+### Direkt nach dem Update
+
+- **Von 4.2.0 oder 4.2.1: ausstehende Migration anwenden.** In diesen Versionen fehlte nach einem Update über
+  Migrationen die Spalte `lock_version` bei Geschäftsprozessen, Frameworks, Anforderungen und Risikoappetit; diese
+  Seiten brachen mit „Unknown column“ ab. `Version20261220010000_MissingVersionColumns` ergänzt sie, Daten ändern
+  sich nicht. Neuinstallationen waren nicht betroffen.
+
+- **Alle melden sich einmal neu an.** Das Sitzungscookie hat einen neuen Namen, und alle
+  „Angemeldet bleiben“-Cookies sind ungültig. Wer TOTP nutzt, gibt in einer offenen Sitzung beim
+  nächsten Klick den Code ein.
+  Das gilt auch für den Wechsel von 4.0.0 bis 4.2.1: Symfony 7.4.27 bindet „Angemeldet bleiben“-Cookies an die
+  Benutzerquelle (CVE-2026-149632); ältere Cookies sind ungültig, offene Sitzungen laufen weiter.
+- **Leitung zuweisen:** Leitungsentscheidungen, Risikoakzeptanzen der Leitung und Workflow-Schritte
+  mit `ROLE_TOP_MGMT` gehen nicht mehr ersatzweise an Admins. Ohne Person mit dieser Rolle zeigt das
+  Entscheidungsregister „Rolle zuweisen“. `ROLE_ADMIN` erbt die Rolle nicht.
+  Alva meldet es zusätzlich auf Benutzerverwaltung und CISO-Dashboard („Keine Leitung benannt“), bis jemand
+  die Rolle hat (#1208).
+- **Verantwortlichen für das VVT vervollständigen (W13):** Admin > Organisation > Datenschutz hat drei neue Felder
+  (E-Mail, Telefon des Verantwortlichen, gesetzlicher Vertreter). Zusammen mit Anschrift, DSB und EU-Vertreter (Art. 27)
+  bilden sie den Kopf von VVT-PDF und BfDI-Export (Art. 30 Abs. 1 lit. a). Bestehende Organisationen starten leer
+  (Migration `Version20261203120000_TenantControllerContact`, läuft automatisch); fehlende Angaben stehen als „—“ im Export.
+- **Risikokriterien billigen:** Die Risikoskala gilt je Organisation (Admin > Risikokriterien,
+  Standard 20/12/6). Die automatische Risikoakzeptanz pausiert, bis die Leitung die Kriterien
+  gebilligt hat.
+- **Mapping-Hub → „Vorschläge importieren“** (bei mehreren Organisationen nur der Super-Admin): lädt
+  die neuen Grundschutz++-Paare. Framework laden und Starterpaket sind bei mehreren Organisationen
+  ebenfalls dem Super-Admin vorbehalten; Manager sehen einen Hinweis.
+- **Cloud-Lieferanten kennzeichnen:** Beim Lieferanten „Cloud-Dienst“ ankreuzen; die Prüfung zu
+  ISO 27001 A.5.23 zählt nur so markierte Lieferanten.
+- **Personen prüfen:** Einen Freitext-Verantwortlichen ohne passenden Benutzer oder Person legt die
+  Migration als neue Person an. Die Personenliste auf Dubletten durchsehen.
+
+- **Datenschutzbeauftragte zuweisen (S28):** `ROLE_ADMIN` erbt `ROLE_DPO` nicht mehr (wie schon
+  `ROLE_TOP_MGMT`). Behördenmeldung und Abschluss einer Datenpanne, Betroffenenanfragen bearbeiten und
+  abschließen, Einwilligungen prüfen, DSB-Dashboard und Datenschutz-Abschnitte von
+  Richtlinien brauchen die Rolle selbst. Admin > Benutzer: der Person, die DSB ist, die Rolle
+  „Datenschutzbeauftragte(r)“ geben (auch einem Admin, der das Amt innehat; die Vergabe steht im Audit-Log).
+- **Lebenszyklus-Rollen prüfen (S28):** Admin > Lebenszyklus-Overrides nimmt nur noch einen engeren Kreis als
+  die Workflow-Definition an (CISO statt Manager, nicht Manager statt CISO). Ältere Overrides, die den Kreis
+  erweitert haben, gelten nicht mehr; die Seite zeigt dann wieder die Rollen der Definition.
+
+- **Nachweis-Fremdschlüssel (S29):** `Version20261109210000_EvidenceForeignKeysRestrict` (Quick-Fix
+  „Ausstehende Migrationen anwenden“) stellt 22 Fremdschlüssel von `ON DELETE CASCADE` auf RESTRICT um
+  (Feststellungen am Audit, Teilnahmen, Kenntnisnahmen, Dokumentversionen, Behandlungspläne am Risiko u. a.).
+  Daten ändern sich nicht.
+
+### Brechende Änderungen
+
+- **REST-API und MCP:** Die alten Freitextfelder für Verantwortliche gibt es nicht mehr; Clients
+  schreiben die Benutzer-/Personen-Referenz. Schreibzugriff verlangt dieselbe Rolle wie das
+  Formular, Felder ausgeschalteter Module werden ignoriert. Melde-, Abschluss- und
+  Freigabezeitpunkte sowie `implementationStatus`/Umsetzungsgrad von Controls sind über API und MCP
+  nicht schreibbar (Formular, SoA und Massenimport bleiben).
+- **API-Tokens** gelten nur auf `/api` und `/mcp`, nie als Sitzung. Schreibende Bearer-Aufrufe
+  außerhalb von `/mcp` antworten 405. Ein Token schreibt nur mit „Assistent darf schreiben“, und
+  der KI-Assistent schreibt nur, wenn die Organisation es erlaubt
+  ([KI-Assistent](docs/user-guide/KI_ASSISTENT_MCP.md)). 20 Fehlversuche in 10 Minuten → 429.
+  Tokens laufen höchstens 365 Tage; Tokens ohne Ablauf enden ein Jahr nach Erstellung. Eine
+  Rollenänderung widerruft die Tokens der Person. Neue Tokens nur nach voller Anmeldung (nicht über
+  „Angemeldet bleiben“).
+- **REST-API und MCP, Datenminimierung (S24):** `?pagination=false` gilt nicht mehr — API-Clients
+  blättern (`hydra:view` → `next`, höchstens 100 je Seite mit `itemsPerPage`). Zutrittslog
+  (`/api/physical_access_logs`) und Krypto-Operationen (`/api/cryptographic_operations`) lesen nur
+  Admins; der KI-Assistent bekommt sie nie. Felder ausgeschalteter Module fehlen jetzt auch in der
+  Antwort, ein Filter oder eine Sortierung darauf antwortet 400. Der KI-Assistent bekommt Personen ohne
+  E-Mail, Telefon, Ausweis, Notizen und Zutrittszeitraum, Lieferanten und interessierte Parteien ohne
+  E-Mail und Telefon, und keine Datenpannen, Betroffenenanfragen
+  oder Einwilligungen (auch nicht in der Suche) — außer mit der Rolle Datenschutzbeauftragte(r).
+  Die Suche wertet `%` und `_` als normale Zeichen.
+- **Vier Augen und Freigabeketten über REST/JSON (S27):** `POST /lifecycle/{type}/{id}/transition` nimmt
+  `four_eyes_approver_id` nur noch als Wunsch, wen die Anfrage erreichen soll. Ein Vier-Augen-Schritt antwortet
+  jetzt **202** (`countersign_requested: true`, `request_id`) und ändert den Status erst, wenn die zweite Person
+  die Anfrage angemeldet im Vier-Augen-Posteingang bestätigt; die Sammelaktion meldet die Anfragen unter
+  `countersign_requested`. Schritte einer Freigabekette (`workflow_instance`) lehnt der Endpunkt mit 422 ab
+  (`approval_chain_step`) — sie werden in der Freigabe selbst entschieden („Mein Tag“, Workflow-Seite).
+- **Beim Anlegen festgelegte Werte über REST/MCP (S28):** Wann ein Vorfall oder eine Datenpanne bekannt wurde
+  und das Risiko eines Behandlungsplans korrigiert ein Manager nur mit Begründung: Header
+  `X-Correction-Reason: <Text>` am PATCH/PUT, sonst 403. Wer ohne Manager-Rolle einen Vorfall, ein Risiko, eine
+  Betroffenenanfrage o. Ä. anlegt und sich selbst als Verantwortliche(n) einträgt, bekommt 403 — das Feld leer
+  lassen, dann sind die zuständigen Rollen dran.
+- **Ausgehende Adressen:** Geokodierer, OIDC-Discovery und Webhooks erreichen keine internen
+  Adressen mehr. Ein eigener Nominatim-Dienst im LAN funktioniert deshalb nicht mehr; Web-Push nur zu
+  Browser-Push-Diensten (fremde Abos werden beim nächsten Versand abgeschaltet).
+- **Obergrenzen für Abfragen (S31):** `/analytics/api/trends?period=` nimmt 1 bis 36 Monate, sonst 400.
+  Ein Bericht im Report-Builder hat höchstens 30 Widgets (Speichern mit mehr → 422), Tabellen-Widgets
+  höchstens 50 Zeilen. Massenaktionen nehmen höchstens 500 Einträge (`ids`) je Aufruf, sonst 400.
+  `limit` der Monitoring- und Aktivitätsseiten liegt zwischen 1 und 1000.
+
+### Geändertes Verhalten
 
 - **DORA-Erstmeldung zählt ab der Einstufung als schwerwiegend (S44, Migration
   `Version20261204200000_DoraMajorClassifiedAt`).** Bisher rechnete das Tool die Erstmeldung immer 24 Stunden ab
@@ -986,23 +1046,6 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   nie speichert — „HMAC-Kette verifizieren“ meldete deshalb jeden Eintrag als manipuliert. Neue Einträge sind voll
   prüfbar, ältere nur in ihrer Verkettung; die Prüfung nennt ihre Anzahl. Jede Organisation hat jetzt ihre eigene
   Kette, die Prüfung läuft als Hintergrundjob mit Fortschrittsseite. Nichts zu tun.
-  **S46:** Zwei Schreiber derselben Organisation können die Kette nicht mehr gabeln (Sperre je Kette, Signieren und
-  Einfügen in einer Transaktion), die Prüfung toleriert Verknüpfungen auf irgendeine ältere Zeile nur noch für Einträge
-  von vor S46, meldet Einträge ohne Signatur inmitten einer signierten Kette (`unsigned_row`), und Rollen- und
-  Rechteänderungen, Konto-Anlage und -Verknüpfung per Azure-Anmeldung sowie jede Löschung durch die Aufbewahrung
-  (`audit_log_purge`) stehen im Audit-Log. `app:audit-log:resign` prüft vorher die Ketten und bricht bei Brüchen ab;
-  nach einem Schlüsselwechsel mit `--accept-breaks` aufrufen (der Lauf steht als `audit_log_resigned` im Log). Geheime
-  Werte (Schlüssel, Secrets, verschlüsselte Felder, Webhook-Ziele) stehen auch in verschachtelten Feldern nur als `***`
-  im Log.
-  **S46 (Folge):** Das Audit-Log ist append-only (ein Eintrag wird nie geändert, nur durch die Aufbewahrung gelöscht);
-  Kontaktfelder von Lieferanten, Interessierten Parteien und Schulungsteilnehmern stehen nicht mehr im Log; die
-  Lifecycle-Historie von Datenschutzvorfällen und Betroffenenanfragen sehen nur noch, die den Datensatz selbst sehen
-  dürfen; der Schnellfilter „kritisch“ im Monitoring funktioniert wieder.
-  **S46 (Kettenende):** Die Nachtprüfung erkennt auch, wenn die neuesten Einträge einer Kette gelöscht wurden (Kopfmarke je
-  Kette, kein Betreiberschritt). Ketten ohne Marke bekommen sie bei der ersten sauberen Nachtprüfung nach dem Update.
-  **S46 (Abdeckung):** Änderungen an Benutzern, Rechte-Zuordnungen, API-Token, Benachrichtigungsregeln, Einstellungen,
-  Datenschutz-, Audit- und Dokumentakten stehen jetzt im Audit-Log (Passwörter, Token und Geheimnisse maskiert, beim Anmelden
-  entsteht kein Eintrag). Bei Sammellöschung schreibt nur noch der Stapel-Eintrag.
 
 - **Nachweise bleiben (S29):** Ein Datensatz in einem Endzustand (Audit berichtet/abgeschlossen, Vorfall
   gelöst/geschlossen, Datenpanne gemeldet, Risiko behandelt/akzeptiert, Dokument freigegeben/veröffentlicht,
@@ -1269,22 +1312,6 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   als „create“. Der Nutzungszähler der Berichtsvorlagen zählt Klone statt Seitenaufrufe (Vorschau und PDF schreiben nicht mehr). Eine Anfrage kann eine bestehende Zeile nicht mehr in eine Organisation außerhalb ihres Konzernbaums verschieben
   (Super-Admin-Reparaturen ausgenommen).
 - Kennzahlen umbenannt, Werte unverändert: „Gesamtkonformität“ heißt jetzt „Anforderungen erfüllt“ (Durchschnitt über die Rahmenwerke), „Control-Compliance“ und die Kachel „Compliance“ im Executive-Bericht heißen „Maßnahmen umgesetzt“. Die Mapping-Abdeckung zählt nur noch freigegebene Zuordnungen, Entwürfe stehen daneben; der Wert kann dadurch sinken. Migration `Version20261220120000_SampleDataScales` rechnet BIA-Bewertungen über 5 (nur aus alten Beispieldaten möglich) auf die Skala 1–5 um.
-
-- **S48 (Links ohne Anmeldung, keine Migration):**
-  - **Installer-Token:** Der Token in `var/setup-token` gilt 90 Tage ab Schreiben der Datei, danach öffnet er nichts mehr.
-    Ein älterer Token ist mit diesem Update sofort abgelaufen: als Super-Admin unter Administration → System →
-    Quick-Fix-Settings „Link erzeugen“ drücken und den neuen Link **vor dem nächsten Update** aufbewahren; „Token erneuern“
-    ersetzt ihn jederzeit. Jede Benutzung des Tokens für eine schreibende Quick-Fix-Aktion steht im Audit-Log
-    (`quick_fix.token_used`, Erneuern: `quick_fix.installer_token_rotated`). Der Link mit `?token=` setzt das Cookie und
-    leitet auf `/quick-fix` ohne Token um; ein Proxy kann den Token zusätzlich im Header `X-Quick-Fix-Token` mitgeben.
-  - **Trust-Center- und Fragebogen-Link** antworten 404, wenn die Organisation abgeschaltet ist oder das Modul fehlt
-    (Trust Center: `compliance`, Fragebogen: `suppliers`); jeder Zugriff steht als Zeile `public_link.access` im Anwendungslog
-    (ohne IP und Token). Ein offener Fragebogen hat die Aktion „Link ersetzen“: der alte Link gilt sofort nicht mehr, die
-    90 Tage beginnen neu.
-  - **Wiederherstellung** übernimmt nie einen Link aus der Datei, auch nicht die instanzweite: Trust-Center-Freigabe, Token
-    und Ablauf sowie Fragebogen-Token bleiben live; ein von der Wiederherstellung neu angelegter Fragebogen hat einen toten
-    Link („Link ersetzen“) und ein neu angelegtes Trust Center ist aus. Nach einer Komplettwiederherstellung auf leere
-    Datenbank Links neu ausgeben.
 
 ### SSO (Azure, SAML, OIDC)
 

@@ -20,20 +20,29 @@ use Symfony\Component\HttpKernel\KernelEvents;
 #[AsEventListener(event: KernelEvents::TERMINATE)]
 final class PostUpdateSubscriber
 {
+    /** A rollout writes its files within minutes; ten minutes of quiet means it is over. */
+    public const int SETTLE_SECONDS = 600;
+
     public function __construct(
         private readonly PostUpdateRunner $runner,
         private readonly LoggerInterface $logger,
         #[Autowire('%kernel.environment%')]
         private readonly string $environment,
+        #[Autowire('%app.post_update_on_request%')]
+        private readonly bool $onRequest = true,
+        private readonly string $sapi = \PHP_SAPI,
     ) {
     }
 
     public function __invoke(TerminateEvent $event): void
     {
-        if ($this->environment === 'test' || \PHP_SAPI === 'cli' || !$event->isMainRequest()) {
+        if (!$this->onRequest || $this->environment === 'test' || $this->sapi === 'cli' || !$event->isMainRequest()) {
             return;
         }
         try {
+            if (!$this->runner->isDue() || $this->runner->codeChangedWithin(self::SETTLE_SECONDS)) {
+                return;
+            }
             $this->runner->run('first_request');
         } catch (\Throwable $e) {
             $this->logger->error('Automatic post-update run crashed', ['exception' => $e]);

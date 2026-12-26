@@ -759,7 +759,7 @@ Step 3: Zusammenfassung
 - [x] `public/manifest.json` - Web App Manifest
 - [x] `public/sw.js` - Service Worker (250+ LOC)
 - [x] `public/offline.html` - Offline Fallback Page
-- [x] `public/icons/` - PWA Icons (8 Größen)
+- [x] `public/app-icons/` - PWA Icons (8 Größen)
 - [x] `templates/base.html.twig` - PWA Meta Tags & SW Registration
 - [x] `translations/messages.*.yaml` - PWA Translations (DE/EN)
 

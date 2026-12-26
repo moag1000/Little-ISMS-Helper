@@ -41,6 +41,11 @@ parameters:
     # Empty value disables signing (rows persisted without hmac, verify reports disabled).
     app.audit_log_hmac_key: '%env(default::APP_AUDIT_HMAC_KEY)%'
 
+    # The first web request after a deploy may start the automatic post-update run (PostUpdateSubscriber).
+    # Hosts whose rollout script runs `php bin/console app:update:run` itself set POST_UPDATE_ON_REQUEST=0.
+    app.post_update_on_request: '%env(bool:default:default_post_update_on_request:POST_UPDATE_ON_REQUEST)%'
+    default_post_update_on_request: true
+
     # WS-1 Feature Flag: dark-launch for mapping-based inheritance suggestions.
     app.compliance.mapping_inheritance.enabled: '%env(bool:COMPLIANCE_MAPPING_INHERITANCE_ENABLED)%'
 
