@@ -71,7 +71,11 @@ final class DataIntegrityResultCache
         if (!is_array($data) || !isset($data['completed_at'])) {
             return null;
         }
-        return $data;
+        return [
+            'completed_at' => (int) $data['completed_at'],
+            'duration_ms' => (int) ($data['duration_ms'] ?? 0),
+            'counts' => is_array($data['counts'] ?? null) ? $data['counts'] : [],
+        ];
     }
 
     public function exists(): bool

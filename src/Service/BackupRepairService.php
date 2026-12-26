@@ -360,9 +360,9 @@ class BackupRepairService
         }
 
         try {
-            return $this->entityManager
+            return array_values($this->entityManager
                 ->getClassMetadata($className)
-                ->getIdentifierFieldNames();
+                ->getIdentifierFieldNames());
         } catch (\Throwable) {
             // Entity not registered with Doctrine — skip id check
             return [];

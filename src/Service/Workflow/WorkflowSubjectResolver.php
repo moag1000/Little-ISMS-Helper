@@ -128,7 +128,7 @@ final class WorkflowSubjectResolver
         // Walk up from a Doctrine proxy (or test double) to the mapped record class.
         for ($class = $record::class; $class !== false; $class = get_parent_class($class)) {
             if (self::recordClass(WorkflowService::subjectType($class)) === $class) {
-                $tenant = $record->getTenant();
+                $tenant = method_exists($record, 'getTenant') ? $record->getTenant() : null;
 
                 return $tenant instanceof Tenant ? $tenant : null;
             }

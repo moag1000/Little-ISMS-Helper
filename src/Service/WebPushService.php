@@ -319,6 +319,9 @@ final class WebPushService
             }
 
             $details = openssl_pkey_get_details($key);
+            if ($details === false || !isset($details['ec'])) {
+                return null;
+            }
             openssl_pkey_export($key, $privateKeyPem);
 
             // Extract the raw public key bytes

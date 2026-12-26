@@ -46,7 +46,7 @@ final readonly class WorkflowStateLookup
         $now = new \DateTimeImmutable();
         $out = [];
         foreach ($this->workflowInstanceRepository->findActiveForEntities([$type, $class], $ids) as $instance) {
-            $out[$instance->getEntityId()] ??= self::state($instance, $type, $now);
+            $out[(int) $instance->getEntityId()] ??= self::state($instance, $type, $now);
         }
 
         return $out;
