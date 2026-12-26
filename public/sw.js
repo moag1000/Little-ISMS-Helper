@@ -4,7 +4,7 @@
  *
  * Caching strategy (S16, 2026-11):
  * - Only fixed public files are cached: the build assets (/assets/, /vendor/, /fonts/,
- *   /icons/, /js/) and the offline page with its files (STATIC_ASSETS). Cache first.
+ *   /app-icons/, /js/) and the offline page with its files (STATIC_ASSETS). Cache first.
  * - Nothing else is ever stored: no HTML page, no API or .json answer, no download.
  *   A cached page or report would outlive the logout and be shown to the next person
  *   on a shared device (Art. 33 report, risk register). Pages go to the network; when
@@ -16,7 +16,7 @@
  *   of versions before S16). tests/js/service_worker.test.js keeps these rules.
  */
 
-const CACHE_VERSION = 'v3.1.0-s16';
+const CACHE_VERSION = 'v3.1.0-s17';
 const STATIC_CACHE = `isms-static-${CACHE_VERSION}`;
 
 // Assets to cache immediately on install. No page of the application (not even "/"):
@@ -33,8 +33,8 @@ const STATIC_ASSETS = [
     '/favicon.ico',
     '/logo.svg',
     '/apple-touch-icon.png',
-    '/icons/icon-192x192.png',
-    '/icons/icon-512x512.png',
+    '/app-icons/icon-192x192.png',
+    '/app-icons/icon-512x512.png',
     '/fonts/inter-400.woff2',
     '/fonts/inter-500.woff2',
     '/fonts/inter-600.woff2',
@@ -47,7 +47,7 @@ const STATIC_ASSETS = [
 ];
 
 // Path prefixes of public build files. Everything else is personal or per-session.
-const STATIC_PREFIXES = ['/assets/', '/vendor/', '/fonts/', '/icons/', '/js/'];
+const STATIC_PREFIXES = ['/assets/', '/vendor/', '/fonts/', '/app-icons/', '/js/'];
 const STATIC_EXTENSIONS = [
     '.css', '.js', '.mjs', '.png', '.jpg', '.jpeg', '.gif', '.svg', '.ico', '.webp',
     '.woff', '.woff2', '.ttf', '.eot'
@@ -192,8 +192,8 @@ self.addEventListener('push', (event) => {
     let data = {
         title: 'ISMS Helper',
         body: 'You have a new notification',
-        icon: '/icons/icon-192x192.png',
-        badge: '/icons/icon-72x72.png',
+        icon: '/app-icons/icon-192x192.png',
+        badge: '/app-icons/icon-72x72.png',
         tag: 'isms-notification'
     };
 
@@ -419,8 +419,8 @@ async function syncIncidents() {
                 // Show success notification
                 self.registration.showNotification('Incident Synced', {
                     body: 'Your offline incident report has been submitted.',
-                    icon: '/icons/icon-192x192.png',
-                    badge: '/icons/icon-72x72.png',
+                    icon: '/app-icons/icon-192x192.png',
+                    badge: '/app-icons/icon-72x72.png',
                     tag: 'sync-incident'
                 });
             }
