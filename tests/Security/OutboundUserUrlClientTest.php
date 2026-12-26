@@ -30,6 +30,7 @@ final class OutboundUserUrlClientTest extends TestCase
         'src/Http/UserUrlHttpClient.php' => 'the guard itself',
         'src/Service/Ai/OpenAiCompatibleClient.php' => 'wraps external endpoints in NoPrivateNetworkHttpClient; local models are an explicit instance setting',
         'src/Service/Vulnerability/EuvdConnector.php' => 'fixed base URL from a container parameter (app.euvd.base_url)',
+        'src/Service/Evidence/Entra/GraphClient.php' => 'two fixed https hosts in constants (login.microsoftonline.com, graph.microsoft.com), a nextLink is followed only on graph.microsoft.com; no URL a person can type',
         // Found by T (wave 7), closed by S11: the library's own Guzzle client is replaced.
         'src/Service/WebPushService.php' => 'builds WebPush with new Psr18Client(UserUrlHttpClient); endpoints checked first by PushEndpointPolicy (tests/Security/WebPushEndpointTest)',
     ];
