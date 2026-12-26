@@ -45,7 +45,7 @@ final class RevokeApiTokensOnDeactivationListener
             if (!$entity instanceof User || $entity->getId() === null) {
                 continue;
             }
-            $changeSet = $uow->getEntityChangeSet($entity);
+            $changeSet = array_filter($uow->getEntityChangeSet($entity), 'is_array');
             $deactivated = ($changeSet['isActive'][1] ?? null) === false;
             if ($deactivated || self::rolesChanged($changeSet['roles'] ?? null)) {
                 $affected[$entity->getId()] = $entity;

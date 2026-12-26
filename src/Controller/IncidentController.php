@@ -167,7 +167,7 @@ class IncidentController extends AbstractController
         }
 
         if ($dataBreachOnly === '1') {
-            $allIncidents = array_filter($allIncidents, fn (Incident $incident): ?bool => $incident->isDataBreachOccurred());
+            $allIncidents = array_filter($allIncidents, fn (Incident $incident): bool => $incident->isDataBreachOccurred() === true);
         }
 
         if ($nis2Only === '1') {

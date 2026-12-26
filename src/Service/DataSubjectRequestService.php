@@ -357,6 +357,8 @@ final class DataSubjectRequestService
 
     /**
      * Find all requests for the current tenant
+     *
+     * @return array<DataSubjectRequest>
      */
     public function findAll(): array
     {
@@ -389,6 +391,8 @@ final class DataSubjectRequestService
 
     /**
      * Find overdue requests for the current tenant
+     *
+     * @return array<DataSubjectRequest>
      */
     public function findOverdue(): array
     {
@@ -402,6 +406,8 @@ final class DataSubjectRequestService
 
     /**
      * Find requests by status for the current tenant
+     *
+     * @return array<DataSubjectRequest>
      */
     public function findByStatus(string $status): array
     {
