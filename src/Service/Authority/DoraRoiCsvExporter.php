@@ -29,13 +29,17 @@ final class DoraRoiCsvExporter
     private const string TAXONOMY_ENTRY_POINT = 'http://www.eba.europa.eu/eu/fr/xbrl/crr/fws/dora/4.0/mod/dora.json';
 
     /** Templates a complete register needs rows in, until the data model carries them; written empty with their columns. */
-    private const array NOT_YET_FILLED = ['B_02.01', 'B_02.02', 'B_03.02', 'B_04.01', 'B_05.02', 'B_07.01'];
+    private const array NOT_YET_FILLED = ['B_05.02', 'B_07.01'];
+
+    /** Templates the contract data of the suppliers fills; empty means no contract is recorded at all. */
+    private const array CONTRACT_TEMPLATES = ['B_02.01', 'B_02.02', 'B_03.01', 'B_03.02', 'B_04.01'];
 
     public function __construct(
         private readonly SupplierRepository $supplierRepository,
         private readonly DoraRoiCodeLists $codeLists,
         private readonly DoraRegisterOfInformationRepository $registerRepository,
         private readonly BusinessProcessRepository $businessProcessRepository,
+        private readonly DoraRoiContractTables $contractTables,
     ) {
     }
 
@@ -101,6 +105,25 @@ final class DoraRoiCsvExporter
                 'c0050' => $name, 'c0060' => $name, 'c0070' => 'eba_CT:x212', 'c0080' => $headCountry,
                 'c0090' => '', 'c0100' => '', 'c0110' => '', 'c0120' => '',
             ];
+
+            $contract = $this->contractTables->forSupplier($supplier, $code, $lei, $this->currency($tenant), new DateTimeImmutable('today'));
+            foreach ($contract['tables'] as $template => $rows) {
+                array_push($tables[$template], ...$rows);
+            }
+            array_push($gaps, ...$contract['gaps']);
+        }
+
+        $references = array_count_values(array_column($tables['B_02.01'], 'c0010'));
+        foreach ($references as $reference => $count) {
+            if ($count > 1) {
+                // The reference is the key of the contract templates: a duplicate is rejected.
+                $gaps[] = $this->gap('B_02.01', 'c0010', 'duplicate_contract_reference', (string) $reference);
+            }
+        }
+        foreach (self::CONTRACT_TEMPLATES as $template) {
+            if ($tables[$template] === []) {
+                $gaps[] = $this->gap($template, '', 'template_not_filled', '');
+            }
         }
 
         foreach ($this->businessProcessRepository->findDoraFunctions($tenant) as $process) {
