@@ -272,6 +272,8 @@ corporate:
         nis2_sector_help: 'BSI-Sektor-Label, z. B. "Digitale Infrastruktur", "Energie", "Gesundheit".'
         nis2_trust_service_provider: 'Vertrauensdiensteanbieter (eIDAS)'
         nis2_trust_service_provider_help: 'NIS-2 Art. 23 Abs. 4: Die Meldung erheblicher Sicherheitsvorfälle ist dann 24 statt 72 Stunden nach Kenntnis fällig. Das Tool wendet die Frist auf jeden meldepflichtigen Vorfall der Organisation an.'
+        cra_manufacturer: 'Hersteller von Produkten mit digitalen Elementen (CRA)'
+        cra_manufacturer_help: 'Cyber Resilience Act Art. 14: Aktiv ausgenutzte Schwachstellen und schwerwiegende Sicherheitsvorfälle eines Ihrer Produkte sind unverzüglich, spätestens 24 Stunden nach Kenntnis (Frühwarnung) und spätestens 72 Stunden nach Kenntnis (Meldung), an das zuständige CSIRT und die ENISA zu melden. Die Pflicht gilt seit dem 11. September 2026. Mit dem Haken zeigt der Vorfall einen Abschnitt für diese Meldungen.'
         nis2_contact_point: 'BSI-Meldekontakt'
         nis2_contact_point_help: 'Person oder Funktion, die beim BSI als Kontaktstelle registriert ist.'
         nis2_registered_at: 'BSI-Registrierung am'

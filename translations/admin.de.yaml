@@ -77,6 +77,31 @@ admin:
         title: 'Organisations-Verwaltung'
     breadcrumb:
         home: 'Admin Dashboard'
+    setup:
+        title: 'Noch einzurichten (%count%)'
+        lead: 'Das ist noch offen. Erledigtes verschwindet von selbst.'
+        tour: 'Die geführte Tour oben erklärt zusätzlich die Oberfläche.'
+        step:
+            users:
+                title: 'Weitere Benutzer anlegen'
+                why: 'Bisher gibt es nur ein aktives Konto. Ohne Kolleginnen und Kollegen bleiben Aufgaben und Freigaben bei Ihnen.'
+                action: 'Benutzer anlegen'
+            top_management:
+                title: 'Leitung festlegen'
+                why: 'Freigaben der Leitung (Leitlinie, Risikoakzeptanz, Managementbewertung) gehen nur mit der Rolle Leitung. Administratoren erben sie nicht.'
+                action: 'Rolle zuweisen'
+            frameworks:
+                title: 'Normen aktivieren'
+                why: 'Ohne aktive Norm (z. B. ISO 27001, NIS-2) gibt es keine Anforderungen, keine Erfüllungsübersicht und keine Fristen.'
+                action: 'Normen wählen'
+            backup:
+                title: 'Erste Sicherung erstellen'
+                why: 'Es gibt noch keine Datensicherung. Sichern Sie vor größeren Änderungen und vor Updates.'
+                action: 'Sicherung erstellen'
+            mfa:
+                title: 'Zwei-Faktor-Pflicht festlegen'
+                why: 'Für keine Rolle ist ein zweiter Faktor Pflicht. Für Administratoren und Leitung ist das üblich.'
+                action: 'Sicherheit öffnen'
     hub:
         title: 'Admin Panel'
         subtitle: '%count% Seiten in 8 Bereichen. Suchen Sie nach dem, was Sie tun möchten, z. B. „Benutzer“, „Backup“ oder „SSO“.'

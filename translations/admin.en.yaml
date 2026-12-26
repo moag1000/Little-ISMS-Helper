@@ -77,6 +77,31 @@ admin:
         title: 'Organization management'
     breadcrumb:
         home: 'Admin Dashboard'
+    setup:
+        title: 'Still to set up (%count%)'
+        lead: 'This is still open. Done items disappear by themselves.'
+        tour: 'The guided tour above also explains the interface.'
+        step:
+            users:
+                title: 'Add more users'
+                why: 'There is only one active account so far. Without colleagues, tasks and approvals stay with you.'
+                action: 'Add user'
+            top_management:
+                title: 'Name the top management'
+                why: 'Top-management approvals (policy, risk acceptance, management review) need the top-management role. Administrators do not inherit it.'
+                action: 'Assign role'
+            frameworks:
+                title: 'Activate frameworks'
+                why: 'Without an active framework (e.g. ISO 27001, NIS 2) there are no requirements, no fulfilment overview and no deadlines.'
+                action: 'Choose frameworks'
+            backup:
+                title: 'Create a first backup'
+                why: 'There is no backup yet. Back up before larger changes and before updates.'
+                action: 'Create backup'
+            mfa:
+                title: 'Set the two-factor requirement'
+                why: 'No role has to use a second factor. For administrators and top management that is usual.'
+                action: 'Open security'
     hub:
         title: 'Admin Panel'
         subtitle: '%count% pages in 8 areas. Search for what you want to do, e.g. “users”, “backup” or “SSO”.'

@@ -401,3 +401,4 @@ workflow.status	6
 workflow.step_description	1
 workflow.step_label	1
 workflow_instance.status	1
+admin.setup.step	1

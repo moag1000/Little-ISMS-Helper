@@ -215,6 +215,65 @@ final class ReportingPlannerTest extends TestCase
         self::assertSame(Nis2SignificanceCriteria::DEFAULT_AFFECTED_PERSONS, Nis2SignificanceCriteria::affectedPersons(null));
     }
 
+    #[Test]
+    public function craReportsOnlyForManufacturersWithAnAssessedKindAndWithoutTheNis2DoraModule(): void
+    {
+        $incident = $this->incident();
+        $incident->setCraKind(Incident::CRA_SEVERE_INCIDENT);
+        self::assertSame([], $this->planner(active: false)->forIncident($incident), 'not a manufacturer');
+
+        $incident->getTenant()?->setCraManufacturer(true);
+        $incident->setCraKind(null);
+        self::assertSame([], $this->planner(active: false)->forIncident($incident), 'not assessed as a CRA case');
+
+        $incident->setCraKind(Incident::CRA_SEVERE_INCIDENT);
+        $types = array_map(static fn ($d) => $d->type, $this->planner(active: false)->forIncident($incident));
+        self::assertSame([SlaDeadlineType::CraEarlyWarning24h, SlaDeadlineType::CraNotification72h, SlaDeadlineType::CraFinalIncident1mo], $types, 'the flag decides, not the NIS-2/DORA module');
+    }
+
+    #[Test]
+    public function aSevereIncidentIsReportedWithin24And72HoursAndFinallyOneMonthAfterTheNotification(): void
+    {
+        $incident = $this->incident();
+        $incident->getTenant()?->setCraManufacturer(true);
+        $incident->setCraKind(Incident::CRA_SEVERE_INCIDENT);
+        $planner = $this->planner();
+        self::assertSame('2026-05-02 08:00', $planner->duty($incident, SlaDeadlineType::CraEarlyWarning24h)?->deadline->format('Y-m-d H:i'));
+        self::assertSame('2026-05-04 08:00', $planner->duty($incident, SlaDeadlineType::CraNotification72h)?->deadline->format('Y-m-d H:i'));
+        self::assertSame('2026-06-04 08:00', $planner->duty($incident, SlaDeadlineType::CraFinalIncident1mo)?->deadline->format('Y-m-d H:i'));
+
+        $incident->setCraNotificationReportedAt(new DateTimeImmutable('2026-05-03 10:00'));
+        self::assertSame('2026-06-03 10:00', $planner->duty($incident, SlaDeadlineType::CraFinalIncident1mo)?->deadline->format('Y-m-d H:i'), 'Art. 14 (4) (c): one month after the submission of the notification');
+        self::assertNull($planner->duty($incident, SlaDeadlineType::CraFinalVulnerability14d));
+        self::assertSame('craNotificationReportedAt', $planner->duty($incident, SlaDeadlineType::CraNotification72h)?->field);
+    }
+
+    #[Test]
+    public function theFinalReportOnAVulnerabilityIsDue14DaysAfterTheMeasureAndNotBefore(): void
+    {
+        $incident = $this->incident();
+        $incident->getTenant()?->setCraManufacturer(true);
+        $incident->setCraKind(Incident::CRA_ACTIVELY_EXPLOITED_VULNERABILITY);
+        $planner = $this->planner();
+        self::assertNull($planner->duty($incident, SlaDeadlineType::CraFinalVulnerability14d), 'no deadline without an available measure');
+        self::assertNull($planner->duty($incident, SlaDeadlineType::CraFinalIncident1mo));
+
+        $incident->setCraMeasureAvailableAt(new DateTimeImmutable('2026-05-10 12:00'));
+        self::assertSame('2026-05-24 12:00', $planner->duty($incident, SlaDeadlineType::CraFinalVulnerability14d)?->deadline->format('Y-m-d H:i'), 'Art. 14 (2) (c): no later than 14 days after the measure');
+    }
+
+    #[Test]
+    public function aCraReportTimeClosesItsDuty(): void
+    {
+        $incident = $this->incident();
+        $incident->getTenant()?->setCraManufacturer(true);
+        $incident->setCraKind(Incident::CRA_SEVERE_INCIDENT);
+        $incident->setCraEarlyWarningReportedAt(new DateTimeImmutable('2026-05-02 08:01'));
+        $duty = $this->planner()->duty($incident, SlaDeadlineType::CraEarlyWarning24h);
+        self::assertTrue($duty?->isReported());
+        self::assertFalse($duty?->isReportedInTime(), 'one minute after the 24 hours');
+    }
+
     private function incident(): Incident
     {
         $incident = new Incident();

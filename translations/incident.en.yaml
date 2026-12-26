@@ -546,6 +546,17 @@ incident:
     interim_due: Deadline named in the request
     interim_request: Record request
     dora_title: DORA reports (Art. 19)
+    cra_title: 'CRA reports (Art. 14)'
+    cra_intro: 'Manufacturers notify an actively exploited vulnerability or a severe incident of their product through the single reporting platform of ENISA to the competent CSIRT and ENISA: early warning without undue delay and in any event within 24 hours of becoming aware, notification without undue delay and in any event within 72 hours. Awareness is the detection time of this incident.'
+    cra_kind: 'Assessment'
+    cra_kind_none: 'No CRA report'
+    cra_kind_actively_exploited_vulnerability: 'Actively exploited vulnerability in the product (Art. 14 (1))'
+    cra_kind_severe_incident: 'Severe incident having an impact on the security of the product (Art. 14 (3))'
+    cra_kind_save: 'Save assessment'
+    cra_measure_at: 'Corrective or mitigating measure available since: %at%'
+    cra_measure_missing: 'No corrective or mitigating measure recorded yet. The final report is due 14 days after it and appears once the measure is entered.'
+    cra_measure_field: 'Measure available since'
+    cra_measure_save: 'Record measure'
     dora_export: 'JSON for the report'
     dora_classified_at: 'Classified as major: %at%'
     dora_classified_at_missing: 'Classification time not recorded. The initial notification is due 24 h after detection, earlier if the classification was earlier.'
@@ -564,8 +575,16 @@ incident:
       dora_72h: Intermediate report (72 h after the initial notification)
       dora_1mo: 'Final report (1 month after the latest intermediate report)'
       gdpr_72h: GDPR notification to the authority (72 h)
+      cra_24h: 'CRA early warning (24 h after awareness)'
+      cra_72h: 'CRA notification (72 h after awareness)'
+      cra_final_14d: 'CRA final report, vulnerability (14 days after the measure is available)'
+      cra_final_1mo: 'CRA final report, severe incident (1 month after the notification)'
   flash:
     assessed_reportable: Assessed as reportable.
+    cra_kind_saved: 'CRA assessment saved.'
+    cra_kind_locked: 'The assessment cannot be changed once a CRA report is recorded.'
+    cra_measure_saved: 'Measure recorded.'
+    cra_measure_invalid: 'The time must not be in the future, before detection or later than a time already recorded.'
     assessed_not_reportable: Assessed as not reportable.
     marked_reported: Marked as reported.
     reported_at_invalid: 'The time of report is in the future or before the incident was detected.'

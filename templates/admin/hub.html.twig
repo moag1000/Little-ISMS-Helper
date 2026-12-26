@@ -8,6 +8,27 @@
         title: 'admin.hub.title'|trans({}, 'admin'),
         subtitle: 'admin.hub.subtitle'|trans({'%count%': total_modules}, 'admin'),
     }) }}
+{% if setup_steps|length > 0 %}
+    <section class="fa-section mb-4" aria-labelledby="admin-setup-title">
+        <div class="fa-section__header">
+            <h2 class="fa-section__title" id="admin-setup-title">{{ 'admin.setup.title'|trans({'%count%': setup_steps|length}, 'admin') }}</h2>
+        </div>
+        <div class="fa-section__body">
+            <p class="text-muted-color">{{ 'admin.setup.lead'|trans({}, 'admin') }}{% if suggested_tour() %} {{ 'admin.setup.tour'|trans({}, 'admin') }}{% endif %}</p>
+            <ol class="list-unstyled mb-0">
+                {% for step in setup_steps %}
+                    <li class="d-flex justify-content-between align-items-center gap-3 py-2{% if not loop.last %} border-bottom{% endif %}">
+                        <span>
+                            <strong>{{ ('admin.setup.step.' ~ step.key ~ '.title')|trans({}, 'admin') }}</strong><br>
+                            <small class="text-muted-color">{{ ('admin.setup.step.' ~ step.key ~ '.why')|trans({}, 'admin') }}</small>
+                        </span>
+                        <a href="{{ path(step.route) }}" class="fa-cyber-btn fa-cyber-btn--primary fa-cyber-btn--sm">{{ ('admin.setup.step.' ~ step.key ~ '.action')|trans({}, 'admin') }}</a>
+                    </li>
+                {% endfor %}
+            </ol>
+        </div>
+    </section>
+{% endif %}
 <div class="fa-admin-hub" data-controller="admin-hub-search">
     <div class="fa-admin-hub__search">
         <i class="fa-icon fa-icon--ui-search" aria-hidden="true"></i>
