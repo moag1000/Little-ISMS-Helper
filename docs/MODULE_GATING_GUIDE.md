@@ -289,7 +289,7 @@ constructor injection).
 |---|---|
 | `privacy` | DataBreachController, ConsentController, DataSubjectRequestController, ProcessingActivityController, DPIAController, DpoDashboardController |
 | `bcm` | BusinessContinuityPlanController, BCExerciseController, CrisisTeamController, BcmOfficerDashboardController |
-| `nis2_dora` | DoraComplianceController, DoraRegisterExportController, Nis2ComplianceController, Nis2MusExportController, IctProviderLibraryController |
+| `nis2_dora` | DoraComplianceController, Nis2ComplianceController, Nis2MusExportController, IctProviderLibraryController |
 | `lksg` / `bsi_grundschutz` / `mris` | LksgReportExportController / BsiGrundschutzCheckController, Admin/GstoolImportController / Mris*Controller |
 | `training` / `suppliers` | TrainingController / SupplierQuestionnaireController, Admin/SupplierCriticalityController |
 

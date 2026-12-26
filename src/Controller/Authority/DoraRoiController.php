@@ -16,7 +16,7 @@ use App\Security\Voter\Authority\DoraRoiVoter;
 use App\Service\AuditLogger;
 use App\Service\Authority\DoraRoiCsvExporter;
 use App\Service\Authority\DoraRoiReferenceDate;
-use App\Service\Authority\DoraRoiXbrlExporter;
+use App\Service\Authority\DoraRoiGapPresenter;
 use App\Service\ModuleConfigurationService;
 use App\Service\TenantContext;
 use DateTimeImmutable;
@@ -35,8 +35,8 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  * DORA Register of Information (RoI) Controller.
  *
  * Routes:
- *  GET  /authority/dora-roi          — index: list past submissions + generate button
- *  POST /authority/dora-roi/generate — run XBRL exporter, return XML download
+ *  GET  /authority/dora-roi          — index: gaps with links to where they are maintained, past submissions, package download
+ *  POST /authority/dora-roi/generate-csv — xBRL-CSV package as ZIP
  *  POST /authority/dora-roi/{id}/mark-submitted — admin records confirmation number
  *
  * Module gate: nis2_dora
@@ -50,7 +50,7 @@ class DoraRoiController extends AbstractController
     use ModuleGatedControllerTrait;
 
     public function __construct(
-        private readonly DoraRoiXbrlExporter $exporter,
+        private readonly DoraRoiGapPresenter $gapPresenter,
         private readonly DoraRoiCsvExporter $csvExporter,
         private readonly DoraRegisterOfInformationRepository $roiRepository,
         private readonly TenantContext $tenantContext,
@@ -92,83 +92,7 @@ class DoraRoiController extends AbstractController
             'submissions' => $submissions,
             'currentYear' => $currentYear,
             'reportingYear' => (int) DoraRoiReferenceDate::forExportDay(new DateTimeImmutable())->format('Y'),
-        ]);
-    }
-
-    // ─── Generate XBRL ───────────────────────────────────────────────────────
-
-    #[Route('/generate', name: 'generate', methods: ['POST'])]
-    #[IsCsrfTokenValid('dora_roi_generate')]
-    public function generate(Request $request): Response
-    {
-        if ($redirect = $this->checkModuleActive('nis2_dora')) {
-            return $redirect;
-        }
-
-        $tenant = $this->tenantContext->getCurrentTenant();
-        if ($tenant === null) {
-            throw $this->createNotFoundException('No tenant context available.');
-        }
-
-        if (!$tenant->isDoraObligated()) {
-            $this->addFlash('info', $this->translator->trans(
-                'dora.not_applicable_to_tenant',
-                [],
-                'eu_authorities'
-            ));
-            return $this->redirectToRoute('app_dashboard', ['_locale' => $request->getLocale()]);
-        }
-
-        // Create a dummy record for voter check (tenant-isolated, not yet persisted)
-        $record = new DoraRegisterOfInformation();
-        $record->setTenant($tenant);
-        $this->denyAccessUnlessGranted(DoraRoiVoter::EXPORT, $record);
-
-        $xbrlXml = $this->exporter->generate($tenant);
-        $payloadHash = $this->exporter->computePayloadHash($xbrlXml);
-
-        $reportingDate = new DateTimeImmutable();
-
-        // Upsert: find or create this year's record
-        $roiRecord = $this->roiRepository->findCurrentYearForTenant($tenant);
-
-        if ($roiRecord === null) {
-            $roiRecord = new DoraRegisterOfInformation();
-            $roiRecord->setTenant($tenant);
-            $roiRecord->setReportingDate(DoraRoiReferenceDate::forExportDay($reportingDate));
-            $this->entityManager->persist($roiRecord);
-        }
-
-        // A submitted record is a frozen audit artefact: re-exporting must not
-        // overwrite the hash/scope that was filed with the authority.
-        if ($roiRecord->getSubmittedAt() === null) {
-            $roiRecord->setPayloadHash($payloadHash);
-            $roiRecord->setReportingScope(DoraRegisterOfInformation::SCOPE_YEARLY_FULL);
-        }
-        $this->entityManager->flush();
-
-        $this->auditLogger->logCustom(
-            action: AuditLogger::ACTION_DORA_ROI_EXPORTED,
-            entityType: 'DoraRegisterOfInformation',
-            entityId: $roiRecord->getId(),
-            description: sprintf(
-                'DORA RoI XBRL exported by %s (hash: %s)',
-                $this->getUser()?->getUserIdentifier() ?? 'unknown',
-                substr($payloadHash, 0, 12) . '…'
-            ),
-        );
-
-        $filename = sprintf(
-            'DORA-RoI-%s-%s.xbrl',
-            preg_replace('/[^a-z0-9]+/i', '-', $tenant->getName() ?? 'export'),
-            $reportingDate->format('Ymd')
-        );
-
-        return new Response($xbrlXml, Response::HTTP_OK, [
-            'Content-Type'        => 'application/xml; charset=UTF-8',
-            'Content-Disposition' => sprintf('attachment; filename="%s"', $filename),
-            'Cache-Control'       => 'no-cache, no-store, must-revalidate',
-            'Pragma'              => 'no-cache',
+            'gaps' => $this->gapPresenter->present($this->csvExporter->gaps($tenant)),
         ]);
     }
 

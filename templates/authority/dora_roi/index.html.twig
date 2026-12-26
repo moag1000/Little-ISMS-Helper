@@ -74,19 +74,47 @@
                         }) }}
                     </button>
                 </form>
-                {# XBRL-XML — internal validation / preview #}
-                <form method="POST" action="{{ path('dora_roi_generate') }}" class="d-inline">
-                    <input type="hidden" name="_token" value="{{ csrf_token('dora_roi_generate') }}">
-                    <button type="submit" class="fa-cyber-btn fa-cyber-btn--ghost">
-                        <i class="fa-icon fa-icon--nav-download me-1" aria-hidden="true"></i>
-                        {{ 'eu_authorities.dora_roi.action.generate_xml'|trans({
-                            '%year%': reportingYear
-                        }) }}
-                    </button>
-                </form>
                 <small class="text-body-secondary">{{ 'eu_authorities.dora_roi.action.generate_help'|trans }}</small>
             </div>
         </div>
+
+        {# ── Preflight: what is missing, with the place where it is maintained ──── #}
+        {% if gaps|length > 0 %}
+        {{ _fa_section.render({
+            title: 'eu_authorities.dora_roi.section.gaps'|trans({'%count%': gaps|length}, 'eu_authorities'),
+        }) }}
+        {% embed '_components/_fa_table.html.twig' with {
+            id: 'dora-roi-gaps',
+            striped: false,
+            compact: true,
+            stickyHead: false,
+            sortable: false,
+            bulkSelect: false
+        } %}
+            {% block table_head %}
+                {% trans_default_domain 'eu_authorities' %}
+                <tr>
+                    <th scope="col" class="fa-table__th">{{ 'eu_authorities.dora_roi.gap.template'|trans }}</th>
+                    <th scope="col" class="fa-table__th">{{ 'eu_authorities.dora_roi.gap.what'|trans }}</th>
+                    <th scope="col" class="fa-table__th">{{ 'eu_authorities.dora_roi.gap.subject'|trans }}</th>
+                    <th scope="col" class="fa-table__th fa-table__th--actions">{{ 'common.actions'|trans({}, 'messages') }}</th>
+                </tr>
+            {% endblock %}
+            {% block table_body %}
+                {% trans_default_domain 'eu_authorities' %}
+                {% for gap in gaps %}
+                    <tr class="fa-table__row">
+                        <td class="fa-table__cell"><code>{{ gap.template }}{{ gap.column ? ' · ' ~ gap.column : '' }}</code></td>
+                        <td class="fa-table__cell">{{ ('dora.roi.gap.' ~ gap.reason)|trans }}</td>
+                        <td class="fa-table__cell">{{ gap.subject ?: '—' }}</td>
+                        <td class="fa-table__cell fa-table__cell--actions">
+                            <a href="{{ gap.url }}" class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm">{{ 'eu_authorities.dora_roi.gap.fix'|trans }}</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            {% endblock %}
+        {% endembed %}
+        {% endif %}
 
         {# ── Submission history ─────────────────────────────────────────────────── #}
         {% if submissions|length > 0 %}

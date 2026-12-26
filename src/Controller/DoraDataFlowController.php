@@ -31,7 +31,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  *
  * Routes are non-locale-prefixed under /dora/data-flow/ to mirror the
  * existing `/dora/*` family ({@see DoraComplianceController},
- * {@see DoraRegisterExportController}). All routes are POST-protected for
+ * {@see \App\Controller\Authority\DoraRoiController}). All routes are POST-protected for
  * mutations and CSRF-token-validated.
  */
 class DoraDataFlowController extends AbstractController

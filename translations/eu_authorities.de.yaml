@@ -173,9 +173,10 @@ eu_authorities:
     dora_roi:
         page:
             title: 'DORA Register of Information (RoI)'
-            subtitle: 'XBRL-Export für ESA-RoI-Einreichungspflicht (DORA Art. 28)'
+            subtitle: 'Informationsregister als xBRL-CSV-Paket für die ESA-Einreichung (DORA Art. 28)'
         section:
             history: 'Einreichungshistorie'
+            gaps: 'Vor der Einreichung fehlt noch (%count%)'
         field:
             reporting_date: 'Berichtsdatum'
             scope: 'Umfang'
@@ -183,6 +184,11 @@ eu_authorities:
             submitted_at: 'Eingereicht am'
             submitted_by: 'Eingereicht von'
             confirmation_number: 'Bestätigungsnummer'
+        gap:
+            template: 'Vorlage'
+            what: 'Was fehlt'
+            subject: 'Betrifft'
+            fix: 'Pflegen'
         placeholder:
             confirmation_number: 'z.B. EBA-2026-DORA-ROI-XXXX'
         scope:
@@ -192,22 +198,20 @@ eu_authorities:
             submitted: 'Eingereicht'
             submitted_body: 'Eingereicht am %date% — Bestätigungsnummer: %number%'
             generated_not_submitted: 'Generiert — noch nicht eingereicht'
-            generated_body: 'Die XBRL-Datei wurde generiert. Bitte beim Aufseher einreichen und Bestätigungsnummer erfassen.'
+            generated_body: 'Die Paketdatei wurde erzeugt. Bitte bei der Aufsicht einreichen und die Bestätigungsnummer erfassen.'
             not_yet_generated: 'RoI für %year% noch nicht generiert'
-            not_yet_generated_body: 'Klicken Sie auf "XBRL generieren" um das Register für die ESA-Einreichung zu exportieren.'
+            not_yet_generated_body: 'Mit „xBRL-CSV generieren“ entsteht das Paket für die Einreichung; was noch fehlt, steht darunter.'
             pending: 'Ausstehend'
         action:
-            generate: 'XBRL für %year% generieren'
             generate_csv: 'xBRL-CSV für %year% generieren'
-            generate_xml: 'XBRL-XML (Vorschau)'
-            generate_help: 'xBRL-CSV ist das von den ESAs vorgeschriebene Einreichungsformat (OIM plain-csv); XBRL-XML dient der internen Prüfung/Vorschau (DORA Art. 28)'
+            generate_help: 'Das Paket ist ein Entwurf, solange unten Angaben fehlen: es enthält nur, was erfasst ist. Format: xBRL-CSV nach den ESA-Vorgaben (DORA Art. 28).'
             mark_submitted: 'Als eingereicht markieren'
             confirm_submission: 'Einreichung bestätigen'
         modal:
             mark_submitted_title: 'DORA RoI als eingereicht markieren'
         empty:
             title: 'Noch keine RoI-Einreichungen'
-            body: 'Generieren Sie den ersten XBRL-Export für Ihren DORA-RoI.'
+            body: 'Erzeugen Sie das erste Paket für Ihr DORA-Informationsregister.'
         error:
             confirmation_required: 'Bestätigungsnummer ist Pflichtfeld.'
             already_submitted: 'Dieser Eintrag wurde bereits als eingereicht markiert.'
@@ -414,3 +418,34 @@ dora:
     not_applicable_to_tenant: 'DORA gilt für diese Organisation nicht. Den DORA-Verpflichtungsstatus unter den Organisations-Einstellungen setzen.'
     roi:
         package_incomplete: 'Entwurf, nicht einreichungsreif: %count% Angaben fehlen noch (Pflichtfelder des Instituts, Dienstleister ohne LEI, Verträge und Funktionen). Die Datei enthält nur, was erfasst ist.'
+        gap:
+            missing_lei: 'Die LEI der Organisation fehlt.'
+            missing_country: 'Das Land der Organisation fehlt.'
+            missing_entity_type: 'Die Art des Finanzunternehmens fehlt.'
+            missing_competent_authority: 'Die zuständige Behörde fehlt (unter Aufsichtsbehörden der Organisation).'
+            missing_total_assets: 'Die Bilanzsumme fehlt.'
+            missing_provider_lei: 'Dem Dienstleister fehlt die LEI; er und seine Verträge bleiben im Paket aus.'
+            missing_provider_country: 'Dem Dienstleister fehlt ein gültiges Sitzland.'
+            template_not_filled: 'Für diese Vorlage ist noch nichts erfasst.'
+            unconfirmed_code: 'Der Listenwert lässt sich nicht eindeutig aus den vorhandenen Angaben bestimmen.'
+            missing_function_activity: 'Der Funktion fehlt die zugelassene Tätigkeit.'
+            missing_function_assessment: 'Die Funktion ist noch nicht als kritisch oder wichtig bewertet.'
+            missing_function_assessment_date: 'Der Funktion fehlt das Datum der letzten Bewertung.'
+            missing_function_impact: 'Der Funktion fehlen die Folgen eines Ausfalls.'
+            missing_contract_reference: 'Dem Vertrag fehlt die Kennnummer; ohne sie entsteht keine Zeile.'
+            missing_arrangement_type: 'Die Art der vertraglichen Vereinbarung fehlt.'
+            overarching_reference_not_captured: 'Ein nachfolgender oder zugehöriger Vertrag braucht die Kennnummer des übergeordneten Vertrags; sie wird nicht erfasst.'
+            missing_annual_cost: 'Die jährlichen Ausgaben fehlen.'
+            missing_service_type: 'Die Art der IKT-Dienstleistung fehlt.'
+            missing_contract_start: 'Der Vertragsbeginn fehlt.'
+            missing_termination_reason: 'Der Vertrag ist beendet, der Grund fehlt.'
+            missing_supported_function: 'Dem Vertrag ist keine unterstützte Funktion zugeordnet.'
+            missing_critical_contract_field: 'Der Dienst trägt eine kritische oder wichtige Funktion; eine dafür verlangte Angabe fehlt (Fristen, Länder, Speicherung, Abhängigkeit).'
+            duplicate_contract_reference: 'Diese Vertragskennnummer kommt mehrfach vor.'
+            missing_subcontractor_lei: 'Dem Unterauftragnehmer fehlt die LEI; er bleibt in der Kette aus.'
+            missing_substitutability: 'Die Substituierbarkeit fehlt oder lässt sich aus „schwer“ nicht ableiten.'
+            missing_substitutability_reason: 'Der Grund für schwierige oder fehlende Substituierbarkeit fehlt.'
+            missing_last_audit: 'Das Datum der letzten Prüfung des Dienstleisters fehlt.'
+            missing_reintegration: 'Die Möglichkeit der Wiedereingliederung fehlt.'
+            missing_supported_function_impact: 'An den unterstützten Funktionen ist keine Auswirkung eines Ausfalls bewertet.'
+            missing_alternatives_assessment: 'Ob alternative Dienstleister identifiziert sind, ist nicht bewertet.'

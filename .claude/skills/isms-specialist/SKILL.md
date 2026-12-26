@@ -317,7 +317,7 @@ Die Artikelnummern aller zwölf Akte sind bestätigt; 2024/1774 ist seit 2026-12
 waren nicht am Primärtext geprüft und sind gelöscht; verbindlich sind `DORA_REFERENCE.md` und `config/dora_level2_acts.yaml`.
 
 **Im Tool schon abgedeckt (vor einer „Lücke“ prüfen):** DORA-Katalog Level 1 + Level 2, Mappings DORA↔ISO 27001/NIS-2/BAIT, RoI-Export
-(`DoraRegisterOfInformationExporter`), `DoraSubcontractor`-Kette, `DoraExitPlan`, `DoraDataFlow`, `ThreatLedPenetrationTest` (Lifecycle, Art. 26 nur
+(`DoraRoiCsvExporter`, `DoraRoiContractTables`), `DoraSubcontractor`-Kette, `DoraExitPlan`, `DoraDataFlow`, `ThreatLedPenetrationTest` (Lifecycle, Art. 26 nur
 mit abgeschlossenem TLPT erfüllt), Meldefristen 4h/24h/72h/1 Monat, Wizard-Prüfungen `Dora*Check`, Fristquelle in `config/deadline_types.yaml`.
 
 **Abgrenzung und Querbezug (EBA-Leitlinien, NIS-2/BSIG, KRITIS/CER): `DORA_ABGRENZUNG.md`.** Dort steht auch, was nicht belegt ist (andere KRITIS-Rechtsverordnungen als die BSI-KritisV; BSI-KritisV, BSIG und KRITIS-Dachgesetz sind am Text gelesen) — nicht aus dem Gedächtnis ergänzen.

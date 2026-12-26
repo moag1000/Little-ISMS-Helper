@@ -131,6 +131,7 @@ document.evidence.source	1
 document.evidence.type	1
 document.status	6
 document.type	1
+dora.roi.gap	1
 dora.status	1
 dora.tlpt.provider	2
 dora_data_flow.direction	3

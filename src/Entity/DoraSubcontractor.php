@@ -22,7 +22,7 @@ use Symfony\Component\Validator\Constraints as Assert;
  * chain (`parentSubcontractor`), forming an arbitrarily deep tree.
  *
  * The ESA RoI XBRL exporter walks this tree recursively to emit RT_04
- * detail rows (one per node) — see {@see \App\Service\Authority\DoraRoiXbrlExporter}.
+ * detail rows (one per node) — chain rows of template B_05.02 in {@see \App\Service\Authority\DoraRoiContractTables}.
  *
  * Module gate: `nis2_dora` (enforced in controller, not on the entity).
  */

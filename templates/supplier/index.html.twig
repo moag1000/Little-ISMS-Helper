@@ -24,8 +24,7 @@
     {% set supplierActions = supplierActions | merge([{ label: 'supplier.ict_library.title'|trans({}, 'suppliers'), variant: 'ghost', icon: 'nav-building', href: path('ict_provider_library_index') }]) %}
 {% endif %}
 {% if doraActive ?? false %}
-    {# Async DORA ROI export — opens dispatch modal  #}
-    {% set supplierActions = [{ label: 'dora.register_export.button'|trans({}, 'dora'), variant: 'ghost', icon: 'download', href: '#', attrs: { 'data-controller': 'fa-modal-dispatcher', 'data-action': 'click->fa-modal-dispatcher#open', 'data-fa-modal-id': 'doraRegisterExportModal' } }] | merge(supplierActions) %}
+    {% set supplierActions = [{ label: 'dora.register_export.button'|trans({}, 'dora'), variant: 'ghost', icon: 'download', href: path('dora_roi_index') }] | merge(supplierActions) %}
 {% endif %}
 {% if is_granted('ROLE_MANAGER') and is_module_active('lksg') %}
     {% set supplierActions = [{ label: 'supplier.action.lksg_export'|trans({}, 'suppliers'), variant: 'ghost', icon: 'download', href: path('app_supplier_lksg_annual_report_csv') }] | merge(supplierActions) %}
@@ -38,28 +37,6 @@
     actions: supplierActions
 }) }}
 
-{% if doraActive ?? false %}
-{# Async DORA ROI export dispatch modal #}
-<div class="fa-modal fa-modal--confirm fa-modal--neutral" id="doraRegisterExportModal"
-     data-controller="fa-modal" data-fa-modal-mode-value="confirm" data-fa-modal-tone-value="neutral"
-     role="dialog" aria-modal="true" aria-labelledby="doraRegisterExportModalLabel" aria-hidden="true">
-    <div class="fa-modal__backdrop" data-fa-modal-target="backdrop" data-action="click->fa-modal#backdropClick" aria-hidden="true"></div>
-    <div class="fa-modal__container" data-fa-modal-target="dialog"><header class="fa-modal__header"><span class="fa-modal__icon" aria-hidden="true"><i class="fa-icon fa-icon--nav-download"></i></span><div class="fa-modal__heading"><h2 class="fa-modal__title" id="doraRegisterExportModalLabel">{{ 'dora.register_export.modal.title'|trans({}, 'dora') }}</h2></div><button type="button" class="fa-modal__close" data-action="fa-modal#cancel" aria-label="Close"><i class="fa-icon fa-icon--ui-close" aria-hidden="true"></i></button></header>
-            <div class="fa-modal__body">
-                <p class="mb-0">{{ 'dora.register_export.modal.body'|trans({}, 'dora') }}</p>
-            </div>
-            <footer class="fa-modal__footer">
-                <button type="button" class="fa-cyber-btn fa-cyber-btn--ghost" data-action="fa-modal#cancel">{{ 'common.cancel'|trans({}, 'messages') }}</button>
-                <form method="post" action="{{ path('app_dora_register_export_csv_dispatch') }}" data-turbo="false" class="d-inline" data-fa-modal-target="form">
-                    <input type="hidden" name="_token" value="{{ csrf_token('dora_register_export_dispatch') }}">
-                    <button type="submit" class="fa-cyber-btn fa-cyber-btn--primary">
-                        <i class="fa-icon fa-icon--nav-download" aria-hidden="true"></i>
-                        {{ 'dora.register_export.modal.start'|trans({}, 'dora') }}
-                    </button>
-                </form></div>
-</div>
-</div>
-{% endif %}
 
 {% set _global_hints = alva_hints('supplier_index') %}
 {% if _global_hints|length > 0 %}

@@ -16,7 +16,7 @@ use Attribute;
  * JSON body. The attribute is repeatable; every listed module must be active.
  *
  *   #[RequiresModule('nis2_dora')]
- *   final class DoraRegisterExportController extends AbstractController
+ *   final class DoraComplianceController extends AbstractController
  *
  * Gate 11, PHPStan rule `tests/PHPStan/Rule/Gate/ModuleGateRule.php` (controller pass), verifies
  * that controllers serving framework-specific features carry this attribute

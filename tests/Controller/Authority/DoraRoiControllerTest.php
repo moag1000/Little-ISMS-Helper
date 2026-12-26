@@ -7,7 +7,7 @@ namespace App\Tests\Controller\Authority;
 use App\Entity\Authority\DoraRegisterOfInformation;
 use App\Entity\Tenant;
 use App\Repository\Authority\DoraRegisterOfInformationRepository;
-use App\Service\Authority\DoraRoiXbrlExporter;
+use App\Service\Authority\DoraRoiCsvExporter;
 use App\Service\ModuleConfigurationService;
 use App\Service\TenantContext;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
@@ -24,14 +24,14 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 final class DoraRoiControllerTest extends KernelTestCase
 {
     #[Test]
-    public function doraRoiXbrlExporterIsWiredInContainer(): void
+    public function doraRoiCsvExporterIsWiredInContainer(): void
     {
         self::bootKernel();
         $container = static::getContainer();
 
         self::assertTrue(
-            $container->has(DoraRoiXbrlExporter::class),
-            'DoraRoiXbrlExporter must be registered as a service'
+            $container->has(DoraRoiCsvExporter::class),
+            'DoraRoiCsvExporter must be registered as a service'
         );
     }
 
