@@ -182,14 +182,16 @@ final class MyDayControllerTest extends WebTestCase
     public function reviewDaysCountCalendarDaysAndDueTodayIsNotOverdue(): void
     {
         $this->risk->setStatus(RiskStatus::Assessed)->setRiskOwner($this->owner);
-        $this->risk->setReviewDate(new DateTimeImmutable('today'));
+        // "Today" is the tenant's calendar day (Europe/Berlin), not the server's: around 23:00-24:00 UTC they differ.
+        $berlin = new \DateTimeZone('Europe/Berlin');
+        $this->risk->setReviewDate(new DateTimeImmutable('today', $berlin));
         $this->em->flush();
         $this->client->loginUser($this->owner);
         $today = $this->client->request('GET', '/en/my-day')->text();
         self::assertStringContainsString('due today', $today);
         self::assertStringNotContainsString('overdue', str_replace('Review overdue', '', $today), 'due today is not overdue');
 
-        $this->risk->setReviewDate(new DateTimeImmutable('today +4 days'));
+        $this->risk->setReviewDate(new DateTimeImmutable('today +4 days', $berlin));
         $this->em->flush();
         self::assertStringContainsString('due in 4 d', $this->client->request('GET', '/en/my-day')->text());
     }
