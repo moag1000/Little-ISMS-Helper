@@ -78,6 +78,25 @@ final class FieldVisibilityResolver
     }
 
     /**
+     * The rule alone, without the deny log: forms ask it while they are built (#1600), which is no access
+     * attempt. Same answer as {@see canViewField()}.
+     */
+    public function mayView(string $entityClass, string $fieldKey, ?UserInterface $user): bool
+    {
+        $requiredRole = self::FIELD_ROLE_MAP[$entityClass][$fieldKey] ?? null;
+        // Field not in the sensitive MAP → always visible (non-breaking default).
+        if ($requiredRole === null) {
+            return true;
+        }
+        // No authenticated user → deny restricted field.
+        if ($user === null) {
+            return false;
+        }
+
+        return in_array($requiredRole, $this->roleHierarchy->getReachableRoleNames($user->getRoles()), true);
+    }
+
+    /**
      * Returns true when $user may view $fieldKey on $entityClass.
      *
      * Defaults to true for fields not listed in the MAP (additive,
@@ -90,22 +109,12 @@ final class FieldVisibilityResolver
      */
     public function canViewField(string $entityClass, string $fieldKey, ?UserInterface $user): bool
     {
-        $requiredRole = self::FIELD_ROLE_MAP[$entityClass][$fieldKey] ?? null;
-
-        // Field not in the sensitive MAP → always visible (non-breaking default).
-        if ($requiredRole === null) {
+        if ($this->mayView($entityClass, $fieldKey, $user)) {
             return true;
         }
-
-        // No authenticated user → deny restricted field.
+        $requiredRole = self::FIELD_ROLE_MAP[$entityClass][$fieldKey];
         if ($user === null) {
             return false;
-        }
-
-        $reachable = $this->roleHierarchy->getReachableRoleNames($user->getRoles());
-
-        if (in_array($requiredRole, $reachable, true)) {
-            return true;
         }
 
         // ── Deny path: log once per (entityClass, fieldKey) per request ──
