@@ -322,6 +322,8 @@ final class McpControllerTest extends WebTestCase
         $document = static::getContainer()->get(\App\Service\Suggestion\SuggestionQueue::class)->accept($suggestion, $isb);
 
         self::assertInstanceOf(\App\Entity\Document::class, $document);
+        $decided = $this->freshEm()->find(\App\Entity\Suggestion::class, $suggestionId);
+        self::assertSame($document->getId(), $decided?->getResultId(), 'the decision keeps the link to the record it created');
         $control = $this->freshEm()->find(\App\Entity\Control::class, $controlId);
         self::assertCount(1, $control->getEvidenceDocuments());
         self::assertSame('in_progress', $control->getImplementationStatus(), 'evidence never sets the implementation status');

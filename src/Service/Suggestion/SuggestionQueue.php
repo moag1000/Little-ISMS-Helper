@@ -150,6 +150,10 @@ class SuggestionQueue
                 ? trim($editedText)
                 : $suggestion->getEditableText();
             $result = $kind->apply($suggestion, $by, $text);
+            if (method_exists($result, 'getId') && $result->getId() === null) {
+                // A record the kind just created has no id yet; the decision keeps a link to it ("open result", ageing).
+                $this->entityManager->flush();
+            }
             $suggestion->decide(SuggestionStatus::Accepted, $by, $note, $result);
             $this->entityManager->flush();
             $connection->commit();
