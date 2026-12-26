@@ -30,6 +30,7 @@ use Symfony\Component\Form\FormEvent;
 use Symfony\Component\Form\FormEvents;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\File;
+use Symfony\Component\Validator\Constraints\NotNull;
 
 final class DocumentType extends AbstractType implements SectionMapInterface
 {
@@ -238,6 +239,8 @@ final class DocumentType extends AbstractType implements SectionMapInterface
                 'mapped' => false, // File upload is handled separately
                 'required' => $options['is_new'] ?? true,
                 'constraints' => [
+                    // The browser's `required` stops an empty submit; a script or a stripped attribute does not.
+                    ...(($options['is_new'] ?? true) ? [new NotNull(message: 'document.file_required')] : []),
                     new File(
                         maxSize: '10M',
                         mimeTypes: [
