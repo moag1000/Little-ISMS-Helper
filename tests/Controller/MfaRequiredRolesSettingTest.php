@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace App\Tests\Controller;
 
+use App\Entity\MfaToken;
 use App\Entity\Tenant;
 use App\Entity\User;
 use App\Repository\SystemSettingsRepository;
+use App\Service\MfaPolicyImpactService;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\Attributes\Test;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -62,6 +64,53 @@ final class MfaRequiredRolesSettingTest extends WebTestCase
             }
             $conn = $em->getConnection();
             $conn->delete('users', ['id' => $user->getId()]);
+            $conn->delete('tenant', ['id' => $tenant->getId()]);
+        }
+    }
+
+    #[Test]
+    public function thePageShowsWhomTheRequirementHitsBeforeItIsSaved(): void
+    {
+        $client = static::createClient();
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        $impact = static::getContainer()->get(MfaPolicyImpactService::class);
+        $uid = str_replace('.', '', uniqid('mfi', true));
+        $tenant = (new Tenant())->setName('MFI ' . $uid)->setCode('mfi_' . $uid);
+        $em->persist($tenant);
+        $make = static function (string $tag, string $role) use ($em, $tenant, $uid): User {
+            $user = (new User())->setEmail($tag . '_' . $uid . '@example.com')->setFirstName('M')->setLastName('I')
+                ->setRoles([$role])->setPassword('hashed_password')->setTenant($tenant)->setAuthProvider('local')->setIsActive(true);
+            $em->persist($user);
+
+            return $user;
+        };
+        $admin = $make('adm', 'ROLE_SUPER_ADMIN');
+        $em->flush();
+        $before = $impact->withoutSecondFactor(['ROLE_ISB', 'ROLE_ADMIN']);
+        $bare = $make('bare', 'ROLE_ISB');
+        $enrolled = $make('enr', 'ROLE_ISB');
+        $em->persist((new MfaToken())->setUser($enrolled)->setTokenType('totp')->setIsActive(true));
+        $em->flush();
+
+        try {
+            // An ISB without a second factor counts, one with an active factor does not.
+            $after = $impact->withoutSecondFactor(['ROLE_ISB', 'ROLE_ADMIN']);
+            self::assertSame($before['ROLE_ISB'] + 1, $after['ROLE_ISB']);
+            self::assertSame($before['ROLE_ADMIN'], $after['ROLE_ADMIN'], 'the hierarchy runs downwards: an ISB is no administrator');
+
+            $client->loginUser($admin);
+            $page = $client->request('GET', '/de/admin/settings/security');
+            self::assertResponseIsSuccessful();
+            $text = $page->filter('form[name="security_settings"]')->text();
+            self::assertStringContainsString($after['ROLE_ISB'] . ' aktive Konten ohne zweiten Faktor', $text);
+            self::assertStringContainsString('gilt sofort nach dem Speichern', $text);
+            self::assertStringContainsString('Sie haben selbst noch keinen zweiten Faktor eingerichtet', $page->text(), 'the viewer without a factor is warned about their own account');
+        } finally {
+            $conn = $em->getConnection();
+            $conn->executeStatement('DELETE FROM mfa_tokens WHERE user_id = ?', [$enrolled->getId()]);
+            foreach ([$admin, $bare, $enrolled] as $user) {
+                $conn->delete('users', ['id' => $user->getId()]);
+            }
             $conn->delete('tenant', ['id' => $tenant->getId()]);
         }
     }

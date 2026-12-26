@@ -193,6 +193,7 @@ my_day:
         due: 'Fällig'
         overdue_by: 'seit %days% Tg. überfällig'
         due_in: 'in %days% Tg. fällig'
+        due_today: heute fällig
         hours_left: 'noch %hours% h'
         sla_breached: Frist überschritten.
 

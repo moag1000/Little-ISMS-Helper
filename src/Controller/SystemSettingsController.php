@@ -105,7 +105,7 @@ class SystemSettingsController extends AbstractController
     }
     #[Route('/admin/settings/security', name: 'admin_settings_security', methods: ['GET', 'POST'])]
     #[IsGranted('ADMIN_EDIT')]
-    public function security(Request $request): Response
+    public function security(Request $request, \App\Service\MfaPolicyImpactService $mfaImpact): Response
     {
         if ($request->isMethod('POST')) {
             $this->denyAccessUnlessGranted(\App\Security\Voter\TenantScopedAdminVoter::ADMIN_GLOBAL_OP);
@@ -115,7 +115,9 @@ class SystemSettingsController extends AbstractController
             'mfa_required_roles' => $this->mfaRequiredRoles(),
         ];
 
-        $form = $this->createForm(SecuritySettingsType::class, $settings);
+        $form = $this->createForm(SecuritySettingsType::class, $settings, [
+            'mfa_without_factor' => $mfaImpact->withoutSecondFactor(SecuritySettingsType::MFA_ROLE_CHOICES),
+        ]);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {

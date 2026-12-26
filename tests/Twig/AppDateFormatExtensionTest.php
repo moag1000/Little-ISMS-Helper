@@ -97,7 +97,7 @@ final class AppDateFormatExtensionTest extends TestCase
     {
         $names = array_map(static fn ($f) => $f->getName(), $this->extension([])->getFilters());
 
-        self::assertSame(['fa_date', 'fa_datetime', 'fa_day', 'fa_time', 'fa_month'], $names);
+        self::assertSame(['fa_date', 'fa_datetime', 'fa_day', 'fa_days_until', 'fa_time', 'fa_month'], $names);
     }
 
     #[Test]
@@ -168,5 +168,23 @@ final class AppDateFormatExtensionTest extends TestCase
         // A date column (midnight) keeps its day.
         self::assertSame('27.01.2027', $ext->formatDay(new \DateTimeImmutable('2027-01-27 00:00:00', new \DateTimeZone('UTC'))));
         self::assertSame('—', $ext->formatDay(null));
+    }
+    #[Test]
+    public function daysUntilCountsCalendarDaysInTheOrganisationZone(): void
+    {
+        $ext = $this->extension(['application' => ['timezone' => 'Europe/Berlin']]);
+        $now = new \DateTimeImmutable('2026-12-25 13:38:00', new \DateTimeZone('Europe/Berlin'));
+
+        // A date column: four days out is 4 all day long (not 3 from the seconds to midnight), today is 0, not overdue.
+        self::assertSame(4, $ext->daysUntil(new \DateTimeImmutable('2026-12-29 00:00:00'), $now));
+        self::assertSame(1, $ext->daysUntil(new \DateTimeImmutable('2026-12-26 00:00:00'), $now));
+        self::assertSame(0, $ext->daysUntil(new \DateTimeImmutable('2026-12-25 00:00:00'), $now));
+        self::assertSame(-1, $ext->daysUntil(new \DateTimeImmutable('2026-12-24 00:00:00'), $now));
+        // A timestamp is zoned first: 23:30 UTC on the 25th is already the 26th in Berlin.
+        self::assertSame(1, $ext->daysUntil(new \DateTimeImmutable('2026-12-25 23:30:00', new \DateTimeZone('UTC')), $now));
+        // "now" is zoned too: 23:30 UTC on the 25th is the 26th in Berlin, so a deadline on the 26th is today.
+        $lateUtc = new \DateTimeImmutable('2026-12-25 23:30:00', new \DateTimeZone('UTC'));
+        self::assertSame(0, $ext->daysUntil(new \DateTimeImmutable('2026-12-26 00:00:00'), $lateUtc));
+        self::assertNull($ext->daysUntil(null, $now));
     }
 }

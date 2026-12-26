@@ -24,6 +24,9 @@
                     </h2>
                 </div>
                 <div class="fa-section__body">
+                    {% if app.user is not null and not app.user.hasActiveMfaToken %}
+                        {{ _fa_alert.render({variant: 'warning', class: 'mb-3', body: 'admin.settings.security.mfa_self_missing'|trans({}, 'admin')}) }}
+                    {% endif %}
                     {{ form_start(form) }}
                         {# Strict_whitelist — security settings must not
                            leak any new auth field without explicit review. #}

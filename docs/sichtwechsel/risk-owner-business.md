@@ -8,9 +8,9 @@ Frage dahinter lautet: Stimmt die Einschätzung noch, und was kostet es, wenn ni
 
 ## 1. Was will das System von mir?
 
-![Mein Tag mit einer Aufgabe: Risiko-Review, fällig in drei Tagen](img/risk-owner-business/01-mein-tag.png)
+![Mein Tag mit einer Aufgabe: Risiko-Review, fällig in wenigen Tagen](img/risk-owner-business/01-mein-tag.png)
 
-Genau eine Sache: das Risiko „Unbefugter Zugriff auf Finanzdaten“ ansehen und bestätigen, fällig in drei Tagen. Alles andere
+Genau eine Sache: das Risiko „Unbefugter Zugriff auf Finanzdaten“ ansehen und bestätigen, fällig in wenigen Tagen. Alles andere
 ist leer. Pflicht sind heute nur die Schritte 1 und 2. Den Rest sieht sich Michael Schweiger an, weil es um eigenes Geld
 geht.
 
