@@ -9,6 +9,7 @@ use App\AlvaHint\AlvaHint;
 use App\Entity\Tenant;
 use App\Entity\User;
 use App\Service\Authority\AuthorityHubService;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * Tier-1 regulatory hint: at least one EU authority reporting obligation is overdue.
@@ -27,6 +28,7 @@ final class OverdueAuthorityReportRule extends AbstractGlobalAlvaHintRule
 {
     public function __construct(
         private readonly AuthorityHubService $hubService,
+        private readonly TranslatorInterface $translator,
     ) {
     }
 
@@ -60,14 +62,20 @@ final class OverdueAuthorityReportRule extends AbstractGlobalAlvaHintRule
             return null;
         }
 
-        $summary = $this->hubService->getStatusSummary($tenant);
-        $overdueCount = $summary['overdue'];
+        $overdue = $this->hubService->getOverdueObligations($tenant);
+        $dateFormat = $this->translator->getLocale() === 'de' ? 'd.m.Y' : 'Y-m-d';
+        $named = array_map(function (array $o) use ($dateFormat): string {
+            $due = $o['nextDueAt'] ?? null;
+            $label = $this->translator->trans((string) $o['label'], [], 'eu_authorities');
+
+            return $due instanceof \DateTimeInterface ? $label . ' (' . $this->translator->trans('global.overdue_authority_report.due', [], 'alva') . ' ' . $due->format($dateFormat) . ')' : $label;
+        }, $overdue);
 
         return new AlvaHint(
             key: $this->key(),
             titleTranslationKey: 'global.overdue_authority_report.title',
             bodyTranslationKey: 'global.overdue_authority_report.body',
-            bodyTranslationParams: ['%count%' => (string) $overdueCount],
+            bodyTranslationParams: ['%count%' => (string) \count($overdue), '%obligations%' => implode('; ', $named)],
             translationDomain: 'alva',
             variant: 'danger',
             priorityTier: 1,
@@ -80,7 +88,7 @@ final class OverdueAuthorityReportRule extends AbstractGlobalAlvaHintRule
             actionMethod: 'GET',
             requiredRoles: ['ROLE_MANAGER'],
             mood: 'warning',
-            version: 1,
+            version: 2,
         );
     }
 }

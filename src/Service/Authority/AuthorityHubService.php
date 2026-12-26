@@ -144,20 +144,23 @@ class AuthorityHubService implements ResetInterface
         }
 
         // ─── DORA RoI XBRL ───────────────────────────────────────────────
-        $doraRecord = $this->doraRoiRepository->findCurrentYearForTenant($tenant);
-        $doraStatus = $this->computeDoraStatus($doraRecord);
-        $obligations[] = [
-            'authority'       => 'dora_roi',
-            'label'           => 'eu_authorities.hub.obligation.dora_roi',
-            'type'            => 'yearly',
-            'status'          => $doraStatus,
-            'nextDueAt'       => $this->computeDoraNextDue($doraRecord),
-            'lastSubmittedAt' => $doraRecord?->getSubmittedAt(),
-            'exportUrl'       => 'dora_roi_index',
-            'exportUrlParams' => [],
-            'module'          => 'nis2_dora',
-            'country'         => 'EU',
-        ];
+        // Only entities under DORA owe the register; for everyone else it is not an obligation at all.
+        if ($tenant->isDoraObligated()) {
+            $doraRecord = $this->doraRoiRepository->findCurrentYearForTenant($tenant);
+            $doraStatus = $this->computeDoraStatus($doraRecord);
+            $obligations[] = [
+                'authority'       => 'dora_roi',
+                'label'           => 'eu_authorities.hub.obligation.dora_roi',
+                'type'            => 'yearly',
+                'status'          => $doraStatus,
+                'nextDueAt'       => $this->computeDoraNextDue($doraRecord),
+                'lastSubmittedAt' => $doraRecord?->getSubmittedAt(),
+                'exportUrl'       => 'dora_roi_index',
+                'exportUrlParams' => [],
+                'module'          => 'nis2_dora',
+                'country'         => 'EU',
+            ];
+        }
 
         return $obligations;
     }
@@ -187,6 +190,19 @@ class AuthorityHubService implements ResetInterface
         }
 
         return $summary;
+    }
+
+    /**
+     * The obligations that are overdue, so a hint can name them (label key + due date).
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function getOverdueObligations(Tenant $tenant): array
+    {
+        return array_values(array_filter(
+            $this->getReportingObligationsForTenant($tenant),
+            static fn (array $o): bool => ($o['status'] ?? null) === 'overdue',
+        ));
     }
 
     /**

@@ -436,7 +436,21 @@ risk:
       (z.B. Kosten-Nutzen-Verhältnis, technische Machbarkeit)
     submit_request: Antrag einreichen
     required_approval_level: Erforderliche Genehmigungsstufe
-    approval_threshold_info: Risiken ab Score %threshold% erfordern Management-Genehmigung
+    approval_threshold_info: Risiken ab Restrisiko-Score %threshold% erfordern Management-Genehmigung
+    iso_note: 'ISO 27005:2022 Kap. 8.4.4 verlangt für die Risikoakzeptanz eine förmliche Genehmigung, abhängig vom Restrisiko.'
+    threshold:
+      automatic:
+        label: Automatische Akzeptanz
+        description: 'Niedrige Risiken (Score bis %max%) werden automatisch akzeptiert'
+      manager:
+        label: Genehmigung durch das Management
+        description: 'Mittlere Risiken (Score %min%–%max%) brauchen die Genehmigung des Managements'
+      executive:
+        label: Genehmigung durch die Leitung
+        description: 'Hohe und kritische Risiken (Score %min%–%max%) brauchen die Genehmigung der Leitung'
+    rejected:
+      title: Der Akzeptanzantrag wurde abgelehnt
+      body: '%by% hat den Antrag am %date% abgelehnt. Grund: %reason%'
     approval_levels:
       automatic: Automatische Genehmigung
       manager: Manager-Genehmigung erforderlich
@@ -447,9 +461,15 @@ risk:
       already_accepted: 'Dieses Risiko wurde bereits formal akzeptiert.'
       justification_required: 'Begründung ist erforderlich (ISO 27005:2022 Kl. 8.4.4).'
       reason_required: 'Ablehnungsgrund ist erforderlich.'
+      risk_appetite_missing: 'Es ist noch kein Risikoappetit festgelegt. Legen Sie ihn zuerst fest und lassen Sie ihn genehmigen, dann beantragen Sie die Akzeptanz erneut.'
+      risk_appetite_not_approved: 'Der Risikoappetit ist noch nicht genehmigt. Die Leitung oder der CISO muss ihn zuerst freigeben.'
+      risk_appetite_exceeded: 'Das Restrisiko (Stufe %level%) liegt über dem Risikoappetit der Organisation (höchstens %max%). Es braucht zuerst weitere Maßnahmen.'
+      assessment_incomplete: 'Die Risikobewertung ist noch nicht abgeschlossen.'
+      residual_incomplete: 'Das Restrisiko ist noch nicht bewertet.'
+      no_approver_configured: 'Für diese Stufe ist niemand als Genehmiger hinterlegt. Weisen Sie die passende Rolle zu.'
     success:
       auto_accepted: 'Risiko wurde automatisch akzeptiert (unterhalb des Genehmigungs-Schwellwerts).'
-      approval_requested: 'Akzeptanzantrag eingereicht. Genehmigung erforderlich durch %approver% (Stufe: %level%).'
+      approval_requested: 'Akzeptanzantrag eingereicht. Er wartet auf Genehmigung: %level%.'
       approved: 'Risikoakzeptanz wurde genehmigt.'
       rejected: 'Risikoakzeptanz wurde abgelehnt.'
     pending:

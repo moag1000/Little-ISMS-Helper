@@ -575,7 +575,6 @@ class RiskController extends AbstractController
             ]);
         }
 
-        // Get audit log history for this risk (last 10 entries)
         $auditLogs = $this->auditLogRepository->findByEntity('Risk', $risk->getId());
         $recentAuditLogs = array_slice($auditLogs, 0, 10);
 
@@ -607,6 +606,7 @@ class RiskController extends AbstractController
             'risk' => $risk,
             'auditLogs' => $recentAuditLogs,
             'totalAuditLogs' => count($auditLogs),
+            'acceptanceRejection' => \App\Service\Risk\AcceptanceRejectionNotice::forRisk($risk, $auditLogs),
             'isInherited' => $isInherited,
             'canEdit' => $canEdit,
             'currentTenant' => $tenant,

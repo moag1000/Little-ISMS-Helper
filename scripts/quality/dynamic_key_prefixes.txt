@@ -15,11 +15,12 @@ admin.location_map.peer	1
 admin.location_map.precision	1
 admin.queue.job_status	1
 admin.queue.scheduled.state	1
+admin.setup.step	1
 alva.mood	1
 annex.authority	1
 annex.value_label	2
 answer_library.category	2
-approval.error.four_eyes	1
+approval.error.four_eyes	2
 art30.col	1
 art30.csv	1
 art30.header	3
@@ -139,7 +140,7 @@ dora_exit_plan.trigger	3
 dora_subcontractor.criticality	2
 dora_subcontractor.substitutability	2
 dpia.pdf_doc.data_category	1
-dpia.risk_level	2
+dpia.risk_level	4
 dpia.status	4
 dsr.response_method	1
 dsr.status	3
@@ -172,8 +173,8 @@ incident.nis2_category	1
 incident.nis2_compliance	1
 incident.nis2_reason	1
 incident.reporting.duty	2
-incident.severity	6
-incident.status	2
+incident.severity	7
+incident.status	3
 incident.workflow.escalation	1
 incident_sla.severity	2
 industry_baseline.industry	2
@@ -185,7 +186,7 @@ journey.phase	1
 journey.status	1
 kpi_threshold.key	1
 level	1
-lifecycle	7
+lifecycle	9
 lifecycle.tenant_lifecycle	1
 lifecycle.transition	1
 location.geo.source	1
@@ -259,11 +260,10 @@ policy_wizard.auditor_score.reason	1
 policy_wizard.diff	1
 policy_wizard.document.norm_table.standard	1
 policy_wizard.konzern_rollup.trend.direction	1
-policy_wizard.mode	5
+policy_wizard.mode	4
 policy_wizard.preset	1
 policy_wizard.preset.conflict.field	1
 policy_wizard.result.workflow.status	1
-policy_wizard.review.roles.role	1
 policy_wizard.standard_badge	2
 policy_wizard.status	3
 policy_wizard.step	6
@@ -320,7 +320,8 @@ register.type	6
 report.doc.audience	1
 report.doc.chart.type	1
 report_builder.widget	1
-risk.acceptance.approval_levels	1
+risk.acceptance.approval_levels	2
+risk.acceptance.error	1
 risk.export	1
 risk.export.header	1
 risk.index.treatment	3
@@ -332,7 +333,7 @@ risk.matrix.level	2
 risk.matrix.likelihood	2
 risk.status	1
 risk.subject	1
-risk.treatment	2
+risk.treatment	3
 risk_treatment_plan.priority	7
 risk_treatment_plan.status	8
 role_management.permissions.action	1
@@ -397,8 +398,7 @@ vulnerability.status	3
 wizard.status	5
 wizard_run.status	1
 wizard_session.status	1
-workflow.status	6
+workflow.status	7
 workflow.step_description	1
 workflow.step_label	1
 workflow_instance.status	1
-admin.setup.step	1

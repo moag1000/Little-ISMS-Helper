@@ -122,7 +122,7 @@
                 {% embed '_components/_fa_alert.html.twig' with { props: { variant: approval_variant, class: 'mb-3' } } %}
                     {% block alert_body %}
                         <strong class="d-block">{{ ('risk.acceptance.approval_levels.' ~ required_level)|trans({}, 'risk') }}</strong>
-                        <small>{{ 'risk.acceptance.approval_threshold_info'|trans({'%score%': risk.residualRiskLevel}, 'risk') }}</small>
+                        <small>{{ 'risk.acceptance.approval_threshold_info'|trans({'%threshold%': approval_threshold}, 'risk') }}</small>
                     {% endblock %}
                 {% endembed %}
 
@@ -132,9 +132,9 @@
                         <div class="list-group-item {{ required_level == level ? 'active' : '' }}">
                             <div class="d-flex align-items-center justify-content-between">
                                 <div>
-                                    <div class="mb-1 fw-bold">{{ config.label }}</div>
+                                    <div class="mb-1 fw-bold">{{ config.label|trans({}, 'risk') }}</div>
                                     <small class="{{ required_level == level ? 'text-white' : 'text-muted' }}">
-                                        {{ config.description }}
+                                        {{ config.description|trans(config.params, 'risk') }}
                                     </small>
                                 </div>
                                 {% if required_level == level %}
@@ -149,7 +149,7 @@
                     <div class="fw-bold">{{ 'common.info'|trans({}, 'messages') }}</div>
                     <p class="small text-muted mb-0">
                         <i class="fa-icon fa-icon--status-info" aria-hidden="true"></i>
-                        ISO 27005:2022 Section 8.4.4 requires formal approval for risk acceptance based on residual risk level.
+                        {{ 'risk.acceptance.iso_note'|trans({}, 'risk') }}
                     </p>
                 </div>
             {% endblock %}

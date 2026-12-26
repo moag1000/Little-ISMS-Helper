@@ -20,11 +20,13 @@ final class BusinessRuleException extends AppException
      * @param string $message    Human-readable reason.
      * @param string|null $ruleCode  Machine-readable rule identifier (e.g. 'draft_required').
      * @param \Throwable|null $previous
+     * @param array<string, scalar> $messageParams values for the translated text of this rule code
      */
     public function __construct(
         string $message,
         private readonly ?string $ruleCode = null,
-        ?\Throwable $previous = null
+        ?\Throwable $previous = null,
+        private readonly array $messageParams = [],
     ) {
         parent::__construct($message, 0, $previous);
     }
@@ -32,5 +34,11 @@ final class BusinessRuleException extends AppException
     public function getRuleCode(): ?string
     {
         return $this->ruleCode;
+    }
+
+    /** @return array<string, scalar> */
+    public function getMessageParams(): array
+    {
+        return $this->messageParams;
     }
 }

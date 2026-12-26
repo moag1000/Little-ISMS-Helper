@@ -138,10 +138,11 @@ class HomeController extends AbstractController
         $pendingWorkflows = $user instanceof User
             ? ($this->workflowService?->getPendingApprovals($user) ?? $this->workflowInstanceRepository->findPendingForUser($user))
             : [];
-        $overdueWorkflows = $this->workflowInstanceRepository->findOverdue();
-        $upcomingDeadlines = $this->workflowInstanceRepository->findUpcomingDeadlines(
+        // #1599: only chains the person may open (WorkflowInstanceVoter), as the workflow list does.
+        $overdueWorkflows = $this->visibleWorkflows($this->workflowInstanceRepository->findOverdue());
+        $upcomingDeadlines = $this->visibleWorkflows($this->workflowInstanceRepository->findUpcomingDeadlines(
             new DateTimeImmutable('+24 hours')
-        );
+        ));
 
         // Compliance Wizard Status (quick overview for dashboard)
         $complianceSummary = $this->complianceWizardService->getOverallComplianceSummary($tenant);
@@ -386,6 +387,22 @@ class HomeController extends AbstractController
      *
      * @return array<array{type: string, icon: string, color: string, label: string, count: int, url: string, priority: int}>
      */
+    /**
+     * @param iterable<\App\Entity\WorkflowInstance> $instances
+     * @return list<\App\Entity\WorkflowInstance>
+     */
+    private function visibleWorkflows(iterable $instances): array
+    {
+        $visible = [];
+        foreach ($instances as $instance) {
+            if ($this->isGranted(\App\Security\Voter\WorkflowInstanceVoter::VIEW, $instance)) {
+                $visible[] = $instance;
+            }
+        }
+
+        return $visible;
+    }
+
     private function getUrgentTasks(
         ?Tenant $tenant,
         ?UserInterface $user,

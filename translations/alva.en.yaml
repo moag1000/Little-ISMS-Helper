@@ -368,7 +368,8 @@ global:
         action: 'Create channel'
     overdue_authority_report:
         title: 'EU Authority Report Overdue'
-        body: '%count% EU authority reporting obligation(s) overdue (GDPR Art. 33 / NIS-2 BSIG § 33 / DORA Art. 28). Report now.'
+        body: '%count% reporting obligation(s) to authorities overdue: %obligations%. Please deal with them in the Authority Hub.'
+        due: due
         action: 'Open Authority Hub'
     dora_roi_export_due:
         title: 'DORA RoI Not Yet Submitted'
