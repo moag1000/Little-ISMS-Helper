@@ -51,24 +51,29 @@ class EntraSettingsController extends AbstractController
         $enabled = $request->request->getBoolean('enabled');
         $directory = trim((string) $request->request->get('directory_id', ''));
         $client = trim((string) $request->request->get('client_id', ''));
-        $controlId = trim((string) $request->request->get('control_id', ''));
+        $controlIds = [];
+        foreach (array_column(EntraSettings::CHECKS, 0) as $field) {
+            $controlIds[$field] = trim((string) $request->request->get($field, ''));
+        }
         $secret = (string) $request->request->get('client_secret', '');
         $current = $this->settings->get($tenant);
 
         $valid = ($directory === '' || EntraSettings::isGuid($directory)) && ($client === '' || EntraSettings::isGuid($client));
-        if ($valid && $controlId !== '' && !$this->controls->findOneBy(['tenant' => $tenant, 'controlId' => $controlId]) instanceof Control) {
-            $this->addFlash('danger', 'entra.flash.control_unknown');
+        foreach ($valid ? array_filter($controlIds) : [] as $controlId) {
+            if (!$this->controls->findOneBy(['tenant' => $tenant, 'controlId' => $controlId]) instanceof Control) {
+                $this->addFlash('danger', 'entra.flash.control_unknown');
 
-            return $this->redirectToRoute('admin_settings_entra');
+                return $this->redirectToRoute('admin_settings_entra');
+            }
         }
-        $complete = $directory !== '' && $client !== '' && $controlId !== '' && ($secret !== '' || $current['has_secret']);
+        $complete = $directory !== '' && $client !== '' && array_filter($controlIds) !== [] && ($secret !== '' || $current['has_secret']);
         if (!$valid || ($enabled && !$complete)) {
             $this->addFlash('danger', $valid ? 'entra.flash.incomplete' : 'entra.flash.guid_invalid');
 
             return $this->redirectToRoute('admin_settings_entra');
         }
 
-        $stored = $this->settings->save($tenant, $enabled, $directory, $client, $secret !== '' ? $secret : null, $request->request->getBoolean('clear_secret'), $controlId);
+        $stored = $this->settings->save($tenant, $enabled, $directory, $client, $secret !== '' ? $secret : null, $request->request->getBoolean('clear_secret'), $controlIds['control_id'], $controlIds['ca_control_id'], $controlIds['roles_control_id']);
         $this->auditLogger->logUpdate(
             entityType: 'Tenant',
             entityId: $tenant->getId(),
@@ -86,7 +91,7 @@ class EntraSettingsController extends AbstractController
     public function run(): Response
     {
         $outcome = $this->runner->run($this->tenant());
-        $this->addFlash($outcome['status'] === 'offered' || $outcome['status'] === 'unchanged' ? 'success' : 'danger', 'entra.flash.run_' . $outcome['status']);
+        $this->addFlash(in_array($outcome['status'], ['offered', 'unchanged'], true) ? 'success' : 'danger', 'entra.flash.run_' . $outcome['status']);
 
         return $this->redirectToRoute('admin_settings_entra');
     }

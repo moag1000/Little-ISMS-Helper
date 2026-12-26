@@ -3,7 +3,7 @@ entra:
     subtitle: Fetches the MFA registration itself and puts it into the suggestion queue as evidence. Off by default.
     setup:
         title: Set up access
-        intro: 'Create an app registration in Entra, give it the application permission "AuditLog.Read.All" (read only, admin consent) and enter directory ID, application ID and a client secret here. The retrieval needs nothing more.'
+        intro: 'Create an app registration in Entra, give it the application permissions named below (read only, admin consent) and enter directory ID, application ID and a client secret here.'
         enabled: Switch the retrieval on for this organisation
         directory: Directory ID (tenant)
         directory_help: A GUID, as Entra shows it.
@@ -12,8 +12,15 @@ entra:
         secret_stored: Stored, encrypted. Leave empty to keep it.
         secret_missing: None stored yet.
         clear_secret: Delete secret
-        control: Control the evidence belongs to
-        control_help: ID of a control of the organisation, for example the one for authentication.
+    checks:
+        title: What is fetched
+        intro: 'Each statement belongs to a control of the organisation and needs its own permission. Leave empty what should not be fetched; the app registration then does not need that permission either.'
+        mfa: Control for MFA registration
+        mfa_help: 'Permission AuditLog.Read.All. Number of accounts with a second factor, administrators and guests included (counted only).'
+        conditional_access: Control for Conditional Access
+        conditional_access_help: 'Permission Policy.Read.All. Is a second factor required for all users and applications (enforcement)?'
+        privileged_roles: Control for privileged roles
+        privileged_roles_help: 'Permission RoleManagement.Read.Directory. To how many accounts the Global Administrator role is assigned (the number only).'
     run:
         title: Retrieve
         intro: 'The retrieval runs by itself once a month. Start it right away here.'
@@ -33,6 +40,6 @@ entra:
         incomplete: Missing details to switch it on (directory, application, secret, control).
         run_offered: Retrieved. The evidence is waiting in the suggestion queue.
         run_unchanged: Retrieved. The same statement is already in the suggestion queue.
-        run_error: The retrieval failed. The reason is shown above under "Last retrieval".
+        run_error: At least one statement failed. The reason is shown above under "Last retrieval".
         run_no_control: The control that was entered no longer exists.
         run_not_ready: The retrieval is not set up or not switched on.

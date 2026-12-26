@@ -3,7 +3,7 @@ entra:
     subtitle: Holt die MFA-Registrierung selbst ab und legt sie als Nachweis in die Vorschlagsliste. Standardmäßig aus.
     setup:
         title: Zugang einrichten
-        intro: 'In Entra eine App-Registrierung anlegen, ihr die Anwendungsberechtigung „AuditLog.Read.All“ geben (nur lesend, Administratorzustimmung) und hier Verzeichnis-ID, Anwendungs-ID und ein Clientgeheimnis eintragen. Mehr braucht der Abruf nicht.'
+        intro: 'In Entra eine App-Registrierung anlegen, ihr die unten genannten Anwendungsberechtigungen geben (nur lesend, Administratorzustimmung) und hier Verzeichnis-ID, Anwendungs-ID und ein Clientgeheimnis eintragen.'
         enabled: Abruf für diese Organisation einschalten
         directory: Verzeichnis-ID (Mandant)
         directory_help: Eine GUID, wie sie Entra anzeigt.
@@ -12,8 +12,15 @@ entra:
         secret_stored: Gespeichert, verschlüsselt. Leer lassen, um es zu behalten.
         secret_missing: Noch keines gespeichert.
         clear_secret: Geheimnis löschen
-        control: Maßnahme, zu der der Nachweis gehört
-        control_help: Kennung einer Maßnahme der Organisation, zum Beispiel die zur Authentisierung.
+    checks:
+        title: Was abgerufen wird
+        intro: 'Jede Aussage gehört zu einer Maßnahme der Organisation und braucht eine eigene Berechtigung. Leer lassen, was nicht abgerufen werden soll; dann braucht die App-Registrierung diese Berechtigung auch nicht.'
+        mfa: Maßnahme für die MFA-Registrierung
+        mfa_help: 'Berechtigung AuditLog.Read.All. Zahl der Konten mit zweiter Stufe, auch Administratoren und Gäste (nur gezählt).'
+        conditional_access: Maßnahme für bedingten Zugriff
+        conditional_access_help: 'Berechtigung Policy.Read.All. Wird die zweite Stufe für alle Benutzer und Anwendungen verlangt (Durchsetzung)?'
+        privileged_roles: Maßnahme für privilegierte Rollen
+        privileged_roles_help: 'Berechtigung RoleManagement.Read.Directory. Wie vielen Konten die Rolle Globaler Administrator zugewiesen ist (nur die Zahl).'
     run:
         title: Abrufen
         intro: 'Der Abruf läuft einmal im Monat von selbst. Hier lässt er sich sofort anstoßen.'
@@ -33,6 +40,6 @@ entra:
         incomplete: Zum Einschalten fehlen Angaben (Verzeichnis, Anwendung, Geheimnis, Maßnahme).
         run_offered: Abgerufen. Der Nachweis wartet in der Vorschlagsliste.
         run_unchanged: Abgerufen. Derselbe Stand liegt schon in der Vorschlagsliste.
-        run_error: Der Abruf ist fehlgeschlagen. Der Grund steht unten bei „Letzter Abruf“.
+        run_error: Mindestens eine Aussage ist fehlgeschlagen. Der Grund steht unten bei „Letzter Abruf“.
         run_no_control: Die eingetragene Maßnahme gibt es nicht mehr.
         run_not_ready: Der Abruf ist nicht eingerichtet oder nicht eingeschaltet.

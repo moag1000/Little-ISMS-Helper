@@ -250,8 +250,15 @@ suggestions:
                 ok: in order
                 deviation: deviation
                 info: note
-        entra_mfa:
-            summary: 'Of %members% member accounts, %registered% have registered a second factor; of the %admins% administrator accounts, %admins_registered%. This counts registration, not enforcement through Conditional Access.'
+        entra:
+            source:
+                mfa: Microsoft Entra ID, MFA registration
+                conditional_access: Microsoft Entra ID, Conditional Access
+                privileged_roles: Microsoft Entra ID, privileged roles
+            summary:
+                mfa: 'Of %members% member accounts, %registered% have registered a second factor; of the %admins% administrator accounts, %admins_registered%; plus %guests% guest accounts (not rated). This counts registration, not enforcement through Conditional Access.'
+                conditional_access: 'Of %enabled% enabled Conditional Access policies, %all% require a second factor for all users and all applications, %excluded% of them with exclusions (accounts, groups or roles). Only enabled policies count, not report-only. Routes through Security Defaults, authentication strengths or per-user MFA are not recognised by this check.'
+                privileged_roles: 'The Global Administrator role is permanently assigned to %global_admins% distinct accounts, groups or services. Time-limited assignments (Privileged Identity Management) are not included. The number only, no names.'
         record_transition:
             title: 'Change status: %record% (%from% → %to%)'
             no_reason: 'Proposed without a reason.'
