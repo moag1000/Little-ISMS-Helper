@@ -35,6 +35,7 @@ class NotificationRule
     private ?Tenant $tenant = null;
 
     #[ORM\Column(length: 120)]
+    #[Assert\NotBlank]
     private string $name = '';
 
     #[ORM\Column(name: 'event_type', length: 80)]
