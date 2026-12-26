@@ -244,6 +244,7 @@ asset:
     owner_person: -- Select Person from master data --
     tisax_information_classification: '-- Select classification --'
   type:
+    application: Application
     information: 'Information'
     software: 'Software (application, library, OS)'
     hardware: 'Hardware (server, workstation, network device)'

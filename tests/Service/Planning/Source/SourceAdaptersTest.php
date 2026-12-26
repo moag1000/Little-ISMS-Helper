@@ -806,6 +806,7 @@ final class SourceAdaptersTest extends TestCase
     {
         $adapter = new DataSubjectRequestAdapter(
             $this->createStub(DataSubjectRequestRepository::class),
+            $this->createStub(\Symfony\Contracts\Translation\TranslatorInterface::class),
         );
 
         self::assertSame('dsr', $adapter->slug());
@@ -818,6 +819,7 @@ final class SourceAdaptersTest extends TestCase
     {
         $adapter = new DataSubjectRequestAdapter(
             $this->createStub(DataSubjectRequestRepository::class),
+            $this->createStub(\Symfony\Contracts\Translation\TranslatorInterface::class),
         );
 
         $deadline = new DateTimeImmutable('2026-09-30');
@@ -829,11 +831,24 @@ final class SourceAdaptersTest extends TestCase
         self::assertStringContainsString('access', $adapter->titleOf($item));
     }
 
+    public function testDsrAdapterTitleUsesTranslatedRequestType(): void
+    {
+        $translator = $this->createStub(\Symfony\Contracts\Translation\TranslatorInterface::class);
+        $translator->method('trans')->willReturn('Auskunftsrecht (Art. 15)');
+        $adapter = new DataSubjectRequestAdapter($this->createStub(DataSubjectRequestRepository::class), $translator);
+
+        $title = $adapter->titleOf((new DataSubjectRequest())->setRequestType('access'));
+
+        self::assertStringStartsWith('Auskunftsrecht (Art. 15)', $title);
+        self::assertStringNotContainsString('DSR', $title);
+    }
+
     #[Test]
     public function testDsrAdapterDueDateFollowsTheExtension(): void
     {
         $adapter = new DataSubjectRequestAdapter(
             $this->createStub(DataSubjectRequestRepository::class),
+            $this->createStub(\Symfony\Contracts\Translation\TranslatorInterface::class),
         );
 
         $extended = new DateTimeImmutable('2026-11-30');
@@ -850,6 +865,7 @@ final class SourceAdaptersTest extends TestCase
     {
         $adapter = new DataSubjectRequestAdapter(
             $this->createStub(DataSubjectRequestRepository::class),
+            $this->createStub(\Symfony\Contracts\Translation\TranslatorInterface::class),
         );
 
         foreach (['received', 'identity_verification', 'in_progress', 'extended'] as $open) {
@@ -866,6 +882,7 @@ final class SourceAdaptersTest extends TestCase
     {
         $adapter = new DataSubjectRequestAdapter(
             $this->createStub(DataSubjectRequestRepository::class),
+            $this->createStub(\Symfony\Contracts\Translation\TranslatorInterface::class),
         );
 
         foreach (['completed', 'rejected'] as $terminal) {
@@ -1302,7 +1319,7 @@ final class SourceAdaptersTest extends TestCase
             ->with($tenant)
             ->willReturn([$open]);
 
-        $adapter = new DataSubjectRequestAdapter($repo);
+        $adapter = new DataSubjectRequestAdapter($repo, $this->createStub(\Symfony\Contracts\Translation\TranslatorInterface::class));
         $result  = iterator_to_array($adapter->findConvertible($tenant));
 
         self::assertSame([$open], $result);

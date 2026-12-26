@@ -305,7 +305,7 @@
                                         I: {{ asset.integrityValue }},
                                         A: {{ asset.availabilityValue }}
                                     </td>
-                                    <td>{{ asset.status }}</td>
+                                    <td>{{ ('asset.status.' ~ asset.status)|trans({}, 'asset') }}</td>
                                 </tr>
                             {% endfor %}
                         {% endblock %}

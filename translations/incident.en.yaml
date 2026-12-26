@@ -269,7 +269,7 @@ incident:
     failed_controls: 'Controls that did not prevent the incident. This proposes a lower effectiveness rating (ISO 27001 9.1, A.5.27).'
     nis2_notification_required: 'NIS-2 Art. 23 (3): the entity assesses whether the incident is significant. Until then the pre-check applies and the deadlines run from detection.'
     dora_final_report_submitted_at: 'DORA Art. 19 (4) (c): one month after the intermediate report.'
-    status_readonly: 'Status is driven by the Incident lifecycle workflow (detected → analyzed → contained → resolved → closed). Direct edit disabled; use the status actions on the show page (LifecycleService::transition).'
+    status_readonly: 'The status is driven by the lifecycle workflow (Detected → Analysed → Contained → Resolved → Closed). Direct editing is disabled; use the status actions on the detail page.'
     closed_by_lifecycle: 'Set by the lifecycle step "Close".'
     reported_via_mark: 'Set with "Mark as reported" in the reporting duties section, also afterwards with the time of the report (NIS-2 Art. 23, DORA Art. 19).'
     visible_to_holding: 'Default on: holding / group CISO can see this incident to coordinate group-level response. Disable only for confidential cases (e.g. HR).'

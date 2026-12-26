@@ -154,6 +154,16 @@ mfa:
         no_codes_left: Keine Backup-Codes mehr verfügbar. Generieren Sie sofort neue Codes.
         low_codes: 'Nur noch wenige Backup-Codes verfügbar. Erwägen Sie die Generierung neuer Codes.'
         description: 'Backup-Codes sind Notfall-Wiederherstellungscodes für den Fall, dass Sie keinen Zugriff auf Ihr primäres Authenticator-Gerät haben.'
+    step_up:
+        title: 'Nachweis für Änderungen am Zugang'
+        password: 'Aktuelles Passwort'
+        code: 'Code des zweiten Faktors'
+        code_alternative: 'oder Code des zweiten Faktors'
+        error:
+            missing: 'Bitte aktuelles Passwort oder Code des zweiten Faktors angeben.'
+            invalid: 'Passwort oder Code stimmt nicht. Es wurde nichts geändert.'
+            throttled: 'Zu viele Versuche. Bitte später erneut versuchen.'
+            unavailable: 'Für dieses Konto gibt es weder ein lokales Passwort noch einen zweiten Faktor. Änderungen an Passwort und zweitem Faktor laufen über den Administrator oder den Anmeldedienst.'
 mfa_token:
     edit: 'MFA-Token bearbeiten'
     edit.subtitle: 'Authentifizierungsgerät bearbeiten'
@@ -236,13 +246,3 @@ mfa_token:
         verify_instructions: 'Geben Sie den 6-stelligen Code ein'
         code_help: 'Code wird alle 30 Sekunden aktualisiert'
         verify_button: 'Verifizieren'
-    step_up:
-        title: 'Nachweis für Änderungen am Zugang'
-        password: 'Aktuelles Passwort'
-        code: 'Code des zweiten Faktors'
-        code_alternative: 'oder Code des zweiten Faktors'
-        error:
-            missing: 'Bitte aktuelles Passwort oder Code des zweiten Faktors angeben.'
-            invalid: 'Passwort oder Code stimmt nicht. Es wurde nichts geändert.'
-            throttled: 'Zu viele Versuche. Bitte später erneut versuchen.'
-            unavailable: 'Für dieses Konto gibt es weder ein lokales Passwort noch einen zweiten Faktor. Änderungen an Passwort und zweitem Faktor laufen über den Administrator oder den Anmeldedienst.'

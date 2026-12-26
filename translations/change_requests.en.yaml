@@ -120,6 +120,9 @@ change_request:
         supplier: 'Supplier'
         organizational: 'Organizational'
         other: 'Other'
+        standard: 'Standard change'
+        normal: 'Normal change'
+        emergency: 'Emergency change'
     priority:
         critical: 'Critical'
         high: 'High'

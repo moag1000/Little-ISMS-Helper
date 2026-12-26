@@ -43,13 +43,13 @@
         {% if requirement.priority %}
             <div class="fa-drawer__kv">
                 <span class="label">{{ 'compliance.requirement.col.priority'|trans({}, 'compliance') }}</span>
-                <span>{{ requirement.priority }}</span>
+                <span>{{ ('compliance.priority.' ~ requirement.priority|lower)|trans({}, 'compliance') }}</span>
             </div>
         {% endif %}
         {% if fulfillment %}
             <div class="fa-drawer__kv">
                 <span class="label">{{ 'compliance.requirement.col.fulfillment'|trans({}, 'compliance') }}</span>
-                <span>{{ fulfillment.fulfillmentPercentage }}% · {{ fulfillment.status }}</span>
+                <span>{{ fulfillment.fulfillmentPercentage }}% · {{ ('compliance.fulfillment_rule.status.' ~ fulfillment.status)|trans({}, 'compliance') }}</span>
             </div>
         {% endif %}
         {% if maturity.current is not null or maturity.target is not null %}

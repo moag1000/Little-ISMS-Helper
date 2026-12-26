@@ -45,7 +45,7 @@ control:
     effectiveness_derived: 'Without an effectiveness test in the last 12 months derived from the incidents on %assets% protected assets (score %score% of 100); changes come as a suggestion. Record a test to set the rating yourself.'
     control_id: ISO 27001:2022 Annex A Control ID
     applicable_explained: "Applicability (ISO 27001 6.1.3 d): 'Applicable' = this control is relevant and MUST be implemented. 'Not applicable' = not relevant for your ISMS scope — justification in 'Justification' field is MANDATORY. Example: A.7.4 (Physical monitoring) may be 'not applicable' for a cloud-only company."
-    implementation_status_explained: "Implementation status: not_started = not yet begun, planned = planned (deadline set), in_progress = being implemented (partially effective), implemented = fully implemented and effective, verified = confirmed effective through audit/testing. Note: Only 'applicable' controls count toward compliance percentage."
+    implementation_status_explained: "Implementation status: Not started = not yet begun, Planned = deadline set, In progress = partially effective, Implemented = fully implemented and effective, Verified = confirmed effective through audit or testing. Note: Only 'applicable' controls count toward compliance percentage."
     implementation_status_caveat: "Note: Only controls marked 'applicable' count toward the compliance percentage."
     evidence_documents: "Linked evidence documents (ISO 27001 §7.5). Multiple selection possible."
     owner_required_marker: "Required: a User OR a master-data Person as owner (free text alone is not sufficient)."

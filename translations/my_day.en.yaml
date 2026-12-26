@@ -27,7 +27,7 @@ my_day:
         four_eyes: '4-eyes requests'
         acknowledgements: 'Policy ack pending'
         findings: 'Findings (mine)'
-        dsrs: 'DSR (mine)'
+        dsrs: 'Data subject requests (mine)'
         corrective_actions_overdue: 'Corrective actions'
         risk_acceptance_expiring: 'Risk acceptance expiring'
         documents_review_overdue: 'Document reviews'
