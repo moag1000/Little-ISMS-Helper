@@ -132,7 +132,7 @@ trait SupplierDoraContractTrait
      */
     #[ORM\ManyToMany(targetEntity: BusinessProcess::class)]
     #[ORM\JoinTable(name: 'supplier_dora_function')]
-    private Collection $doraSupportedFunctions;
+    private ?Collection $doraSupportedFunctions = null;
 
 
     public function getDoraContractReference(): ?string
@@ -306,7 +306,7 @@ trait SupplierDoraContractTrait
     /** @return Collection<int, BusinessProcess> */
     public function getDoraSupportedFunctions(): Collection
     {
-        // Lazy, so the Supplier constructor stays untouched (a typed property Doctrine did not hydrate is uninitialised).
+        // Lazy, so the Supplier constructor stays untouched; null (not uninitialised) until first use, as the audit logger reads every property.
         return $this->doraSupportedFunctions ??= new ArrayCollection();
     }
 
