@@ -75,6 +75,7 @@ und stehen mit Administrator und Person im Audit-Log (`mfa_token_deleted`); den 
 
 ### Geändertes Verhalten (5.x)
 
+- **NIS-2-Registrierung: „Als gemeldet markieren“ dürfen die, an die die Frist geht.** Bisher verlangte der Knopf ROLE_ADMIN, die Frist ging aber an die benannten Kontakte, ISB und CISO; sie sahen weder Knopf noch Hinweis. Jetzt darf jeder Manager und jede benannte Kontaktperson die Registrierung als gemeldet markieren (Rechte wie „Bearbeiten“). Admins behalten das Recht. Nichts zu tun, keine Migration.
 - **Konten können befristet werden (für externe Auditoren).** In der Benutzerbearbeitung gibt es „Zugang befristet bis“. Ab diesem
   Zeitpunkt kann sich das Konto nicht mehr anmelden; eine offene Sitzung und der API-/MCP-Zugang enden im selben Augenblick,
   ohne dass ein Job läuft. Das Konto bleibt erhalten, Löschen ist nicht nötig; ein neues Datum öffnet es wieder. Eine

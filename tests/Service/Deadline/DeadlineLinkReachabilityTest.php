@@ -130,6 +130,8 @@ final class DeadlineLinkReachabilityTest extends WebTestCase
         'control_review' => 'app_soa_review_confirm',
         // T3: the review reminder reaches the entry's owner; confirming used to need ROLE_MANAGER.
         'register_review' => 'app_register_entry_reviewed',
+        // #1598: the deadline went to ISB/CISO/contacts while "Als gemeldet markieren" asked for ROLE_ADMIN.
+        'nis2_registration' => 'nis2_registration_mark_reported',
     ];
 
     /**
@@ -153,7 +155,7 @@ final class DeadlineLinkReachabilityTest extends WebTestCase
      * POST routes of the link's controller that settle a review duty, by the route NAME's last part (the path
      * and the controller prefix carry "review" for every management-review or access-review route).
      */
-    private const string REVIEW_ACTION_ROUTE = '/(?:^|_)(?:reviewed|review_confirm|confirm_review|complete_review|mark_reviewed)$/';
+    private const string REVIEW_ACTION_ROUTE = '/(?:^|_)(?:reviewed|review_confirm|confirm_review|complete_review|mark_reviewed|mark_reported|mark_submitted)$/';
 
     /** Routes a refused or redirected-away person lands on. */
     private const string REFUSED_LANDING = '/^(app_dashboard|app_home|app_login|app_mfa_|mfa_|app_setup|app_persona_dashboard)/';

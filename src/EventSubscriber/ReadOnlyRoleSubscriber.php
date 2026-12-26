@@ -81,6 +81,7 @@ final class ReadOnlyRoleSubscriber implements EventSubscriberInterface
         // top management or the CISO); ROLE_USER steps and audit work stay closed to reviewers there.
         'app_lifecycle_transition',
         'app_risk_reject_acceptance',
+        'nis2_registration_mark_reported', // #1598: the named contact the deadline reaches (Nis2RegistrationProfileVoter decides; a read-only role passes only as that person)
         'app_quick_fix_',        // own guard (QuickFixGuard)
         'session_terminate_single',
         'app_login',
