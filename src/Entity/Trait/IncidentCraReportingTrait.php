@@ -22,6 +22,8 @@ use Symfony\Component\Validator\Constraints as Assert;
  */
 trait IncidentCraReportingTrait
 {
+    use IncidentDoraClassificationTrait;
+
     public const string CRA_ACTIVELY_EXPLOITED_VULNERABILITY = 'actively_exploited_vulnerability';
     public const string CRA_SEVERE_INCIDENT = 'severe_incident';
     public const array CRA_KINDS = [self::CRA_ACTIVELY_EXPLOITED_VULNERABILITY, self::CRA_SEVERE_INCIDENT];
