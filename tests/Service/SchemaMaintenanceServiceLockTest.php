@@ -69,7 +69,7 @@ class SchemaMaintenanceServiceLockTest extends TestCase
         $conn = $this->createMock(\Doctrine\DBAL\Connection::class);
         $conn->method('fetchOne')->willReturn(0);
 
-        $result = $this->makeServiceWithConnection($conn)->reconcileSchema();
+        $result = $this->makeServiceWithConnection($conn)->reconcileSchema('system', false);
 
         self::assertFalse($result['success']);
         self::assertSame('locked', $result['blocked']);

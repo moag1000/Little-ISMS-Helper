@@ -10,12 +10,13 @@ parameters:
     paths:
         - src/
 
-    # Raised from 1 → 5 (with a baseline for the existing backlog), 5 → 6 on 2026-12-25. Level 5 adds
+    # Raised from 1 → 5 (with a baseline for the existing backlog), 5 → 6 on 2026-12-25, 6 → 7 on 2026-12-26. Level 5 adds
     # undefined method/property detection on resolved types and argument-type
     # checks — the class of static bug that previously slipped through. Level 6 adds missing
     # parameter/return/generic types (1,756 findings when measured, 1,667 of them
-    # missingType.iterableValue, ignored below; the other 89 were fixed, none went into the baseline).
-    level: 6
+    # missingType.iterableValue, ignored below; the other 89 were fixed, none went into the baseline). Level 7 adds union-type checks
+    # (779 findings when measured, all fixed in code, none baselined). Levels 8 and 9 stay off.
+    level: 7
 
     # Analysed as PHP 8.5, the minimum, on every machine (the prod image runs 8.6), so a baseline entry matches
     # or is stale regardless of the PHP that runs PHPStan. An entry that no longer matches fails the build:

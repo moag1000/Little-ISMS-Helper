@@ -20,7 +20,7 @@ final class ClauseCoverageCheck
 
     /**
      * @param array<string, mixed> $check config keys `checks` (key => check definition), `min_score`
-     * @param callable(array<string, mixed>): ?array{score: float|int} $run runs one sub-check, null = not a data check
+     * @param callable(array<string, mixed>): ?array<string, mixed> $run runs one sub-check, null = not a data check
      * @param callable(string): bool $moduleActive
      * @return array{score: float, details: array<string, mixed>, gap: array<string, mixed>|null}
      */
@@ -39,7 +39,7 @@ final class ClauseCoverageCheck
                 continue;
             }
             $total++;
-            if ((float) $result['score'] >= $minScore) {
+            if ((float) ($result['score'] ?? 0) >= $minScore) {
                 $reached++;
             } else {
                 $open[] = (string) ($sub['clause'] ?? $key);

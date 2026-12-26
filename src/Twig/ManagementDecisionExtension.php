@@ -32,7 +32,7 @@ use Twig\Attribute\AsTwigFunction;
  */
 final class ManagementDecisionExtension
 {
-    /** @var array<int, array<string, mixed>> */
+    /** @var array<int, array{pending: list<ManagementDecision>, missing: list<ManagementDecisionType>, expiring: list<ManagementDecision>, recent: list<ManagementDecision>}> */
     private array $cache = [];
 
     public function __construct(

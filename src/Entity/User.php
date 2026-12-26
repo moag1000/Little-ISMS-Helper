@@ -286,7 +286,8 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
      */
     public function getUserIdentifier(): string
     {
-        return (string) $this->email;
+        // Symfony requires a non-empty identifier; every stored user has an e-mail, only an unsaved one may not.
+        return $this->email !== null && $this->email !== '' ? $this->email : 'user#' . ($this->id ?? 'new');
     }
 
     /**

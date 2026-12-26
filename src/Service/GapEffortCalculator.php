@@ -22,6 +22,8 @@ use App\Repository\ComplianceRequirementRepository;
  * Quick-Wins are the cheapest 20 % of the gap list (by effort) that still
  * carry a meaningful fulfillment gap (< 100 %) — i.e. high impact for low
  * effort, the classic "pick these up first" recommendation.
+ *
+ * @phpstan-type GapRow array{requirement: ComplianceRequirement, fulfillment: ?ComplianceRequirementFulfillment, fulfillment_percentage: int, base_effort_days: ?int, adjusted_effort_days: ?int, effective_effort_days: ?int, remaining_effort_days: float, category: ?string, priority: ?string, is_estimated: bool, is_quick_win: bool}
  */
 class GapEffortCalculator
 {
@@ -48,19 +50,7 @@ class GapEffortCalculator
     /**
      * Build the sorted gap list for a tenant × framework.
      *
-     * @return array<int, array{
-     *     requirement: ComplianceRequirement,
-     *     fulfillment: ?ComplianceRequirementFulfillment,
-     *     fulfillment_percentage: int,
-     *     base_effort_days: ?int,
-     *     adjusted_effort_days: ?int,
-     *     effective_effort_days: ?int,
-     *     remaining_effort_days: float,
-     *     category: ?string,
-     *     priority: ?string,
-     *     is_estimated: bool,
-     *     is_quick_win: bool,
-     * }>
+     * @return array<int, GapRow>
      */
     public function calculate(
         Tenant $tenant,
@@ -180,7 +170,7 @@ class GapEffortCalculator
      * Identify Quick-Wins: cheapest 20 % of estimated gaps that still have
      * meaningful remaining work. Sets the `is_quick_win` flag in-place.
      *
-     * @param array<int, array<string, mixed>> $rows
+     * @param array<int, GapRow> $rows
      */
     private function markQuickWins(array &$rows): void
     {
@@ -226,9 +216,9 @@ class GapEffortCalculator
      * Sort the gap list. Default is descending remaining effort (biggest
      * chunks first). Quick-Wins mode sorts by impact-per-day score.
      *
-     * @param array<int, array<string, mixed>> $rows
+     * @param array<int, GapRow> $rows
      *
-     * @return array<int, array<string, mixed>>
+     * @return array<int, GapRow>
      */
     private function sortRows(array $rows, string $sort): array
     {

@@ -128,13 +128,7 @@ class LoadBsiKompendium2023DeltaCommand
         return Command::SUCCESS;
     }
 
-    /**
-     * @return list<array{
-     *     id: string, title: string, description: string, category: string,
-     *     priority: string, data_source_mapping: array,
-     *     absicherungsStufe?: string, requirementType?: string
-     * }>
-     */
+    /** @return list<array<string, mixed>> */
     private function deltaRequirements(): array
     {
         return array_merge(
@@ -147,7 +141,11 @@ class LoadBsiKompendium2023DeltaCommand
         );
     }
 
-    /** CON.4 Standardsoftware + CON.5 Entwicklung allgemeiner Anwendungen */
+    /**
+     * CON.4 Standardsoftware + CON.5 Entwicklung allgemeiner Anwendungen
+     *
+     * @return list<array<string, mixed>>
+     */
     private function conRequirements(): array
     {
         return [
@@ -230,7 +228,11 @@ class LoadBsiKompendium2023DeltaCommand
         ];
     }
 
-    /** OPS.2.3 Nutzung von Outsourcing */
+    /**
+     * OPS.2.3 Nutzung von Outsourcing
+     *
+     * @return list<array<string, mixed>>
+     */
     private function opsRequirements(): array
     {
         return [
@@ -277,7 +279,11 @@ class LoadBsiKompendium2023DeltaCommand
         ];
     }
 
-    /** APP.4.4 Kubernetes + APP.6 Allgemeine Software */
+    /**
+     * APP.4.4 Kubernetes + APP.6 Allgemeine Software
+     *
+     * @return list<array<string, mixed>>
+     */
     private function appRequirements(): array
     {
         return [
@@ -349,7 +355,11 @@ class LoadBsiKompendium2023DeltaCommand
         ];
     }
 
-    /** SYS.1.2 Windows Server + SYS.1.3 Unix Server + SYS.1.6 Containerisierung + SYS.2.2 Windows Clients + SYS.3.3 Mobiltelefon */
+    /**
+     * SYS.1.2 Windows Server + SYS.1.3 Unix Server + SYS.1.6 Containerisierung + SYS.2.2 Windows Clients + SYS.3.3 Mobiltelefon
+     *
+     * @return list<array<string, mixed>>
+     */
     private function sysRequirements(): array
     {
         return [
@@ -485,7 +495,11 @@ class LoadBsiKompendium2023DeltaCommand
         ];
     }
 
-    /** NET.4.2 VPN */
+    /**
+     * NET.4.2 VPN
+     *
+     * @return list<array<string, mixed>>
+     */
     private function netRequirements(): array
     {
         return [
@@ -529,7 +543,11 @@ class LoadBsiKompendium2023DeltaCommand
         ];
     }
 
-    /** INF.10 Besprechungsräume */
+    /**
+     * INF.10 Besprechungsräume
+     *
+     * @return list<array<string, mixed>>
+     */
     private function infRequirements(): array
     {
         return [

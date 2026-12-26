@@ -65,7 +65,7 @@ class InheritanceMetricsService
     /**
      * @param array<string, int> $statusCounts
      * @param int $derived fulfilments the rule engine computes (no inheritance, no hand override)
-     * @return array<string, mixed>
+     * @return array{framework_code: string, fulfillments_total: int, fulfillments_from_inheritance_confirmed: int, fulfillments_from_inheritance_overridden: int, fulfillments_derived: int, fulfillments_manual: int, inheritance_rate_percent: int, pending_review_count: int}
      */
     private function metricsFrom(ComplianceFramework $framework, int $total, array $statusCounts, int $derived = 0): array
     {
@@ -130,6 +130,7 @@ class InheritanceMetricsService
             'fulfillments_derived' => 0,
             'fulfillments_manual' => 0,
             'pending_review_count' => 0,
+            'inheritance_rate_percent' => 0,
         ];
         $derivedByFramework = $this->fulfillmentRepository->countDerivedByFramework($tenant);
 

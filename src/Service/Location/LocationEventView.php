@@ -128,11 +128,11 @@ class LocationEventView
             'country' => $country,
             'sites' => $hit,
             'assets' => $assets,
-            'processes' => array_map(static fn (array $p): array => [
+            'processes' => array_values(array_map(static fn (array $p): array => [
                 'id' => (int) $p['id'],
                 'name' => (string) $p['name'],
-                'criticality' => $p['criticality'],
-            ], $processes),
+                'criticality' => is_string($p['criticality']) ? $p['criticality'] : null,
+            ], $processes)),
             'plans' => array_map(static fn (BusinessContinuityPlan $p): array => [
                 'id' => (int) $p->getId(),
                 'name' => (string) $p->getName(),

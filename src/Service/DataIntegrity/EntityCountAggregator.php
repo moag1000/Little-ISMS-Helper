@@ -83,10 +83,9 @@ final class EntityCountAggregator
      */
     public function countByTenant(): array
     {
-        $tenants = $this->tenantRepository->findAll();
         $counts = [];
 
-        foreach ($tenants as $tenant) {
+        foreach ($this->tenantRepository->findAll() as $tenant) {
             $tenantId = (int) $tenant->getId();
             $counts[$tenantId] = [
                 'tenant' => $tenant,

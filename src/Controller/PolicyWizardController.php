@@ -177,6 +177,7 @@ final class PolicyWizardController extends AbstractController
             : [];
 
         // Step 0 Bestandsaufnahme inventory + topic suggestions.
+        /** @var array<string, mixed> $bestandsaufnahmePayload */
         $bestandsaufnahmePayload = $step === WizardStepKeys::STEP_BESTANDSAUFNAHME
             ? $this->stepViewData->bestandsaufnahmePayload($run)
             : ['inventory_rows' => [], 'topic_suggestions_by_doc' => [], 'available_topics' => [], 'persisted_decisions' => []];
@@ -237,6 +238,7 @@ final class PolicyWizardController extends AbstractController
                 ? $this->presetBundleRepository->findActiveBundles()
                 : [];
 
+            /** @var array<string, mixed> $bestandsaufnahmePayload */
             $bestandsaufnahmePayload = $step === WizardStepKeys::STEP_BESTANDSAUFNAHME
                 ? $this->stepViewData->bestandsaufnahmePayload($run)
                 : ['inventory_rows' => [], 'topic_suggestions_by_doc' => [], 'available_topics' => [], 'persisted_decisions' => []];

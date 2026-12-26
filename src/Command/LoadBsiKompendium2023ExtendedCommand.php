@@ -132,13 +132,7 @@ class LoadBsiKompendium2023ExtendedCommand
         return Command::SUCCESS;
     }
 
-    /**
-     * @return list<array{
-     *     id: string, title: string, description: string, category: string,
-     *     priority: string, data_source_mapping: array,
-     *     absicherungsStufe?: string
-     * }>
-     */
+    /** @return list<array<string, mixed>> */
     private function requirements(): array
     {
         return array_merge(
@@ -151,6 +145,7 @@ class LoadBsiKompendium2023ExtendedCommand
         );
     }
 
+    /** @return list<array<string, mixed>> */
     private function conRequirements(): array
     {
         return [
@@ -175,6 +170,7 @@ class LoadBsiKompendium2023ExtendedCommand
         ];
     }
 
+    /** @return list<array<string, mixed>> */
     private function opsRequirements(): array
     {
         return [
@@ -235,6 +231,7 @@ class LoadBsiKompendium2023ExtendedCommand
         ];
     }
 
+    /** @return list<array<string, mixed>> */
     private function appRequirements(): array
     {
         return [
@@ -372,6 +369,7 @@ class LoadBsiKompendium2023ExtendedCommand
         ];
     }
 
+    /** @return list<array<string, mixed>> */
     private function sysRequirements(): array
     {
         return [
@@ -585,6 +583,7 @@ class LoadBsiKompendium2023ExtendedCommand
         ];
     }
 
+    /** @return list<array<string, mixed>> */
     private function netRequirements(): array
     {
         return [
@@ -638,6 +637,7 @@ class LoadBsiKompendium2023ExtendedCommand
         ];
     }
 
+    /** @return list<array<string, mixed>> */
     private function infRequirements(): array
     {
         return [

@@ -201,7 +201,7 @@ class Training
      *
      * Persisted JSON: legacy rows may lack keys, hence the optional shape keys.
      *
-     * @var array<int, array{filename?: string, originalName?: string, mimeType?: string, size?: int, uploadedAt?: string}>|null
+     * @var array<int, array{filename: string, originalName: string, mimeType: string, size: int, uploadedAt: string}>|null
      */
     #[ORM\Column(name: 'material_files', type: Types::JSON, nullable: true)]
     #[Groups(['training:read'])]
@@ -587,7 +587,7 @@ class Training
             return null;
         }
         foreach ($this->materialFiles as $idx => $entry) {
-            if (($entry['filename'] ?? null) === $filename) {
+            if ($entry['filename'] === $filename) {
                 $removed = $entry;
                 unset($this->materialFiles[$idx]);
                 $this->materialFiles = $this->materialFiles === [] ? null : array_values($this->materialFiles);
