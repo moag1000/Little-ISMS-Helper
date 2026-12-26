@@ -1,4 +1,45 @@
 sso:
+    saml:
+        title: 'SAML-Anmeldung'
+        subtitle: 'Einmalige SAML-Einrichtung für diese Installation. Ohne gespeicherte Einrichtung gelten weiterhin die SAML_*-Umgebungsvariablen.'
+        env:
+            title: 'Umgebungsvariablen aktiv'
+            body: 'Es ist noch nichts gespeichert. Gilt, was in den SAML_*-Umgebungsvariablen steht. Sobald Sie hier speichern, gilt die Einrichtung von dieser Seite.'
+        section:
+            sp: 'Diese Installation (Service Provider)'
+            idp: 'Identity Provider'
+        sp_hint: 'Diese vier Angaben tragen Sie beim Identity Provider ein oder laden die Metadaten.'
+        url_error: 'Öffentliche Adresse fehlt'
+        sp:
+            entity_id: 'Entity-ID'
+            acs: 'Antwort-URL (ACS)'
+            sls: 'Abmelde-URL (SLS)'
+            metadata: 'Metadaten'
+        key_pair:
+            present: 'Dienstzertifikat vorhanden. Neu erzeugen nur, wenn der Identity Provider danach neue Metadaten bekommt.'
+            missing: 'Es gibt noch kein Dienstzertifikat. Ohne es kann SAML nicht eingeschaltet werden.'
+            renew: 'Zertifikat neu erzeugen'
+            create: 'Zertifikat erzeugen'
+        field:
+            metadata: 'Metadaten des Identity Providers (XML)'
+            entity_id: 'Entity-ID des Identity Providers'
+            sso_url: 'Anmelde-URL (SSO)'
+            slo_url: 'Abmelde-URL (SLO)'
+            idp_cert: 'Signaturzertifikat'
+            enabled: 'SAML-Anmeldung einschalten'
+        help:
+            metadata: 'Einfügen füllt die vier Felder darunter beim Speichern.'
+            slo_url: 'Leer lassen, dann gilt die Anmelde-URL.'
+            idp_cert: 'Mit oder ohne BEGIN/END-Zeilen. Die Antworten des Identity Providers werden nur mit diesem Zertifikat akzeptiert.'
+            enabled: 'Ausgeschaltet bleibt die Einrichtung gespeichert, die Anmeldung ist aber gesperrt.'
+        save: 'Speichern'
+        error:
+            metadata: 'In den Metadaten steht keine Entity-ID oder kein Zertifikat.'
+            required_to_enable: 'Zum Einschalten nötig.'
+            no_key_pair: 'Erst ein Dienstzertifikat erzeugen.'
+        flash:
+            saved: 'SAML-Einrichtung gespeichert.'
+            key_pair: 'Dienstzertifikat erzeugt. Metadaten beim Identity Provider neu laden.'
     admin:
         list: 'Provider'
         summary:
