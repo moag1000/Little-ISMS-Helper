@@ -235,7 +235,7 @@ class ManagementReviewController extends AbstractController
     #[IsGranted('ROLE_ADMIN')]
     public function delete(Request $request, ManagementReview $managementReview): Response
     {
-        if ($this->isCsrfTokenValid('delete'.$managementReview->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('delete'.$managementReview->getId(), $request->request->getString('_token'))) {
             $this->entityManager->remove($managementReview);
             $this->entityManager->flush();
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Http\ForwardedHeaderMonitor;
 use App\Http\PublicUrlGenerator;
 use Throwable;
 use RecursiveIteratorIterator;
@@ -23,7 +24,7 @@ class MonitoringController extends AbstractController
 {
     #[Route('/admin/monitoring/health', name: 'monitoring_health', methods: ['GET'])]
     #[IsGranted('MONITORING_VIEW')]
-    public function health(Connection $connection, SchemaHealthService $schemaHealth, PublicUrlGenerator $publicUrls): Response
+    public function health(Connection $connection, SchemaHealthService $schemaHealth, PublicUrlGenerator $publicUrls, ForwardedHeaderMonitor $forwardedHeaders): Response
     {
         // Perform health checks
         $healthChecks = [];
@@ -166,12 +167,14 @@ class MonitoringController extends AbstractController
             }
         }
         $addressIssues = $publicUrls->configurationIssues();
+        $proxyIssues = $forwardedHeaders->issues();
         $healthChecks['environment'] = [
-            'status' => $missingEnvVars !== [] ? 'error' : ($addressIssues === [] ? 'healthy' : 'warning'),
+            'status' => $missingEnvVars !== [] ? 'error' : ($addressIssues === [] && $proxyIssues === [] ? 'healthy' : 'warning'),
             'env_file_exists' => file_exists($projectDir . '/.env'),
             'env_local_exists' => file_exists($projectDir . '/.env.local'),
             'missing_vars' => $missingEnvVars,
             'public_address_issues' => $addressIssues,
+            'proxy_issues' => $proxyIssues,
         ];
 
         // 10. PHP Configuration Check

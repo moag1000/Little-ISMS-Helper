@@ -388,7 +388,7 @@ class SupplierController extends AbstractController
             return $this->redirectToRoute('app_supplier_index');
         }
 
-        if ($this->isCsrfTokenValid('delete'.$supplier->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('delete'.$supplier->getId(), $request->request->getString('_token'))) {
             $this->entityManager->remove($supplier);
             $this->entityManager->flush();
 

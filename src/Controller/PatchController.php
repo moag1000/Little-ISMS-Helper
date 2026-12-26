@@ -213,7 +213,7 @@ class PatchController extends AbstractController
             return $redirect;
         }
 
-        if ($this->isCsrfTokenValid('delete'.$patch->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('delete'.$patch->getId(), $request->request->getString('_token'))) {
             $this->entityManager->remove($patch);
             $this->entityManager->flush();
 

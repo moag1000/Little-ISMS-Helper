@@ -284,7 +284,7 @@ class AuditController extends AbstractController
     #[IsGranted('ROLE_ADMIN')]
     public function delete(Request $request, InternalAudit $internalAudit): Response
     {
-        if ($this->isCsrfTokenValid('delete'.$internalAudit->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('delete'.$internalAudit->getId(), $request->request->getString('_token'))) {
             $this->entityManager->remove($internalAudit);
             $this->entityManager->flush();
 

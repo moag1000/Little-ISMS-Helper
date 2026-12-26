@@ -150,7 +150,7 @@ class InterestedPartyController extends AbstractController
     #[IsGranted('ROLE_ADMIN')]
     public function delete(Request $request, InterestedParty $interestedParty): Response
     {
-        if ($this->isCsrfTokenValid('delete'.$interestedParty->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('delete'.$interestedParty->getId(), $request->request->getString('_token'))) {
             $this->entityManager->remove($interestedParty);
             $this->entityManager->flush();
 

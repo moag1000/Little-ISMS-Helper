@@ -171,7 +171,7 @@ class ActionItemController extends AbstractController
             return $redirect;
         }
 
-        if ($this->isCsrfTokenValid('delete'.$actionItem->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('delete'.$actionItem->getId(), $request->request->getString('_token'))) {
             $this->entityManager->remove($actionItem);
             $this->entityManager->flush();
 
@@ -192,7 +192,7 @@ class ActionItemController extends AbstractController
             return $redirect;
         }
 
-        if (!$this->isCsrfTokenValid('transition'.$actionItem->getId(), $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('transition'.$actionItem->getId(), $request->request->getString('_token'))) {
             $this->addFlash(
                 'error',
                 $this->translator->trans('planning.action_item.error.invalid_transition', [], 'planning'),

@@ -404,7 +404,7 @@ class ComplianceRequirementController extends AbstractController
     public function delete(Request $request, ComplianceRequirement $complianceRequirement): Response
     {
         $this->assertCanEditRequirement($complianceRequirement);
-        if ($this->isCsrfTokenValid('delete'.$complianceRequirement->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('delete'.$complianceRequirement->getId(), $request->request->getString('_token'))) {
             $frameworkId = $complianceRequirement->getFramework()?->getId();
 
             $this->entityManager->remove($complianceRequirement);
@@ -427,7 +427,7 @@ class ComplianceRequirementController extends AbstractController
     public function quickUpdate(Request $request, ComplianceRequirement $complianceRequirement): Response
     {
         $this->assertRequirementVisible($complianceRequirement);
-        if (!$this->isCsrfTokenValid('quick-update'.$complianceRequirement->getId(), $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('quick-update'.$complianceRequirement->getId(), $request->request->getString('_token'))) {
             $this->flashError('compliance.flash.error.invalid_csrf');
             return $this->redirectToRoute('app_compliance_requirement_show', ['id' => $complianceRequirement->getId()]);
         }

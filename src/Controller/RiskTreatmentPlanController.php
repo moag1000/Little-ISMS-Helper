@@ -191,7 +191,7 @@ class RiskTreatmentPlanController extends AbstractController
     #[IsGranted('ROLE_ADMIN')]
     public function delete(Request $request, RiskTreatmentPlan $riskTreatmentPlan): Response
     {
-        if ($this->isCsrfTokenValid('delete'.$riskTreatmentPlan->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('delete'.$riskTreatmentPlan->getId(), $request->request->getString('_token'))) {
             $this->entityManager->remove($riskTreatmentPlan);
             $this->entityManager->flush();
 

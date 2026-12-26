@@ -174,7 +174,7 @@ class ProfileController extends AbstractController
         /** @var User $user */
         $user = $this->getUser();
 
-        if (!$this->isCsrfTokenValid('alva_settings_' . $user->getId(), $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('alva_settings_' . $user->getId(), $request->request->getString('_token'))) {
             $this->addFlash('danger', $translator->trans('common.error', [], 'messages'));
             return $this->redirectToRoute('app_profile', ['_locale' => $request->getLocale()]);
         }
@@ -231,7 +231,7 @@ class ProfileController extends AbstractController
         /** @var User $user */
         $user = $this->getUser();
 
-        if ($this->isCsrfTokenValid('delete_avatar' . $user->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('delete_avatar' . $user->getId(), $request->request->getString('_token'))) {
             $oldAvatarPath = $user->getProfilePicture();
 
             if ($oldAvatarPath) {
@@ -336,7 +336,7 @@ class ProfileController extends AbstractController
     {
         /** @var User $user */
         $user = $this->getUser();
-        if (!$this->isCsrfTokenValid('density_toggle_' . $user->getId(), $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('density_toggle_' . $user->getId(), $request->request->getString('_token'))) {
             return new JsonResponse(['error' => 'Invalid CSRF token'], Response::HTTP_FORBIDDEN);
         }
         $density = MenuDensity::tryFrom($request->request->getString('density', ''));
@@ -363,7 +363,7 @@ class ProfileController extends AbstractController
     {
         /** @var User $user */
         $user = $this->getUser();
-        if (!$this->isCsrfTokenValid('dismiss_' . $key, $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('dismiss_' . $key, $request->request->getString('_token'))) {
             throw $this->createAccessDeniedException('Invalid CSRF token');
         }
 
@@ -388,7 +388,7 @@ class ProfileController extends AbstractController
     {
         /** @var User $user */
         $user = $this->getUser();
-        if (!$this->isCsrfTokenValid('persona_switch_' . $user->getId(), $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('persona_switch_' . $user->getId(), $request->request->getString('_token'))) {
             return new JsonResponse(['error' => 'Invalid CSRF token'], Response::HTTP_FORBIDDEN);
         }
         $persona = $request->request->getString('persona', '');

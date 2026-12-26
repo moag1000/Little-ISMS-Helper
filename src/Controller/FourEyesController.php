@@ -39,7 +39,7 @@ final class FourEyesController extends AbstractController
     #[IsGranted(new Expression(RecordResponsibleVoter::MANAGER_OR_RESPONSIBLE), subject: 'request')]
     public function approve(FourEyesApprovalRequest $request, Request $httpRequest): Response
     {
-        if (!$this->isCsrfTokenValid('four_eyes_approve_' . $request->getId(), $httpRequest->request->get('_token', ''))) {
+        if (!$this->isCsrfTokenValid('four_eyes_approve_' . $request->getId(), $httpRequest->request->getString('_token', ''))) {
             throw $this->createAccessDeniedException('Invalid CSRF token.');
         }
         $this->assertSameTenant($request);
@@ -66,7 +66,7 @@ final class FourEyesController extends AbstractController
     #[IsGranted(new Expression(RecordResponsibleVoter::MANAGER_OR_RESPONSIBLE), subject: 'request')]
     public function reject(FourEyesApprovalRequest $request, Request $httpRequest): Response
     {
-        if (!$this->isCsrfTokenValid('four_eyes_reject_' . $request->getId(), $httpRequest->request->get('_token', ''))) {
+        if (!$this->isCsrfTokenValid('four_eyes_reject_' . $request->getId(), $httpRequest->request->getString('_token', ''))) {
             throw $this->createAccessDeniedException('Invalid CSRF token.');
         }
         $this->assertSameTenant($request);

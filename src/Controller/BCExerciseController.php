@@ -230,7 +230,7 @@ class BCExerciseController extends AbstractController
             return $redirect;
         }
 
-        if ($this->isCsrfTokenValid('delete'.$bcExercise->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('delete'.$bcExercise->getId(), $request->request->getString('_token'))) {
             $this->entityManager->remove($bcExercise);
             $this->entityManager->flush();
 

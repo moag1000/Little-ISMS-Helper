@@ -181,7 +181,7 @@ class CrisisTeamController extends AbstractController
             return $redirect;
         }
 
-        if ($this->isCsrfTokenValid('delete'.$crisisTeam->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('delete'.$crisisTeam->getId(), $request->request->getString('_token'))) {
             $this->entityManager->remove($crisisTeam);
             $this->entityManager->flush();
 
@@ -199,7 +199,7 @@ class CrisisTeamController extends AbstractController
             return $redirect;
         }
 
-        if ($this->isCsrfTokenValid('activate'.$crisisTeam->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('activate'.$crisisTeam->getId(), $request->request->getString('_token'))) {
             $crisisTeam->setLastActivatedAt(new DateTimeImmutable());
             $this->entityManager->flush();
 

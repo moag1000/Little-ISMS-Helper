@@ -180,7 +180,7 @@ class PersonController extends AbstractController
     #[IsGranted('ROLE_ADMIN')]
     public function delete(Request $request, Person $person): Response
     {
-        if ($this->isCsrfTokenValid('delete'.$person->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('delete'.$person->getId(), $request->request->getString('_token'))) {
             $this->entityManager->remove($person);
             $this->entityManager->flush();
 

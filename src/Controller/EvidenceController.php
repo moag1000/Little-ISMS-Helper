@@ -80,7 +80,7 @@ class EvidenceController extends AbstractController
         }
 
         // CSRF validation
-        if (!$this->isCsrfTokenValid('evidence_upload', $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('evidence_upload', $request->request->getString('_token'))) {
             $this->addFlash('error', $this->translator->trans('common.csrf_error', [], 'messages'));
             return $this->redirectToRoute('app_evidence_index');
         }

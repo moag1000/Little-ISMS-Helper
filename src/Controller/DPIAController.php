@@ -253,7 +253,7 @@ class DPIAController extends AbstractController
     #[IsGranted('ROLE_MANAGER')]
     public function delete(Request $request, DataProtectionImpactAssessment $dataProtectionImpactAssessment): Response
     {
-        if ($this->isCsrfTokenValid('delete' . $dataProtectionImpactAssessment->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('delete' . $dataProtectionImpactAssessment->getId(), $request->request->getString('_token'))) {
             $this->dataProtectionImpactAssessmentService->delete($dataProtectionImpactAssessment);
 
             $this->addFlash('success', $this->translator->trans('dpia.deleted', [], 'privacy'));
@@ -270,7 +270,7 @@ class DPIAController extends AbstractController
     #[IsGranted('ROLE_MANAGER')]
     public function submitForReview(Request $request, DataProtectionImpactAssessment $dataProtectionImpactAssessment): Response
     {
-        if (!$this->isCsrfTokenValid('submit' . $dataProtectionImpactAssessment->getId(), $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('submit' . $dataProtectionImpactAssessment->getId(), $request->request->getString('_token'))) {
             $this->flashError('dpia.error.invalid_csrf');
             return $this->redirectToRoute('app_dpia_show', ['id' => $dataProtectionImpactAssessment->getId()]);
         }
@@ -289,7 +289,7 @@ class DPIAController extends AbstractController
     #[IsGranted('ROLE_MANAGER')]
     public function approve(Request $request, DataProtectionImpactAssessment $dataProtectionImpactAssessment): Response
     {
-        if (!$this->isCsrfTokenValid('approve' . $dataProtectionImpactAssessment->getId(), $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('approve' . $dataProtectionImpactAssessment->getId(), $request->request->getString('_token'))) {
             $this->flashError('dpia.error.invalid_csrf');
             return $this->redirectToRoute('app_dpia_show', ['id' => $dataProtectionImpactAssessment->getId()]);
         }
@@ -310,7 +310,7 @@ class DPIAController extends AbstractController
     #[IsGranted('ROLE_MANAGER')]
     public function reject(Request $request, DataProtectionImpactAssessment $dataProtectionImpactAssessment): Response
     {
-        if (!$this->isCsrfTokenValid('reject' . $dataProtectionImpactAssessment->getId(), $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('reject' . $dataProtectionImpactAssessment->getId(), $request->request->getString('_token'))) {
             $this->flashError('dpia.error.invalid_csrf');
             return $this->redirectToRoute('app_dpia_show', ['id' => $dataProtectionImpactAssessment->getId()]);
         }
@@ -339,7 +339,7 @@ class DPIAController extends AbstractController
     #[IsGranted('ROLE_MANAGER')]
     public function requestRevision(Request $request, DataProtectionImpactAssessment $dataProtectionImpactAssessment): Response
     {
-        if (!$this->isCsrfTokenValid('revision' . $dataProtectionImpactAssessment->getId(), $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('revision' . $dataProtectionImpactAssessment->getId(), $request->request->getString('_token'))) {
             $this->flashError('dpia.error.invalid_csrf');
             return $this->redirectToRoute('app_dpia_show', ['id' => $dataProtectionImpactAssessment->getId()]);
         }
@@ -365,7 +365,7 @@ class DPIAController extends AbstractController
     #[IsGranted('ROLE_MANAGER')]
     public function reopen(Request $request, DataProtectionImpactAssessment $dataProtectionImpactAssessment): Response
     {
-        if (!$this->isCsrfTokenValid('reopen' . $dataProtectionImpactAssessment->getId(), $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('reopen' . $dataProtectionImpactAssessment->getId(), $request->request->getString('_token'))) {
             $this->flashError('dpia.error.invalid_csrf');
             return $this->redirectToRoute('app_dpia_show', ['id' => $dataProtectionImpactAssessment->getId()]);
         }
@@ -391,7 +391,7 @@ class DPIAController extends AbstractController
     #[IsGranted('ROLE_MANAGER')]
     public function dpConsultation(Request $request, DataProtectionImpactAssessment $dataProtectionImpactAssessment): Response
     {
-        if (!$this->isCsrfTokenValid('dpo' . $dataProtectionImpactAssessment->getId(), $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('dpo' . $dataProtectionImpactAssessment->getId(), $request->request->getString('_token'))) {
             $this->flashError('dpia.error.invalid_csrf');
             return $this->redirectToRoute('app_dpia_show', ['id' => $dataProtectionImpactAssessment->getId()]);
         }
@@ -416,7 +416,7 @@ class DPIAController extends AbstractController
     #[IsGranted('ROLE_MANAGER')]
     public function supervisoryConsultation(Request $request, DataProtectionImpactAssessment $dataProtectionImpactAssessment): Response
     {
-        if (!$this->isCsrfTokenValid('supervisory' . $dataProtectionImpactAssessment->getId(), $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('supervisory' . $dataProtectionImpactAssessment->getId(), $request->request->getString('_token'))) {
             $this->flashError('dpia.error.invalid_csrf');
             return $this->redirectToRoute('app_dpia_show', ['id' => $dataProtectionImpactAssessment->getId()]);
         }
@@ -442,7 +442,7 @@ class DPIAController extends AbstractController
     #[IsGranted('ROLE_MANAGER')]
     public function markForReview(Request $request, DataProtectionImpactAssessment $dataProtectionImpactAssessment): Response
     {
-        if (!$this->isCsrfTokenValid('review' . $dataProtectionImpactAssessment->getId(), $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('review' . $dataProtectionImpactAssessment->getId(), $request->request->getString('_token'))) {
             $this->flashError('dpia.error.invalid_csrf');
             return $this->redirectToRoute('app_dpia_show', ['id' => $dataProtectionImpactAssessment->getId()]);
         }
@@ -475,7 +475,7 @@ class DPIAController extends AbstractController
     #[IsGranted(new Expression(\App\Security\Voter\RecordResponsibleVoter::MANAGER_OR_RESPONSIBLE), subject: 'dataProtectionImpactAssessment')]
     public function completeReview(Request $request, DataProtectionImpactAssessment $dataProtectionImpactAssessment): Response
     {
-        if (!$this->isCsrfTokenValid('complete-review' . $dataProtectionImpactAssessment->getId(), $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('complete-review' . $dataProtectionImpactAssessment->getId(), $request->request->getString('_token'))) {
             $this->flashError('dpia.error.invalid_csrf');
             return $this->redirectToRoute('app_dpia_show', ['id' => $dataProtectionImpactAssessment->getId()]);
         }
@@ -494,7 +494,7 @@ class DPIAController extends AbstractController
     #[IsGranted('ROLE_MANAGER')]
     public function clone(Request $request, DataProtectionImpactAssessment $dataProtectionImpactAssessment): Response
     {
-        if (!$this->isCsrfTokenValid('clone' . $dataProtectionImpactAssessment->getId(), $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('clone' . $dataProtectionImpactAssessment->getId(), $request->request->getString('_token'))) {
             $this->flashError('dpia.error.invalid_csrf');
             return $this->redirectToRoute('app_dpia_show', ['id' => $dataProtectionImpactAssessment->getId()]);
         }

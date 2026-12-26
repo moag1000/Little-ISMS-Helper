@@ -276,7 +276,7 @@ class HomeController extends AbstractController
     #[IsGranted('ROLE_USER')]
     public function dismissJourney(Request $request): Response
     {
-        if ($this->isCsrfTokenValid('dismiss_journey', $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('dismiss_journey', $request->request->getString('_token'))) {
             $request->getSession()->set('journey_dismissed', true);
         }
 

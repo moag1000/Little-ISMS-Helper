@@ -166,7 +166,7 @@ class ScheduledReportController extends AbstractController
     {
         $this->checkAccess($report);
 
-        if ($this->isCsrfTokenValid('toggle' . $report->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('toggle' . $report->getId(), $request->request->getString('_token'))) {
             $report->setIsActive(!$report->isActive());
 
             if ($report->isActive()) {
@@ -189,7 +189,7 @@ class ScheduledReportController extends AbstractController
     {
         $this->checkAccess($report);
 
-        if ($this->isCsrfTokenValid('trigger' . $report->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('trigger' . $report->getId(), $request->request->getString('_token'))) {
             [$outcome, $message] = $this->runner->run($report);
             match ($outcome) {
                 ScheduledReportRunner::OUTCOME_SENT => $this->addFlash('success', 'scheduled_report.flash.triggered'),
@@ -232,7 +232,7 @@ class ScheduledReportController extends AbstractController
     {
         $this->checkAccess($report);
 
-        if ($this->isCsrfTokenValid('delete' . $report->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('delete' . $report->getId(), $request->request->getString('_token'))) {
             $this->entityManager->remove($report);
             $this->entityManager->flush();
 

@@ -19,6 +19,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use App\Util\CsvSanitizer;
 use App\Util\ListPage;
+use App\Util\Stream;
 
 /**
  * Admin-Report: Tour-Completion pro User.
@@ -113,7 +114,7 @@ class AdminTourCompletionController extends AbstractController
         $tours = GuidedTourService::ALL_TOURS;
 
         $response = new StreamedResponse(function () use ($users, $tours): void {
-            $out = fopen('php://output', 'w');
+            $out = Stream::open('php://output', 'w');
             // UTF-8 BOM for Excel compatibility
             fwrite($out, "\xEF\xBB\xBF");
 

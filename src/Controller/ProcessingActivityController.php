@@ -41,6 +41,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use App\Util\CsvSanitizer;
 use App\Util\ListPage;
+use App\Util\Stream;
 
 #[IsGranted('ROLE_USER')]
 #[RequiresModule('privacy')]
@@ -171,7 +172,7 @@ class ProcessingActivityController extends AbstractController
     #[IsGranted('ROLE_MANAGER')]
     public function delete(Request $request, ProcessingActivity $processingActivity): Response
     {
-        if ($this->isCsrfTokenValid('delete' . $processingActivity->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('delete' . $processingActivity->getId(), $request->request->getString('_token'))) {
             $this->processingActivityService->delete($processingActivity);
 
             $this->addFlash('success', $this->translator->trans('processing_activity.deleted', [], 'messages'));
@@ -184,7 +185,7 @@ class ProcessingActivityController extends AbstractController
     #[IsGranted('ROLE_MANAGER')]
     public function activate(Request $request, ProcessingActivity $processingActivity): Response
     {
-        if (!$this->isCsrfTokenValid('activate' . $processingActivity->getId(), $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('activate' . $processingActivity->getId(), $request->request->getString('_token'))) {
             $this->addFlash('danger', $this->translator->trans('processing_activity.error.invalid_csrf', [], 'privacy'));
             return $this->redirectToRoute('app_processing_activity_show', ['id' => $processingActivity->getId()]);
         }
@@ -203,7 +204,7 @@ class ProcessingActivityController extends AbstractController
     #[IsGranted('ROLE_MANAGER')]
     public function archive(Request $request, ProcessingActivity $processingActivity): Response
     {
-        if ($this->isCsrfTokenValid('archive' . $processingActivity->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('archive' . $processingActivity->getId(), $request->request->getString('_token'))) {
             $this->processingActivityService->archive($processingActivity);
 
             $this->addFlash('success', $this->translator->trans('processing_activity.archived', [], 'messages'));
@@ -216,7 +217,7 @@ class ProcessingActivityController extends AbstractController
     #[IsGranted('ROLE_MANAGER')]
     public function markForReview(Request $request, ProcessingActivity $processingActivity): Response
     {
-        if ($this->isCsrfTokenValid('review' . $processingActivity->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('review' . $processingActivity->getId(), $request->request->getString('_token'))) {
             $reviewDateStr = $request->request->get('review_date');
             $reviewDate = InputDate::ymd($reviewDateStr);
 
@@ -232,7 +233,7 @@ class ProcessingActivityController extends AbstractController
     #[IsGranted(new Expression(\App\Security\Voter\RecordResponsibleVoter::MANAGER_OR_RESPONSIBLE), subject: 'processingActivity')]
     public function completeReview(Request $request, ProcessingActivity $processingActivity): Response
     {
-        if ($this->isCsrfTokenValid('complete-review' . $processingActivity->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('complete-review' . $processingActivity->getId(), $request->request->getString('_token'))) {
             $this->processingActivityService->completeReview($processingActivity);
 
             $this->addFlash('success', $this->translator->trans('processing_activity.review_completed', [], 'messages'));
@@ -245,7 +246,7 @@ class ProcessingActivityController extends AbstractController
     #[IsGranted('ROLE_MANAGER')]
     public function clone(Request $request, ProcessingActivity $processingActivity): Response
     {
-        if (!$this->isCsrfTokenValid('clone' . $processingActivity->getId(), $request->request->get('_token'))) {
+        if (!$this->isCsrfTokenValid('clone' . $processingActivity->getId(), $request->request->getString('_token'))) {
             $this->addFlash('danger', $this->translator->trans('processing_activity.error.invalid_csrf', [], 'privacy'));
             return $this->redirectToRoute('app_processing_activity_show', ['id' => $processingActivity->getId()]);
         }
@@ -402,7 +403,7 @@ class ProcessingActivityController extends AbstractController
             new DateTime()->format('Y-m-d')
         ));
 
-        $output = fopen('php://temp', 'r+');
+        $output = Stream::open('php://temp', 'r+');
         foreach ($csv as $row) {
             fputcsv($output, array_map([CsvSanitizer::class, 'sanitize'], $row), escape: '\\');
         }

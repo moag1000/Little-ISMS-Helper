@@ -226,7 +226,7 @@ class RiskAppetiteController extends AbstractController
     #[IsGranted('ROLE_ADMIN')]
     public function delete(Request $request, RiskAppetite $riskAppetite): Response
     {
-        if ($this->isCsrfTokenValid('delete'.$riskAppetite->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('delete'.$riskAppetite->getId(), $request->request->getString('_token'))) {
             $this->entityManager->remove($riskAppetite);
             $this->entityManager->flush();
 

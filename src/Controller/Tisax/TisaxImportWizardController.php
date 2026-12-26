@@ -260,7 +260,7 @@ final class TisaxImportWizardController extends AbstractController
         }
 
         if ($request->isMethod('POST') && $validation['ok']) {
-            if (!$this->isCsrfTokenValid('tisax_proceed', $request->request->get('_token'))) {
+            if (!$this->isCsrfTokenValid('tisax_proceed', $request->request->getString('_token'))) {
                 throw $this->createAccessDeniedException('CSRF token invalid.');
             }
             return $this->redirectToRoute('app_tisax_import_preview', ['_locale' => $request->getLocale()]);
@@ -300,7 +300,7 @@ final class TisaxImportWizardController extends AbstractController
         $delta     = $this->mapper->computeDelta($controls, $framework, $tenant);
 
         if ($request->isMethod('POST')) {
-            if (!$this->isCsrfTokenValid('tisax_proceed', $request->request->get('_token'))) {
+            if (!$this->isCsrfTokenValid('tisax_proceed', $request->request->getString('_token'))) {
                 throw $this->createAccessDeniedException('CSRF token invalid.');
             }
             return $this->redirectToRoute('app_tisax_import_commit', ['_locale' => $request->getLocale()]);
@@ -350,7 +350,7 @@ final class TisaxImportWizardController extends AbstractController
 
         if ($request->isMethod('POST')) {
             // CSRF protection
-            if (!$this->isCsrfTokenValid('tisax_commit', $request->request->get('_token'))) {
+            if (!$this->isCsrfTokenValid('tisax_commit', $request->request->getString('_token'))) {
                 $this->addFlash('danger', $this->transTisax('common.csrf_invalid', [], 'messages'));
                 return $this->redirectToRoute('app_tisax_import_commit', ['_locale' => $request->getLocale()]);
             }
@@ -429,7 +429,7 @@ final class TisaxImportWizardController extends AbstractController
         }
 
         if ($request->isMethod('POST')) {
-            if (!$this->isCsrfTokenValid('tisax_assess', $request->request->get('_token'))) {
+            if (!$this->isCsrfTokenValid('tisax_assess', $request->request->getString('_token'))) {
                 $this->addFlash('danger', $this->transTisax('common.csrf_invalid', [], 'messages'));
                 return $this->redirectToRoute('app_tisax_import_assess', [
                     '_locale'     => $request->getLocale(),
