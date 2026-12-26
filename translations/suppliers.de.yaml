@@ -91,6 +91,7 @@ supplier:
         message: 'Keine Lieferanten vorhanden.'
         add_first: 'Ersten Lieferanten anlegen'
     section:
+        dora_contract: 'DORA-Register: Vertrag mit dem IKT-Drittdienstleister'
         details: Details
         description: Beschreibung
         contact_info: Kontaktinformationen
@@ -110,6 +111,21 @@ supplier:
         linkage: 'Asset-Verlinkung'
         dora: 'DORA Register of Information (Art. 28)'
     field:
+        dora_contract_reference: 'Vertragskennnummer'
+        dora_arrangement_type: 'Art der vertraglichen Vereinbarung'
+        dora_service_type: 'Art der IKT-Dienstleistung (Anhang III)'
+        dora_annual_cost: 'Jährliche Ausgaben oder geschätzte Kosten'
+        dora_termination_reason: 'Grund der Kündigung oder Beendigung'
+        dora_notice_days_entity: 'Kündigungsfrist des Unternehmens (Kalendertage)'
+        dora_notice_days_provider: 'Kündigungsfrist des Dienstleisters (Kalendertage)'
+        dora_governing_law_country: 'Land des anwendbaren Rechts'
+        dora_service_country: 'Land der Leistungserbringung'
+        dora_data_stored: 'Werden Daten (vorübergehend) gespeichert?'
+        dora_data_storage_country: 'Land der Datenspeicherung'
+        dora_data_management_country: 'Land der Datenverwaltung'
+        dora_data_sensitivity: 'Sensibilität der gespeicherten Daten'
+        dora_reliance: 'Grad der Abhängigkeit von der Dienstleistung'
+        dora_supported_functions: 'Unterstützte Funktionen'
         in_isms_scope: 'Im ISMS-Geltungsbereich'
         name: Name
         description: Beschreibung
@@ -197,6 +213,10 @@ supplier:
         security_score: 'Sicherheitsbewertung 0–100 (siehe Bewertungsrahmen).'
         criticality: 'Kritikalität des Lieferanten für Ihren Geschäftsbetrieb.'
     help:
+        dora_contract_reference: 'Eindeutig je Vertrag. Beginn und Ende des Vertrags stehen im Abschnitt Vertrag.'
+        dora_annual_cost: 'Betrag des Vorjahres in der Berichtswährung der Organisation, ohne Nachkommastellen im Register.'
+        dora_termination_reason: 'Nur ausfüllen, wenn der Vertrag gekündigt oder beendet wurde.'
+        dora_supported_functions: 'Funktionen, die der Dienst trägt. Zur Auswahl stehen die Prozesse, die als Registerfunktion gekennzeichnet sind.'
         in_isms_scope: 'ISO 27001 Kap. 4.3: Geltungsbereich des ISMS.'
         name: 'Offizieller Name des Lieferanten oder Dienstleisters.'
         description: 'Kurze Beschreibung des Lieferanten und seiner Rolle für Ihr Unternehmen.'
@@ -249,6 +269,7 @@ supplier:
         contact_person_ref: 'Ansprechpartner aus dem Personenverzeichnis wählen (für Kontakte ohne System-Login).'
         contact_deputies: 'Optionale Stellvertreter, die die Ansprechpartner-Rolle mittragen.'
     placeholder:
+        dora_not_stated: 'Nicht angegeben'
         name: 'z.B. Acme IT Services GmbH'
         description: 'Beschreiben Sie den Lieferanten und seine Dienste...'
         contact_person: 'Name des Ansprechpartners'
@@ -407,6 +428,19 @@ supplier:
         outsourcing_classification:
             substantial: 'Wesentliche Auslagerung'
             non_substantial: 'Nicht-wesentliche Auslagerung'
+    choice:
+        'yes': Ja
+        'no': Nein
+    dora_level:
+        low: Gering
+        medium: Mittel
+        high: Hoch
+    dora_reliance:
+        not_significant: Unerheblich
+        low: Gering
+        material: Wesentlich
+        full: Vollständig
+
 corporate:
     stats:
         standalone: Eigenständig
