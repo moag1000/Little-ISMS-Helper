@@ -22,7 +22,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
- * Admin UI for MFA-Token management (TOTP / WebAuthn / Backup codes).
+ * Admin UI for MFA-Token management (TOTP / Backup codes).
  *
  * Role-Scope: class-level {@see TenantScopedAdminVoter::ADMIN_OWN_TENANT}
  *. Tenant admins manage MFA tokens for
@@ -85,7 +85,6 @@ class MfaTokenController extends AbstractController
         // Statistics
         $activeCount = count(array_filter($mfaTokens, fn (MfaToken $mfaToken): bool => $mfaToken->isActive()));
         $totpCount = count(array_filter($mfaTokens, fn (MfaToken $mfaToken): bool => $mfaToken->getTokenType() === 'totp'));
-        $webauthnCount = count(array_filter($mfaTokens, fn (MfaToken $mfaToken): bool => $mfaToken->getTokenType() === 'webauthn'));
 
         // Group tokens by user
         $tokensByUser = [];
@@ -105,7 +104,6 @@ class MfaTokenController extends AbstractController
             'tokens_by_user' => $tokensByUser,
             'active_count' => $activeCount,
             'totp_count' => $totpCount,
-            'webauthn_count' => $webauthnCount,
         ]);
     }
     #[Route('/admin/mfa/{id}', name: 'admin_mfa_show', requirements: ['id' => '\d+'], methods: ['GET'])]
