@@ -13,6 +13,8 @@ guided_tour:
             label: 'Compliance-Manager tour'
         isb:
             label: 'ISB / Manager tour'
+        isb_setup:
+            label: 'ISB tour: the foundation'
         ciso:
             label: 'CISO / Admin tour'
         junior:
@@ -30,13 +32,11 @@ guided_tour:
         dpo:
             label: 'Data protection tour'
 
-    # Knopf am letzten Schritt (GuidedTourService::nextActionFor)
+    # Button on the last step (GuidedTourService::nextActionFor)
     next:
         my_day: 'Open My Day'
         first_asset: 'Create the first asset'
         review_mappings: 'Review mappings'
-        board_report: 'Open the board report'
-        audit_package: 'Open the audit package'
         decisions: 'See open decisions'
         new_risk: 'Record a risk'
         processes: 'Open business processes'
@@ -50,160 +50,154 @@ guided_tour:
         skip_forever: 'Don''t ask again'
         skip_forever_title: 'Hide this banner. The tour stays in the user menu.'
 
-    # Junior (7 Steps)
+    # Steps and order: App\Service\Tour\TourCatalogue. body_empty = there is no record yet.
     junior:
         meta:
-            label: 'Newcomer orientation'
-            description: 'The most important entry points for newcomers — especially helpful with a QM background.'
+            label: 'Introduction for new users'
+            description: 'Find your way around, then look at one asset and the next open control.'
         step:
-            next_control:
-                title: 'The next control'
-                body: 'The SoA filtered to controls not started yet: this is where you find your next task.'
-            welcome:
-                title: Welcome to the tool
-                body: 'In 5 minutes I''ll show you the key landing points. You can skip with Esc anytime — the tour stays accessible from the user menu (top right).'
-            mega_menu:
+            overview:
+                title: 'You start here'
+                body: 'The dashboard shows how far your organisation has come. The tour walks through the work once, in a few minutes. Esc pauses it; you continue from the user menu at the top right.'
+            menu:
                 title: 'The menu'
-                body: 'The menu is ordered by topic, from the dashboard to help. A click opens the entries below. You only see areas your organisation uses.'
-            kpis:
-                title: 'Management KPIs'
-                body: 'The key figures per area, such as risks, assets, incidents and training. Expand an area to see its values.'
-            iso9001_bridge:
-                title: 'For newcomers with a QM background'
-                body: 'If you know ISO 9001, you already know a lot. The "ISO 9001 → 27001 bridge" under "Help & Resources" translates the terms, such as CAPA ↔ risk treatment or process map ↔ SoA.'
-            command_palette:
-                title: 'Search instead of clicking (⌘K / Ctrl+K)'
-                body: '⌘K, ⌘P or "/" open one window for records, pages and commands. "?" lists all keyboard shortcuts.'
-            first_asset:
-                title: 'Create your first asset'
-                body: 'Assets (IT systems, information, processes) are the foundation — risks, controls and compliance build on them. Create one and record the protection needs (confidentiality / integrity / availability on a 1–5 scale).'
-            shortcuts:
-                title: 'Help and implementation progress'
-                body: "In the menu under \"Help & Resources\" you'll find the ISO 9001 → 27001 bridge, the glossary and all keyboard shortcuts. On the dashboard, the implementation progress shows your status across 7 phases and what to tackle next. Tip: press \"?\" for the shortcut overview."
+                body: 'Ordered by topic, from the dashboard to help. “Help & Resources” holds the glossary and the “ISO 9001 → 27001 Bridge” if you come from quality management.'
+            search:
+                title: 'Search instead of clicking'
+                body: 'Finds records, pages and commands. Faster with ⌘K, Ctrl+K or “/”.'
+            due:
+                title: 'My Day'
+                body: 'What is waiting for you, with its deadline. If you open only one page a day, open this one.'
+            asset:
+                title: 'Inside an asset'
+                body: 'Assets are what you protect: systems, information, processes. Here you see owner and protection need, and below which risks and controls depend on it.'
+                body_empty: 'No asset yet: assets are what you protect (systems, information, processes). Risks and controls build on them. Start with the system whose outage you would feel first.'
+            open_control:
+                title: 'The next open control'
+                body: 'The Statement of Applicability (SoA), filtered to controls nobody has started. Open one and record what you already have.'
 
-    # Compliance-Manager (5 Steps)
     cm:
         meta:
-            label: 'Compliance Manager orientation'
-            description: 'Frameworks, mappings and reuse in daily work.'
+            label: 'Introduction for compliance managers'
+            description: 'Find a gap, review a mapping, use evidence twice.'
         step:
-            welcome:
-                title: Quick tour for compliance managers
-                body: 'Frameworks, mappings and reuse: where you see the status and where reviews wait for you. I skip the ISMS basics.'
-            framework_dashboard:
-                title: 'Your frameworks'
-                body: 'Per loaded framework: degree of fulfilment, fulfilled requirements and gaps. "Open dashboard" leads to the individual requirements.'
-            mapping_hub:
-                title: 'Mapping hub'
-                body: 'Create mappings here or load ready-made packs. "Pending review" counts what waits for approval: unreviewed mappings do not count towards fulfilment.'
-            reuse_hub:
-                title: 'Data reuse hub'
-                body: 'FTE days saved through mappings, and the documents and suppliers used most often as evidence. The trend and portfolio report shows the development for top management.'
-            seed_review:
-                title: 'Review machine-made mappings'
-                body: 'Mappings from packs, imports and the wizard wait here for a review. Your approval records who answers for the mapping.'
+            coverage:
+                title: 'Where do the frameworks stand?'
+                body: 'How much is fulfilled per framework. The weakest is your next topic; the button in its row shows the areas.'
+            framework:
+                title: 'One framework'
+                body: 'This shows the next sensible step, with requirements and gaps in tabs below.'
+                body_empty: 'No framework loaded yet. Load ISO 27001 first, most mappings build on it.'
+            mappings:
+                title: 'Mappings close gaps'
+                body: 'A mapping says: this requirement is already met by that one. “Pending review” counts what is left out until then.'
+            review:
+                title: 'Review mappings'
+                body: 'Machine-made mappings wait for approval. Read source and target, then approve or reject: this settles who is responsible for it.'
+            reuse:
+                title: 'Proven once, counted several times'
+                body: 'Days saved by evidence that serves several frameworks. The figure for your next talk with the CISO.'
 
-    # CISO (4 Steps)
     ciso:
         meta:
-            label: 'CISO orientation'
-            description: 'Key figures, frameworks compared and the report for top management.'
+            label: 'Introduction for the CISO'
+            description: 'From the risk in euros to the report for top management.'
         step:
-            welcome:
-                title: Quick tour for the CISO
-                body: 'Key figures, framework comparison and the report for top management. I skip control details.'
-            board_export:
-                title: 'Report for top management'
-                body: 'The board one-pager sums up health score, top risks, frameworks and critical incidents as a PDF.'
             key_figures:
-                title: 'Your key figures'
-                body: 'At the top: fulfilment, implemented controls, high risks and risk trend. Below: the risk in euros and what is waiting for you.'
-            framework_matrix:
-                title: 'Frameworks compared'
-                body: 'Fulfilled, partly fulfilled and open requirements per framework. Which requirements are missing is shown on the framework dashboard under "Compliance".'
+                title: 'The situation'
+                body: 'Fulfilment, implemented controls, high risks and trend. The tiles for controls and risks open the list behind them.'
+            exposure:
+                title: 'The risk in euros'
+                body: 'The five most expensive risks by expected annual loss. They justify a budget better than traffic lights.'
+            top_risk:
+                title: 'The highest risk'
+                body: 'Who owns it, when is the next review, what does treatment cost? If something is missing, ask the owner.'
+                body_empty: 'No open risk in the register yet. Without risks there is no figure for top management: commission the first assessment.'
+            due:
+                title: 'What is on your desk'
+                body: 'Approvals and deadlines waiting for you. Red ones first, they hold others up.'
+            board_report:
+                title: 'The report for top management'
+                body: 'Reports by topic, as PDF or Excel. The board one-pager sums up the situation on one page.'
 
-    # ISB (5 Steps)
     isb:
         meta:
-            label: 'ISB orientation'
-            description: 'The daily pages: SoA, risks, incidents, My Day, registers, duties and suggestions.'
+            label: 'Introduction for the ISB: daily work'
+            description: 'From the incident to the risk to the evidence on the control.'
         step:
-            my_day:
-                title: 'My Day'
-                body: 'Everything waiting for you: approvals, deadlines, reviews and reporting duties from all modules in one place.'
+            due:
+                title: 'The morning starts here'
+                body: 'Approvals, deadlines, reviews and reporting duties from all modules. Urgent items are at the top and open.'
+            incident:
+                title: 'An incident'
+                body: 'Check severity and the time you became aware first: the reporting deadlines depend on them, 24 and 72 hours for NIS-2. You produce the notifications on this page.'
+                body_empty: 'No incident reported. Report the next one here, even a small one. From the time you became aware, the tool counts the reporting deadlines, 24 and 72 hours for NIS-2.'
+            incident_links:
+                title: 'What depends on it'
+                body: 'Affected assets, risks that materialised, controls that failed. Link them and the incident feeds the next risk assessment.'
+            top_risk:
+                title: 'Your highest risk'
+                body: 'Residual risk, owner and next review. Is the assessment still right after the last incident?'
+                body_empty: 'No open risk in the register yet (ISO 27001 6.1.2). Derive the first from an asset or an incident.'
+            evidence:
+                title: 'The evidence on the control'
+                body: 'Without evidence the auditor will not believe the implementation. Upload it here. It counts for every framework that uses this control.'
+                body_empty: 'No control is marked as applicable yet. Decide that in the SoA, then collect the evidence on the control itself.'
+            duties:
+                title: 'What comes back every year'
+                body: 'Duties of the standard that hang on no record, such as the yearly SoA review. Done with evidence, the date moves on.'
+
+    isb_setup:
+        meta:
+            label: 'Introduction for the ISB: the foundation'
+            description: 'Context, registers, SoA, suggestions and approvals: set up once, then maintain.'
+        step:
             context:
                 title: 'Context of the organisation'
-                body: 'ISO 27001 4.1–4.3: you maintain internal and external issues, scope and interfaces here.'
+                body: 'ISO 27001 4.1–4.3: internal and external issues, scope and interfaces. The auditor starts here.'
             registers:
                 title: 'Registers'
-                body: 'Roles, communication, legal register and further registers under 4.1–7.4, with suggestions from existing data.'
-            duties:
-                title: 'Duty calendar'
-                body: 'Recurring norm duties without a date on a record, such as the yearly SoA review.'
-            suggestions:
-                title: 'Suggestions'
-                body: 'What the tool derives from your data, you decide here: accept or dismiss.'
-            welcome:
-                title: Quick tour for the ISB
-                body: 'From the SoA to the suggestions: the pages you work with every day.'
+                body: 'Roles, communication, legal register and the other lists 4.1–7.4 require. Existing data is proposed as entries.'
             soa:
                 title: 'Statement of Applicability (SoA)'
-                body: 'All Annex A controls with applicability and implementation status. Exclusions need a justification (ISO 27001 6.1.3 d). "Bulk applicability" changes several controls at once.'
-            risk:
-                title: 'Risk register'
-                body: 'Every risk with assessment, residual risk and treatment (ISO 27001 6.1.2). Link assets and controls on the risk and they count everywhere. "Risk matrix" shows the distribution.'
-            incidents:
-                title: 'Incidents'
-                body: 'Report and filter incidents here. Reporting deadlines (NIS-2, DORA, GDPR) run from the moment you become aware and are shown on the incident and in My Day.'
+                body: 'For each Annex A control: applicable or not, and why. An exclusion needs a justification too (6.1.3 d).'
+            suggestions:
+                title: 'Suggestions'
+                body: 'What the tool derives from your data. None of it applies before you accept it.'
             workflows:
-                title: 'Workflows'
-                body: 'Running and overdue approvals with their current step. What you decide yourself is also in My Day.'
+                title: 'Approvals'
+                body: 'Running and overdue approvals. Here you see where something is stuck; your own are in My Day.'
             audit_log:
                 title: 'Audit log'
-                body: 'Who changed what and when. "Verify HMAC chain" checks whether entries were altered afterwards.'
+                body: 'Who changed what and when. “Verify HMAC chain” shows whether somebody altered entries afterwards.'
 
-    # Risk-Owner (2 Steps)
     risk_owner:
         meta:
-            label: 'Risk Owner orientation'
-            description: 'Your risks, your confirmation — enough to get started.'
+            label: 'Introduction for risk owners'
+            description: 'Read your risk and confirm it, nothing more.'
         step:
-            my_day:
-                title: 'My Day'
-                body: 'Due assessments and treatment steps of your risks are listed here, also in the daily digest mail.'
-            welcome:
-                title: Quick tour for risk owners
-                body: 'You run a business area, you are no security expert. So just two pages: your risks and My Day.'
-            my_risks:
-                title: 'View and confirm risks'
-                body: 'Open your risk and read its description and controls. If the assessment still holds, click "Confirm review". If not, leave a comment.'
+            due:
+                title: 'What is needed from you'
+                body: 'Reviews of your risks that are due appear here and in the daily digest mail. If nothing is listed, there is nothing to do.'
+            list:
+                title: 'The risk register'
+                body: 'All risks of the organisation. You are responsible only for those that name you as owner.'
+            own_risk:
+                title: 'Your risk'
+                body: 'Is this still right? Read level, description and measures from the point of view of your department. You need no security knowledge for that.'
+                body_empty: 'No risk is in your name yet. Once one is assigned to you, it appears here and its review in My Day.'
+            confirm:
+                title: 'Confirm or object'
+                body: 'If everything fits, click “Confirm review”. If something does not, write a comment below. That is your part done.'
 
-    # Module-bound add-on steps (junior + isb only, only when module active)
-    modules:
-        gdpr:
-            title: 'Privacy'
-            body: 'Under "Privacy & GDPR": processing activities (Art. 30), data protection impact assessment (Art. 35) and data breaches (Art. 33, notification within 72 hours). Running deadlines are in My Day.'
-        bcm:
-            title: 'Business continuity'
-            body: 'Under "Business Continuity" in this order: capture business processes, assess the impact (BIA), write the continuity plan, schedule an exercise.'
-
-    # MRIS module tour (8 steps, topic-based — not role-based)
-    # Goal: Junior ISB walkthrough of the Mythos-Resilience-Indicator System
-    # (MRIS v1.5 by Peddi 2026, CC BY 4.0). Short, active, with ISO-9001 bridges.
     mris:
         meta:
             label: 'MRIS module tour'
-            description: 'Eight stops through the Mythos-Resilience-Indicator System — from the SoA column through MHC maturity to the glossary. Source: Peddi 2026, CC BY 4.0.'
+            description: 'The Mythos-Resilience-Indicator System from the SoA column through the key figures to the glossary. Source: Peddi 2026, CC BY 4.0.'
         step:
             soa_column:
                 title: 'MRIS column in the SoA'
-                body: 'The "MRIS" column classifies each Annex A control by Mythos resilience: solid, degraded, pure friction, not affected. The filter is under "Advanced filters". Source: Peddi 2026 (CC BY 4.0).'
-            reibung_warning:
-                title: 'Click on a "Pure Friction" control'
-                body: 'Open a control with MRIS status "pure friction". The red warning explains: this control does not help against the Mythos — you need a flanking MHC. Like a 9001 CAPA addressing the symptom, not the root cause.'
-            mhc_maturity:
-                title: 'MHC detail with maturity'
-                body: 'On a Mythos-Hardening-Control page (e.g. MHC-01 PQC) you see the maturity table: initial → defined → managed → measured → optimized. Maintain current + target, the tool shows the gap. Analogous to maturity models from 9001.'
+                body: 'The "MRIS" column classifies each Annex A control by Mythos resilience: solid, degraded, pure friction, not affected. "Pure friction" does not help on its own and needs an accompanying Mythos hardening control (MHC). The filter is under "Advanced filters". Source: Peddi 2026 (CC BY 4.0).'
             kpi_score:
                 title: 'MRIS KPI overview'
                 body: 'KPIs from the Mythos hardening controls and the aggregated score. The tool computes automatic KPIs from your data, manual ones you maintain yourself.'
@@ -220,143 +214,143 @@ guided_tour:
                 title: 'MRIS glossary as a reference'
                 body: 'All MRIS terms with definition, 9001 bridge and standard reference. Restart the tour any time under "Help & Resources".'
 
-    # Auditor (3 Steps)
     auditor:
         meta:
-            label: 'Auditor orientation'
-            description: 'Read-only: documents, evidence and the audit package.'
+            label: 'Introduction for auditors'
+            description: 'Check one control from status to evidence to the audit package.'
         step:
-            welcome:
-                title: Quick tour for auditors
-                body: 'Your account is read-only. These are the pages you need for the audit.'
-            documents:
-                title: 'Documents and policies'
-                body: 'Policies, procedures and evidence with status and version. Filter by status or category. "Export all policies" gives you a ZIP.'
-            audit_package:
-                title: 'Download the audit package yourself'
-                body: 'Certification bundle or audit package per framework as a ZIP with checksum. The data stays unchanged.'
+            key_figures:
+                title: 'Overview'
+                body: 'Audits, open findings and the share of controls with evidence. You can only read the ISMS records, so you cannot change anything by accident.'
+            control:
+                title: 'One control'
+                body: 'What does the organisation claim? Implementation status and description are here, the justification of applicability above.'
+                body_empty: 'No control is marked as applicable yet. The SoA (ISO 27001 6.1.3 d) is therefore not complete: that alone may be worth a finding.'
+            evidence:
+                title: 'And its evidence'
+                body: 'What backs the claim? Open the document and look at version, approval and age.'
+            policy:
+                title: 'A policy'
+                body: 'Status, version and next review. Approved and still valid (ISO 27001 7.5.3)?'
+                body_empty: 'No approved document yet. Drafts do not count as evidence (ISO 27001 7.5.2).'
+            package:
+                title: 'Take it all with you'
+                body: 'Choose a framework and download the package as a ZIP with checksum. The records stay unchanged.'
 
-    # Top management (4 steps) — ISO 27001 5.1, 9.3; NIS-2 Art. 20
     board:
         meta:
-            label: 'Top management orientation'
-            description: 'Situation, report, management review, decisions and your approvals — five stops.'
+            label: 'Introduction for top management'
+            description: 'Decide what the standard requires of you and see where it is documented.'
         step:
-            decisions:
-                title: 'Management decisions'
-                body: 'What the norm asks of you: approve policy, risk criteria, SoA and objectives. Open proposals and expiring approvals are listed here.'
-            welcome:
-                title: 'The status at a glance'
-                body: 'The top management dashboard shows the traffic lights for security, risks and compliance with their trend. Red means a decision of yours is needed.'
-            one_pager:
-                title: 'Board one-pager'
-                body: 'Download the one-pager for the next meeting here as a PDF, without going through the ISO.'
+            to_decide:
+                title: 'What is required of you'
+                body: 'Top management must approve policy, risk criteria, SoA and objectives (ISO 27001 5.1, NIS-2 Art. 20). You decide open proposals right here.'
+            decision:
+                title: 'A decision'
+                body: 'What it is about, who submitted it, how long it is valid. Your decision is recorded with name and date.'
+                body_empty: 'Nothing submitted for decision yet. Your ISB prepares the proposals; you then find them here and in My Day.'
             management_review:
                 title: 'Management review'
-                body: 'ISO 27001 9.3 requires the review by top management. Here you see dates, inputs and decisions of the reviews.'
-            my_day:
-                title: 'Your approvals'
-                body: 'What waits for your decision is in My Day: approvals, risk acceptances and four-eyes requests.'
+                body: 'ISO 27001 9.3: at planned intervals, usually once a year, you review the ISMS. Dates, inputs and decisions are here.'
+            reports:
+                title: 'Papers for the meeting'
+                body: 'You download the one-pager and the trends yourself, without asking anybody.'
+            due:
+                title: 'My Day'
+                body: 'Everything waiting for you in one place. If the page is empty, you are done.'
 
-    # Mapping topic tour (10 steps) — for junior ISOs with an IT / ISO 9001 background
     risk_manager:
         meta:
             label: 'Introduction for risk management'
-            description: 'Criteria, register, treatment, acceptance and the yearly duties — six stops.'
+            description: 'From the criteria to one risk and its plan to acceptance.'
         step:
-            welcome:
-                title: 'Your risk cockpit'
-                body: 'The dashboard shows exposure, open treatments and acceptances waiting for a decision.'
-            criteria:
+            key_figures:
+                title: 'The risk situation'
+                body: 'Count, high risks and open treatments. From here you follow one risk all the way.'
+            appetite:
                 title: 'Criteria first'
-                body: 'ISO 27001 6.1.2 a asks for criteria for assessment and acceptance. You set risk appetite and thresholds here, top management approves them.'
-            register:
-                title: 'The risk register'
-                body: 'Every risk with owner, assessment and treatment option (6.1.2 c–e). New risks also come from assets, incidents and vulnerabilities.'
-            treatment:
-                title: 'Treatment plans'
-                body: '6.1.3 and 8.3: measures, dates and owners. Due steps appear in My Day of the people responsible.'
-            acceptance:
-                title: 'Acceptance by top management'
-                body: 'Residual risks above the threshold are accepted by top management only. The decision is kept in the management decision register.'
+                body: 'ISO 27001 6.1.2 a: from which level is a risk too high? Without this threshold every assessment is a matter of taste.'
+            top_risk:
+                title: 'The highest risk'
+                body: 'Is it above the threshold? Check owner, residual risk and next review.'
+                body_empty: 'No open risk in the register yet. Derive the first from an asset, then protection need and owner are already known.'
+            plan:
+                title: 'Its treatment plan'
+                body: '6.1.3: measure, date, responsible person and progress. Steps that are due appear in the My Day of those responsible.'
+                body_empty: 'No treatment plan yet. Every risk above the threshold needs one, with a date and a responsible person (6.1.3).'
+            board_acceptance:
+                title: 'Top management decides what remains'
+                body: 'Top management approves your risk criteria here. You submit residual risks above the threshold for acceptance on the risk itself.'
             duties:
-                title: 'Recurring duties'
-                body: 'The yearly review of criteria and register is in the duty calendar, with evidence when you mark it done.'
+                title: 'And again every year'
+                body: 'Review of criteria and register with a date. The evidence is created when you complete it.'
 
     bcm:
         meta:
             label: 'Introduction for BCM'
-            description: 'BIA, plans, exercises and crisis team — five stops following ISO 22301.'
+            description: 'From the critical process to the plan, the exercise and the crisis team.'
         step:
-            welcome:
-                title: 'Your BCM cockpit'
-                body: 'BIA coverage, active plans and exercises this year from the same KPIs as everywhere, plus what is waiting for you.'
-            bia:
-                title: 'Business processes and BIA'
-                body: 'ISO 22301 8.2.2: criticality, RTO and RPO per process. Processes without BIA lower the coverage.'
-            plans:
-                title: 'Continuity plans'
-                body: '8.4: one plan per critical process, approved and reviewed.'
-            exercises:
-                title: 'Exercises'
-                body: '8.5: planned and completed exercises with result and lessons learned.'
+            key_figures:
+                title: 'Are you prepared?'
+                body: 'BIA coverage, critical processes, active plans and exercises this year. The lowest figure shows where to start.'
+            process:
+                title: 'A business process'
+                body: 'ISO 22301 8.2.2: criticality and RTO say how quickly it must run again. Below you see whether the BIA matches the risks.'
+                body_empty: 'No business process yet. Start with the one whose outage customers notice first: the BIA (ISO 22301 8.2.2) depends on it.'
+            plan:
+                title: 'Its continuity plan'
+                body: '8.4: is it approved, who is in charge, when is it reviewed? A draft helps nobody in an emergency.'
+                body_empty: 'No continuity plan yet. Write the first for your most critical process (ISO 22301 8.4).'
+            exercise:
+                title: 'Does it work?'
+                body: '8.5: only an exercise shows that. Record result and lessons, they improve the plan.'
             crisis_team:
-                title: 'Crisis team'
-                body: 'Members, deputies and training status of the crisis team.'
+                title: 'Who takes over?'
+                body: 'Members and deputies of the crisis team. Check that everybody is still with you and reachable.'
 
     dpo:
         meta:
             label: 'Introduction for data protection'
-            description: 'Records, DPIA, data breaches and data subject requests — five stops following the GDPR.'
+            description: 'From the breach to the processing activity to the impact assessment.'
         step:
-            welcome:
-                title: 'Your data protection cockpit'
-                body: 'Open requests, breaches with a running deadline and due reviews at a glance.'
-            records:
-                title: 'Records of processing'
-                body: 'Art. 30: every processing activity with purpose, legal basis, recipients and retention.'
+            open_breaches:
+                title: 'Breaches first'
+                body: 'A clock is running here: the notification to the authority is due within 72 hours of becoming aware (Art. 33).'
+            breach:
+                title: 'A breach'
+                body: 'Awareness, deadline and severity. Below you assess the risk and record whether and why it is notified. “Not notified” needs a reason too.'
+                body_empty: 'No breach recorded. If one happens, enter it here at once: the 72 hours run from awareness, not from the entry.'
+            activity:
+                title: 'A processing activity'
+                body: 'Art. 30: purpose, legal basis, recipients, retention. Look at the person responsible and the next review.'
+                body_empty: 'The records under Art. 30 are still empty. Start with HR administration, every organisation has it.'
             dpia:
-                title: 'Data protection impact assessment'
-                body: 'Art. 35: for high-risk processing, with consultation under Art. 36 where needed.'
-            breaches:
-                title: 'Data breaches'
-                body: 'Art. 33/34: pre-check, assessment and notification within 72 hours. The clock starts when you become aware.'
+                title: 'Impact assessment'
+                body: 'Art. 35: required where processing is high-risk. If the risk stays high, consult the authority first (Art. 36).'
             requests:
                 title: 'Data subject requests'
-                body: 'Art. 15–22: access, erasure, rectification within one month, with a reminder before the deadline.'
+                body: 'Access, erasure, rectification (Art. 15–22): answer within one month. First check that the person is who they claim to be.'
+            due:
+                title: 'Your deadlines'
+                body: 'Breaches, requests and reviews with a date in one place.'
 
     mapping:
         meta:
             label: 'Mapping tour'
-            description: 'Ten stops explaining the mapping concept from scratch: bridge between frameworks, data reuse / inheritance, inheritance queue, coverage, confidence vs. MQS and lifecycle.'
+            description: 'What a mapping is, how to review it and what reuse saves.'
         step:
             what_is_mapping:
                 title: 'What is a mapping?'
-                body: 'A mapping is a bridge: it links a requirement from framework A (e.g. ISO 27001) to one from framework B (e.g. NIS2). Instead of working through every standard separately, the mapping says "these two mean the same thing". ISO 9001 analogy: like a cross-reference between two process descriptions that demand the same measure.'
-            why_reuse:
-                title: 'Why? Data reuse & inheritance'
-                body: 'Fulfil a requirement in A and, through an approved mapping, it counts for B as well. You maintain the evidence once instead of many times. ISO 9001 analogy: one CAPA that covers several processes.'
-            inheritance_suggest:
-                title: 'Confirm inheritance suggestions'
-                body: 'When you load a new framework, the system automatically proposes fulfilment values from frameworks you already use. You confirm these suggestions once in the inheritance queue — do the work once, let it count many times. The link to the queue is available in the Data-Reuse Hub.'
-            read_coverage:
-                title: 'Reading coverage'
-                body: 'Coverage shows what percentage of framework X is already covered by your fulfilled controls — e.g. "87%". The missing 13% is your to-do list: unmapped or not-yet-fulfilled requirements. So the % picture is not an end in itself but your backlog. (ISO 27001 Cl. 6.1.3)'
-            quality:
-                title: 'Understanding quality: confidence vs. MQS'
-                body: 'Two numbers, two questions: Confidence says "how sure is the content of the mapping link?". MQS (Mapping Quality Score) says "how well evidenced and maintained is the link?" — that is provenance, methodology and lifecycle. High confidence with low MQS means: plausible in content, but still poorly documented.'
-            lifecycle:
-                title: 'Lifecycle: draft and approval'
-                body: 'A mapping in draft or in review does not count towards coverage. It takes effect once approved or published. Many drafts are your review pile. ISO 9001 analogy: a document applies only once approved.'
+                body: 'A bridge between two standards: “this ISO 27001 requirement covers that one of NIS-2.” You keep the evidence once, it counts for both.'
             seeds:
-                title: 'Seed review: checking machine mappings'
-                body: 'Mappings from packs, imports and the wizard are not reviewed yet. Go through them once: approve or reject. After that you can show in the audit who reviewed them.'
+                title: 'Review machine-made mappings'
+                body: 'Mappings from packages, imports and the wizard. They count only once you approve them. In the audit it is then clear who reviewed them.'
+            quality:
+                title: 'How good are your mappings?'
+                body: 'Confidence: how surely does the content match? MQS: how well is the mapping documented and maintained? A draft does not count towards fulfilment yet.'
             gaps:
-                title: 'Closing gaps'
-                body: 'High-priority gaps and mappings with low confidence, with the estimated effort. This is your backlog.'
-            cross_framework:
-                title: 'Cross-framework usage'
-                body: 'The cross-framework view shows how your mapping network connects frameworks — which requirements are shared across multiple standards and what the transitivity chains look like. Here you see the value of your entire mapping effort.'
-            where_used:
-                title: 'Where do I use it?'
-                body: 'Three places: the coverage / transitive matrix (the big % picture), the inheritance suggestions (data-reuse hub: "this evidence fits here too") and the quality dashboard (reviews, confidence/MQS, gaps). Tour finished — you can restart it any time via "Start tour" on the mapping page.'
+                title: 'Close the gaps'
+                body: 'What a mapping does not cover, by type and priority. Start with high priority.'
+            inheritance:
+                title: 'The return'
+                body: 'This is how many days reuse saves. When you load a new framework, the tool suggests here which fulfilment you can carry over.'

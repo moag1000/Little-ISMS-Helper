@@ -83,6 +83,11 @@ commands use `path()` and are gated by module and role. Page hits come from
 `App\Service\Search\NavigationSearch` (texts in the `search_nav` domain, DE + EN; `roles` = the attribute the
 controller checks, so search never offers a page that answers 403).
 
+**Guided tours.** Steps live only in `App\Service\Tour\TourCatalogue` (role tour = one task, 3–6 steps, each with a
+`data-tour` anchor on its page, `record` = opens a real record via `TourRecordFinder`, text `body_empty` for none).
+Removing or renaming a `data-tour` attribute breaks a tour: `GuidedTourStepsOpenTest` opens every page per persona,
+with and without records, and looks for the anchor.
+
 **Decisions (UI wave H).** Every approve/reject dialog (workflow step, four-eyes request,
 risk acceptance) is `decision_modal()` from `templates/_macros/workflow.html.twig` (record,
 business line, comment/reason) — no hand-written approve modal. Below 576 px `fa-modal.css`

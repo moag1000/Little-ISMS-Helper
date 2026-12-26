@@ -12,7 +12,7 @@
  #}
 {# Default = RecordResponsibleVoter::EDIT_OR_RESPONSIBLE, the rule of the confirm actions. #}
 {% if can ?? (is_granted('RECORD_RESPONSIBLE', entity) or (is_granted('edit', entity) and (is_granted('ROLE_MANAGER') or not is_granted('ROLE_AUDITOR')))) %}
-    <form method="post" action="{{ path(route, {id: entity.id}|merge(route_params ?? {})) }}" class="d-inline">
+    <form method="post" action="{{ path(route, {id: entity.id}|merge(route_params ?? {})) }}" class="d-inline" data-tour="review-confirm">
         <input type="hidden" name="_token" value="{{ csrf_token(token_id ?? ('review_confirm_' ~ entity.id)) }}">
         <button type="submit" class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm">{{ label ?? 'periodic_review.confirm_one'|trans({}, 'messages') }}</button>
     </form>

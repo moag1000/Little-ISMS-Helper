@@ -35,7 +35,7 @@
     {% include '_components/_iso9001_analogy.html.twig' with { variant: 'quality' } %}
 
     {# Filter-Buttons nach Herkunft #}
-    <div class="mb-3 d-flex flex-wrap gap-2">
+    <div class="mb-3 d-flex flex-wrap gap-2" data-tour="mapping-review">
         <a href="{{ path('app_compliance_mapping_seed_review', {origin: 'all'}) }}"
            class="fa-cyber-btn fa-cyber-btn--sm {% if filter == 'all' %}fa-cyber-btn--primary{% else %}fa-cyber-btn--ghost{% endif %}">
             {{ 'compliance.mapping.seed_review.filter.all'|trans({}, 'compliance') }}

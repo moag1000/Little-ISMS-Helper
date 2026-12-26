@@ -26,6 +26,7 @@
        ISO27001) AND a checkbox-list lets compliance-managers compose a
        composite bundle (e.g. ISO27001 + DORA + NIS2) so subsequent audits
        across frameworks share the same evidence chain. #}
+    <div data-tour="audit-package">
     {% embed '_components/_card.html.twig' with { 'class': 'mb-4' } %}
         {% block card_body %}
             <div class="row align-items-start">
@@ -94,6 +95,7 @@
             </div>
         {% endblock %}
     {% endembed %}
+    </div>
 
     {# Gap Warning #}
     {% if counts.gaps > 0 %}

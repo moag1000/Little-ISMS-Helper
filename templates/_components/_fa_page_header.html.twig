@@ -58,7 +58,7 @@
 
         {# Right-aligned actions #}
         {% if actions|length > 0 %}
-            <div class="fa-page-header__actions">
+            <div class="fa-page-header__actions" data-tour="page-actions">
                 {% for action in actions %}
                     {% set variant = action.variant|default('ghost') %}
                     {% set extraAttrs = action.attrs|default({}) %}

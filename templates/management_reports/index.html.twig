@@ -63,7 +63,7 @@
         <i class="fa-icon fa-icon--nav-collection" aria-hidden="true"></i> {{ 'management_reports.categories.title'|trans({}, 'management_reports') }}
     </h2>
 
-    <div class="row">
+    <div class="row" data-tour="report-list">
         {# A category only when its module is active (the routes are gated the same way) #}
         {% set _category_modules = {risk: 'risks', bcm: 'bcm', compliance: 'compliance', audit: 'audits', assets: 'assets', gdpr: 'privacy'} %}
         {% for category in categories|filter(c => _category_modules[c.key] is not defined or is_module_active(_category_modules[c.key])) %}

@@ -18,7 +18,7 @@
         ]
     }) }}
 
-    <section class="fa-show-section mb-4" aria-labelledby="register-table-title">
+    <section class="fa-show-section mb-4" aria-labelledby="register-table-title" data-tour="list">
         <h2 id="register-table-title" class="h5 mb-3">{{ 'register.overview.table_title'|trans({}, 'register') }}</h2>
         {% embed '_components/_table.html.twig' with { 'noMargin': true } %}
             {% block table_head %}

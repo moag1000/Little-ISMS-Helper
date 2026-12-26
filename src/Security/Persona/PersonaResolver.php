@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Security\Persona;
 
+use App\Service\GuidedTourService;
 use App\Service\ModuleConfigurationService;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\RequestStack;
@@ -203,6 +204,10 @@ final class PersonaResolver
             if (!in_array($persona, [Persona::MANAGER, Persona::AUDITOR, Persona::USER], true)) {
                 $tours[] = $persona->tour();
             }
+        }
+        // The ISB has two: the daily work first, the pages set up once as a tour of their own.
+        if (in_array(Persona::ISB->tour(), $tours, true)) {
+            $tours[] = GuidedTourService::TOUR_ISB_SETUP;
         }
         $tours[] = Persona::USER->tour();
 

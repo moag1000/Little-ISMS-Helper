@@ -258,7 +258,7 @@
     {% endif %}
 
     {% if next_action %}
-    <div class="next-action-card priority-{{ next_action.priority }}">
+    <div data-tour="framework-next" class="next-action-card priority-{{ next_action.priority }}">
         <div class="next-action-icon"><i class="fa-icon fa-icon--{{ next_action.icon }}" aria-hidden="true"></i></div>
         <div class="next-action-content">
             <p class="fw-bold fs-4">{{ next_action.title }}</p>
@@ -269,7 +269,7 @@
         </div>
     </div>
     {% else %}
-    <div class="next-action-card success">
+    <div data-tour="framework-next" class="next-action-card success">
         <div class="next-action-icon">🎉</div>
         <div class="next-action-content">
             <p class="fw-bold fs-4">{{ 'compliance.next_action.done_title'|trans({}, 'compliance') }}</p>
@@ -635,6 +635,7 @@
 }
 
 .tab-nav {
+    overflow-x: auto;
     display: flex;
     gap: var(--spacing-sm);
     border-bottom: 2px solid var(--border);

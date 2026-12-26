@@ -21,7 +21,7 @@
     }) }}
 
     {# Key figures from the KPI catalog (ISO 22301 8.2.2 BIA, 8.4 plans, 8.5 exercises) #}
-    <div class="row g-3 mt-2 mb-4">
+    <div class="row g-3 mt-2 mb-4" data-tour="kpis">
         <div class="col-6 col-md-3">{{ _kpi_tile.render('bia_coverage', { icon: 'nav-process', href: path('app_business_process_index') }) }}</div>
         <div class="col-6 col-md-3">{{ _kpi_tile.render('critical_processes', { href: path('app_business_process_index') }) }}</div>
         <div class="col-6 col-md-3">{{ _kpi_tile.render('active_bc_plans', { icon: 'nav-workflow', href: path('app_bc_plan_index') }) }}</div>
