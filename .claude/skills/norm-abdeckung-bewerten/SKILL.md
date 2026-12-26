@@ -31,7 +31,7 @@ Artefakt mit Zusammenfassung. Antworten und Dokumente auf Deutsch.
    1190, RoI-Zyklus 31.12., CTPP-Liste, ESAs-Leitlinien, EBA/GL/2026/09 Nicht-IKT-Drittparteien, Digital Omnibus), NIS-2/NIS2UmsuCG, BSI
    (Grundschutz++/300-1, C5, TR-02102), Post-Quanten (EU-Roadmap, BSI-Leitlinie, NIST). Je Fund: Datum, Quelle, **Primär oder Sekundär**; Sekundäres
    als „unsicher“ markieren, Primärquelle (EUR-Lex, esma/eba.europa.eu, bsi.bund.de) selbst öffnen, bevor es eine Paketgrundlage wird. Gegen
-   Katalog (`DoraRtsItsCatalogueLoader`, `fixtures/library/`), Wizard-Prüfungen und `UPGRADE.md` abgleichen. Skills `isms-specialist`/`bsi-specialist` mitziehen.
+   Katalog (`DoraRtsItsCatalogueLoader`, `fixtures/library/`), Wizard-Prüfungen und `UPGRADE.md` abgleichen. Skills `isms-specialist`/`bsi-specialist` mitziehen. DORA-Register: `isms-specialist/DORA_REGISTER_EXPORT.md`.
 4. **Normen neu bewerten:** ISO 27001 (23 Themen U4), NIS-2 (9), **DORA ausdrücklich (nicht nur „mitgelaufen“)**: Art. 5–16
    IKT-Risiko, 17–23 Vorfälle (4h/24h/72h/1 Monat), 24–27 Tests (Art. 26 nur mit abgeschlossenem TLPT), 28–30 Drittparteien (RoI,
    Unterauftragsketten, Exit), 45 Informationsaustausch; je Fachabdeckung und
