@@ -227,7 +227,7 @@ oder Vorbereitung der Meldung.
 `DoraRoiCsvExporter` erzeugt das ZIP nach den Regeln der EBA und den Vorlagen der Durchführungsverordnung
 (EU) 2024/2956: Stand 31.12. des Vorjahres (`DoraRoiReferenceDate`), Dateiname und Wurzelordner nach ESA-Schema,
 `FilingIndicators.csv` mit `true` für jede Vorlage, Spaltenköpfe und Auswahlwerte aus `config/dora_roi/` (EBA-Taxonomie 4.4.2,
-Modul DORA 1.1.0; Fassung für den Stand 31.12.2026 bestätigt die Aufsicht). Gefüllt: B_01.01, B_01.02, B_05.01; die übrigen
+Modul DORA 1.1.0; Fassung für den Stand 31.12.2026 bestätigt die Aufsicht). Gefüllt: B_01.01, B_01.02 (Art des Unternehmens, Bilanzsumme und Behörde aus den Organisationseinstellungen, Hierarchie „gehört keiner Gruppe an“), B_05.01; die übrigen
 Vorlagen stehen leer mit ihren Spalten, bis das Datenmodell sie trägt. Lücken meldet `gaps()`. Belege und Ablehnungsklassen:
 `.claude/skills/isms-specialist/DORA_REGISTER_EXPORT.md`.
 

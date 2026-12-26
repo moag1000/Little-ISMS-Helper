@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Service\Authority;
 
 use App\Entity\Tenant;
+use App\Repository\Authority\DoraRegisterOfInformationRepository;
 use App\Repository\SupplierRepository;
 use App\Util\CsvSanitizer;
 use DateTimeImmutable;
@@ -31,6 +32,7 @@ final class DoraRoiCsvExporter
     public function __construct(
         private readonly SupplierRepository $supplierRepository,
         private readonly DoraRoiCodeLists $codeLists,
+        private readonly DoraRegisterOfInformationRepository $registerRepository,
     ) {
     }
 
@@ -48,20 +50,34 @@ final class DoraRoiCsvExporter
         if ($country === '') {
             $gaps[] = $this->gap('B_01.01', 'c0030', 'missing_country', (string) $tenant->getName());
         }
-        $gaps[] = $this->gap('B_01.01', 'c0040', 'missing_entity_type', (string) $tenant->getName());
-        $gaps[] = $this->gap('B_01.01', 'c0050', 'missing_competent_authority', (string) $tenant->getName());
+        $type = (string) $tenant->getDoraEntityType();
+        if ($type === '') {
+            $gaps[] = $this->gap('B_01.01', 'c0040', 'missing_entity_type', (string) $tenant->getName());
+        }
+        $authority = $this->competentAuthority($tenant);
+        if ($authority === '') {
+            $gaps[] = $this->gap('B_01.01', 'c0050', 'missing_competent_authority', (string) $tenant->getName());
+        }
+        $assets = (string) $tenant->getDoraTotalAssets();
+        if ($assets === '') {
+            $gaps[] = $this->gap('B_01.02', 'c0110', 'missing_total_assets', (string) $tenant->getName());
+        }
 
         $name = (string) ($tenant->getLegalName() ?? $tenant->getName());
-        $stand = DoraRoiReferenceDate::forExportDay(new DateTimeImmutable())->format('Y-m-d');
+        $standDay = DoraRoiReferenceDate::forExportDay(new DateTimeImmutable());
+        $stand = $standDay->format('Y-m-d');
 
         $tables = array_fill_keys($this->codeLists->tables(), []);
         $tables['B_01.01'][] = [
-            'c0010' => $lei, 'c0020' => $name, 'c0030' => $country, 'c0040' => '', 'c0050' => '', 'c0060' => $stand,
+            'c0010' => $lei, 'c0020' => $name, 'c0030' => $country, 'c0040' => $type, 'c0050' => $authority, 'c0060' => $stand,
         ];
         $tables['B_01.02'][] = [
-            'c0010' => $lei, 'c0020' => $name, 'c0030' => $country, 'c0040' => '', 'c0050' => '', 'c0060' => '',
-            'c0070' => $stand, 'c0080' => '', 'c0090' => '',
-            'c0100' => $this->currency($tenant), 'c0110' => '',
+            'c0010' => $lei, 'c0020' => $name, 'c0030' => $country, 'c0040' => $type,
+            // Option 4 of the instructions: the entity belongs to no group (a consolidated register is not exported here).
+            'c0050' => 'eba_RP:x21', 'c0060' => '',
+            'c0070' => $stand, 'c0080' => $this->integrationDate($tenant, $standDay),
+            'c0090' => '9999-12-31', // the instructions prescribe this value for an entity not deleted
+            'c0100' => $this->currency($tenant), 'c0110' => $assets === '' ? '' : (string) (int) round((float) $assets),
         ];
 
         foreach ($this->supplierRepository->findByTenantAndDoraRelevant($tenant) as $supplier) {
@@ -215,6 +231,38 @@ final class DoraRoiCsvExporter
     private function json(array $data): string
     {
         return (string) json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+    }
+
+    /**
+     * The competent authority of Art. 46 DORA, from the organisation's supervisory authorities: the first
+     * entry that is not one of the security or data protection contacts kept in the same list.
+     */
+    private function competentAuthority(Tenant $tenant): string
+    {
+        foreach ($tenant->getSupervisoryAuthorities() ?? [] as $key => $authority) {
+            if (in_array(strtoupper((string) $key), ['BSI', 'CSIRT-BUND', 'ENISA', 'LDA'], true)) {
+                continue;
+            }
+            $name = trim($authority['name']);
+
+            return $name !== '' ? $name : (string) $key;
+        }
+
+        return '';
+    }
+
+    /** Day the entity first appeared in a register: the oldest stand filed so far, else the current stand. */
+    private function integrationDate(Tenant $tenant, DateTimeImmutable $stand): string
+    {
+        $first = $stand;
+        foreach ($this->registerRepository->findAllForTenant($tenant) as $record) {
+            $day = $record->getReportingDate();
+            if ($day !== null && $day < $first) {
+                $first = $day;
+            }
+        }
+
+        return $first->format('Y-m-d');
     }
 
     /** ISO 3166 alpha-2 as `eba_GA:XX`, empty when unknown or not in the closed list. */
