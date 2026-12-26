@@ -541,12 +541,6 @@ parameters:
 			path: src/Controller/DoraComplianceController.php
 
 		-
-			message: '#^Offset ''status'' on array\{id\: string, name\: string, status\: string, message\: string\|null, progress_current\: int, progress_total\: int, started_at\: int\|null, updated_at\: int\|null, \.\.\.\} on left side of \?\? always exists and is not nullable\.$#'
-			identifier: nullCoalesce.offset
-			count: 1
-			path: src/Controller/DoraRegisterExportController.php
-
-		-
 			message: '#^Property App\\Controller\\EffectivenessMonitorController\:\:\$auditLogger is never read, only written\.$#'
 			identifier: property.onlyWritten
 			count: 1
