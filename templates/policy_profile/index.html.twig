@@ -55,7 +55,7 @@
                         <td class="fa-table__cell">
                             {% if def.type == 'enum' %}
                                 <select name="param[{{ key }}]" class="form-select form-select-sm">
-                                    {% for opt in def.allowed %}{% set _ok = 'policy_parameter.option.' ~ opt %}{% set _ol = _ok|trans({}, 'policy_parameters') %}<option value="{{ opt }}"{{ resolved[key] == opt ? ' selected' : '' }}>{{ _ol != _ok ? _ol : opt }}</option>{% endfor %}
+                                    {% for opt in def.allowed %}{% set _ok = 'profile_option.option.' ~ opt %}{% set _ol = _ok|trans({}, 'profile_options') %}<option value="{{ opt }}"{{ resolved[key] == opt ? ' selected' : '' }}>{{ _ol != _ok ? _ol : opt }}</option>{% endfor %}
                                 </select>
                             {% else %}
                                 <input type="{{ def.type == 'int' ? 'number' : 'text' }}" name="param[{{ key }}]" value="{{ resolved[key] }}" class="form-control form-control-sm">

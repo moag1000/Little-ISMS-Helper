@@ -1,4 +1,4 @@
-policy_parameter:
+profile_option:
     option:
         '3tier': 'Drei Stufen'
         '4tier': 'Vier Stufen'
