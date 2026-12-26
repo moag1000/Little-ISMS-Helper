@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\MessageHandler\Job;
 
+use App\Exception\Tenant\TenantNotFoundException;
 use App\Job\AsyncJobInterface;
 use App\Job\JobContext;
 use App\Message\Job\ExecuteJobMessage;
-use App\Exception\Tenant\TenantNotFoundException;
 use App\Service\Job\JobActor;
 use App\Service\Job\JobLocale;
 use App\Service\Job\JobStatusService;
@@ -53,7 +53,7 @@ final class ExecuteJobHandler
         // Restore the dispatching tenant before touching any repository.
         // TenantFilterSubscriber only fires on kernel.request, so in the worker
         // the Doctrine tenant_filter is unarmed and every findAll() would read
-        // across all tenants. TenantContext::setCurrentTenantById() arms it.
+        // across all tenants. TenantContext::setCurrentTenantById() arms it (and throws for an unknown id).
         // ?? keeps messages queued before this field existed deserialisable.
         // The previous context is put back afterwards: the worker handles the
         // next message (another organisation's job, a scheduled command) in
@@ -61,7 +61,13 @@ final class ExecuteJobHandler
         $tenantId = $message->tenantId ?? null;
         $run = fn () => $this->runScoped($message, $tenantId);
         if ($tenantId !== null || $this->isUnscoped($message)) {
-            $this->tenantContext->runAs($tenantId, $run);
+            try {
+                $this->tenantContext->runAs($tenantId, $run);
+            } catch (TenantNotFoundException $e) {
+                // Named tenant gone (deleted between dispatch and consumption,
+                // stale queue entry): TenantContext refuses to run unscoped.
+                $this->jobStatusService->markFailed($message->jobId, $e->getMessage(), $e::class);
+            }
         } else {
             // Dispatched by an account without an organisation that is no
             // instance operator: same NO_ORGANISATION scope as the request
@@ -76,20 +82,6 @@ final class ExecuteJobHandler
         $this->jobStatusService->markRunning($id);
 
         try {
-            // A tenant was named but could not be resolved (deleted between
-            // dispatch and consumption, or a stale queue entry). Refusing here
-            // is deliberate: setCurrentTenantById() falls back to the unscoped
-            // 'null' sentinel, so continuing would run the job across ALL
-            // tenants instead of the one it was dispatched for.
-            if ($tenantId !== null && $this->tenantContext->getCurrentTenantId() !== $tenantId) {
-                throw new TenantNotFoundException($tenantId, sprintf(
-                    'Refusing to run job %s: tenant %d could not be resolved, '
-                    . 'running it would silently escape tenant scoping.',
-                    $message->jobClass,
-                    $tenantId,
-                ));
-            }
-
             $job = $this->resolveJob($message->jobClass);
             $ctx = new JobContext($id, $this->jobStatusService, $message->args);
             // W10: a worker runs in app.default_locale; the job keeps the dispatcher's language.
