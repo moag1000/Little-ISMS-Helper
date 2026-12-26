@@ -19,6 +19,7 @@
 import { chromium } from 'playwright';
 import { readFileSync, mkdirSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
+import { userInfo } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { load as yamlLoad } from 'js-yaml';
 
@@ -125,7 +126,7 @@ async function captureOne(browser, persona, theme, screen, viewport, docsFile = 
         //   - Server-side a `path_relative` Twig filter performs the same
         //     sanitisation; this is belt-and-suspenders for content rendered
         //     before the filter is wired into a given template.
-        await page.evaluate(() => {
+        await page.evaluate((osUser) => {
             const REDACT = [
                 ['input[name*="[user]"], input[name="setup_db_user"], input[name="DATABASE_USER"]', 'isms_user'],
                 ['input[name*="[host]"], input[name="setup_db_host"], input[name="DATABASE_HOST"]', '127.0.0.1'],
@@ -144,13 +145,12 @@ async function captureOne(browser, persona, theme, screen, viewport, docsFile = 
             // Patterns we strip:
             //   1. Absolute home paths: /Users/<x>/..., /home/<x>/..., /Volumes/<x>/...
             //   2. Real-domain e-mail addresses (allowlist example.com/.test/.local/.localhost)
-            //   3. Local OS-username literal (`michaelbanda`, `banda`, etc.) outside paths
+            //   3. Local OS-username literal (the OS user running this script) outside paths
             const PATH_RE = /\/(?:Users|home|Volumes)\/[^/\s<>"']+\/[^\s<>"']*/g;
             const EMAIL_RE = /\b[A-Za-z0-9._%+-]+@(?!example\.com\b|local\.test\b|localhost\b|.*\.local\b|.*\.test\b)[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g;
-            const USERNAME_LITERALS = [
-                /\bmichaelbanda\b/g,
-                /\bbanda\b/g,
-            ];
+            const USERNAME_LITERALS = osUser
+                ? [new RegExp(`\\b${osUser.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'g')]
+                : [];
 
             const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
             const nodes = [];
@@ -181,7 +181,7 @@ async function captureOne(browser, persona, theme, screen, viewport, docsFile = 
                 }
                 if (dirty) node.nodeValue = text;
             }
-        }).catch(() => {});
+        }, userInfo().username).catch(() => {});
         // Forms focus their first field, which scrolls the header out of view.
         if (docsFile && !screen.click) await scrollToStep(page, screen);
         await page.screenshot({
