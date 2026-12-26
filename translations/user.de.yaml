@@ -265,6 +265,10 @@ user:
         isb: 'Informationssicherheitsbeauftragter (ISB)'
         bcm_officer: 'BCM-Beauftragter'
         top_mgmt: 'Leitung'
+        group_ciso: 'Konzern-CISO'
+        konzern_auditor: 'Konzern-Auditor'
+        group_bcm_officer: 'Konzern-BCM-Beauftragter'
+        function_owner: 'Funktionsverantwortlicher'
     role_description:
         user: 'Basis-Zugriff auf ISMS-Module. Kann Daten einsehen und eigene Aufgaben bearbeiten.'
         auditor: 'Erweiterte Leserechte für Audits und Reviews. Kann Audit-Ergebnisse dokumentieren und Compliance prüfen.'

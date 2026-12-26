@@ -79,7 +79,7 @@ admin:
         home: 'Admin Dashboard'
     hub:
         title: 'Admin Panel'
-        subtitle: '%count% Module in 8 Bereichen — gefiltert via Suche, geöffnet als fokussierte Detail-Seiten.'
+        subtitle: '%count% Seiten in 8 Bereichen. Suchen Sie nach dem, was Sie tun möchten, z. B. „Benutzer“, „Backup“ oder „SSO“.'
         search_placeholder: 'Modul suchen … (z. B. Organisationen, Audit-Log, SSO)'
         search_label: 'Module durchsuchen'
         no_results: 'Keine Module gefunden — Suchbegriff anpassen.'
@@ -93,19 +93,19 @@ admin:
                 desc: 'Benutzer, Rollen, Berechtigungen, SSO, Sitzungen, MFA'
             isms_data:
                 label: 'ISMS-Daten'
-                desc: 'Frameworks, Mappings, Branchen-Baselines, Tags'
+                desc: 'Normen, Zuordnungen, Branchenvorlagen, Tags'
             audit_compliance:
                 label: 'Audit & Compliance'
-                desc: 'Audit-Log, Retention, Compliance-Policy, Risk-Approval-Schwellen'
+                desc: 'Audit-Log, Aufbewahrung, Compliance-Vorgaben, Risikofreigaben'
             integrations:
                 label: 'Integrationen'
-                desc: 'Compliance-Imports, GSTool, Sample-Data, Import-Historie'
+                desc: 'Importe, GSTool, Beispieldaten, Import-Historie'
             system:
                 label: 'System'
-                desc: 'Health, Module-Aktivierung, Quick-Fix-Settings, KPI-Schwellen, Lizenz'
+                desc: 'Systemzustand, Module, Quick-Fix, KPI-Schwellen, Lizenz'
             branding_ux:
                 label: 'Branding & UX'
-                desc: 'Lieferanten-Kritikalität, Tour-Inhalte, Alva-Hint-Statistik'
+                desc: 'Lieferanten-Kritikalität, Tour-Inhalte, Hinweis-Statistik'
             notifications:
                 label: 'Benachrichtigungen'
                 desc: 'Regeln, Kanäle, Vorlagen und Präferenzen für ausgehende Benachrichtigungen'
@@ -115,60 +115,59 @@ admin:
             locations: { label: 'Standorte', desc: 'Physische Locations für Asset-Zuordnung' }
             departments: { label: 'Abteilungen', desc: 'Organisationseinheiten als Stammdaten für Verarbeitungstätigkeiten und Assets' }
             tenant_branding: { label: 'Organisations-Branding', desc: 'E-Mail-Absender und Fußzeile pro Organisation' }
-            tenant_compliance_settings: { label: 'Compliance-Einstellungen', desc: 'Locale, TLP, DPO, Risk-Methodik, Eskalation, JSON-Defaults' }
+            tenant_compliance_settings: { label: 'Compliance-Einstellungen', desc: 'Sprache, Datenschutzbeauftragte, Risikomethodik, Eskalation, Standardwerte' }
             trust_center: { label: 'Trust Center', desc: 'Öffentlichen Compliance-Überblick für externe Partner freigeben' }
             policy_style: { label: 'Policy-Optik', desc: 'Layout, Wasserzeichen und Signaturen für Richtlinien-Dokumente' }
             report_style: { label: 'Report-Optik', desc: 'Wasserzeichen, Abschnitte und Footer-Disclaimer pro Organisation' }
             users: { label: 'Benutzer', desc: 'Konten, Status, Sperrungen' }
             roles: { label: 'Rollen', desc: 'Organisations-Rollen und Vorlagen' }
-            permissions: { label: 'Berechtigungen', desc: 'Permission-Matrix Modul × Rolle' }
-            sso: { label: 'SSO', desc: 'OIDC-Provider, Approvals, Domain-Bindings' }
-            sessions: { label: 'Sitzungen', desc: 'Aktive Sessions, Force-Logout' }
-            mfa: { label: 'MFA-Tokens', desc: 'TOTP / Backup-Codes verwalten' }
+            permissions: { label: 'Berechtigungen', desc: 'Wer darf was: alle Rechte je Rolle auf einen Blick' }
+            sso: { label: 'SSO', desc: 'Anmeldung über das Firmenkonto (OIDC), Freigaben, Domains' }
+            sessions: { label: 'Sitzungen', desc: 'Wer gerade angemeldet ist, Benutzer abmelden' }
+            mfa: { label: 'Zwei-Faktor-Anmeldung (MFA)', desc: 'Zweiten Faktor einrichten, Backup-Codes verwalten' }
             frameworks: { label: 'Compliance-Frameworks', desc: 'ISO, BSI, NIS2, DORA aktivieren / laden' }
-            mappings: { label: 'Cross-Framework-Mappings', desc: 'Anforderungs-Verknüpfungen zwischen Frameworks' }
-            mapping_quality: { label: 'Mapping-Quality-Score', desc: 'Review-Pipeline für Mapping-Vorschläge' }
+            mappings: { label: 'Normen-Zuordnungen', desc: 'Welche Anforderung einer Norm welcher einer anderen entspricht' }
+            mapping_quality: { label: 'Qualität der Zuordnungen', desc: 'Vorgeschlagene Zuordnungen prüfen und freigeben' }
             industry_baselines: { label: 'Branchen-Baselines', desc: 'Vorbefüllte Risk-/Asset-/Control-Sets pro NACE' }
             industry_preset: { label: 'Branchen-Presets', desc: 'Demo-Organisation aus Branchen-Bundle erstellen' }
             compliance_mapping_seeds: { label: 'Mapping-Seeds', desc: 'Vorbefüllte Cross-Framework-Mapping-Vorschläge' }
-            tags: { label: 'Tags', desc: 'Framework-Tags + Bulk-Apply-Aktionen' }
-            audit_log: { label: 'Audit-Log', desc: 'Tamper-evident Activity-Trail' }
-            audit_retention: { label: 'Retention-Policy', desc: 'Aufbewahrungsfristen Audit-Log' }
-            compliance_policy: { label: 'Compliance-Policy', desc: 'Inheritance-Regeln, Review-Pflichten' }
+            tags: { label: 'Tags', desc: 'Schlagwörter für Anforderungen, auch für viele auf einmal setzen' }
+            audit_log: { label: 'Audit-Log', desc: 'Wer wann was geändert hat, manipulationssicher' }
+            audit_retention: { label: 'Audit-Log aufbewahren', desc: 'Wie lange das Audit-Log aufbewahrt wird' }
+            compliance_policy: { label: 'Compliance-Policy', desc: 'Wie Vorgaben vererbt werden und wann Prüfungen fällig sind' }
             risk_approval_config: { label: 'Risikokriterien', desc: 'Risikoskala, Stufenbedeutung und Freigabestufen für Risikoakzeptanz' }
-            incident_sla: { label: 'Incident-SLAs', desc: 'Reaktionszeiten pro Severity' }
-            audit_log_monitoring: { label: 'Audit-Log-Monitoring', desc: 'Live-Stream + Anomalie-Filter' }
-            workflow_definitions: { label: 'Workflow-Definitionen', desc: 'Genehmigungs-Lifecycles entwerfen und aktivieren' }
+            incident_sla: { label: 'Incident-SLAs', desc: 'Reaktionszeiten je Schweregrad' }
+            audit_log_monitoring: { label: 'Audit-Log-Monitoring', desc: 'Aktuelle Audit-Log-Einträge live ansehen, Auffälliges filtern' }
             scheduled_reports: { label: 'Geplante Reports', desc: 'Wiederkehrende Report-Versendung verwalten' }
             compliance_import: { label: 'Compliance-Import', desc: 'CSV/YAML-Bulk-Import von Anforderungen' }
             gstool_import: { label: 'GSTool-Import', desc: 'BSI-IT-Grundschutz aus GSTool-Export' }
-            sample_data: { label: 'Sample-Data', desc: 'Demo-Datensätze laden / entfernen' }
+            sample_data: { label: 'Beispieldaten', desc: 'Beispieldatensätze zum Ausprobieren laden oder entfernen' }
             import_history: { label: 'Import-Historie', desc: 'Letzte Importe + Rollback' }
             library_importer: { label: 'BSI / TISAX Library', desc: 'Frameworks aus YAML-Fixtures importieren und exportieren (BSI Kompendium 2024, TISAX ISA 6.0)' }
             system_health: { label: 'System-Health', desc: 'Service-Status, Disk, Cache, Logs' }
             modules: { label: 'Module', desc: 'Aktive ISMS-Module verwalten' }
-            data_repair: { label: 'Daten-Reparatur', desc: 'Orphans, Organisations-Mismatches, Schema-Reconcile' }
-            quick_fix_settings: { label: 'Quick-Fix-Settings', desc: 'Auto-Fallback-UI Konfiguration' }
+            data_repair: { label: 'Daten-Reparatur', desc: 'Verwaiste Datensätze und Zuordnungsfehler finden und beheben' }
+            quick_fix_settings: { label: 'Quick-Fix (Update-Reparatur)', desc: 'Reparaturseite nach Updates und ihre automatischen Schritte' }
             kpi_threshold: { label: 'KPI-Schwellen', desc: 'Ampel-Grenzen für Dashboard-KPIs' }
             fte_tracking: { label: 'FTE-Tracking', desc: 'Aufwands-Einsparungen durch Automatisierung messen und berichten' }
             loader_fixer: { label: 'Loader-Fixer', desc: 'Compliance-Loader-Diff-Repair' }
             monitoring_performance: { label: 'Performance-Monitor', desc: 'Request-Times, Slow-Query-Log' }
             licensing: { label: 'Lizenz', desc: 'Plan, Limits, Lizenz-Report' }
-            application_settings: { label: 'Application-Settings', desc: 'Application, Security, Features' }
+            application_settings: { label: 'Systemeinstellungen', desc: 'Zeitzone, Datumsformat, Passwort- und MFA-Regeln' }
             data_backup: { label: 'Backup & Restore', desc: 'Datensicherungen erstellen, validieren, wiederherstellen' }
             monitoring_errors: { label: 'Fehler-Monitoring', desc: 'Application-Errors, Stacktraces, Häufigkeiten' }
-            api_doc: { label: 'API-Dokumentation', desc: 'OpenAPI / Swagger-UI für integrationen' }
+            api_doc: { label: 'API-Dokumentation', desc: 'Schnittstellen-Beschreibung (OpenAPI) für Integrationen' }
             setup_wizard: { label: 'Setup-Wizard', desc: 'Erst-Einrichtung erneut durchlaufen' }
-            lifecycle_overrides: { label: 'Lifecycle-Overrides', desc: 'Workflow-Transition-Metadaten organisationsspezifisch konfigurieren' }
+            lifecycle_overrides: { label: 'Lifecycle-Overrides', desc: 'Statusübergänge pro Organisation anpassen' }
             workflow_overlay: { label: 'Freigabeketten', desc: 'Schritte, Rollen und Fristen der regulatorischen Freigaben ansehen' }
             supplier_criticality: { label: 'Lieferanten-Kritikalitäten', desc: 'Eigene Levels für Supplier-Klassifikation' }
             tour_content: { label: 'Guided-Tour-Inhalte', desc: 'Schritt-Texte und Reihenfolge bearbeiten' }
-            tour_completion: { label: 'Tour-Completion', desc: 'Abschluss-Quoten + Reset-Werkzeuge' }
-            alva_hint_stats: { label: 'Alva-Hint-Statistik', desc: 'Render / Dismiss / Dismiss-Rate pro Hint' }
+            tour_completion: { label: 'Tour-Completion', desc: 'Wer die Einführungstour abgeschlossen hat, Stand zurücksetzen' }
+            alva_hint_stats: { label: 'Alva-Hint-Statistik', desc: 'Wie oft Hinweise angezeigt und weggeklickt werden' }
             # Sprint 6b — Notifications
             notification_rules: { label: 'Benachrichtigungsregeln', desc: 'Ereignis-Regeln definieren und Kanäle zuweisen' }
             notification_channels: { label: 'Benachrichtigungskanäle', desc: 'E-Mail-, Webhook- und In-App-Kanäle konfigurieren' }
-            notification_templates: { label: 'Vorlagen-Galerie', desc: 'Tier-1-Vorlagen für häufige Compliance-Szenarien übernehmen' }
+            notification_templates: { label: 'Vorlagen-Galerie', desc: 'Fertige Regeln für häufige Compliance-Fälle übernehmen' }
             deadline_types: { label: 'Fristtypen', desc: 'Welche Fristen wen erinnern, mit Vorlauf und Norm' }
             # Sprint 8 — EU-Behörden-Meldungen
             authority_hub: { label: 'EU-Behörden-Hub', desc: 'Meldepflichten und Exportvorlagen für EU-Aufsichtsbehörden' }
@@ -1964,7 +1963,7 @@ industry_preset:
             Dieses Dokument wurde vom Branchen-Preset "%preset%" als Platzhalter angelegt.
 
             Ersetzen Sie diesen Text durch den Dokumentinhalt oder laden Sie die finale Datei hoch und geben Sie das Dokument anschließend in Prüfung und Freigabe.
-    title: 'Industry-Presets'
+    title: 'Branchen-Presets'
     badge: 'Setup'
     subtitle: 'Branchen-Vorlagen für Module, Frameworks, Controls und Dokumente — in einem Schritt anwenden.'
     action:
@@ -1986,7 +1985,7 @@ industry_preset:
         apply_short: 'Preset wirklich anwenden?'
     preview:
         badge: 'Preview'
-        subtitle: 'Inhalt des Industry-Presets vor Anwendung prüfen.'
+        subtitle: 'Inhalt des Branchen-Presets vor Anwendung prüfen.'
         section_description: 'Beschreibung'
         section_modules: 'Module'
         section_frameworks: 'Frameworks'

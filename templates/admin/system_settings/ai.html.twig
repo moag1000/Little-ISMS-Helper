@@ -89,12 +89,12 @@
                         {% endif %}
 
                         <h3 class="h6 mt-4">{{ 'suggestions.ai.use_cases.title'|trans({}, 'suggestions') }}</h3>
-                        {% for _key in use_cases %}
+                        {% for _useCase in use_cases %}
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="use_cases[]" value="{{ _key }}" id="ai_uc_{{ loop.index }}" {{ _key in org.disabled_use_cases ? '' : 'checked' }}>
+                                <input class="form-check-input" type="checkbox" name="use_cases[]" value="{{ _useCase }}" id="ai_uc_{{ loop.index }}" {{ _useCase in org.disabled_use_cases ? '' : 'checked' }}>
                                 <label class="form-check-label" for="ai_uc_{{ loop.index }}">
-                                    {{ ('suggestions.kind.' ~ _key)|trans({}, 'suggestions') }}
-                                    <small class="text-muted-color">{{ ('suggestions.kind_help.' ~ _key)|trans({}, 'suggestions') }}</small>
+                                    {{ ('suggestions.kind.' ~ _useCase)|trans({}, 'suggestions') }}
+                                    <small class="text-muted-color">{{ ('suggestions.kind_help.' ~ _useCase)|trans({}, 'suggestions') }}</small>
                                 </label>
                             </div>
                         {% else %}

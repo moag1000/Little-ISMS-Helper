@@ -1,10 +1,17 @@
 {% extends 'admin/layout.html.twig' %}
+{% import '_components/_fa_page_header.html.twig' as _fa_page_header %}
 {% trans_default_domain 'admin' %}
 {% import '_components/_fa_alert.html.twig' as _fa_alert %}
 
-{% block admin_title %}{{ 'admin.lifecycle_overrides.title'|trans }}{% endblock %}
+
+{% block breadcrumb_items %}
+    <li class="breadcrumb-item active">{{ 'admin.lifecycle_overrides.title'|trans }}</li>
+{% endblock %}
 
 {% block admin_content %}
+    {{ _fa_page_header.render({
+        title: 'admin.lifecycle_overrides.title'|trans,
+    }) }}
     {{ _fa_alert.render({
         variant: 'warning',
         icon: 'status-warning',

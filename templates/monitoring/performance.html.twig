@@ -1,13 +1,18 @@
 {% extends 'admin/layout.html.twig' %}
+{% import '_components/_fa_page_header.html.twig' as _fa_page_header %}
 {% import '_components/_fa_alert.html.twig' as _fa_alert %}
 {% trans_default_domain 'monitoring' %}
 
-{% block admin_title %}{{ 'monitoring.performance.title'|trans({}, 'monitoring') }}{% endblock %}
-{% block admin_subtitle %}
-    <p class="text-muted">{{ 'monitoring.performance.subtitle'|trans({}, 'monitoring') }}</p>
+
+{% block breadcrumb_items %}
+    <li class="breadcrumb-item active">{{ 'monitoring.performance.title'|trans({}, 'monitoring') }}</li>
 {% endblock %}
 
 {% block admin_content %}
+    {{ _fa_page_header.render({
+        title: 'monitoring.performance.title'|trans({}, 'monitoring'),
+        subtitle: 'monitoring.performance.subtitle'|trans({}, 'monitoring'),
+    }) }}
 {% import '_components/_fa_feature_card.html.twig' as _fa_feature_card %}
 
     <div class="mb-3">
