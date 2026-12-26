@@ -62,6 +62,12 @@ class CaptureReuseSnapshotCommand extends Command
             : $this->tenantRepository->findAll();
 
         if ($tenants === []) {
+            // Ein genannter, aber unbekannter Tenant ist ein Fehler; „nichts zu tun“ gilt nur für die leere Instanz.
+            if ($tenantId !== null) {
+                $io->error(sprintf('Kein Tenant mit der ID %s.', (string) $tenantId));
+
+                return Command::FAILURE;
+            }
             $io->warning('Keine Tenants gefunden.');
             return Command::SUCCESS;
         }

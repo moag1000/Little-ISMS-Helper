@@ -43,6 +43,13 @@ class ValidateSoACommand
             }
         }
 
+        if (!$tenantEntity instanceof Tenant && !$this->tenantContext->getCurrentTenant() instanceof Tenant) {
+            // Without an organisation the check would run over nothing and report "complete".
+            $symfonyStyle?->error('No organisation given: pass the tenant code.');
+
+            return Command::FAILURE;
+        }
+
         $validate = fn (): array => $this->soaReportService->validateSoACompleteness();
         $issues = $tenantEntity instanceof Tenant ? $this->tenantContext->runAs($tenantEntity, $validate) : $validate();
 
