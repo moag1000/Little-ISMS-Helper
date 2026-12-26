@@ -25,6 +25,16 @@ final readonly class PersonalDataVisibility
     }
 
     /**
+     * #1599: whoever {@see readable()} lets see every record may also see figures over all of them (totals,
+     * per-status counts, scores, overdue counts, averages). Anybody else sees only their own records, so
+     * a figure over the organisation would hand them what the list withholds: show none.
+     */
+    public function mayReadOrganisationFigures(): bool
+    {
+        return $this->authorization->isGranted('ROLE_MANAGER');
+    }
+
+    /**
      * @template T of object
      * @param iterable<T> $records
      * @return list<T>

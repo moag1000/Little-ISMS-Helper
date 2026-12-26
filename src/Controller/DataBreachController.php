@@ -100,8 +100,10 @@ class DataBreachController extends AbstractController
             'page' => ListPage::fromRequest($breaches, $request, static fn (DataBreach $b): array => [$b->getReferenceNumber(), $b->getTitle()]),
             'breaches' => $breaches,
             'current_filter' => $filter,
-            'statistics' => $this->dataBreachService->getDashboardStatistics(),
-            'compliance_score' => $this->dataBreachService->calculateComplianceScore(),
+            // #1599: figures over every breach only for who may read every breach.
+            'org_figures' => $figures = $this->personalData->mayReadOrganisationFigures(),
+            'statistics' => $figures ? $this->dataBreachService->getDashboardStatistics() : null,
+            'compliance_score' => $figures ? $this->dataBreachService->calculateComplianceScore() : null,
         ]);
     }
 
@@ -109,6 +111,11 @@ class DataBreachController extends AbstractController
     #[Route('/dashboard', name: 'dashboard', methods: ['GET'])]
     public function dashboard(): Response
     {
+        // #1599: the page is figures over every breach; a person who sees only their own gets the list.
+        if (!$this->personalData->mayReadOrganisationFigures()) {
+            return $this->redirectToRoute('app_data_breach_index');
+        }
+
         $actionItems = $this->personalData->readableItems(
             $this->dataBreachService->getActionItems(),
             'breach_id',

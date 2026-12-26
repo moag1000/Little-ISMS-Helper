@@ -920,6 +920,7 @@ data_breach:
     index:
         view_all_breaches: 'View All Breaches'
         no_breaches_found: 'No data breaches yet.'
+        no_breaches_assigned: 'No data breaches assigned to you.'
         kpi_affected_subjects: 'Affected Subjects'
         kpi_total_count: 'Total count'
         filter_title: 'Filter Data Breaches'

@@ -107,7 +107,10 @@ class DataSubjectRequestController extends AbstractController
         $requests = $this->personalData->readable($requests);
 
         $openStatuses = ['received', 'identity_verification', 'in_progress', 'extended'];
-        $statistics = $this->dataSubjectRequestService->getStatistics();
+        // #1599: overdue count and average over every request only for who may read every request.
+        $statistics = $this->personalData->mayReadOrganisationFigures()
+            ? $this->dataSubjectRequestService->getStatistics()
+            : ['overdue_count' => 0, 'avg_response_time' => null];
 
         return $this->render('data_subject_request/index.html.twig', [
             'page' => ListPage::fromRequest(

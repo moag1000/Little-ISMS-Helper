@@ -347,7 +347,11 @@ class WelcomeController extends AbstractController
         }
 
         // Overdue workflows
-        $overdueWorkflows = $this->workflowInstanceRepository->findOverdue();
+        // #1599: only chains the person may open (WorkflowInstanceVoter); the count and the top name are theirs.
+        $overdueWorkflows = array_values(array_filter(
+            $this->workflowInstanceRepository->findOverdue(),
+            fn (\App\Entity\WorkflowInstance $i): bool => $this->isGranted(\App\Security\Voter\WorkflowInstanceVoter::VIEW, $i),
+        ));
         if (count($overdueWorkflows) > 0) {
             $topOverdueWf = $overdueWorkflows[0];
             $wfName = $topOverdueWf->getWorkflow()?->getName();
