@@ -63,7 +63,23 @@ final class ReviewInputNarrativesTest extends TestCase
         self::assertSame('b.no_context', $text);
     }
 
-    private function narratives(IsmsRegisterEntryRepository $entries): ReviewInputNarratives
+    #[Test]
+    public function anIncidentWithoutSeverityIsCountedNotCrashedOn(): void
+    {
+        // The column is nullable (old rows, rows that bypassed the form's validation).
+        $incidents = $this->createStub(IncidentRepository::class);
+        $incidents->method('findByTenant')->willReturn([
+            (new \App\Entity\Incident())->setSeverity(\App\Enum\IncidentSeverity::High),
+            new \App\Entity\Incident(),
+        ]);
+
+        $text = $this->narratives($this->createStub(IsmsRegisterEntryRepository::class), $incidents)->incidents(new Tenant(), null, 'de');
+
+        self::assertStringContainsString('incident.severity.not_set', $text);
+        self::assertStringContainsString('incident.severity.high', $text);
+    }
+
+    private function narratives(IsmsRegisterEntryRepository $entries, ?IncidentRepository $incidents = null): ReviewInputNarratives
     {
         $translator = $this->createStub(TranslatorInterface::class);
         $translator->method('trans')->willReturnCallback(
@@ -78,7 +94,7 @@ final class ReviewInputNarrativesTest extends TestCase
             $this->createStub(ManagementDecisionRepository::class),
             $context,
             $this->createStub(InterestedPartyRepository::class),
-            $this->createStub(IncidentRepository::class),
+            $incidents ?? $this->createStub(IncidentRepository::class),
             $this->createStub(ISMSObjectiveRepository::class),
             new RegisterChanges($entries),
             new \App\Twig\AppDateFormatExtension($this->createStub(\App\Repository\SystemSettingsRepository::class)),
