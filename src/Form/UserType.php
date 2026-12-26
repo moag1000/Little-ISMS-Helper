@@ -129,7 +129,7 @@ final class UserType extends AbstractType implements SectionMapInterface
                         expression: 'value !== null and value !== ""',
                         constraints: [
                             new Assert\Length(
-                                min: $this->resolvePasswordMinLength(),
+                                min: max(0, $this->resolvePasswordMinLength()),
                                 minMessage: $this->translator->trans(
                                     'user.validation.password_min_length',
                                     [],

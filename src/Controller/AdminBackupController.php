@@ -235,7 +235,7 @@ class AdminBackupController extends AbstractController
 
         $streamedResponse = new StreamedResponse(function () use ($filepath): void {
             $outputStream = \App\Util\Stream::open('php://output', 'wb');
-            $fileStream = fopen($filepath, 'rb');
+            $fileStream = \App\Util\Stream::open($filepath, 'rb');
             stream_copy_to_stream($fileStream, $outputStream);
             fclose($fileStream);
             fclose($outputStream);

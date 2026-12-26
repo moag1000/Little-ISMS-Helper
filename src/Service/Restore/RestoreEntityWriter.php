@@ -360,7 +360,7 @@ class RestoreEntityWriter
                         $entityName,
                         $index,
                         $data['id'] ?? 'none',
-                        $conflictingEntity->getId()
+                        \App\Util\EntityId::of($conflictingEntity)
                     );
                     $stats['skipped']++;
                     continue;
@@ -375,7 +375,7 @@ class RestoreEntityWriter
                         'Skipping %s at index %d: the existing record (ID %s) lies outside the organisations of this restore',
                         $entityName,
                         $index,
-                        (string) $existingEntity->getId(),
+                        (string) \App\Util\EntityId::of($existingEntity),
                     );
                     $stats['skipped']++;
                     continue;

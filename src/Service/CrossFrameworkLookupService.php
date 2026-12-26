@@ -250,7 +250,7 @@ final class CrossFrameworkLookupService
             }
         }
 
-        return array_unique($tags);
+        return array_values(array_unique($tags));
     }
 
     /**

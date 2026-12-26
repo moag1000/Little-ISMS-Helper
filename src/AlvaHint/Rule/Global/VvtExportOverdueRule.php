@@ -133,6 +133,6 @@ final class VvtExportOverdueRule extends AbstractGlobalAlvaHintRule
             return null;
         }
 
-        return new DateTimeImmutable($result);
+        return new DateTimeImmutable((string) $result);
     }
 }

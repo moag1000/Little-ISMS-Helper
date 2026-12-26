@@ -101,7 +101,7 @@ class MfaLoginController extends AbstractController
         }
 
         // Get the submitted code and token ID
-        $code = trim($request->request->get('code', ''));
+        $code = trim($request->request->getString('code'));
         $tokenId = (int) $request->request->get('token_id');
 
         if ($code === '' || $code === '0') {

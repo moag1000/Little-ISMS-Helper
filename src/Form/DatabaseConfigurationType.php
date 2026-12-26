@@ -291,7 +291,7 @@ final class DatabaseConfigurationType extends AbstractType implements SectionMap
             // If it's a MariaDB version string in query params, set type to mariadb
             if (isset($parsed['query'])) {
                 parse_str($parsed['query'], $queryParams);
-                if (isset($queryParams['serverVersion']) && str_contains($queryParams['serverVersion'], 'mariadb')) {
+                if (isset($queryParams['serverVersion']) && is_string($queryParams['serverVersion']) && str_contains($queryParams['serverVersion'], 'mariadb')) {
                     $config['type'] = 'mariadb';
                 }
                 $config['serverVersion'] = $queryParams['serverVersion'] ?? null;

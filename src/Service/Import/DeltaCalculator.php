@@ -111,7 +111,7 @@ final class DeltaCalculator
                 }
                 // Evidence is not overwritten on an existing record (EvidenceFieldFilter): no diff for it.
                 $newValues = EvidenceFieldFilter::forUpdate($existing::class, $newValues);
-                $entityId  = $existing->getId();
+                $entityId  = \App\Util\EntityId::of($existing);
                 $oldValues = $this->getEntityValues($existing);
                 $diff      = $this->computeDiff($oldValues, $newValues, $config->ignoredFields);
 
@@ -156,7 +156,7 @@ final class DeltaCalculator
             $allEntities = $repository->findBy(['tenant' => $config->tenant]);
 
             foreach ($allEntities as $entity) {
-                $entityId = $entity->getId();
+                $entityId = \App\Util\EntityId::of($entity);
                 if ($entityId !== null && !isset($matchedIds[$entityId])) {
                     $deletes[] = [
                         'entityId' => $entityId,

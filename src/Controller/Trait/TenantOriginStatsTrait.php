@@ -32,7 +32,7 @@ trait TenantOriginStatsTrait
         $currentTenantId = $currentTenant->getId();
 
         foreach ($items as $item) {
-            $itemTenant = $item->getTenant();
+            $itemTenant = method_exists($item, 'getTenant') ? $item->getTenant() : null;
             if (!$itemTenant) {
                 continue;
             }

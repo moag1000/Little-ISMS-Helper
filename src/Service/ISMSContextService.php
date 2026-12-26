@@ -63,7 +63,7 @@ final class ISMSContextService
     /**
      * Get the current user's tenant
      */
-    private function getCurrentUserTenant(): ?object
+    private function getCurrentUserTenant(): ?\App\Entity\Tenant
     {
         if (!$this->security instanceof Security) {
             return null;
