@@ -34,7 +34,7 @@
                         {{ 'reuse.fte.title'|trans({}, 'messages') }}
                     </div>
                     <div class="display-5 fw-bold text-success">
-                        {{ fte_saved|number_format(1, '.', ',') }}
+                        {{ fte_saved|fa_number(1) }}
                         <small class="fs-5 text-muted">{{ 'reuse.fte.days_suffix'|trans({}, 'messages') }}</small>
                     </div>
                     <div class="small text-muted">{{ 'reuse.fte.subtitle'|trans({}, 'messages') }}</div>

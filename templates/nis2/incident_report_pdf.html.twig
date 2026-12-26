@@ -265,7 +265,7 @@
 
         <div class="field-group">
             <div class="field-label">{{ 'nis2.incident_report.section2.financial_impact'|trans({}, 'nis2') }}</div>
-            <div class="field-value">{{ incident.estimatedFinancialImpact ? incident.estimatedFinancialImpact|number_format(2, ',', '.') ~ ' EUR' : ('nis2.incident_report.not_specified'|trans({}, 'nis2')) }}</div>
+            <div class="field-value">{{ incident.estimatedFinancialImpact ? incident.estimatedFinancialImpact|fa_money(2, 'de') : ('nis2.incident_report.not_specified'|trans({}, 'nis2')) }}</div>
         </div>
 
         <h3>{{ 'nis2.incident_report.section2.iocs'|trans({}, 'nis2') }}</h3>

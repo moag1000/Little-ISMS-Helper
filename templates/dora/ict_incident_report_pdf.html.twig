@@ -239,7 +239,7 @@
 
         <div class="field-group">
             <div class="field-label">{{ 'dora.ict_incident_report.details.financial_impact'|trans({}, 'dora') }}</div>
-            <div class="field-value">{{ incident.estimatedFinancialImpact ? incident.estimatedFinancialImpact|number_format(2, ',', '.') ~ ' EUR' : ('dora.ict_incident_report.not_specified'|trans({}, 'dora')) }}</div>
+            <div class="field-value">{{ incident.estimatedFinancialImpact ? incident.estimatedFinancialImpact|fa_money(2, 'de') : ('dora.ict_incident_report.not_specified'|trans({}, 'dora')) }}</div>
         </div>
 
         <div class="field-group">

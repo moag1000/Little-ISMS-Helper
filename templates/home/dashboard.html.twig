@@ -245,7 +245,7 @@
                                     {{ 'dashboard.reuse_fte.title'|trans({}, 'dashboard') }}
                                 </div>
                                 <div class="display-5 fw-bold text-success">
-                                    {{ reuse_fte_saved|number_format(1, '.', ',') }}
+                                    {{ reuse_fte_saved|fa_number(1) }}
                                     <small class="fs-5 text-muted">{{ 'dashboard.reuse_fte.days_suffix'|trans({}, 'dashboard') }}</small>
                                 </div>
                                 <div class="small text-muted">{{ 'dashboard.reuse_fte.subtitle'|trans({}, 'dashboard') }}</div>

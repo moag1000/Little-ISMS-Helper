@@ -59,6 +59,8 @@
         </span>
     </div>
 
+    {# The table scrolls inside its own box; wide it pushed the whole page 168 px past the window. #}
+    <div class="fa-table-wrap">
     <table class="fa-table fa-table--compact fa-table--striped fa-table--sticky-head" id="permissions-rich-table" aria-label="{{ 'role_management.permissions.table_aria'|trans({}, 'role_management') }}">
         <thead class="fa-table__head">
             <tr>
@@ -137,6 +139,7 @@
             {% endfor %}
         </tbody>
     </table>
+    </div>
 
     <div class="mt-2 text-muted small" id="perm-no-results" style="display:none;">
         <i class="fa-icon fa-icon--ui-search me-1" aria-hidden="true"></i>

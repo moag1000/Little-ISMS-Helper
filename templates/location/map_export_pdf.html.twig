@@ -77,7 +77,7 @@
                         <td class="num">{{ site.riskBand == 'none' ? '—' : site.score }}</td>
                         <td>{% for _c in site.gaps %}{{ ('location.map.check.' ~ _c)|trans({}, 'locations') }} ({{ check_norms[_c] }}){{ not loop.last ? ', ' }}{% else %}–{% endfor %}</td>
                         {% if peerMode != 'off' %}<td>{{ _peer and _peer.rank ? ('location.map.peer.rank.' ~ _peer.rank)|trans({}, 'locations') : '—' }}</td>{% endif %}
-                        {% if money %}<td class="num">{{ (site.ale ?? 0)|number_format(0, ',', '.') }} €</td>{% endif %}
+                        {% if money %}<td class="num">{{ (site.ale ?? 0)|fa_money(0) }}</td>{% endif %}
                     </tr>
                 {% endfor %}
             </tbody>

@@ -335,7 +335,7 @@
                                 {# Legacy monetaryValue column dropped — currentValue is canonical (form-maintained via AssetType). Pre-migration rows were backfilled in Version20260612100000_DropAssetMonetaryValue. #}
                                 {% set assetValue = risk.asset.currentValue %}
                                 {% if assetValue %}
-                                    <p><strong>{{ 'asset.field.current_value'|trans({}, 'asset') }}:</strong> €{{ assetValue|number_format(2, ',', '.') }}</p>
+                                    <p><strong>{{ 'asset.field.current_value'|trans({}, 'asset') }}:</strong> {{ assetValue|fa_money(2) }}</p>
                                     {% set _body_html2 %}<small>{{ 'risk.subject.asset.monetary_value_hint'|trans({}, 'risk') }}</small>{% endset %}
                                     {{ _fa_alert.render({ variant: 'info', class: 'mb-0', body: _body_html2 }) }}
                                 {% endif %}

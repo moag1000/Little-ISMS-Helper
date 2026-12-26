@@ -52,7 +52,7 @@
                 {% block card_body %}
                     <div class="text-center">
                         <div class="text-muted mb-2 fw-semibold">{{ 'incident.bcm_impact_page.kpi.financial_impact'|trans({}, 'incident') }}</div>
-                        <div class="fs-2 mb-0">{{ analysis.financial_impact.total_eur|number_format(0, ',', '.') }} €</div>
+                        <div class="fs-2 mb-0">{{ analysis.financial_impact.total_eur|fa_money(0) }}</div>
                         <small class="text-muted">{{ 'incident.bcm_impact_page.kpi.per_hour'|trans({'%amount%': analysis.financial_impact.per_hour_eur|number_format(2, ',', '.')}, 'incident') }}</small>
                     </div>
                 {% endblock %}
@@ -152,7 +152,7 @@
                                         <br>{{ _pill.render('incident.bcm_impact_page.processes.violated'|trans({'%hours%': process.rto_compliance.excess_hours}, 'incident'), 'danger') }}
                                     {% endif %}
                                 </td>
-                                <td>{{ process.financial_impact|number_format(2, ',', '.') }} €</td>
+                                <td>{{ process.financial_impact|fa_money(2) }}</td>
                                 <td>{{ _pill.render(('incident.severity.' ~ process.impact_severity)|trans({}, 'incident'), pill_tone_severity(process.impact_severity|default(''))) }}</td>
                                 <td>
                                     {% if process.rto_violated %}
@@ -231,7 +231,7 @@
                         <p><strong>{{ 'incident.bcm_impact_page.history.downtime'|trans({}, 'incident') }}:</strong> {{ 'incident.bcm_impact_page.downtime.hours'|trans({'%count%': analysis.historical_context.total_past_downtime_hours}, 'incident') }}</p>
                     </div>
                     <div class="col-md-3">
-                        <p><strong>{{ 'incident.bcm_impact_page.history.loss'|trans({}, 'incident') }}:</strong> {{ analysis.historical_context.total_past_financial_loss_eur|number_format(2, ',', '.') }} €</p>
+                        <p><strong>{{ 'incident.bcm_impact_page.history.loss'|trans({}, 'incident') }}:</strong> {{ analysis.historical_context.total_past_financial_loss_eur|fa_money(2) }}</p>
                     </div>
                     <div class="col-md-3">
                         <p><strong>{{ 'incident.bcm_impact_page.history.rto_violations'|trans({}, 'incident') }}:</strong> {{ analysis.historical_context.processes_with_rto_violations }}</p>
