@@ -21,7 +21,9 @@ use Symfony\Component\Security\Core\Role\RoleHierarchyInterface;
  *  - VIEW          ROLE_MANAGER (read profile + export page)
  *  - EDIT          ROLE_MANAGER (fill mandatory fields)
  *  - EXPORT        ROLE_MANAGER (download JSON)
- *  - MARK_REPORTED ROLE_ADMIN   (confirm BSI portal submission)
+ *  - MARK_REPORTED same as EDIT: whoever the deadline reaches may close it (the
+ *                  registration deadline goes to the named contacts, ISB and CISO;
+ *                  the confirmation of the BSI portal submission is their act)
  *
  * Tenant isolation is enforced via TenantContext — the controller
  * resolves the profile from the current tenant before calling this voter.
@@ -75,9 +77,8 @@ final class Nis2RegistrationProfileVoter extends Voter
         }
 
         return match ($attribute) {
-            self::VIEW, self::EDIT, self::EXPORT => $this->hasReachableRole($user, 'ROLE_MANAGER')
+            self::VIEW, self::EDIT, self::EXPORT, self::MARK_REPORTED => $this->hasReachableRole($user, 'ROLE_MANAGER')
                 || ($this->responsibility?->isResponsibleFor($user, $profile) ?? false),
-            self::MARK_REPORTED                  => $this->hasReachableRole($user, 'ROLE_ADMIN'),
             default                              => false,
         };
     }

@@ -179,7 +179,9 @@ is planned — a class, because "is there a later review" spans records.
 **NIS-2 registration changes** (`Nis2RegistrationSource`, Art. 3 (4), Art. 27, BSIG § 33):
 editing reported registration data (organisation, classification, contacts)
 notes the first change; the duty is then due two weeks later instead of at the
-yearly confirmation. "Als gemeldet markieren" clears it, reverting the data too.
+yearly confirmation. "Als gemeldet markieren" clears it, reverting the data too; whoever the
+duty reaches (named contacts, ISB, CISO, any manager) may press it (`Nis2RegistrationProfileVoter::MARK_REPORTED`),
+`DeadlineLinkReachabilityTest::MAIN_ACTION` pins it.
 
 **Adding a norm** means adding sources for its duties — an entry in
 `config/deadline_types.yaml` where the duty is a date field, a class otherwise.
