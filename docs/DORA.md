@@ -209,7 +209,7 @@ Generiert ueber `src/Command/SeedDoraPolicyTemplatesCommand.php`.
 ## 9. Register of Information Export
 
 DORA Art. 28 Abs. 3 lit. a verlangt ein Register der IKT-Drittdienstleister. Es gibt einen Einreichungsweg:
-der xBRL-CSV-Paket-Export unter `/authority/dora-roi`. Der frühere XBRL-XML-Export und der 19-Spalten-CSV-Export des Lieferantenbereichs sind entfallen (sie folgten den Vorlagen der Durchführungsverordnung nicht); die Seite zeigt vor dem Download, was noch fehlt, und verlinkt jede Lücke auf die Stelle, an der sie gepflegt wird. Es gibt keinen zweiten Exportweg mehr. Der Befehl `app:import-dora-register` bleibt, weil es denselben Import nicht in der Oberfläche gibt; er liest eine flache 19-Spalten-Datei und schreibt nur Lieferantenstammdaten.
+der xBRL-CSV-Paket-Export unter `/authority/dora-roi`. Der frühere XBRL-XML-Export und der 19-Spalten-CSV-Export des Lieferantenbereichs sind entfallen (sie folgten den Vorlagen der Durchführungsverordnung nicht); die Seite zeigt vor dem Download, was noch fehlt, und verlinkt jede Lücke auf die Stelle, an der sie gepflegt wird. Es gibt keinen zweiten Exportweg mehr. Auch der Befehl `app:import-dora-register` ist entfallen: Lieferantenstammdaten mit LEI, Land, NACE-Code, Kritikalität, Austauschbarkeit, Verarbeitungsorten und Ausstiegsplan importiert die Sammel-Import-Seite (Vorschau vor dem Schreiben); Verträge und Unterauftragnehmer werden im Lieferantenformular gepflegt.
 
 ### 9.1 xBRL-CSV-Paket (Einreichungsformat)
 

@@ -1867,12 +1867,6 @@ parameters:
 			path: src/Service/Import/BulkImportOrchestrator.php
 
 		-
-			message: '#^Method App\\Service\\Import\\DoraRegisterOfInformationImporter\:\:findOrCreateSupplier\(\) never assigns null to &\$isNew so it can be removed from the by\-ref type\.$#'
-			identifier: parameterByRef.unusedType
-			count: 1
-			path: src/Service/Import/DoraRegisterOfInformationImporter.php
-
-		-
 			message: '#^Method App\\Service\\Import\\GstoolMigrationTable\:\:resolveMassnahmeBaustein\(\) never returns array\{to\: string\|null, title_old\: string, title_new\: string, status\: string, note\?\: string\} so it can be removed from the return type\.$#'
 			identifier: return.unusedType
 			count: 1
