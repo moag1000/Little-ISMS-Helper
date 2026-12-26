@@ -189,7 +189,7 @@ final class CertificationBundleExporter
             );
             $zip->addFromString(
                 $rootDir . '/00_SOA_SNAPSHOT/payload.json',
-                json_encode($snapshot->getPayload(), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+                json_encode($snapshot->getPayload(), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR),
             );
         }
 
@@ -261,7 +261,7 @@ final class CertificationBundleExporter
             'soaSnapshotChecksum' => $snapshot?->getChecksumSha256(),
         ];
 
-        $zip->addFromString($rootDir . '/METADATA.json', json_encode($metadata, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+        $zip->addFromString($rootDir . '/METADATA.json', json_encode($metadata, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR));
 
         $zip->close();
 
@@ -273,7 +273,7 @@ final class CertificationBundleExporter
         $zip2 = new \ZipArchive();
         if ($zip2->open($tempPath) === true) {
             $metadata['sha256'] = $sha256;
-            $zip2->addFromString($rootDir . '/METADATA.json', json_encode($metadata, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+            $zip2->addFromString($rootDir . '/METADATA.json', json_encode($metadata, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR));
             $zip2->close();
 
             // Recompute hash after metadata update
@@ -538,7 +538,7 @@ final class CertificationBundleExporter
         ];
         $zip->addFromString(
             $rootDir . '/METADATA.json',
-            json_encode($metadata, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE),
+            json_encode($metadata, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR),
         );
 
         $zip->close();
@@ -552,7 +552,7 @@ final class CertificationBundleExporter
             $metadata['sha256'] = $sha256;
             $zip2->addFromString(
                 $rootDir . '/METADATA.json',
-                json_encode($metadata, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE),
+                json_encode($metadata, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR),
             );
             $zip2->close();
             $body = file_get_contents($tempPath);

@@ -230,7 +230,7 @@ class AdminBackupController extends AbstractController
             throw $this->createNotFoundException('Backup file not found');
         }
 
-        $backupDir = $this->getParameter('kernel.project_dir') . '/var/backups';
+        $backupDir = \App\Util\Param::string($this->getParameter('kernel.project_dir')) . '/var/backups';
         $filepath = $backupDir . '/' . $filename;
 
         $streamedResponse = new StreamedResponse(function () use ($filepath): void {
@@ -304,7 +304,7 @@ class AdminBackupController extends AbstractController
             }
 
             // Move file to backups directory
-            $backupDir = $this->getParameter('kernel.project_dir') . '/var/backups';
+            $backupDir = \App\Util\Param::string($this->getParameter('kernel.project_dir')) . '/var/backups';
             $filename = 'uploaded_' . date('Y-m-d_H-i-s') . '_' . bin2hex(random_bytes(4)) . '.' . strtolower($file->getClientOriginalExtension());
 
             $file->move($backupDir, $filename);
@@ -371,7 +371,7 @@ class AdminBackupController extends AbstractController
                 throw new InvalidArgumentException('Invalid backup filename');
             }
 
-            $backupDir = $this->getParameter('kernel.project_dir') . '/var/backups';
+            $backupDir = \App\Util\Param::string($this->getParameter('kernel.project_dir')) . '/var/backups';
             $filepath = $backupDir . '/' . $filename;
 
             if (!file_exists($filepath)) {
@@ -421,7 +421,7 @@ class AdminBackupController extends AbstractController
                 return new JsonResponse(['success' => false, 'message' => 'Backup file not found'], Response::HTTP_NOT_FOUND);
             }
 
-            $backupDir = $this->getParameter('kernel.project_dir') . '/var/backups';
+            $backupDir = \App\Util\Param::string($this->getParameter('kernel.project_dir')) . '/var/backups';
             $filepath = $backupDir . '/' . $filename;
 
             // Load backup and get preview
@@ -473,7 +473,7 @@ class AdminBackupController extends AbstractController
             ], Response::HTTP_BAD_REQUEST);
         }
 
-        $backupDir = $this->getParameter('kernel.project_dir') . '/var/backups';
+        $backupDir = \App\Util\Param::string($this->getParameter('kernel.project_dir')) . '/var/backups';
         $filepath = $backupDir . '/' . $filename;
 
         if (!file_exists($filepath)) {
@@ -560,7 +560,7 @@ class AdminBackupController extends AbstractController
                 return new JsonResponse(['success' => false, 'message' => 'Backup file not found'], Response::HTTP_NOT_FOUND);
             }
 
-            $backupDir = $this->getParameter('kernel.project_dir') . '/var/backups';
+            $backupDir = \App\Util\Param::string($this->getParameter('kernel.project_dir')) . '/var/backups';
             $filepath = $backupDir . '/' . $filename;
 
             unlink($filepath);

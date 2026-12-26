@@ -278,7 +278,7 @@ final class SystemRequirementsChecker
             ];
         }
 
-        $lockData = json_decode(file_get_contents($composerLock), true);
+        $lockData = json_decode(\App\Util\Stream::read($composerLock), true);
         $symfonyVersion = null;
 
         foreach ($lockData['packages'] ?? [] as $package) {

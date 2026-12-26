@@ -278,7 +278,7 @@ class FileUploadSecurityService
         $fileHeader = fread($handle, 12);
         fclose($handle);
 
-        $fileHeaderHex = bin2hex($fileHeader);
+        $fileHeaderHex = bin2hex((string) $fileHeader);
         $expectedMagicBytes = self::MAGIC_BYTES[$extension];
         $isValid = array_any(
             $expectedMagicBytes,

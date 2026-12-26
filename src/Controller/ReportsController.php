@@ -20,13 +20,13 @@ class ReportsController extends AbstractController
     #[IsGranted('ROLE_USER')]
     public function overview(): Response
     {
-        $projectDir = $this->getParameter('kernel.project_dir');
+        $projectDir = \App\Util\Param::string($this->getParameter('kernel.project_dir'));
 
         // Check for license report
         $licenseReportFile = $projectDir . '/docs/reports/license-report.md';
         $licenseStats = [
             'exists' => file_exists($licenseReportFile),
-            'updated_at' => file_exists($licenseReportFile) ? date('Y-m-d', filemtime($licenseReportFile)) : null,
+            'updated_at' => file_exists($licenseReportFile) ? date('Y-m-d', (int) filemtime($licenseReportFile)) : null,
         ];
 
         // Check for security reports

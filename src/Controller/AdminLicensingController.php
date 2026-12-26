@@ -56,7 +56,7 @@ class AdminLicensingController extends AbstractController
     #[IsGranted('ADMIN_VIEW')]
     public function index(): Response
     {
-        $noticeFile = $this->getParameter('kernel.project_dir') . '/NOTICE.md';
+        $noticeFile = \App\Util\Param::string($this->getParameter('kernel.project_dir')) . '/NOTICE.md';
 
         if (!file_exists($noticeFile)) {
             throw new NotFoundHttpException('NOTICE.md file not found');
@@ -65,8 +65,8 @@ class AdminLicensingController extends AbstractController
         $noticeContent = file_get_contents($noticeFile);
 
         // Parse composer.json for project info
-        $composerFile = $this->getParameter('kernel.project_dir') . '/composer.json';
-        $composerData = json_decode(file_get_contents($composerFile), true);
+        $composerFile = \App\Util\Param::string($this->getParameter('kernel.project_dir')) . '/composer.json';
+        $composerData = json_decode(\App\Util\Stream::read($composerFile), true);
 
         return $this->render('admin/licensing/index.html.twig', [
             'notice_content' => $noticeContent,
@@ -81,7 +81,7 @@ class AdminLicensingController extends AbstractController
     #[IsGranted('ADMIN_VIEW')]
     public function report(): Response
     {
-        $reportFile = $this->getParameter('kernel.project_dir') . '/docs/reports/license-report.md';
+        $reportFile = \App\Util\Param::string($this->getParameter('kernel.project_dir')) . '/docs/reports/license-report.md';
 
         if (!file_exists($reportFile)) {
             // Try to generate it
@@ -102,7 +102,7 @@ class AdminLicensingController extends AbstractController
     #[IsGranted('ADMIN_VIEW')]
     public function summary(): Response
     {
-        $reportFile = $this->getParameter('kernel.project_dir') . '/docs/reports/license-report.md';
+        $reportFile = \App\Util\Param::string($this->getParameter('kernel.project_dir')) . '/docs/reports/license-report.md';
 
         $stats = [
             'total' => 0,
@@ -117,7 +117,7 @@ class AdminLicensingController extends AbstractController
         $licenseBreakdown = [];
 
         if (file_exists($reportFile)) {
-            $content = file_get_contents($reportFile);
+            $content = \App\Util\Stream::read($reportFile);
 
             // Extract statistics from markdown report
             if (preg_match('/\*\*Generiert am:\*\* (.+)/', $content, $matches)) {

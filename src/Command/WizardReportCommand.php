@@ -360,7 +360,7 @@ class WizardReportCommand extends Command
             ? $results['assessed_at']->format('Y-m-d H:i:s')
             : $results['assessed_at'];
 
-        $json = json_encode($results, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+        $json = json_encode($results, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
 
         if ($outputPath !== null) {
             if (file_put_contents($outputPath, $json) === false) {

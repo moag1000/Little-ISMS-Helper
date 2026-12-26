@@ -187,8 +187,7 @@ final class DatabaseTestService
      */
     private function detectMysqlVersion(PDO $pdo): array
     {
-        $stmt = $pdo->query('SELECT VERSION()');
-        $rawVersion = $stmt->fetchColumn();
+        $rawVersion = (string) $this->queryScalar($pdo, 'SELECT VERSION()');
 
         // Check if it's MariaDB (version string contains 'MariaDB')
         $isMariaDb = stripos($rawVersion, 'mariadb') !== false;
@@ -281,8 +280,7 @@ final class DatabaseTestService
      */
     private function detectPostgresqlVersion(PDO $pdo): array
     {
-        $stmt = $pdo->query('SELECT version()');
-        $rawVersion = $stmt->fetchColumn();
+        $rawVersion = (string) $this->queryScalar($pdo, 'SELECT version()');
 
         // Extract version number (e.g., "14.5" from "PostgreSQL 14.5 (Ubuntu 14.5-1.pgdg22.04+1)")
         preg_match('/PostgreSQL\s+(\d+(?:\.\d+)?)/', $rawVersion, $matches);
@@ -399,8 +397,7 @@ final class DatabaseTestService
 
             if (!$exists) {
                 // Check if user has CREATEDB privilege
-                $stmt = $pdo->query("SELECT rolcreatedb FROM pg_roles WHERE rolname = current_user");
-                $canCreateDb = $stmt->fetchColumn();
+                $canCreateDb = $this->queryScalar($pdo, "SELECT rolcreatedb FROM pg_roles WHERE rolname = current_user");
 
                 if (!$canCreateDb) {
                     return [
@@ -477,8 +474,7 @@ final class DatabaseTestService
         }
 
         $pdo = new PDO("sqlite:{$dbPath}");
-        $stmt = $pdo->query("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'");
-        $tables = $stmt->fetchAll(PDO::FETCH_COLUMN);
+        $tables = $this->queryColumn($pdo, "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'");
 
         return [
             'has_tables' => count($tables) > 0,
@@ -510,8 +506,7 @@ final class DatabaseTestService
 
         $pdo = new PDO($dsn, $user, $password, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
 
-        $stmt = $pdo->query("SHOW TABLES");
-        $tables = $stmt->fetchAll(PDO::FETCH_COLUMN);
+        $tables = $this->queryColumn($pdo, "SHOW TABLES");
 
         return [
             'has_tables' => count($tables) > 0,
@@ -534,8 +529,7 @@ final class DatabaseTestService
         $dsn = "pgsql:host={$host};port={$port};dbname={$dbName}";
         $pdo = new PDO($dsn, $user, $password, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
 
-        $stmt = $pdo->query("SELECT tablename FROM pg_tables WHERE schemaname = 'public'");
-        $tables = $stmt->fetchAll(PDO::FETCH_COLUMN);
+        $tables = $this->queryColumn($pdo, "SELECT tablename FROM pg_tables WHERE schemaname = 'public'");
 
         return [
             'has_tables' => count($tables) > 0,
@@ -558,5 +552,26 @@ final class DatabaseTestService
         }
 
         return $message;
+    }
+
+    private function queryScalar(PDO $pdo, string $sql): mixed
+    {
+        $stmt = $pdo->query($sql);
+        if ($stmt === false) {
+            throw new \App\Exception\Io\IoException(sprintf('Query failed: %s', $sql));
+        }
+
+        return $stmt->fetchColumn();
+    }
+
+    /** @return array<mixed> */
+    private function queryColumn(PDO $pdo, string $sql): array
+    {
+        $stmt = $pdo->query($sql);
+        if ($stmt === false) {
+            throw new \App\Exception\Io\IoException(sprintf('Query failed: %s', $sql));
+        }
+
+        return $stmt->fetchAll(PDO::FETCH_COLUMN);
     }
 }

@@ -24,7 +24,7 @@ final class JsonArrayTransformer implements DataTransformerInterface
         if (!is_array($value)) {
             return '';
         }
-        return json_encode($value, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        return json_encode($value, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
     }
 
     public function reverseTransform(mixed $value): ?array

@@ -185,7 +185,7 @@ final class WebPushService
             'data' => array_merge($data, [
                 'timestamp' => time(),
             ]),
-        ]);
+        ], JSON_THROW_ON_ERROR);
 
         $successCount = 0;
 
@@ -291,7 +291,7 @@ final class WebPushService
         // Try to read from file
         $keyFile = $this->projectDir . '/var/vapid_keys.json';
         if (file_exists($keyFile)) {
-            $keys = json_decode(file_get_contents($keyFile), true);
+            $keys = json_decode(\App\Util\Stream::read($keyFile), true);
             if ($keys && isset($keys['publicKey'], $keys['privateKey'])) {
                 return $keys;
             }
