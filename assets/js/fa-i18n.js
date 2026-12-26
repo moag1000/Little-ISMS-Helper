@@ -12,6 +12,7 @@
  *   import { faT } from '../js/fa-i18n.js';
  *   faT('cancel');                          // "Abbrechen" / "Cancel"
  *   faT('error_status', { '%status%': 500 });
+ *   faT('bulk_actions.review_success', { '%count%': 1 }); // uses ..._one
  *
  * The dictionary is read at call time (not import time): the inline script
  * re-runs on every Turbo visit, so a locale switch is picked up.
@@ -42,7 +43,11 @@ function dictionary() {
 }
 
 export function faT(key, params = {}) {
-    let text = dictionary()[key] ?? FALLBACK[key] ?? key;
+    const dict = dictionary();
+    // Singular: with %count% === 1 the `<key>_one` entry wins when it exists
+    // (otherwise "1 Elemente"). Everything else uses the plain key.
+    const singular = Number(params['%count%']) === 1 ? dict[`${key}_one`] : undefined;
+    let text = singular ?? dict[key] ?? FALLBACK[key] ?? key;
     for (const [placeholder, value] of Object.entries(params)) {
         text = text.split(placeholder).join(String(value));
     }

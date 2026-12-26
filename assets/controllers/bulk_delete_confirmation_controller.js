@@ -85,7 +85,7 @@ export default class extends Controller {
 
         // Update modal content
         this.countTarget.textContent = count;
-        this.entityLabelTarget.textContent = entityLabel;
+        this.entityLabelTarget.textContent = count === 1 ? faT('bulk_actions.items_one') : entityLabel;
 
         if (message) {
             this.messageTarget.textContent = message;
