@@ -75,6 +75,12 @@ und stehen mit Administrator und Person im Audit-Log (`mfa_token_deleted`); den 
 
 ### Geändertes Verhalten (5.x)
 
+- **Konten können befristet werden (für externe Auditoren).** In der Benutzerbearbeitung gibt es „Zugang befristet bis“. Ab diesem
+  Zeitpunkt kann sich das Konto nicht mehr anmelden; eine offene Sitzung und der API-/MCP-Zugang enden im selben Augenblick,
+  ohne dass ein Job läuft. Das Konto bleibt erhalten, Löschen ist nicht nötig; ein neues Datum öffnet es wieder. Eine
+  neue Rolle gibt es nicht: ein Konto mit der Auditor-Rolle bleibt lesend (auch REST und MCP). Anmeldungen, abgewiesene
+  Anmeldungen und Downloads stehen weiter im Audit-Log. Die Migration (`users.access_expires_at`) läuft automatisch.
+
 - **DORA-Register: Stichtag ist der 31.12. des Vorjahres.** Der Export trug bisher den 31.12. des Exportjahres; für die Einreichung im März 2026 gehört der Stand 31.12.2025 hinein. Alle Exporte unter „Behördenmeldungen > DORA-Register“ nehmen jetzt das Vorjahr, auch der Datensatz je Jahr (Stand statt Exportjahr). Nichts zu tun, keine Migration.
 - **DORA-Register: xBRL-CSV-Export im Paketaufbau der EBA.** „xBRL-CSV erzeugen“ liefert jetzt ein ZIP nach dem Namensschema der ESA (`<LEI>.IND_<Land>_DORA010100_DORA_<Stand>_<Zeitstempel>.zip`) mit `reports/` und `META-INF/`, den Spaltenköpfen und Auswahlwerten der EBA-Taxonomie (Liste unter `config/dora_roi/`). Gefüllt sind erst B_01.01, B_01.02 und B_05.01 (Anbieter mit LEI); Verträge, Funktionen und Lieferkette folgen. Fehlt etwas, nennt eine Warnung die Zahl der Lücken: die Datei ist dann ein Entwurf, keine Einreichung. Anbieter ohne LEI stehen nicht im Paket, weil die ESA leere Schlüsselfelder ablehnt. Die alten Tabellen (Anzahl-Zeilen, Asset-Liste, `rt_06`) entfallen, sie gehörten nicht zur Durchführungsverordnung. Nichts zu tun, keine Migration.
 - **DORA-Register: Art des Finanzunternehmens und Bilanzsumme am Mandanten.** Zwei neue Felder unter Administration > Organisation > Compliance-Einstellungen, nur sichtbar bei „Finanzunternehmen“: Art des Unternehmens (Liste der EBA) und Gesamtwert der Aktiva des Vorjahres (volle Einheiten). Die zuständige Behörde nimmt der Export aus den Aufsichtsbehörden derselben Seite (erster Eintrag außer BSI, CSIRT-Bund, ENISA, LDA). Fehlt eine Angabe, nennt das Register die Lücke. Eine Migration legt zwei leere Spalten an (`dora_entity_type`, `dora_total_assets`); bestehende Organisationen müssen vor der Einreichung nachtragen. Nicht DORA-pflichtige Organisationen sehen nichts davon.
