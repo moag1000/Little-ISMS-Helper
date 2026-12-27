@@ -17,6 +17,22 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 /** #1711: the wrong seeded pairs go, a hand-changed pair and a pair of the right letter stay. */
 final class NisTwoLettersWrongMappingsTest extends KernelTestCase
 {
+    /** @var list<object> everything this test created, removed again: a left-over framework with requirements changes what other tests see (the route sweep got an audit checklist) */
+    private array $created = [];
+
+    protected function tearDown(): void
+    {
+        $em = self::getContainer()->get(EntityManagerInterface::class);
+        foreach (array_reverse($this->created) as $entity) {
+            $managed = $em->contains($entity) ? $entity : $em->find($entity::class, $entity->getId());
+            if ($managed !== null) {
+                $em->remove($managed);
+                $em->flush();
+            }
+        }
+        parent::tearDown();
+    }
+
     #[Test]
     public function onlyTheSeededWrongPairsAreRemoved(): void
     {
@@ -57,6 +73,7 @@ final class NisTwoLettersWrongMappingsTest extends KernelTestCase
             ->setRegulatoryBody('t')->setActive(true)->setMandatory(false)->setCreatedAt(new \DateTimeImmutable());
         $em->persist($fw);
         $em->flush();
+        $this->created[] = $fw;
 
         return $fw;
     }
@@ -71,6 +88,7 @@ final class NisTwoLettersWrongMappingsTest extends KernelTestCase
             ->setCategory('t')->setPriority('medium');
         $em->persist($r);
         $em->flush();
+        $this->created[] = $r;
 
         return $r;
     }
@@ -85,6 +103,7 @@ final class NisTwoLettersWrongMappingsTest extends KernelTestCase
         $m = (new ComplianceMapping())->setSourceRequirement($s)->setTargetRequirement($t)->setMappingPercentage(100)
             ->setMappingType('full')->setConfidence('high')->setBidirectional(true)->setVerifiedBy($by);
         $em->persist($m);
+        $this->created[] = $m;
 
         return $m;
     }
