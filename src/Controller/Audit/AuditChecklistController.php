@@ -54,10 +54,7 @@ final class AuditChecklistController extends AbstractController
         $items = $this->checklists->findByAudit($internalAudit);
         $locked = self::isLocked($internalAudit);
         $auditWork = $this->isGranted(new Expression(self::AUDIT_WORK), $internalAudit);
-        // First visit of somebody doing the audit work: built from the scope. Reading never writes (S28, F-13).
-        if ($items === [] && !$locked && $auditWork && $this->generator->generate($internalAudit) > 0) {
-            $items = $this->checklists->findByAudit($internalAudit);
-        }
+        // Reading never writes: an empty list is built by the button (POST generate), not by opening the page.
 
         $grouped = [];
         $stats = ['total' => count($items), 'verified' => 0, 'compliant' => 0, 'partial' => 0, 'non_compliant' => 0, 'not_applicable' => 0];

@@ -149,6 +149,11 @@ final class PostUpdateRunnerTest extends TestCase
                 return $this->fake('elementary_threats');
             }
 
+            protected function nis2Mappings(): array
+            {
+                return $this->fake('nis2_mappings');
+            }
+
             protected function policyTemplates(): array
             {
                 return $this->fake('policy_templates');
@@ -175,7 +180,7 @@ final class PostUpdateRunnerTest extends TestCase
 
         $this->assertTrue($runner->isDue());
         $this->assertSame(['ran' => true, 'status' => 'ok'], $runner->run('first_request'));
-        $this->assertSame(['migrations', 'workflows', 'uploads', 'defaults', 'installation_defaults', 'policy_templates', 'kritis_catalogue', 'iso22301_catalogue', 'gspp_catalogue', 'derived_mappings', 'elementary_threats'], $called);
+        $this->assertSame(['migrations', 'workflows', 'uploads', 'defaults', 'installation_defaults', 'policy_templates', 'kritis_catalogue', 'iso22301_catalogue', 'gspp_catalogue', 'derived_mappings', 'elementary_threats', 'nis2_mappings'], $called);
         $this->assertFalse($runner->isDue(), 'nothing new: the next request does not run again');
         $this->assertSame(['ran' => false, 'status' => 'not_due'], $runner->run('scheduler'));
     }

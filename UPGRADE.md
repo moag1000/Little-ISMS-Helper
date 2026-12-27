@@ -91,7 +91,9 @@ und stehen mit Administrator und Person im Audit-Log (`mfa_token_deleted`); den 
 
 ### Geändertes Verhalten (5.x)
 
-- **NIS2 ↔ ISO 27001, Art. 21 Abs. 2 (#1711):** Die Zuordnungen für die Buchstaben d (Lieferkette), f (Wirksamkeit), g (Hygiene und Schulung) und h (Kryptografie) folgten einer falschen Buchstabenfolge. Das Update löscht nur die vom Seed-Befehl angelegten falschen Paare (`verified_by = app:seed-nis2-iso27001-mappings`); von Hand geänderte bleiben. **Danach den Seed einmal neu laufen lassen** (Oberfläche: `/compliance/mappings/seeds`, Eintrag NIS2 ↔ ISO 27001, oder `app:seed-nis2-iso27001-mappings`), sonst fehlen die richtigen Paare; NIS2-Prozentwerte können sich ändern.
+- **Prüf-Checkliste (GET schreibt nie):** Das bloße Öffnen von `/audit/{id}/checklist` legt keine Prüfpunkte mehr an. Ist die Liste leer, erzeugt sie der Knopf „Aus dem Scope ergänzen“.
+
+- **NIS2 ↔ ISO 27001, Art. 21 Abs. 2 (#1711):** Die Zuordnungen für die Buchstaben d (Lieferkette), f (Wirksamkeit), g (Hygiene und Schulung) und h (Kryptografie) folgten einer falschen Buchstabenfolge. Das Update löscht nur die vom Seed-Befehl angelegten falschen Paare (`verified_by = app:seed-nis2-iso27001-mappings`); von Hand geänderte bleiben. Die richtigen Paare legt der automatische Update-Lauf selbst an (Schritt „NIS-2-Zuordnungen zu ISO 27001“), aber nur dort, wo diese Zuordnungen früher angelegt wurden; sonst bleibt es beim Seed unter `/compliance/mappings/seeds`. NIS2-Prozentwerte können sich ändern.
 - **Setup (#1710):** `app:setup-permissions` legt kein Admin-Konto mit zu kurzem oder bekanntem Standardpasswort an (`admin123` u. a.); die Skripte `create-database.sh` und `reset-database.sh` erzeugen bei leerer Eingabe ein Zufallspasswort und zeigen es einmal an.
 - **Framework-Detailseite (#1713):** Die Seite mit „Neu berechnen“ liegt unter `/compliance/framework/{id}/details`; die Adresse `/compliance/framework/{id}` zeigt weiter das Framework-Dashboard. Verweise im Programm führen jetzt auf die Detailseite.
 

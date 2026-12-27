@@ -292,7 +292,7 @@ checklist:
     feeds_fulfillment: 'Jedes Urteil fließt in die Erfüllung der Anforderung (12 Monate gültig). Nicht konform senkt sie, konform auf vollständig erfüllter Anforderung verifiziert sie.'
     empty:
         title: 'Keine Anforderungen im Scope.'
-        text: 'Im Audit ein Framework wählen oder den Katalog laden; danach wird die Checkliste daraus erzeugt.'
+        text: 'Im Audit ein Framework wählen oder den Katalog laden und dann „Aus dem Scope ergänzen“ wählen.'
 
 pdf:
     title: 'Auditbericht'
