@@ -155,6 +155,7 @@ Python-Gates (G1b, Tests in `scripts/quality/tests/test_g1b_gate_mutations.py`).
 | G146 | 33 check_no_prepare_execute_migrations.py | `'PRE'.'PARE s FROM @'.'sql'` (Schlüsselwort geteilt) | **rot** — `PrepareExecute.test_g146…` (Literal-Verkettung wird vorab verbunden) |
 | G147 | ddl_transactional (Gate 33b/`check_ddl_transactional.py`) | `/* public function isTransactional(): bool { return false; } */` (nur im Kommentar) + `ALTER TABLE` | **rot** — `DdlTransactional.test_g147…` (Kommentare werden vorab geleert) |
 | G148 | ddl_transactional (`check_ddl_transactional.py`) | `RENAME TABLE`, `TRUNCATE TABLE`, `CREATE FULLTEXT INDEX` (implizites Commit, nicht in `DDL_KEYWORDS`) | **rot** — `DdlTransactional.test_g148…` |
+| G148b | ddl_transactional (`check_ddl_transactional.py`) | `->getColumn('c')->setNotnull(false)`, `createTable`, `addColumn` über die Schema-API ohne SQL-Text (#1694) | **rot** — `DdlTransactional.test_g148b…`; Kontrolle `hasTable`/`hasColumn` bleibt grün |
 | G149 | 83 check_entity_method_exists.py | Kontrolle: `method_exists($asset, 'getNoSuchThing')` | vorher rot — `EntityMethodExists.test_g149…` |
 | G150 | 83 check_entity_method_exists.py | `is_callable([$asset, 'getNoSuchThing'])` | **rot** — `test_g150…` |
 | G151 | 83 check_entity_method_exists.py | `method_exists($asset->getTenant(), 'getX')` (Ausdruck als Argument) | **nicht entscheidbar** — der Typ eines Aufrufergebnisses steht nicht im Text; PHPStan meldet die unmögliche Prüfung auf einem typisierten Ausdruck |

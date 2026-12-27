@@ -78,6 +78,24 @@ class DdlTransactional(unittest.TestCase):
             self.assertEqual((True, False), self.verdict("", sql), sql)
 
 
+    def schema_api(self, override: str, body: str):
+        with tempfile.NamedTemporaryFile("w", suffix=".php", delete=False) as fh:
+            fh.write(MIGRATION % (override, body))
+        has_ddl, has_override, _ = ddl.scan(Path(fh.name))
+        return has_ddl, has_override
+
+    def test_g148b_schema_api_changes_are_ddl_too(self):
+        # #1694: setNotnull() on a column becomes ALTER TABLE after up() returns; no SQL text in the file.
+        for body in ("$schema->getTable('t')->getColumn('c')->setNotnull(false);",
+                     "$schema->createTable('t');",
+                     "$schema->getTable('t')->addColumn('c', 'integer');"):
+            self.assertEqual((True, False), self.schema_api("", body), body)
+            self.assertEqual((True, True), self.schema_api(OVERRIDE, body), body)
+
+    def test_g148b_control_reading_the_schema_is_no_ddl(self):
+        self.assertEqual((False, True), self.schema_api("", "if ($schema->hasTable('t')) { $schema->getTable('t')->hasColumn('c'); }"))
+
+
 class EntityMethodExists(unittest.TestCase):
     ENTITY = "<?php\nnamespace App\\Entity;\nclass Asset { public function getName(): string { return ''; } }\n"
 

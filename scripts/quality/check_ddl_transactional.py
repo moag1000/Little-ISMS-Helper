@@ -14,7 +14,9 @@ This gate scans `migrations/Version*.php` and FAILS when DDL is detected but
 `isTransactional` returns true (or is missing the override).
 
 Detected DDL: ALTER / CREATE / DROP / RENAME / TRUNCATE TABLE, CREATE (UNIQUE|FULLTEXT|SPATIAL) INDEX,
-              DROP INDEX (case-insensitive). Comments are blanked first: an override or DDL that only
+              DROP INDEX (case-insensitive), and the same changes made through the Schema API: a call that
+              changes the schema (`->setNotnull(`, `->addColumn(`, `->createTable(` … see SCHEMA_API_MUTATORS).
+              Reading it (`->getTable(`, `->hasColumn(`) is no DDL (#1694). Comments are blanked first: an override or DDL that only
               appears in a comment counts for nothing.
 """
 from __future__ import annotations
@@ -32,6 +34,14 @@ DDL_KEYWORDS = re.compile(
     r"\b(ALTER\s+TABLE|CREATE\s+TABLE|DROP\s+TABLE|RENAME\s+TABLE|TRUNCATE(?:\s+TABLE)?"
     r"|CREATE\s+(?:UNIQUE\s+|FULLTEXT\s+|SPATIAL\s+)?INDEX|DROP\s+INDEX)\b",
     re.IGNORECASE,
+)
+# The Schema API turns into ALTER/CREATE statements after up() returns: MariaDB commits them implicitly, exactly like
+# hand-written SQL. #1694: RiskResidualNullable changed a column with setNotnull() and left the SAVEPOINT dangling.
+SCHEMA_API_MUTATORS = re.compile(
+    r"->\s*(?:setNotnull|setDefault|setType|setLength|setPrecision|setScale|setUnsigned|setAutoincrement|setComment"
+    r"|setPlatformOption|changeColumn|modifyColumn|addColumn|dropColumn|renameColumn|createTable|dropTable"
+    r"|addIndex|dropIndex|renameIndex|addUniqueIndex|addUniqueConstraint|addForeignKeyConstraint|removeForeignKey"
+    r"|dropForeignKey|setPrimaryKey|dropPrimaryKey|addPrimaryKeyConstraint)\s*\(",
 )
 RE_IS_TRANSACTIONAL_FALSE = re.compile(
     # Multi-line + inline-comment tolerant:
@@ -62,11 +72,11 @@ def scan(path: Path) -> tuple[bool, bool, list[int]]:
     except OSError:
         return False, False, []
     text = _strip_php_comments(text)
-    if not DDL_KEYWORDS.search(text):
+    if not (DDL_KEYWORDS.search(text) or SCHEMA_API_MUTATORS.search(text)):
         return False, True, []
     ddl_lines: list[int] = []
     for idx, raw in enumerate(text.splitlines(), start=1):
-        if DDL_KEYWORDS.search(raw):
+        if DDL_KEYWORDS.search(raw) or SCHEMA_API_MUTATORS.search(raw):
             ddl_lines.append(idx)
     has_override = bool(RE_IS_TRANSACTIONAL_FALSE.search(text))
     return True, has_override, ddl_lines
