@@ -54,8 +54,18 @@
                                     </div>
                                 </div>
                             {% endif %}
+                        </div>
+                        <h3 class="h6 mt-4">{{ 'entra.checks.title'|trans({}, 'entra') }}</h3>
+                        <p class="small text-muted-color">{{ 'entra.checks.intro'|trans({}, 'entra') }}</p>
+                        <div class="row g-3">
                             <div class="col-md-6">
-                                {{ _fa_cyber.text('control_id', { id: 'entra_control', label: 'entra.setup.control'|trans({}, 'entra'), value: cfg.control_id, help: 'entra.setup.control_help'|trans({}, 'entra') }) }}
+                                {{ _fa_cyber.text('control_id', { id: 'entra_control', label: 'entra.checks.mfa'|trans({}, 'entra'), value: cfg.control_id, help: 'entra.checks.mfa_help'|trans({}, 'entra') }) }}
+                            </div>
+                            <div class="col-md-6">
+                                {{ _fa_cyber.text('ca_control_id', { id: 'entra_ca_control', label: 'entra.checks.conditional_access'|trans({}, 'entra'), value: cfg.ca_control_id, help: 'entra.checks.conditional_access_help'|trans({}, 'entra') }) }}
+                            </div>
+                            <div class="col-md-6">
+                                {{ _fa_cyber.text('roles_control_id', { id: 'entra_roles_control', label: 'entra.checks.privileged_roles'|trans({}, 'entra'), value: cfg.roles_control_id, help: 'entra.checks.privileged_roles_help'|trans({}, 'entra') }) }}
                             </div>
                         </div>
                     </div>

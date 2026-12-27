@@ -263,119 +263,103 @@ class ComplianceWizardControllerTest extends WebTestCase
     #[Test]
     public function testIso22301WizardStartPageRendersOrSkipsCleanly(): void
     {
-        $this->client->loginUser($this->managerUser);
-        $this->client->request('GET', '/de/compliance-wizard/iso22301');
-        // Either: 200 (wizard rendered) or 302 (redirect to index because
-        // bcm module not active in this test env). Both are acceptable
-        // smoke-test outcomes — what we want to rule out is a 500.
-        $status = $this->client->getResponse()->getStatusCode();
-        $this->assertContains(
-            $status,
-            [200, 302],
-            "Expected 200 or 302 from iso22301 start, got $status"
-        );
+        $this->assertStartPageRendersOrReturnsToIndex('/de/compliance-wizard/iso22301');
     }
 
     #[Test]
     public function testIso27701WizardStartPageRendersOrSkipsCleanly(): void
     {
-        $this->client->request('GET', '/de/compliance-wizard/iso27701');
-        // 200 (rendered) or 302 (redirect to index because controls module
-        // inactive in this test env) — both acceptable. Rule out 500.
-        $status = $this->client->getResponse()->getStatusCode();
-        $this->assertContains(
-            $status,
-            [200, 302],
-            "Expected 200 or 302 from iso27701 start, got $status"
-        );
+        $this->assertStartPageRendersOrReturnsToIndex('/de/compliance-wizard/iso27701');
     }
 
     #[Test]
     public function testIso27017WizardStartPageReachable(): void
     {
-        $this->client->request('GET', '/de/compliance-wizard/iso27017');
-        $status = $this->client->getResponse()->getStatusCode();
-        $this->assertContains($status, [200, 302], "Expected 200 or 302 from iso27017 start, got $status");
+        $this->assertStartPageRendersOrReturnsToIndex('/de/compliance-wizard/iso27017');
     }
 
     #[Test]
     public function testIso27018WizardStartPageReachable(): void
     {
-        $this->client->request('GET', '/de/compliance-wizard/iso27018');
-        $status = $this->client->getResponse()->getStatusCode();
-        $this->assertContains($status, [200, 302], "Expected 200 or 302 from iso27018 start, got $status");
+        $this->assertStartPageRendersOrReturnsToIndex('/de/compliance-wizard/iso27018');
     }
 
     #[Test]
     public function testIso42001WizardStartPageReachable(): void
     {
-        $this->client->request('GET', '/de/compliance-wizard/iso42001');
-        $status = $this->client->getResponse()->getStatusCode();
-        $this->assertContains($status, [200, 302], "Expected 200 or 302 from iso42001 start, got $status");
+        $this->assertStartPageRendersOrReturnsToIndex('/de/compliance-wizard/iso42001');
     }
 
     #[Test]
     public function testBsiGrundschutzWizardStartPageReachable(): void
     {
-        $this->client->request('GET', '/de/compliance-wizard/bsi_grundschutz');
-        $status = $this->client->getResponse()->getStatusCode();
-        $this->assertContains($status, [200, 302], "Expected 200 or 302 from bsi_grundschutz start, got $status");
+        $this->assertStartPageRendersOrReturnsToIndex('/de/compliance-wizard/bsi_grundschutz');
     }
 
     #[Test]
     public function testBsiC5WizardStartPageReachable(): void
     {
-        $this->client->request('GET', '/de/compliance-wizard/bsi_c5');
-        $status = $this->client->getResponse()->getStatusCode();
-        $this->assertContains($status, [200, 302], "Expected 200 or 302 from bsi_c5 start, got $status");
+        $this->assertStartPageRendersOrReturnsToIndex('/de/compliance-wizard/bsi_c5');
     }
 
     #[Test]
     public function testBsiGrundschutzStandardWizardStartPageReachable(): void
     {
-        $this->client->request('GET', '/de/compliance-wizard/bsi_grundschutz_standard');
-        $status = $this->client->getResponse()->getStatusCode();
-        $this->assertContains($status, [200, 302], "Expected 200 or 302 from bsi_grundschutz_standard start, got $status");
+        $this->assertStartPageRendersOrReturnsToIndex('/de/compliance-wizard/bsi_grundschutz_standard');
     }
 
     #[Test]
     public function testBsiGrundschutzKernWizardStartReachable(): void
     {
-        $this->client->request('GET', '/de/compliance-wizard/bsi_grundschutz_kern');
-        $status = $this->client->getResponse()->getStatusCode();
-        $this->assertContains($status, [200, 302]);
+        $this->assertStartPageRendersOrReturnsToIndex('/de/compliance-wizard/bsi_grundschutz_kern');
     }
 
     #[Test]
     public function testNistCsfWizardStartReachable(): void
     {
-        $this->client->request('GET', '/de/compliance-wizard/nist_csf');
-        $status = $this->client->getResponse()->getStatusCode();
-        $this->assertContains($status, [200, 302]);
+        $this->assertStartPageRendersOrReturnsToIndex('/de/compliance-wizard/nist_csf');
     }
 
     #[Test]
     public function testKritisWizardStartReachable(): void
     {
-        $this->client->request('GET', '/de/compliance-wizard/kritis');
-        $status = $this->client->getResponse()->getStatusCode();
-        $this->assertContains($status, [200, 302]);
+        $this->assertStartPageRendersOrReturnsToIndex('/de/compliance-wizard/kritis');
     }
 
     #[Test]
     public function testPciDssWizardStartReachable(): void
     {
-        $this->client->request('GET', '/de/compliance-wizard/pci_dss');
-        $status = $this->client->getResponse()->getStatusCode();
-        $this->assertContains($status, [200, 302]);
+        $this->assertStartPageRendersOrReturnsToIndex('/de/compliance-wizard/pci_dss');
     }
 
     #[Test]
     public function testSoc2WizardStartReachable(): void
     {
-        $this->client->request('GET', '/de/compliance-wizard/soc2');
-        $status = $this->client->getResponse()->getStatusCode();
-        $this->assertContains($status, [200, 302]);
+        $this->assertStartPageRendersOrReturnsToIndex('/de/compliance-wizard/soc2');
+    }
+
+    /**
+     * A wizard start page either renders (200) or sends a logged-in manager back to the
+     * wizard index because its module is off. A redirect to the login page or anywhere
+     * else is a failure, and so is a 500.
+     */
+    private function assertStartPageRendersOrReturnsToIndex(string $path): void
+    {
+        $this->client->loginUser($this->managerUser);
+        $this->client->request('GET', $path);
+        $response = $this->client->getResponse();
+
+        if ($response->isRedirection()) {
+            $this->assertMatchesRegularExpression(
+                '#/compliance-wizard/?$#',
+                (string) $response->headers->get('Location'),
+                sprintf('%s redirected somewhere other than the wizard index.', $path),
+            );
+
+            return;
+        }
+
+        $this->assertResponseIsSuccessful(sprintf('%s must render or return to the index.', $path));
     }
 
     /**

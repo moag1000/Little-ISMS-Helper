@@ -40,7 +40,7 @@
     {% endfor %}
 {% endif %}
 
-<p class="text-muted small mb-3"><a href="{{ path('app_help_glossary') }}#glossary-soa" class="text-muted" title="{{ 'common.glossary_link'|trans({}, 'messages') }}" data-bs-toggle="tooltip"><i class="fa-icon fa-icon--ui-help" aria-hidden="true" style="font-size: 0.75rem;"></i> {{ 'common.glossary_link'|trans({}, 'messages') }}</a></p>
+<p class="text-muted small mb-3"><a href="{{ path('app_help_glossary') }}#glossary-soa" class="text-muted" title="{{ 'common.glossary_link'|trans({}, 'messages') }}" data-bs-toggle="tooltip"><i class="fa-icon fa-icon--ui-help fs-75rem" aria-hidden="true"></i> {{ 'common.glossary_link'|trans({}, 'messages') }}</a></p>
 
 {# 9001-bridge: SoA ↔ Prozesslandkarte. #}
 {{ _fa_norm_bridge.render({
@@ -122,7 +122,7 @@
    confused by two visible paths. #}
 {% if is_granted('ROLE_MANAGER') %}
     <details class="card fa-section mb-3">
-        <summary class="card-header" style="cursor: pointer;">
+        <summary class="card-header cursor-pointer">
             <i class="fa-icon fa-icon--ui-check" aria-hidden="true"></i>
             <strong>{{ 'control.bulk.title'|trans({}, 'control') }}</strong>
             <small class="text-muted ms-2">{{ 'control.bulk.hint'|trans({}, 'control') }}</small>

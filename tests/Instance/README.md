@@ -104,7 +104,7 @@ für den Browser, `npm ci --ignore-scripts` einmalig.
 ## Messwerte für andere Pakete
 
 - „Mein Tag“ je Rolle: `summary.json` → `probes.browser.numbers.myDayQueriesMax/Min`, Einzelwerte in
-  `results/browser.json` → `matrix.queries["my-day"][rolle]`. Ziel des Lastpakets: höchstens 60
+  `results/browser.json` (vom Lauf erzeugt) → `matrix.queries["my-day"][rolle]`. Ziel des Lastpakets: höchstens 60
   (`tests/Instance/budgets.json`: Abfragen je Seite und bekannte axe-Funde, eine Ratsche – Werte nur senken).
 - Normbewertung: `accounts.json` (Logins), `POST /mcp` mit den Tokens.
 

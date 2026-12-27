@@ -177,20 +177,20 @@ class AdminLicensingController extends AbstractController
 
                 return $this->json([
                     'success' => true,
-                    'message' => 'License report generated successfully',
+                    'message' => $this->translator->trans('json_response.license_report_ok', [], 'messages'),
                     'report' => $result['report'],
                 ]);
             }
             $this->flashError('admin.licensing.error.report_generation_failed');
             return $this->json([
                 'success' => false,
-                'message' => 'License report generation failed',
+                'message' => $this->translator->trans('json_response.license_report_failed', [], 'messages'),
                 'error' => $result['error_output'] ?: $result['output'],
             ], 500);
         } catch (Throwable $e) {
             return $this->json([
                 'success' => false,
-                'message' => 'Error generating license report: ' . $e->getMessage(),
+                'message' => $this->translator->trans('json_response.license_report_error', ['%error%' => $e->getMessage()], 'messages'),
             ], 500);
         }
     }

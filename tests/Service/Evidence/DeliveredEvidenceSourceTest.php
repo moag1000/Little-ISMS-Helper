@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace App\Tests\Service\Evidence;
 
+use App\Entity\ComplianceFramework;
+use App\Entity\ComplianceRequirement;
+use App\Entity\ComplianceRequirementFulfillment;
 use App\Entity\Control;
 use App\Entity\Document;
 use App\Entity\Suggestion;
@@ -76,6 +79,65 @@ final class DeliveredEvidenceSourceTest extends KernelTestCase
         self::assertEmpty(array_filter($this->inboxTitles(), static fn (string $t): bool => str_contains($t, 'Old system')));
     }
 
+    /** A delivery for one requirement ages like one for a control; the control's delivery of the same system does not end it. */
+    #[Test]
+    public function aDeliveryForARequirementAgesOnItsOwn(): void
+    {
+        $fulfillment = $this->fulfillment($uid = substr(md5(uniqid('', true)), 0, 8));
+        $this->accepted('Identity provider', (new \DateTimeImmutable('-13 months'))->format('Y-m-d'), ComplianceRequirementFulfillment::class, (int) $fulfillment->getId());
+        // same number, other record class: the number alone must not tie the two deliveries together
+        $this->accepted('Identity provider', (new \DateTimeImmutable('-2 days'))->format('Y-m-d'), Control::class, (int) $fulfillment->getId());
+
+        $titles = array_values(array_filter($this->inboxTitles(), static fn (string $t): bool => str_contains($t, 'Identity provider')));
+        self::assertCount(1, $titles, 'a fresh delivery for the control does not end the requirement\'s');
+        self::assertStringContainsString('DEF_' . $uid . ' A.1', $titles[0], 'the title names framework and requirement');
+    }
+
+    #[Test]
+    public function aNewerDeliveryForTheSameRequirementEndsTheItem(): void
+    {
+        $fulfillment = $this->fulfillment(substr(md5(uniqid('', true)), 0, 8));
+        $this->accepted('Identity provider', (new \DateTimeImmutable('-13 months'))->format('Y-m-d'), ComplianceRequirementFulfillment::class, (int) $fulfillment->getId());
+        $this->accepted('Identity provider', (new \DateTimeImmutable('-2 days'))->format('Y-m-d'), ComplianceRequirementFulfillment::class, (int) $fulfillment->getId());
+
+        self::assertEmpty(array_filter($this->inboxTitles(), static fn (string $t): bool => str_contains($t, 'Identity provider')));
+    }
+
+    /** A reported deviation is open at once (not after 13 months), and a newer statement of the same system ends it. */
+    #[Test]
+    public function aReportedDeviationIsOpenAtOnceUntilANewerStatementOfTheSameSystemReplacesIt(): void
+    {
+        $fulfillment = $this->fulfillment(substr(md5(uniqid('', true)), 0, 8));
+        $this->accepted('Scanner', (new \DateTimeImmutable('-3 days'))->format('Y-m-d'), ComplianceRequirementFulfillment::class, (int) $fulfillment->getId(), 'deviation');
+
+        $titles = array_values(array_filter($this->inboxTitles(), static fn (string $t): bool => str_contains($t, 'Scanner')));
+        self::assertCount(1, $titles);
+        self::assertStringContainsString('Abweichung', $titles[0]);
+    }
+
+    #[Test]
+    public function aNewerStatementEndsTheDeviationItem(): void
+    {
+        $this->accepted('Scanner', (new \DateTimeImmutable('-3 days'))->format('Y-m-d'), null, null, 'deviation');
+        $this->accepted('Scanner', (new \DateTimeImmutable('-1 day'))->format('Y-m-d'));
+
+        self::assertEmpty(array_filter($this->inboxTitles(), static fn (string $t): bool => str_contains($t, 'Scanner')));
+    }
+
+    private function fulfillment(string $uid): ComplianceRequirementFulfillment
+    {
+        $framework = (new ComplianceFramework())->setCode('DEF_' . $uid)->setName('F')->setVersion('1')->setApplicableIndustry('all')->setRegulatoryBody('t');
+        $this->em->persist($framework);
+        $requirement = (new ComplianceRequirement())->setFramework($framework)->setRequirementId('A.1')->setTitle('Zugriff')
+            ->setCategory('t')->setDescription('t')->setPriority('medium')->setRequirementType('control');
+        $this->em->persist($requirement);
+        $fulfillment = (new ComplianceRequirementFulfillment())->setTenant($this->tenant)->setRequirement($requirement)->setFulfillmentPercentage(10);
+        $this->em->persist($fulfillment);
+        $this->em->flush();
+
+        return $fulfillment;
+    }
+
     /** @return list<string> */
     private function inboxTitles(): array
     {
@@ -85,15 +147,15 @@ final class DeliveredEvidenceSourceTest extends KernelTestCase
         );
     }
 
-    private function accepted(string $source, string $observedAt): Suggestion
+    private function accepted(string $source, string $observedAt, ?string $class = null, ?int $subjectId = null, string $result = 'ok'): Suggestion
     {
         $document = (new Document())->setTenant($this->tenant)->setFilename('x' . uniqid('', true) . '.json')->setOriginalFilename('x.json')
             ->setMimeType('application/json')->setFileSize(2)->setFilePath('/uploads/documents/x.json')->setCategory('evidence');
         $this->em->persist($document);
         $this->em->flush();
         $suggestion = (new Suggestion($this->tenant, EvidenceOfferKind::KEY, SuggestionOrigin::Delivery, 'T', 'R', uniqid('k', true)))
-            ->setSubject(Control::class, (int) $this->control->getId())
-            ->setPayload(['source' => $source, 'summary' => 's', 'observed_at' => $observedAt, 'result' => 'ok', 'reference' => null]);
+            ->setSubject($class ?? Control::class, $subjectId ?? (int) $this->control->getId())
+            ->setPayload(['source' => $source, 'summary' => 's', 'observed_at' => $observedAt, 'result' => $result, 'reference' => null]);
         $suggestion->decide(SuggestionStatus::Accepted, $this->isb, null, $document);
         $this->em->persist($suggestion);
         $this->em->flush();

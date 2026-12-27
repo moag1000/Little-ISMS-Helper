@@ -6,7 +6,7 @@ namespace App\Service\Evidence\Entra;
 
 /**
  * What the evidence keeps of the registration report: counts, no names. Disabled accounts are not in Microsoft's
- * report; guests are left out (they authenticate at their home directory).
+ * report; guests are only counted (they authenticate at their home directory).
  */
 final readonly class MfaRegistrationCounts
 {
@@ -15,16 +15,19 @@ final readonly class MfaRegistrationCounts
         public int $membersRegistered,
         public int $admins,
         public int $adminsRegistered,
+        public int $guests = 0,
     ) {
     }
 
     /** @param iterable<list<array<string, mixed>>> $pages */
     public static function fromPages(iterable $pages): self
     {
-        $members = $registered = $admins = $adminsRegistered = 0;
+        $members = $registered = $admins = $adminsRegistered = $guests = 0;
         foreach ($pages as $rows) {
             foreach ($rows as $row) {
-                if (($row['userType'] ?? 'member') !== 'member') {
+                $type = $row['userType'] ?? 'member';
+                if ($type !== 'member') {
+                    $type === 'guest' && ++$guests;
                     continue;
                 }
                 ++$members;
@@ -37,7 +40,7 @@ final readonly class MfaRegistrationCounts
             }
         }
 
-        return new self($members, $registered, $admins, $adminsRegistered);
+        return new self($members, $registered, $admins, $adminsRegistered, $guests);
     }
 
     /** ok = every member account has a second factor registered, deviation = at least one has none, info = no accounts reported. */

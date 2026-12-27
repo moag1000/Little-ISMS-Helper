@@ -49,6 +49,7 @@ class AdminComplianceController extends AbstractController
         private readonly AuditLogger $auditLogger,
         private readonly FulfillmentRuleEngine $fulfillmentRuleEngine,
         private readonly TenantContext $tenantContext,
+        private readonly \Symfony\Contracts\Translation\TranslatorInterface $translator,
     ) {
     }
     /**
@@ -85,7 +86,7 @@ class AdminComplianceController extends AbstractController
         if (!$this->csrfTokenManager->isTokenValid(new CsrfToken('load_framework', $token))) {
             return new JsonResponse([
                 'success' => false,
-                'message' => 'Invalid CSRF token'
+                'message' => $this->translator->trans('common.csrf_invalid', [], 'messages')
             ], Response::HTTP_FORBIDDEN);
         }
 
@@ -128,7 +129,7 @@ class AdminComplianceController extends AbstractController
         if (!$this->csrfTokenManager->isTokenValid(new CsrfToken('delete_framework', $token))) {
             return new JsonResponse([
                 'success' => false,
-                'message' => 'Invalid CSRF token'
+                'message' => $this->translator->trans('common.csrf_invalid', [], 'messages')
             ], Response::HTTP_FORBIDDEN);
         }
 
@@ -139,7 +140,7 @@ class AdminComplianceController extends AbstractController
             if (!$framework) {
                 return new JsonResponse([
                     'success' => false,
-                    'message' => 'Framework not found!'
+                    'message' => $this->translator->trans('json_response.framework_not_found', [], 'messages')
                 ], Response::HTTP_NOT_FOUND);
             }
 
@@ -157,11 +158,11 @@ class AdminComplianceController extends AbstractController
                 sprintf('Compliance framework "%s" deleted via admin panel', $frameworkName),
             );
 
-            $this->addFlash('success', sprintf('Framework "%s" successfully deleted!', $frameworkName));
+            $this->addFlash('success', $this->translator->trans('json_response.framework_deleted', ['%name%' => $frameworkName], 'messages'));
 
             return new JsonResponse([
                 'success' => true,
-                'message' => sprintf('Framework "%s" successfully deleted!', $frameworkName)
+                'message' => $this->translator->trans('json_response.framework_deleted', ['%name%' => $frameworkName], 'messages')
             ]);
 
         } catch (Throwable $e) {
@@ -179,7 +180,7 @@ class AdminComplianceController extends AbstractController
             // Details stay in the log — no exception class / stack trace to the client.
             return new JsonResponse([
                 'success' => false,
-                'message' => 'Error deleting framework.',
+                'message' => $this->translator->trans('json_response.framework_delete_failed', [], 'messages'),
             ], Response::HTTP_INTERNAL_SERVER_ERROR);
         }
     }

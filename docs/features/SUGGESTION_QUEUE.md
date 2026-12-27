@@ -63,7 +63,7 @@ maintaining persona). The register page and the queue write through the same
 ## Evidence delivery (`evidence.offer`, roadmap 1)
 
 `Kind\EvidenceOfferKind` is the inbox for evidence that a system or script of the organisation delivers over the MCP
-connection (`propose_draft`, kind `evidence.offer`, subject: a control). Like `record.transition` it is an
+connection (`propose_draft`, kind `evidence.offer`, subject: a control, or the organisation's fulfilment row of one requirement, `ComplianceRequirementFulfillment`, whose id the `compliance_fulfillment` tool names as `fulfillment_id`; the latter only while the compliance module is on). Like `record.transition` it is an
 `AssistantOnlyKind`: no button, no nightly run, and the tool never fetches from foreign systems — the sender delivers.
 `data` carries `source`, `summary`, `observed_at` (YYYY-MM-DD, not in the future, at most 13 months old), `result`
 (`ok`/`deviation`/`info`) and optionally an `https` `reference`; anything else makes the draft incomplete. The
@@ -74,7 +74,7 @@ Accepting (`ISB`/`CISO` or the control's responsible person) writes the statemen
 `var/uploads/documents` (`ProtectedUploads`, with its SHA-256) and an evidence `Document` linked to the control, uploaded
 by the accepting person — the same result as the upload on the control, so the audit package, the coverage report and
 `RequirementEvidence` read it without a second path. It never changes status, implementation or effectiveness of the
-control and fulfils no requirement: fulfilment stays derived (`FulfillmentDerivationService`), overrides and approvals
+control and fulfils no requirement (for a requirement the document is linked to the organisation's own fulfilment row — never to the global requirement, so no other organisation sees it). A delivery that reports `deviation` is open at once in My Day (`DeliveredEvidenceSource`, same group as ageing), until a newer accepted statement of the same system replaces it; no flag is set, because a flag without a task has no way for a person to clear it. Delivered files are immutable, so a new statement is a new delivery, never a new document version: fulfilment stays derived (`FulfillmentDerivationService`), overrides and approvals
 stay with the people responsible. Repeated deliveries (a monthly script): dedup key = control, source, date and statement — the same statement is one entry
 (a pending one is returned, an accepted one is refused with "already accepted", a rejected one stays rejected). A newer
 statement of the **same source** replaces that source's still pending one; statements of **other sources** for the same
@@ -98,13 +98,25 @@ the organisation's Entra directory and hands it over like any sender — `Eviden
 `SuggestionQueue::offer()`, so the same validation, dedup, queue, acceptance and 13-month ageing apply; there is no second
 path. It is off by default and switched on per organisation under Admin > Microsoft Entra ID (`Tenant.settings['entra']`, a
 switch block that a restore never brings in; the client secret is stored AEAD-encrypted and never shown again). The app
-registration needs one read-only application permission, `AuditLog.Read.All`. `GraphClient` is the only door: token at
-`login.microsoftonline.com`, then `GET /v1.0/reports/authenticationMethods/userRegistrationDetails` (paged, `@odata.nextLink`
-only while it stays on `graph.microsoft.com`). The rows are counted and dropped: the statement carries counts of member
-accounts and administrators with a registered second factor, no names. It counts registration, not enforcement (Conditional
-Access is another report) and says so. `ok` = every member account registered, otherwise `deviation`. Runs monthly
-(`app:evidence:entra-fetch`, 05:50 on the 1st) and on "Retrieve now"; a failure is kept as `last_error` (Microsoft's error
-code only) and audit-logged; every successful run is audit-logged with the counts (`evidence.entra_fetch`).
+registration needs read-only application permissions only, one per statement. `GraphClient` is the only door: token at
+`login.microsoftonline.com`, then `GET` on one of three fixed endpoints (`GraphClient::ENDPOINTS`, paged, `@odata.nextLink`
+only while it stays on `graph.microsoft.com`). Every statement belongs to its **own control**, set on the admin page; only
+statements with a control are fetched, so an organisation grants only what it uses. One failing statement (e.g. a permission
+not granted) stops only itself. Rows are counted and dropped; every statement carries numbers, no names or ids:
+
+| Statement | Endpoint, permission | Result |
+|---|---|---|
+| MFA registration (`mfa`) | `reports/authenticationMethods/userRegistrationDetails`, `AuditLog.Read.All` | member accounts and administrators with a registered second factor, guests counted only; `ok` = every member registered, else `deviation`. Registration, not enforcement. |
+| Conditional Access (`conditional_access`) | `identity/conditionalAccess/policies` and `policies/identitySecurityDefaultsEnforcementPolicy`, `Policy.Read.All` | enabled policies that require MFA for all users on all applications without further narrowing (MFA alone or with `AND`; no risk, platform, location, device or client-type restriction), with how many have exclusions; narrowed, authentication-strength, report-only and unrecognised policies are counted apart and never `ok`; Security Defaults on = `ok`, not readable = unknown (never off). `ok` or `info`, never `deviation`. |
+| Privileged roles (`privileged_roles`) | `roleManagement/directory/roleAssignments` filtered to Global Administrator, `RoleManagement.Read.Directory` | number of distinct principals with an active assignment (eligible PIM assignments not included); always `info`, an input for the access review. |
+
+Sources, read dates, what to watch and what only a real directory can show: [ENTRA_SOURCES.md](ENTRA_SOURCES.md). A throttled request (429) is retried after `Retry-After`.
+
+Left out on purpose: inactive accounts (`signInActivity` needs `User.Read.All`, a broad read of all user data, plus an Entra ID
+P1/P2 licence) and a reconciliation of directory users against the organisation's persons (personal data without a norm need).
+Runs monthly (`app:evidence:entra-fetch`, 05:50 on the 1st) and on "Retrieve now"; a failure is kept as `last_error`
+(Microsoft's error code only) and audit-logged; every successful statement is audit-logged with its numbers (`evidence.entra_fetch`).
+Each statement has its own *source* text, so two statements mapped to the same control stand side by side.
 
 ## Status changes from the assistant (`record.transition`, #1207)
 

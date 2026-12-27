@@ -221,7 +221,7 @@ This will generate a detailed report at `docs/reports/license-report.md` contain
 
 This project maintains license compliance through:
 
-1. **Automated Reporting:** `./license-report.sh` generates compliance reports
+1. **Automated Reporting:** `scripts/tools/license-report.sh` generates compliance reports
 2. **Regular Audits:** License compliance is reviewed before each release
 3. **CI/CD Integration:** Automated license checks in the deployment pipeline
 4. **Documentation:** This NOTICE file is updated with each significant dependency change
@@ -232,7 +232,7 @@ This project maintains license compliance through:
 
 If you have questions about the licensing of this software or any of its components:
 
-1. Review the detailed license report: `./license-report.sh`
+1. Review the detailed license report: `scripts/tools/license-report.sh`
 2. Check individual package licenses in their repositories
 3. Consult with your legal department for specific compliance questions
 

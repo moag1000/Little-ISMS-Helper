@@ -68,7 +68,7 @@ final class SsoController extends AbstractController
             $provider = null;
         }
         if (!$provider instanceof IdentityProvider || !$provider->isEnabled()) {
-            $this->addFlash('error', 'SSO-Provider not found or disabled.');
+            $this->addFlash('error', 'flash.sso_provider_unavailable');
             return $this->redirectToRoute('app_login');
         }
 

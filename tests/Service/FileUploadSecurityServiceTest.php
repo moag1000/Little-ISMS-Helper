@@ -39,32 +39,28 @@ class FileUploadSecurityServiceTest extends TestCase
     #[Test]
     public function testValidateUploadedFileAcceptsValidPdf(): void
     {
+        $this->expectNotToPerformAssertions();
         $file = $this->createTestFile('test.pdf', $this->getPdfContent());
 
         $this->service->validateUploadedFile($file);
-
-        // If no exception is thrown, validation passed
-        $this->assertTrue(true);
     }
 
     #[Test]
     public function testValidateUploadedFileAcceptsValidJpeg(): void
     {
+        $this->expectNotToPerformAssertions();
         $file = $this->createTestFile('test.jpg', $this->getJpegContent());
 
         $this->service->validateUploadedFile($file);
-
-        $this->assertTrue(true);
     }
 
     #[Test]
     public function testValidateUploadedFileAcceptsValidPng(): void
     {
+        $this->expectNotToPerformAssertions();
         $file = $this->createTestFile('test.png', $this->getPngContent());
 
         $this->service->validateUploadedFile($file);
-
-        $this->assertTrue(true);
     }
 
     #[Test]
@@ -118,42 +114,39 @@ class FileUploadSecurityServiceTest extends TestCase
     #[Test]
     public function testValidateUploadedFileAcceptsDocxFile(): void
     {
+        $this->expectNotToPerformAssertions();
+
         // DOCX files are ZIP-based, so we create a minimal ZIP
         $file = $this->createTestFile('document.docx', $this->getZipContent());
 
         $this->service->validateUploadedFile($file);
-
-        $this->assertTrue(true);
     }
 
     #[Test]
     public function testValidateUploadedFileAcceptsXlsxFile(): void
     {
+        $this->expectNotToPerformAssertions();
         $file = $this->createTestFile('spreadsheet.xlsx', $this->getZipContent());
 
         $this->service->validateUploadedFile($file);
-
-        $this->assertTrue(true);
     }
 
     #[Test]
     public function testValidateUploadedFileAcceptsTextFile(): void
     {
+        $this->expectNotToPerformAssertions();
         $file = $this->createTestFile('document.txt', 'Plain text content');
 
         $this->service->validateUploadedFile($file);
-
-        $this->assertTrue(true);
     }
 
     #[Test]
     public function testValidateUploadedFileAcceptsCsvFile(): void
     {
+        $this->expectNotToPerformAssertions();
         $file = $this->createTestFile('data.csv', "Name,Email\nJohn,john@example.com");
 
         $this->service->validateUploadedFile($file);
-
-        $this->assertTrue(true);
     }
 
     #[Test]
@@ -286,21 +279,19 @@ class FileUploadSecurityServiceTest extends TestCase
     #[Test]
     public function testValidateUploadedFileAcceptsGifImage(): void
     {
+        $this->expectNotToPerformAssertions();
         $file = $this->createTestFile('image.gif', $this->getGifContent());
 
         $this->service->validateUploadedFile($file);
-
-        $this->assertTrue(true);
     }
 
     #[Test]
     public function testValidateUploadedFileAcceptsZipArchive(): void
     {
+        $this->expectNotToPerformAssertions();
         $file = $this->createTestFile('archive.zip', $this->getZipContent());
 
         $this->service->validateUploadedFile($file);
-
-        $this->assertTrue(true);
     }
 
     #[Test]

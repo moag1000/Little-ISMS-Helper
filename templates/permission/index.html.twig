@@ -30,7 +30,7 @@
                 <select class="form-select fa-cyber-input__field" id="permission-category" name="category" data-controller="ui-actions" data-action="change->ui-actions#autoSubmit">
                     <option value="">{{ 'common.all'|trans({}, 'messages') }}</option>
                     {% for category in categories %}
-                        <option value="{{ category }}"{{ app.request.query.get('category') == category ? ' selected' : '' }}>{{ category|title }}</option>
+                        <option value="{{ category }}"{{ app.request.query.get('category') == category ? ' selected' : '' }}>{{ category|replace({'_': ' '})|title }}</option>
                     {% endfor %}
                 </select>
             </div>
@@ -54,7 +54,7 @@
                     {% for permission in page %}
                         <tr>
                             <td><code>{{ permission.name }}</code></td>
-                            <td>{{ permission.category|title }}</td>
+                            <td>{{ permission.category|replace({'_': ' '})|title }}</td>
                             <td>{{ permission.description }}</td>
                             <td class="text-center">
                                 {% if permission.isSystemPermission %}

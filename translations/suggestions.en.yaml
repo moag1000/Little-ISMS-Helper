@@ -244,14 +244,26 @@ suggestions:
     text:
         evidence_offer:
             expired_title: 'Renew evidence for %control%: %source%, as of %date%'
+            deviation_title: 'Review the deviation reported for %control%: %source%, as of %date%'
             title: 'Evidence for %control%: %source% (%date%), %result%'
             description: 'Delivered by %source%, checked on %date%, result: %result%. %summary%'
             result:
                 ok: in order
                 deviation: deviation
                 info: note
-        entra_mfa:
-            summary: 'Of %members% member accounts, %registered% have registered a second factor; of the %admins% administrator accounts, %admins_registered%. This counts registration, not enforcement through Conditional Access.'
+        entra:
+            security_defaults:
+                'on': on
+                'off': off
+                unknown: not readable
+            source:
+                mfa: Microsoft Entra ID, MFA registration
+                conditional_access: Microsoft Entra ID, Conditional Access
+                privileged_roles: Microsoft Entra ID, privileged roles
+            summary:
+                mfa: 'Of %members% member accounts, %registered% have registered a second factor; of the %admins% administrator accounts, %admins_registered%; plus %guests% guest accounts (not rated). This counts registration, not enforcement through Conditional Access.'
+                conditional_access: 'Of %enabled% enabled Conditional Access policies, %all% require a second factor for all users and all applications without further restriction, %excluded% of them with exclusions (accounts, groups, roles, applications). Others: %narrowed% with an additional restriction (risk, device, location, platform), %strength% with an authentication strength (not rated), %report_only% in report-only mode (enforces nothing), %unrecognised% with a value this check does not know. Security Defaults: %defaults%. Per-user MFA is not recognised by this check.'
+                privileged_roles: 'The Global Administrator role is permanently assigned to %global_admins% distinct accounts, groups or services. Time-limited assignments (Privileged Identity Management) are not included. The number only, no names.'
         record_transition:
             title: 'Change status: %record% (%from% → %to%)'
             no_reason: 'Proposed without a reason.'

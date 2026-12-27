@@ -76,7 +76,6 @@ final class SetupConsoleRunnerTest extends TestCase
         $this->entityManager->method('clear');
 
         $this->runner->cleanupDatabaseConnection();
-        self::assertTrue(true); // reached without exception
     }
 
     #[Test]
@@ -84,8 +83,9 @@ final class SetupConsoleRunnerTest extends TestCase
     {
         $this->entityManager->method('getConnection')->willThrowException(new \RuntimeException('Connection lost'));
 
-        // Should not throw
+        $this->expectNotToPerformAssertions();
+
+        // Must not throw
         $this->runner->cleanupDatabaseConnection();
-        self::assertTrue(true);
     }
 }

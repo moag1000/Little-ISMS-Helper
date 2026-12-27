@@ -76,7 +76,6 @@ final class DomainEventNotifierLoggingTest extends TestCase
 
         // Must not throw — graceful degradation.
         $this->notifier->fire('audit.finding_created', new Tenant(), []);
-        self::assertTrue(true); // reached = no exception
     }
 
     #[Test]

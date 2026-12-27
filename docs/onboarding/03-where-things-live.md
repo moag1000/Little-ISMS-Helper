@@ -102,7 +102,7 @@ Console commands in `src/Command/`:
 | Category | Examples |
 |---|---|
 | **Setup / seed** | `LoadAnnexAControlsCommand`, `SeedIsoPolicyTemplatesCommand`, `CreateScreenshotUserCommand` |
-| **Import** | `ImportBsiKompendiumXmlCommand`, `ImportGstoolXmlCommand`, `ImportDoraRegisterCommand` |
+| **Import** | `ImportBsiKompendiumXmlCommand`, `ImportGstoolXmlCommand` |
 | **Verify / validate** | `AuditLogVerifyCommand`, `ValidateSoACommand`, `ValidateFrameworkModulesCommand` |
 | **Process / schedule** | `ProcessTimedWorkflowsCommand`, `GenerateRegulatoryWorkflowsCommand`, `KpiSnapshotCommand` |
 | **Maintenance** | `SchemaReconcileCommand`, `AuditLogCleanupCommand`, `CleanupExpiredFourEyesCommand` |

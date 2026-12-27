@@ -150,11 +150,10 @@ class SessionManagerTest extends TestCase
     public function testUpdateActivityWhenTableNotAvailable(): void
     {
         $this->mockTableNotExists();
+        $this->expectNotToPerformAssertions();
 
-        // Should not throw exception
+        // Must not throw when the sessions table is missing
         $this->service->updateActivity('session123');
-
-        $this->assertTrue(true);
     }
 
     #[Test]

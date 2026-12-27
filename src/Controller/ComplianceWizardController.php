@@ -151,7 +151,7 @@ class ComplianceWizardController extends AbstractController
         $result = $this->wizardService->runAssessment($wizard, $tenant);
 
         if (!$result['success']) {
-            $this->addFlash('error', $result['error'] ?? 'Assessment failed');
+            $this->addFlash('error', $result['error'] ?? 'flash.assessment_failed');
             return $this->redirectToRoute('app_compliance_wizard_start', ['wizard' => $wizard]);
         }
 
@@ -243,7 +243,7 @@ class ComplianceWizardController extends AbstractController
         $result = $this->wizardService->runAssessment($wizard, $tenant);
 
         if (!$result['success']) {
-            $this->addFlash('error', 'Assessment failed');
+            $this->addFlash('error', 'flash.assessment_failed');
             return $this->redirectToRoute('app_compliance_wizard_assess', ['wizard' => $wizard]);
         }
 
@@ -598,7 +598,7 @@ class ComplianceWizardController extends AbstractController
     public function snapshot(string $wizard, Request $request): Response
     {
         if (!$this->isCsrfTokenValid('wizard_snapshot_' . $wizard, (string) $request->request->get('_token'))) {
-            $this->addFlash('error', 'Invalid CSRF token.');
+            $this->addFlash('error', 'common.csrf_invalid');
             return $this->redirectToRoute('app_compliance_wizard_assess', ['wizard' => $wizard]);
         }
 
@@ -607,20 +607,20 @@ class ComplianceWizardController extends AbstractController
         }
 
         if ($this->entityManager === null || $this->wizardSessionRepository === null) {
-            $this->addFlash('warning', 'Snapshot not available — wizard infrastructure missing.');
+            $this->addFlash('warning', 'flash.snapshot_unavailable');
             return $this->redirectToRoute('app_compliance_wizard_assess', ['wizard' => $wizard]);
         }
 
         $tenant = $this->tenantContext->getCurrentTenant();
         $user = $this->getUser();
         if (!$user instanceof User || $tenant === null) {
-            $this->addFlash('error', 'Snapshot requires authenticated user with tenant.');
+            $this->addFlash('error', 'flash.snapshot_needs_tenant');
             return $this->redirectToRoute('app_compliance_wizard_assess', ['wizard' => $wizard]);
         }
 
         $result = $this->wizardService->runAssessment($wizard, $tenant);
         if (!($result['success'] ?? false)) {
-            $this->addFlash('error', $result['error'] ?? 'Assessment failed.');
+            $this->addFlash('error', $result['error'] ?? 'flash.assessment_failed');
             return $this->redirectToRoute('app_compliance_wizard_assess', ['wizard' => $wizard]);
         }
 

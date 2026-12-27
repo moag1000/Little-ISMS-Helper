@@ -138,7 +138,7 @@
                 {% endblock %}
                 {% block card_body %}
                     {% if controls_not_started|length > 0 %}
-                    <div class="list-group list-group-flush" style="max-height: 300px; overflow-y: auto;">
+                    <div class="list-group list-group-flush scroll-y-300">
                         {% for control in controls_not_started %}
                         <div class="list-group-item list-group-item-action py-2">
                             <strong>{{ control.id }}</strong> - {{ control.title }}
@@ -163,7 +163,7 @@
                 {% endblock %}
                 {% block card_body %}
                     {% if controls_in_progress|length > 0 %}
-                    <div class="list-group list-group-flush" style="max-height: 300px; overflow-y: auto;">
+                    <div class="list-group list-group-flush scroll-y-300">
                         {% for control in controls_in_progress %}
                         <div class="list-group-item list-group-item-action py-2">
                             <strong>{{ control.id }}</strong> - {{ control.title }}

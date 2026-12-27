@@ -35,11 +35,11 @@
             {% set _tenants_cell %}<span class="report-doc__chip report-doc__chip--status-auditor-only" style="font-size:.7em;">{{ refCount }}×</span> {% endset %}
         {% endif %}
         {% for code in group.tenant_codes %}
-            {% set _tenants_cell %}{{ _tenants_cell }}<code style="font-size:.75em;">{{ code|e }}</code> {% endset %}
+            {% set _tenants_cell %}{{ _tenants_cell }}<code class="fs-75em">{{ code|e }}</code> {% endset %}
         {% endfor %}
 
-        {% set _cell_html3 %}{% if crit %}<span class="report-doc__chip report-doc__chip--status-{{ _cchip }}">{{ crit }}</span>{% else %}<span style="color:var(--fg-3);">—</span>{% endif %}{% endset %}
-        {% set _cell_html2 %}<strong>{{ rep.name|e }}</strong>{% if rep.effectiveContactPerson %}<br><span style="font-size:.75em;color:var(--fg-3);">{{ rep.effectiveContactPerson|e }}</span>{% endif %}{% endset %}
+        {% set _cell_html3 %}{% if crit %}<span class="report-doc__chip report-doc__chip--status-{{ _cchip }}">{{ crit }}</span>{% else %}<span class="text-fg-3">—</span>{% endif %}{% endset %}
+        {% set _cell_html2 %}<strong>{{ rep.name|e }}</strong>{% if rep.effectiveContactPerson %}<br><span class="fs-75em-fg-3">{{ rep.effectiveContactPerson|e }}</span>{% endif %}{% endset %}
         {% set _sup_rows = _sup_rows|merge([[
             _cell_html2,
             _id_cell,
@@ -49,7 +49,7 @@
         ]]) %}
     {% endfor %}
 
-    {% set _body_html_html1 %}{% if _sup_rows|length == 0 %}<p style="color:var(--fg-3);font-style:italic;">{{ ('group_report.suppliers.none'|trans({}, 'group_report')) }}</p>{% else %}{{ null }}{% endif %}{% endset %}
+    {% set _body_html_html1 %}{% if _sup_rows|length == 0 %}<p class="text-fg-3-italic">{{ ('group_report.suppliers.none'|trans({}, 'group_report')) }}</p>{% else %}{{ null }}{% endif %}{% endset %}
     {{ _fa_report_doc.render({
         report: {
             title:        'group_report.suppliers.title'|trans({}, 'group_report'),

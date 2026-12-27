@@ -67,6 +67,8 @@ class Schedule implements ScheduleProviderInterface
         // Evidence statements stay current 13 months; once a month is enough for the one retrieval adapter (roadmap 7).
         ['50 5 1 * *', 'app:evidence:entra-fetch'],
         ['0 7 * * *', 'app:notification:send-digests'],
+        // A delivery that failed for a reason that may pass (mail server down, receiver 5xx) is sent again, 4 times at growing intervals.
+        ['7-59/15 * * * *', 'app:notification:retry'],
         ['10 5 * * *', 'app:evidence:expire'], // 05:00 is the EUVD feed (W12)
         ['20 5 * * *', 'app:risk:schedule-reviews'], // before the suggestions run at 05:30 (W12)
         // Open policy acknowledgements follow audience and version (late joiners, new versions) before the 07:00 digest.

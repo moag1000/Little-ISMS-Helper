@@ -6,7 +6,7 @@ Erledigtes steht im [CHANGELOG](CHANGELOG.md), nicht hier. Die bis Dezember 2026
 Phasen-Roadmap liegt unverändert in [`docs/archive/ROADMAP_bis_2026-12.md`](docs/archive/ROADMAP_bis_2026-12.md);
 ihre offenen Punkte sind unten übernommen oder ausdrücklich verworfen.
 
-Stand: 2026-12-26. Die Reihenfolge von Abschnitt 1 ist von Michel am 2026-12-26 bestätigt; in Abschnitt 2 sind 6 und 7 beschlossen (Michel, 2026-12-26), 5 und 8 noch offen.
+Stand: 2026-12-27. Die Reihenfolge von Abschnitt 1 ist von Michel am 2026-12-26 bestätigt; in Abschnitt 2 sind 6 und 7 beschlossen (Michel, 2026-12-26), 5 und 8 noch offen.
 
 ## Zielbild, an dem jeder Punkt gemessen wird
 
@@ -21,7 +21,7 @@ standardmäßig aus; „Mein Tag“ ist der Einstieg, kein weiteres Dashboard.
 
 | # | Vorhaben | Kern | Vorhandene Bausteine |
 |---|---|---|---|
-| 1 | **Nachweis-Eingang über die Vorschlagsqueue** | Drittsysteme und Skripte der Organisation liefern Nachweise über den MCP-Zugang als Vorschlag; die Zuständigen bestätigen in „Mein Tag“; die Erfüllung wird abgeleitet. LIH fragt keine Fremdsysteme ab. Die Evidenz-Kaskade ist repariert (#1561). **Stand 2026-12-26:** gebaut ist die Annahme-Strecke (`evidence.offer`: Lieferung über `propose_draft` → Vorschlag → Annahme legt den Nachweis an der Maßnahme ab; mehrere Quellen nebeneinander, doppelte Lieferung ein Eintrag, Sammel-Annahme). Eine angenommene Lieferung altert: 13 Monate nach ihrem Prüfdatum erscheint sie in „Mein Tag“ (Gruppe Nachweis-Reverifizierung), bis eine neuere derselben Quelle sie ersetzt, sodass eine ausbleibende Lieferung ohne eigene Erinnerung auffällt. Offen: Lieferung nur für Maßnahmen, nicht für einzelne Anforderungen; die Erfüllung leitet sich weiter nur aus dem Umsetzungsstand der Maßnahmen ab, Nachweise stützen sie, setzen sie nicht. | MCP mit OAuth, Vorschlagsqueue, `FulfillmentDerivationService`, Fristenquellen |
+| 1 | **Nachweis-Eingang über die Vorschlagsqueue** | Drittsysteme und Skripte der Organisation liefern Nachweise über den MCP-Zugang als Vorschlag; die Zuständigen bestätigen in „Mein Tag“; die Erfüllung wird abgeleitet. LIH fragt keine Fremdsysteme ab. Die Evidenz-Kaskade ist repariert (#1561). **Stand 2026-12-26:** gebaut ist die Annahme-Strecke (`evidence.offer`: Lieferung über `propose_draft` → Vorschlag → Annahme legt den Nachweis an der Maßnahme ab; mehrere Quellen nebeneinander, doppelte Lieferung ein Eintrag, Sammel-Annahme). Eine angenommene Lieferung altert: 13 Monate nach ihrem Prüfdatum erscheint sie in „Mein Tag“ (Gruppe Nachweis-Reverifizierung), bis eine neuere derselben Quelle sie ersetzt, sodass eine ausbleibende Lieferung ohne eigene Erinnerung auffällt. **Stand 2026-12-27:** Lieferung auch je Anforderung (an der Erfüllungszeile der Organisation, Altern und „Mein Tag“ wie bei der Maßnahme); eine angenommene Abweichung steht sofort in „Mein Tag“ (Gruppe Nachweis-Reverifizierung) und bleibt dort, bis eine neuere Aussage derselben Quelle sie ersetzt. Offen: die Erfüllung leitet sich weiter nur aus dem Umsetzungsstand der Maßnahmen ab, Nachweise stützen sie, setzen sie nicht. | MCP mit OAuth, Vorschlagsqueue, `FulfillmentDerivationService`, Fristenquellen |
 | 2 | **DORA-Informationsregister einreichungsreif** | Ein Exportweg, vollständiges Paket nach ITS 2024/2956, Frist an das jährliche BaFin-Einreichungsfenster (2026: 9.–30. März) knüpfen. 31.12. ist der Registerstand, nicht die Abgabefrist. | `DoraRoiCsvExporter` (nur teilweise), XML-Vorschau, älterer 19-Spalten-Export (auf einen Weg zusammenführen) |
 | 4 | **Anmeldung in der Oberfläche einrichten** | OIDC und SAML auf einer Admin-Seite statt per Umgebungsvariable. Kein LDAP, kein SCIM. WebAuthn: Gerüst entfernt (kein Anmelde- und Registrierweg, nur Etiketten); als eigene spätere Position wieder aufnehmbar (Bibliothek, Registrierung, Anmeldung, Sicherheits-PR). | `SsoEnforcementSubscriber`, MFA-Pflicht je Rolle |
 
@@ -31,7 +31,7 @@ standardmäßig aus; „Mein Tag“ ist der Einstieg, kein weiteres Dashboard.
 |---|---|---|
 | 5 | Betriebsweg für die Mini-GmbH (Installation, Update, Sicherung ohne Kommandozeile) | Erst prüfen, was Installer und Quick-Fix heute leisten. Hosting- oder Supportangebot: offen, bisher kein Partner (Michel, 2026-12-26). |
 | 6 | CRA-Herstellermeldung als weitere Meldeart im Fristenplaner | **Gebaut** (Fristen, Einordnung, Meldezeit als Nachweis; [docs/NIS2.md](docs/NIS2.md) Abschnitt 10). Offen: Text der Meldung, sobald die Durchführungsrechtsakte das Format der ENISA-Plattform festlegen. |
-| 7 | Ein Abrufadapter als Referenzfall (Entra/M365: Nutzer, MFA, Rollen) | **Erster Teil gebaut** (MFA-Registrierung als Nachweis, monatlich und auf Knopfdruck, nur Zahlen; [SUGGESTION_QUEUE.md](docs/features/SUGGESTION_QUEUE.md)); offen: Benutzerlisten und Rollen als weitere Nachweise, Prüfung gegen ein echtes Verzeichnis. **Beschlossen**: Die Grenze „kein Abruf aus Fremdsystemen“ fällt für genau diesen einen Adapter und sonst nicht. Er schreibt wie Nr. 1 nur Vorschläge. Reihenfolge: erst Nr. 1, dann 7. |
+| 7 | Ein Abrufadapter als Referenzfall (Entra/M365: Nutzer, MFA, Rollen) | **Gebaut** (MFA-Registrierung, bedingter Zugriff und Zahl der Globalen Administratoren als Nachweise, monatlich und auf Knopfdruck, nur Zahlen; [SUGGESTION_QUEUE.md](docs/features/SUGGESTION_QUEUE.md)); bewusst nicht: inaktive Konten (breites Leserecht, Lizenz) und Abgleich mit Personen. Offen: Prüfung gegen ein echtes Verzeichnis. **Beschlossen**: Die Grenze „kein Abruf aus Fremdsystemen“ fällt für genau diesen einen Adapter und sonst nicht. Er schreibt wie Nr. 1 nur Vorschläge. Reihenfolge: erst Nr. 1, dann 7. |
 | 8 | Externer Penetrationstest | Offen, Entscheidung Michel (Budget und Zeitpunkt). Sinnvoll erst nach 1 bis 4. |
 
 ## 3. Fachliche Lücken (kleiner, nach Bedarf einzeln)
@@ -42,7 +42,6 @@ Quelle: Abgleich der alten Roadmap mit dem Code am 2026-12-26 (Suche, nicht ausg
 - BSI IT-Grundschutz: 200-3-Gefährdungen ohne Oberfläche; Erweiterung der Risikoanalyse.
 - TISAX: Geltungsbereich, Label und Prüfziel (AL) als Modell; KRITIS: Schwellenwerte und Nachweiszyklus; NIS-2: Betroffenheitsprüfung.
 - Maturity-Aggregation und Heatmap darstellen; ROI-Zähler verdrahten; Hartkodiertes Deutsch in Texten bereinigen.
-- Benachrichtigungen: dauerhafte Wiederholung bei Zustellfehlern.
 - Personenbezug der Verantwortlichen: Maßnahme-Verantwortliche (`CorrectiveAction`, `AuditFinding`) und Governance-Felder (`ManagementReview`, `CorporateGovernance`) auf Person statt Benutzer umstellen (offene Teile B3 und B4 des früheren Person-Rollouts).
 - OSCAL-Import, erst wenn der Bedarf aus Grundschutz++ konkret ist. VNA-Import (verinice Classic): erst den Bedarf belegen.
 
@@ -50,10 +49,9 @@ Quelle: Abgleich der alten Roadmap mit dem Code am 2026-12-26 (Suche, nicht ausg
 
 Offene Befunde der Stichprobe und der Katalogprüfung vom 2026-12-26; jeder Fund wird zuerst ein Testfall.
 
-- Lieferanten-Controller: Mandantenprüfung ohne Mandant und unbegrenztes `findAll()`.
-- Tests, die eine Lücke festschreiben: `assertTrue(true)` in rund 30 Tests und die Zählungen statt Invarianten in `NistIsoQualityTest`; ComplianceWizardControllerTest nimmt in 13 Fällen 200 oder 302 hin; Voter-Tests fehlen (Einzelfunde zuerst als Testfall).
-- Etwa 570 statische Inline-Styles in Templates (Aufwand: mehrere Tage, nur beim Berühren der Seite in Komponenten und Klassen überführen) und 195 von 1014 Pfaden in Doku-Backticks, die es nicht mehr gibt (mit einem Prüflauf listen, dann je Datei bereinigen).
-- Hartkodierte englische Oberflächentexte (rund 100, zum Beispiel in den Seiten zu Zuordnungen, Anforderungen, Gesundheit, Datenpannen) in Übersetzungsschlüssel überführen.
+- Tests, die eine Lücke festschreiben: die Zählungen statt Invarianten in `NistIsoQualityTest`; Voter-Tests fehlen (Einzelfunde zuerst als Testfall).
+- Inline-Styles in Templates: von 1091 auf rund 930 gesenkt (Zählung 2026-12-27, #1634, #1636 und dieser PR). Bleiben bewusst: PDF- und E-Mail-Vorlagen (dompdf und Mail-Clients kennen keine Klassen), `quick_fix` (eigenständige Seite) und `dev`, etwa 190 Stellen mit Twig-Wert (Balkenbreiten, Heatmap-Farben) und die Einzelwerte (Spaltenbreiten, `transform-origin` in SVG), bei denen eine Klasse nur den Ort wechseln würde. Neue Wiederholungen werden Klassen mit Tokens (`app.css`: `text-fg-3`, `stat-tone-*`, `tint-box-*`).
+- Englische Fehlertexte der maschinenlesbaren JSON-Endpunkte (Bulk-Aktionen: `Invalid CSRF token`, `No items selected` …, rund 190) bleiben bewusst; sie tragen Statuscodes und werden von Skripten und Tests gelesen. Offen sind nur die wenigen, die eine Seite anzeigt (Mapping-Qualität, Dashboard-Layout, Mandanten-Kontext); sie nennen außerdem zum Teil `$e->getMessage()` im Klartext.
 - Englische Richtlinientexte (`policy_soc2.en`): zehn Texte noch deutsch. Zuordnungen ohne `confidence` (TISAX→ISO, TISAX→NIS-2). Fachliche Prüfung NIS-2 Art. 21(2)(d),(e) → BSI am Primärtext.
 - Umschreibungen (ae/oe/ue) in Quellcode-Prosa und Beispieldaten; Wortliste des Richtlinien-Vertragstests auf alle Übersetzungen ausweiten statt neuer Prüfung.
 - Große Controller mit Tests zuerst zerlegen (Richtlinien-Assistent, Einrichtungsassistent). Karten-Migration der Templates bei jeder Berührung (Rest etwa 230 Dateien, Ziel über 90 %).

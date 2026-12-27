@@ -143,14 +143,16 @@ final class EmailChannelTest extends TestCase
     }
 
     #[Test]
-    public function testTransportExceptionMarksFailed(): void
+    public function testTransportExceptionWaitsForARepeat(): void
     {
         $delivery = $this->makeDelivery();
         $this->mailer->method('send')->willThrowException(new TransportException('SMTP connection refused'));
 
-        $this->emailChannel->deliver($this->makeRule(), $this->makeChannel(['recipients' => ['ciso@example.com']]), $delivery, []);
+        $this->emailChannel->deliver($this->makeRule(), $this->makeChannel(['recipients' => ['ciso@example.com']]), $delivery, ['title' => 'x']);
 
-        self::assertSame(NotificationDelivery::STATUS_FAILED, $delivery->getStatus());
+        self::assertSame(NotificationDelivery::STATUS_RETRYING, $delivery->getStatus());
+        self::assertSame(1, $delivery->getRetries());
+        self::assertSame(['title' => 'x'], $delivery->getPayload(), 'the snapshot the repeat sends');
         self::assertStringContainsString('SMTP connection refused', (string) $delivery->getErrorMessage());
     }
 }

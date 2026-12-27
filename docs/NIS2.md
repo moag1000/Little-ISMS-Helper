@@ -179,7 +179,7 @@ Seed-Befehl: `src/Command/SeedNis2Iso27001MappingsCommand.php`
 
 12 Pflicht-Richtlinien nach Art. 21 (Massnahmen) und Art. 23 (Meldepflicht).
 
-Datei: `src/Command/SeedNis2PolicyTemplatesCommand.php`
+Die Vorlagen entstehen im Richtlinien-Generator (`src/Service/PolicyWizard/`); der frühere Seed-Befehl ist entfallen.
 
 | Nr. | Policy-Thema | NIS2-Referenz |
 |---|---|---|

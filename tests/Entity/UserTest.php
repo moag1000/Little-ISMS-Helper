@@ -248,12 +248,10 @@ class UserTest extends TestCase
     public function testEraseCredentials(): void
     {
         $user = new User();
+        $this->expectNotToPerformAssertions();
 
-        // Should not throw any exception
+        // No-op by contract: must not throw
         $user->eraseCredentials();
-
-        // This is a no-op method for UserInterface, just test it exists
-        $this->assertTrue(true);
     }
 
     #[Test]

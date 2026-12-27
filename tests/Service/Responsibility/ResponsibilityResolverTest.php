@@ -39,6 +39,19 @@ final class ResponsibilityResolverTest extends TestCase
     }
 
     #[Test]
+    public function aHolderWithAReadOnlyRoleIsJoinedByWhoMayAct(): void
+    {
+        $auditor = $this->user('auditor', ['ROLE_AUDITOR']);
+        $resolver = $this->resolver();
+
+        self::assertSame([$auditor, $this->isb], $resolver->resolve(Responsibility::holders($auditor)->orRoles('ROLE_ISB'), $this->tenant), 'the duty\'s role circle comes with the reviewer');
+        self::assertSame([$auditor, $this->admin], $resolver->resolve(Responsibility::holders($auditor), $this->tenant), 'no role named: the admins');
+        self::assertSame([$auditor], $resolver->resolve(Responsibility::holders($auditor)->withoutAdminFallback(), $this->tenant), 'only the role may act: no admins in its place');
+        self::assertSame([$this->owner], $resolver->resolve(Responsibility::holders($this->owner)->orRoles('ROLE_ISB'), $this->tenant), 'a holder who may act stays alone');
+        self::assertSame([$this->owner, $auditor], $resolver->resolve(Responsibility::holders($this->owner, $auditor)->orRoles('ROLE_ISB'), $this->tenant), 'one who may act among the holders is enough');
+    }
+
+    #[Test]
     public function holderOnTheRecordWinsOverRoles(): void
     {
         $users = $this->resolver()->resolve(Responsibility::holders($this->owner)->orRoles('ROLE_ISB'), $this->tenant);

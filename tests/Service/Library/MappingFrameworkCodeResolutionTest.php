@@ -52,7 +52,7 @@ final class MappingFrameworkCodeResolutionTest extends TestCase
     {
         $data = Yaml::parseFile($path);
         if (!is_array($data) || !isset($data['library'])) {
-            self::assertTrue(true); // legacy/non-library fixture — out of scope
+            $this->expectNotToPerformAssertions(); // legacy/non-library fixture — out of scope
 
             return;
         }
@@ -78,16 +78,14 @@ final class MappingFrameworkCodeResolutionTest extends TestCase
     public function a_source_target_pair_appears_once(string $path): void
     {
         $data = Yaml::parseFile($path);
-        $seen = [];
-        self::assertTrue(true); // files without source/target entries have nothing to repeat
+        $keys = [];
         foreach (is_array($data) ? ($data['mappings'] ?? []) : [] as $entry) {
-            if (!is_array($entry) || !isset($entry['source'], $entry['target'])) {
-                continue;
+            if (is_array($entry) && isset($entry['source'], $entry['target'])) {
+                $keys[] = $entry['source'] . ' -> ' . $entry['target'];
             }
-            $key = $entry['source'] . ' -> ' . $entry['target'];
-            self::assertArrayNotHasKey($key, $seen, basename($path) . ': ' . $key . ' is listed twice, the later entry wins at load time.');
-            $seen[$key] = true;
         }
+        $duplicates = array_keys(array_filter(array_count_values($keys), static fn (int $n): bool => $n > 1));
+        self::assertSame([], $duplicates, basename($path) . ': listed twice, the later entry wins at load time.');
     }
 
     /** German rationale text keeps its umlauts: "fuer", "ueber", "gemaess" are transliterations, not German. */

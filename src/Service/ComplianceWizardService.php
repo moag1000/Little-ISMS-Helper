@@ -483,7 +483,7 @@ final class ComplianceWizardService implements WizardCheckSource
         if (!$config) {
             return [
                 'success' => false,
-                'error' => 'Wizard not available or required modules not active',
+                'error' => 'flash.wizard_unavailable',
             ];
         }
 

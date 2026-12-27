@@ -24,8 +24,6 @@ use App\Service\TenantContext;
  */
 class EntraEvidenceRunner
 {
-    public const string SOURCE = 'Microsoft Entra ID';
-
     public const string MODEL = 'adapter:entra';
 
     public function __construct(
@@ -41,7 +39,7 @@ class EntraEvidenceRunner
     }
 
     /**
-     * @return array{status: 'not_ready'|'no_control'|'error'|'offered'|'unchanged', error?: string, counts?: MfaRegistrationCounts}
+     * @return array{status: 'not_ready'|'no_control'|'error'|'offered'|'unchanged', error?: string, checks?: array<string, string>}
      */
     public function run(Tenant $tenant): array
     {
@@ -49,55 +47,105 @@ class EntraEvidenceRunner
             return ['status' => 'not_ready'];
         }
 
-        /** @var array{status: 'not_ready'|'no_control'|'error'|'offered'|'unchanged', error?: string, counts?: MfaRegistrationCounts} $outcome */
+        /** @var array{status: 'not_ready'|'no_control'|'error'|'offered'|'unchanged', error?: string, checks?: array<string, string>} $outcome */
         $outcome = $this->tenantContext->runAs($tenant, fn (): array => $this->fetchAndOffer($tenant));
 
         return $outcome;
     }
 
-    /** @return array{status: 'no_control'|'error'|'offered'|'unchanged', error?: string, counts?: MfaRegistrationCounts} */
+    /**
+     * One statement per configured control; a failing statement (for example a permission that was not granted) does
+     * not stop the others.
+     *
+     * @return array{status: 'no_control'|'error'|'offered'|'unchanged', error?: string, checks: array<string, string>}
+     */
     private function fetchAndOffer(Tenant $tenant): array
     {
-        $control = $this->controls->findOneBy(['tenant' => $tenant, 'controlId' => $this->settings->get($tenant)['control_id']]);
-        if (!$control instanceof Control) {
-            $this->settings->recordRun($tenant, 'control_not_found');
-
-            return ['status' => 'no_control'];
+        $checks = [];
+        $errors = [];
+        foreach ($this->settings->controlIds($tenant) as $check => $controlId) {
+            $control = $this->controls->findOneBy(['tenant' => $tenant, 'controlId' => $controlId]);
+            if (!$control instanceof Control) {
+                $checks[$check] = 'no_control';
+                $errors[] = $check . ': control_not_found';
+                continue;
+            }
+            try {
+                [$result, $params, $audit] = $this->statement($tenant, $check);
+            } catch (EntraFetchException $e) {
+                $checks[$check] = 'error';
+                $errors[] = $check . ': ' . $e->getMessage();
+                $this->auditLogger->logCustom('evidence.entra_fetch_failed', 'Tenant', $tenant->getId(), null, ['check' => $check, 'error' => $e->getMessage()], 'Entra evidence retrieval failed');
+                continue;
+            }
+            $draft = $this->kind->draftFromAssistant($tenant, $control, [
+                'source' => $this->text->t($tenant, 'suggestions.text.entra.source.' . $check),
+                'summary' => $this->text->t($tenant, 'suggestions.text.entra.summary.' . $check, $params),
+                'observed_at' => (new \DateTimeImmutable('today'))->format('Y-m-d'),
+                'result' => $result,
+            ], self::MODEL);
+            $offered = $draft !== null ? $this->queue->offer($tenant, $this->kind, $draft) : null;
+            $checks[$check] = $offered !== null ? 'offered' : 'unchanged';
+            $this->auditLogger->logCustom(
+                'evidence.entra_fetch',
+                'Tenant',
+                $tenant->getId(),
+                null,
+                ['check' => $check, 'result' => $result, 'offered' => $offered !== null] + $audit,
+                'Entra statement retrieved and offered as evidence',
+            );
         }
-        try {
-            $counts = MfaRegistrationCounts::fromPages($this->graph->registrationPages($tenant));
-        } catch (EntraFetchException $e) {
-            $this->settings->recordRun($tenant, $e->getMessage());
-            $this->auditLogger->logCustom('evidence.entra_fetch_failed', 'Tenant', $tenant->getId(), null, ['error' => $e->getMessage()], 'Entra evidence retrieval failed');
+        $this->settings->recordRun($tenant, $errors === [] ? null : implode('; ', $errors));
 
-            return ['status' => 'error', 'error' => $e->getMessage()];
+        $status = in_array('error', $checks, true) ? 'error'
+            : (in_array('no_control', $checks, true) ? 'no_control'
+            : (in_array('offered', $checks, true) ? 'offered' : 'unchanged'));
+
+        return ['status' => $status, 'checks' => $checks] + ($errors !== [] ? ['error' => implode('; ', $errors)] : []);
+    }
+
+    /**
+     * Fetches one statement. Only counts leave this method.
+     *
+     * @return array{string, array<string, int|string>, array<string, int|string>} result, text parameters, numbers for the audit log
+     */
+    private function statement(Tenant $tenant, string $check): array
+    {
+        if ($check === 'conditional_access') {
+            try {
+                $defaults = ($this->graph->object($tenant, GraphClient::SECURITY_DEFAULTS_URL)['isEnabled'] ?? null);
+                $defaults = is_bool($defaults) ? $defaults : null;
+            } catch (EntraFetchException) {
+                $defaults = null; // unknown stays unknown: the text says "not readable", it is never read as off
+            }
+            $c = ConditionalAccessCounts::fromPages($this->graph->pages($tenant, GraphClient::BASE_URL . 'identity/conditionalAccess/policies'), $defaults);
+            $n = ['enabled' => $c->enabled, 'broad_mfa' => $c->broadMfa, 'with_exclusions' => $c->broadMfaWithExclusions, 'narrowed' => $c->narrowedMfa,
+                'authentication_strength' => $c->authenticationStrength, 'report_only' => $c->reportOnly, 'unrecognised' => $c->unrecognised, 'security_defaults' => $defaults === null ? 'unknown' : ($defaults ? 'on' : 'off')];
+
+            return [$c->result(), [
+                '%enabled%' => $c->enabled,
+                '%all%' => $c->broadMfa,
+                '%excluded%' => $c->broadMfaWithExclusions,
+                '%narrowed%' => $c->narrowedMfa,
+                '%strength%' => $c->authenticationStrength,
+                '%report_only%' => $c->reportOnly,
+                '%unrecognised%' => $c->unrecognised,
+                '%defaults%' => $this->text->t($tenant, 'suggestions.text.entra.security_defaults.' . ($defaults === null ? 'unknown' : ($defaults ? 'on' : 'off'))),
+            ], $n];
         }
+        if ($check === 'privileged_roles') {
+            $c = PrivilegedRoleCounts::fromPages($this->graph->pages($tenant, PrivilegedRoleCounts::URL));
 
-        $result = $counts->result();
-        $summary = $this->text->t($tenant, 'suggestions.text.entra_mfa.summary', [
-            '%members%' => $counts->members,
-            '%registered%' => $counts->membersRegistered,
-            '%admins%' => $counts->admins,
-            '%admins_registered%' => $counts->adminsRegistered,
-        ]);
-        $draft = $this->kind->draftFromAssistant($tenant, $control, [
-            'source' => self::SOURCE,
-            'summary' => $summary,
-            'observed_at' => (new \DateTimeImmutable('today'))->format('Y-m-d'),
-            'result' => $result,
-        ], self::MODEL);
-        $offered = $draft !== null ? $this->queue->offer($tenant, $this->kind, $draft) : null;
+            return [$c->result(), ['%global_admins%' => $c->globalAdmins], ['global_admins' => $c->globalAdmins]];
+        }
+        $c = MfaRegistrationCounts::fromPages($this->graph->registrationPages($tenant));
 
-        $this->settings->recordRun($tenant, null);
-        $this->auditLogger->logCustom(
-            'evidence.entra_fetch',
-            'Tenant',
-            $tenant->getId(),
-            null,
-            ['members' => $counts->members, 'registered' => $counts->membersRegistered, 'admins' => $counts->admins, 'admins_registered' => $counts->adminsRegistered, 'result' => $result, 'offered' => $offered !== null],
-            'Entra MFA registration retrieved and offered as evidence',
-        );
-
-        return ['status' => $offered !== null ? 'offered' : 'unchanged', 'counts' => $counts];
+        return [$c->result(), [
+            '%members%' => $c->members,
+            '%registered%' => $c->membersRegistered,
+            '%admins%' => $c->admins,
+            '%admins_registered%' => $c->adminsRegistered,
+            '%guests%' => $c->guests,
+        ], ['members' => $c->members, 'registered' => $c->membersRegistered, 'admins' => $c->admins, 'admins_registered' => $c->adminsRegistered, 'guests' => $c->guests]];
     }
 }

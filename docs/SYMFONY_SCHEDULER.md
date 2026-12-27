@@ -58,6 +58,7 @@ Commands stehen in `Schedule::COMMAND_TASKS`, Messages in `addBuiltInTasks()`.
 | `20 5 * * *` | `app:risk:schedule-reviews` | Review-Termine für Risiken ohne Termin setzen |
 | `40 5 * * *` | `app:policy-wizard:send-ack-requests` | Offene Richtlinien-Bestätigungen an Zielgruppe und Version angleichen |
 | `0 7 * * *` | `app:notification:send-digests` | Digest-Mails der Benachrichtigungskanäle |
+| `7-59/15 * * * *` | `app:notification:retry` | Vorübergehend fehlgeschlagene Zustellungen (Mailserver, Webhook-Empfänger) nach 15 Min., 1 h, 4 h und 12 h erneut senden, danach endgültig fehlgeschlagen |
 
 Jeder Command wird mit `--no-interaction` aufgerufen und begrenzt die
 Organisationen selbst. Zwei Aufgaben liegen nie auf derselben Minute (W12: 02:00 Backup, 02:15 TISAX-IP-Bereinigung,

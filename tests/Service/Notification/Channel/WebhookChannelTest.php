@@ -188,7 +188,7 @@ final class WebhookChannelTest extends TestCase
     }
 
     #[Test]
-    public function testNon2xxStatusCodeMarksFailed(): void
+    public function testServerErrorWaitsForARepeatButClientErrorFailsForGood(): void
     {
         $url      = 'https://hooks.example.com/500';
         $rule     = $this->makeRule();
@@ -205,8 +205,25 @@ final class WebhookChannelTest extends TestCase
 
         $this->channel->deliver($rule, $ch, $delivery, []);
 
-        self::assertSame(NotificationDelivery::STATUS_FAILED, $delivery->getStatus());
+        self::assertSame(NotificationDelivery::STATUS_RETRYING, $delivery->getStatus());
         self::assertStringContainsString('500', (string) $delivery->getErrorMessage());
+    }
+
+    #[Test]
+    public function aClientErrorIsNotRepeated(): void
+    {
+        $delivery = $this->makeDelivery();
+        $violations = $this->createMock(ConstraintViolationListInterface::class);
+        $violations->method('count')->willReturn(0);
+        $this->validator->method('validate')->willReturn($violations);
+        $response = $this->createMock(ResponseInterface::class);
+        $response->method('getStatusCode')->willReturn(404);
+        $this->httpClient->method('request')->willReturn($response);
+
+        $this->channel->deliver($this->makeRule(), $this->makeChannel('https://hooks.example.com/404'), $delivery, []);
+
+        self::assertSame(NotificationDelivery::STATUS_FAILED, $delivery->getStatus());
+        self::assertSame(0, $delivery->getRetries());
     }
 
     #[Test]

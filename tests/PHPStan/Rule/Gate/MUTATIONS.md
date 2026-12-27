@@ -1,6 +1,6 @@
 # Mutationstabelle der PHPStan-Gate-Regeln (G1a, Welle 13)
 
-Quelle: neunte Bewertung, `welle11-sweep/7-mutationen.md` (158 Mutationen, 118 grün = Lücke). Jede Zeile hat ein
+Quelle: neunte Bewertung, `normbewertung/welle11-sweep/7-mutationen.md` (Projektordner) (158 Mutationen, 118 grün = Lücke). Jede Zeile hat ein
 Ergebnis: **rot** mit der Fixture-Zeile (`// expect:` unter `tests/PHPStan/Rule/Gate/Fixtures/src/`), **nicht
 entscheidbar** mit Grund, **kein Loch** mit Grund. „vorher rot“ = Kontrolle oder schon erkannt. G141–G158 sind
 Python-Gates (G1b, Tests in `scripts/quality/tests/test_g1b_gate_mutations.py`). Pfade mit `DynamicCalls.php` sind Gate 107 (`DynamicCallRule`).
