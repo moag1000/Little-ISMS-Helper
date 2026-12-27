@@ -85,7 +85,7 @@ final class GstoolImportController extends AbstractController
             try {
                 $this->fileUploadSecurityService->validateUploadedFile($upload);
             } catch (FileException $e) {
-                $this->addFlash('error', $e->getMessage());
+                $this->addFlash('error', 'gstool_import.error.file_rejected');
                 return $this->redirectToRoute('admin_gstool_import_index');
             }
 

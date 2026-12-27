@@ -307,7 +307,7 @@ class AdminBackupController extends AbstractController
             $backupDir = \App\Util\Param::string($this->getParameter('kernel.project_dir')) . '/var/backups';
             $filename = 'uploaded_' . date('Y-m-d_H-i-s') . '_' . bin2hex(random_bytes(4)) . '.' . strtolower($file->getClientOriginalExtension());
 
-            $file->move($backupDir, $filename);
+            $this->backupService->storeUploadedBackup($file, $backupDir, $filename);
             $this->backupService->recordUploadScope($backupDir . '/' . $filename, $this->backupVisibilityScope(), (string) $this->getUser()?->getUserIdentifier());
             $this->logger->info('Backup file uploaded', [
                 'user' => $this->getUser()?->getUserIdentifier(),
@@ -334,16 +334,15 @@ class AdminBackupController extends AbstractController
                 'error' => $e->getMessage(),
             ]);
 
+            $unreadable = $e instanceof \UnexpectedValueException;
+            $reason = $this->translator->trans($unreadable ? 'admin.backup.error.unreadable' : 'admin.backup.error.upload_failed', [], 'admin');
             if (!$isXhr) {
-                $this->addFlash('error', $this->translator->trans('admin.backup.error.upload_failed', ['%message%' => $e->getMessage()], 'admin'));
+                $this->addFlash('error', $reason);
 
                 return $this->redirectToRoute('data_backup_index');
             }
 
-            return new JsonResponse([
-                'success' => false,
-                'message' => $this->translator->trans('json_response.backup_upload_failed', ['%error%' => $e->getMessage()], 'messages'),
-            ], Response::HTTP_INTERNAL_SERVER_ERROR);
+            return new JsonResponse(['success' => false, 'message' => $reason], $unreadable ? Response::HTTP_BAD_REQUEST : Response::HTTP_INTERNAL_SERVER_ERROR);
         }
     }
 

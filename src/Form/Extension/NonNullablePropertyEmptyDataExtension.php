@@ -8,6 +8,8 @@ use Symfony\Component\Form\AbstractTypeExtension;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\DateTimeType;
 use Symfony\Component\Form\Extension\Core\Type\DateType;
+use Symfony\Component\Form\Extension\Core\Type\IntegerType;
+use Symfony\Component\Form\Extension\Core\Type\NumberType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -23,6 +25,8 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  *
  * - Text, textarea, choice on a `string` property: the empty value becomes '' and the entity's own constraint
  *   (NotBlank, Choice) answers with a form error.
+ * - Number or integer field on a non-nullable `int`/`float` property: a "should not be blank" error on the field,
+ *   the property gets 0 only so that mapping works.
  * - Date on a non-nullable date property: a "should not be blank" error on the field; the property gets today only so
  *   that mapping works, the form is invalid and is never saved.
  *
@@ -36,7 +40,7 @@ final class NonNullablePropertyEmptyDataExtension extends AbstractTypeExtension
 
     public static function getExtendedTypes(): iterable
     {
-        return [TextType::class, TextareaType::class, ChoiceType::class, DateType::class, DateTimeType::class];
+        return [TextType::class, TextareaType::class, ChoiceType::class, DateType::class, DateTimeType::class, NumberType::class, IntegerType::class];
     }
 
     public function buildForm(FormBuilderInterface $builder, array $options): void
@@ -54,6 +58,10 @@ final class NonNullablePropertyEmptyDataExtension extends AbstractTypeExtension
             }
             if ($type->getName() === 'string') {
                 $event->setData('');
+            } elseif (in_array($type->getName(), ['int', 'float'], true)) {
+                // A number field left empty: a form error on the field, never a TypeError in the setter.
+                $event->getForm()->addError(new FormError($this->translator->trans('This value should not be blank.', [], 'validators')));
+                $event->setData($type->getName() === 'int' ? 0 : 0.0);
             } elseif (is_a($type->getName(), \DateTimeInterface::class, true)) {
                 $event->getForm()->addError(new FormError($this->translator->trans('This value should not be blank.', [], 'validators')));
                 $event->setData($type->getName() === \DateTime::class ? new \DateTime('today') : new \DateTimeImmutable('today'));

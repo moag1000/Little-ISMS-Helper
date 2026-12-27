@@ -157,7 +157,7 @@ final class ComplianceImportController extends AbstractController
             try {
                 $this->fileUploadSecurityService->validateUploadedFile($file);
             } catch (FileException $secException) {
-                $this->addFlash('error', $secException->getMessage());
+                $this->addFlash('error', 'compliance_import.flash.file_rejected');
                 return $this->redirectToRoute('admin_compliance_import_upload');
             }
 

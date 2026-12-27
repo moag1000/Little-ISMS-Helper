@@ -201,6 +201,8 @@ mfa_token:
         active: Active
         users: Users
     empty: 'No MFA tokens available'
+    empty_text: 'Everyone sets up their own token in their profile. It only becomes mandatory once you tick a role under System settings > Security.'
+    empty_action: 'Open security settings'
     setup_new: 'Set up new token'
     type:
         totp: 'TOTP (Authenticator App)'

@@ -53,6 +53,21 @@ final class NonNullablePropertyEmptyDataTest extends TestCase
         self::assertCount(1, $parent->get('day')->getErrors());
         self::assertFalse($parent->isValid());
     }
+
+    #[Test]
+    public function anEmptyNumberOnAFloatOrIntPropertyBecomesAFormErrorNotAnException(): void
+    {
+        $subject = new NameHolder();
+        $parent = $this->factory()->createBuilder(\Symfony\Component\Form\Extension\Core\Type\FormType::class, $subject, ['data_class' => NameHolder::class])
+            ->add('opacity', \Symfony\Component\Form\Extension\Core\Type\NumberType::class)
+            ->add('count', \Symfony\Component\Form\Extension\Core\Type\IntegerType::class)->getForm();
+
+        $parent->submit(['opacity' => '', 'count' => '']);
+
+        self::assertCount(1, $parent->get('opacity')->getErrors());
+        self::assertCount(1, $parent->get('count')->getErrors());
+        self::assertFalse($parent->isValid());
+    }
 }
 
 final class NameHolder
@@ -60,4 +75,6 @@ final class NameHolder
     public string $name = 'x';
     public ?string $note = 'y';
     public \DateTimeImmutable $day;
+    public float $opacity = 0.5;
+    public int $count = 1;
 }

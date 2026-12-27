@@ -558,6 +558,8 @@ permission:
     title: Permissions
     list: 'Permission List'
     show: 'Permission Details'
+    role_name: Role
+    users: Users
     category: Category
     action: Action
     description: Description

@@ -56,7 +56,9 @@ admin:
         error:
             no_file_uploaded: 'Keine Datei hochgeladen.'
             invalid_file_format: 'Ungültiges Dateiformat. Nur .json, .gz oder .zip Dateien sind erlaubt.'
-            upload_failed: 'Fehler beim Hochladen der Datei: %message%'
+            upload_failed: 'Die Datei konnte nicht hochgeladen werden. Bitte erneut versuchen; scheitert es wieder, steht der Grund im Systemprotokoll.'
+            unreadable: 'Die Datei ist kein lesbares Backup dieses Systems (beschädigt oder falsch gepackt). Sie wurde nicht gespeichert.'
+            csrf: 'Die Seite war zu lange offen. Bitte laden Sie sie neu und versuchen es erneut.'
     sso_provider:
         success:
             deleted: 'SSO-Provider wurde gelöscht.'
@@ -1667,6 +1669,20 @@ admin:
             lifecycle_redirect: 'Rollen, Vier-Augen und Begründung der Status-Übergänge legen Sie unter Transitions-Overrides fest.'
             lifecycle_has_transitions: 'Dies ist eine Lifecycle-Konfiguration. Ihre Übergänge passen Sie unter Lifecycle-Overrides an.'
     queue:
+        job_name:
+            backup_create: 'Sicherung erstellen'
+            backup_restore: 'Sicherung wiederherstellen'
+            data_export_dispatch: 'Datenexport'
+            data_repair_assign_orphans: 'Verwaiste Einträge zuordnen'
+            data_repair_execute_migrations: 'Datenbank-Aktualisierung ausführen'
+            data_repair_fix_all_orphans: 'Alle verwaisten Einträge zuordnen'
+            data_repair_fix_tenant_mismatches: 'Falsche Organisationszuordnung korrigieren'
+            data_repair_reconcile_schema: 'Datenbankstruktur angleichen'
+            data_repair_run_integrity_check: 'Datenprüfung'
+            data_repair_scan_broken_refs: 'Defekte Verweise suchen'
+            data_repair_scan_duplicates: 'Doppelte Einträge suchen'
+            data_repair_scan_health: 'Datengesundheit prüfen'
+            data_repair_scan_orphans: 'Verwaiste Einträge suchen'
         title: 'Queue-Status'
         badge: 'Async-Worker'
         subtitle: 'Heartbeat, Queue-Tiefe, zuletzt verarbeitete Jobs und manueller Notfall-Trigger für Shared-Hosting-Deployments.'

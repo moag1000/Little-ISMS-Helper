@@ -37,6 +37,7 @@ gstool_import:
     error:
         no_tenant: Keine Organisation aktiv. Bitte zuerst eine Organisation auswählen.
         upload_failed: Upload fehlgeschlagen.
+        file_rejected: 'Die Datei wurde abgelehnt: Es sind nur XML-Dateien innerhalb der Größengrenze erlaubt, und der Inhalt muss zum Dateityp passen.'
     tab:
         assets: Zielobjekte → Assets
         bausteine: Bausteine
