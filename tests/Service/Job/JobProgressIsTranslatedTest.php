@@ -23,7 +23,7 @@ final class JobProgressIsTranslatedTest extends KernelTestCase
         $ctx = new JobContext($id, $status);
 
         self::getContainer()->get(LocaleSwitcher::class)->runWithLocale('de', static function () use ($ctx): void {
-            $ctx->progress(1, 4, new TranslatableMessage('certificate_ocr.step.text', [], 'jobs'));
+            $ctx->progress(1, 4, new TranslatableMessage('certificate_ocr.step.text', [], 'job_steps'));
         });
 
         self::assertSame('Text wird aus der Zertifikatsdatei gelesen…', $status->read($id)['message'] ?? null);

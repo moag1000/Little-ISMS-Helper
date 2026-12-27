@@ -36,7 +36,7 @@ final class ExportProcessingActivityVvtJob implements AsyncJobInterface
 
     public function run(JobContext $ctx): void
     {
-        $ctx->message(new TranslatableMessage('export.vvt.loading', [], 'jobs'));
+        $ctx->message(new TranslatableMessage('export.vvt.loading', [], 'job_steps'));
         // The VVT is per organisation (GDPR Art. 30) — no instance-wide variant.
         $tenant = $this->tenantScope->resolve($ctx)
             ?? throw new TenantNotFoundException(null, 'The VVT export needs an organisation scope.');
@@ -45,7 +45,7 @@ final class ExportProcessingActivityVvtJob implements AsyncJobInterface
         $activities = $exportData['processing_activities'] ?? [];
         $total = count($activities);
 
-        $ctx->progress(0, max($total, 1), new TranslatableMessage('export.vvt.building', ['%count%' => $total], 'jobs'));
+        $ctx->progress(0, max($total, 1), new TranslatableMessage('export.vvt.building', ['%count%' => $total], 'job_steps'));
 
         $path = $this->path($ctx->getJobId());
         $this->ensureExportDir(dirname($path));
@@ -65,7 +65,7 @@ final class ExportProcessingActivityVvtJob implements AsyncJobInterface
                 fputcsv($handle, array_map([CsvSanitizer::class, 'sanitize'], $row), escape: '\\');
 
                 if (($i + 1) % 50 === 0 || $i + 1 === $total) {
-                    $ctx->progress($i + 1, max($total, 1), new TranslatableMessage('export.wrote', ['%done%' => $i + 1, '%total%' => $total], 'jobs'));
+                    $ctx->progress($i + 1, max($total, 1), new TranslatableMessage('export.wrote', ['%done%' => $i + 1, '%total%' => $total], 'job_steps'));
                 }
             }
         } finally {
@@ -73,7 +73,7 @@ final class ExportProcessingActivityVvtJob implements AsyncJobInterface
         }
 
         $size = (int) (@filesize($path) ?: 0);
-        $ctx->progress($total, max($total, 1), new TranslatableMessage('export.vvt.done', ['%count%' => $total, '%file%' => basename($path), '%kb%' => (int) round($size / 1024)], 'jobs'));
+        $ctx->progress($total, max($total, 1), new TranslatableMessage('export.vvt.done', ['%count%' => $total, '%file%' => basename($path), '%kb%' => (int) round($size / 1024)], 'job_steps'));
     }
 
     private function ensureExportDir(string $dir): void

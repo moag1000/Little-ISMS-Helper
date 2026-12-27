@@ -71,7 +71,7 @@ final class ExportKonzernCertificationBundleJob implements AsyncJobInterface
             try {
                 $asOfDate = new DateTimeImmutable($rawAsOf);
             } catch (\Throwable $e) {
-                $ctx->message(new TranslatableMessage('export.konzern.bad_date', ['%error%' => $e->getMessage()], 'jobs'));
+                $ctx->message(new TranslatableMessage('export.konzern.bad_date', ['%error%' => $e->getMessage()], 'job_steps'));
                 $asOfDate = null;
             }
         }
@@ -93,15 +93,15 @@ final class ExportKonzernCertificationBundleJob implements AsyncJobInterface
 
         $locale = is_string($ctx->arg('locale')) ? (string) $ctx->arg('locale') : 'de';
 
-        $ctx->message(new TranslatableMessage('export.konzern.building', ['%tenant%' => (string) $tenant->getName(), '%frameworks%' => implode(', ', $frameworks)], 'jobs'));
-        $ctx->progress(1, 3, new TranslatableMessage('export.konzern.aggregating', [], 'jobs'));
+        $ctx->message(new TranslatableMessage('export.konzern.building', ['%tenant%' => (string) $tenant->getName(), '%frameworks%' => implode(', ', $frameworks)], 'job_steps'));
+        $ctx->progress(1, 3, new TranslatableMessage('export.konzern.aggregating', [], 'job_steps'));
 
         $result = $this->localeSwitcher->runWithLocale(
             $locale,
             fn () => $this->exporter->exportKonzern($tenant, $frameworks, $asOfDate, $includeOnly),
         );
 
-        $ctx->progress(2, 3, new TranslatableMessage('export.konzern.zip', [], 'jobs'));
+        $ctx->progress(2, 3, new TranslatableMessage('export.konzern.zip', [], 'job_steps'));
 
         $tempPath = (string) $result['path'];
         $finalPath = $this->path($ctx->getJobId());
@@ -119,7 +119,7 @@ final class ExportKonzernCertificationBundleJob implements AsyncJobInterface
         $documentCount = (int) ($result['document_count'] ?? 0);
         $subsidiaryCount = (int) ($result['subsidiary_count'] ?? 0);
 
-        $ctx->progress(3, 3, new TranslatableMessage('export.konzern.done', ['%file%' => (string) ($result['filename'] ?? basename($finalPath)), '%subsidiaries%' => $subsidiaryCount, '%documents%' => $documentCount, '%kb%' => (int) round($size / 1024)], 'jobs'));
+        $ctx->progress(3, 3, new TranslatableMessage('export.konzern.done', ['%file%' => (string) ($result['filename'] ?? basename($finalPath)), '%subsidiaries%' => $subsidiaryCount, '%documents%' => $documentCount, '%kb%' => (int) round($size / 1024)], 'job_steps'));
     }
 
     private function ensureExportDir(string $dir): void

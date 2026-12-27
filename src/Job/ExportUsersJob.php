@@ -38,10 +38,10 @@ final class ExportUsersJob implements AsyncJobInterface
 
     public function run(JobContext $ctx): void
     {
-        $ctx->message(new TranslatableMessage('export.users.loading', [], 'jobs'));
+        $ctx->message(new TranslatableMessage('export.users.loading', [], 'job_steps'));
         $users = $this->userListScope->usersForJobArgs($ctx->args());
         $total = count($users);
-        $ctx->progress(0, max($total, 1), new TranslatableMessage('export.users.building', ['%count%' => $total], 'jobs'));
+        $ctx->progress(0, max($total, 1), new TranslatableMessage('export.users.building', ['%count%' => $total], 'job_steps'));
 
         $path = $this->path($ctx->getJobId());
         $this->ensureExportDir(dirname($path));
@@ -86,7 +86,7 @@ final class ExportUsersJob implements AsyncJobInterface
                 fputcsv($handle, array_map([CsvSanitizer::class, 'sanitize'], $row), escape: '\\');
 
                 if (($i + 1) % 100 === 0 || $i + 1 === $total) {
-                    $ctx->progress($i + 1, max($total, 1), new TranslatableMessage('export.wrote', ['%done%' => $i + 1, '%total%' => $total], 'jobs'));
+                    $ctx->progress($i + 1, max($total, 1), new TranslatableMessage('export.wrote', ['%done%' => $i + 1, '%total%' => $total], 'job_steps'));
                 }
             }
         } finally {
@@ -94,7 +94,7 @@ final class ExportUsersJob implements AsyncJobInterface
         }
 
         $size = (int) (@filesize($path) ?: 0);
-        $ctx->progress($total, max($total, 1), new TranslatableMessage('export.users.done', ['%count%' => $total, '%file%' => basename($path), '%kb%' => (int) round($size / 1024)], 'jobs'));
+        $ctx->progress($total, max($total, 1), new TranslatableMessage('export.users.done', ['%count%' => $total, '%file%' => basename($path), '%kb%' => (int) round($size / 1024)], 'job_steps'));
     }
 
     private function ensureExportDir(string $dir): void

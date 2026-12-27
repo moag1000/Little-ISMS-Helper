@@ -60,17 +60,17 @@ final class ExportDataJob implements AsyncJobInterface
 
         $scope = $this->tenantScope->resolve($ctx);
 
-        $ctx->message(new TranslatableMessage('export.data.preparing', ['%format%' => strtoupper($format), '%count%' => $total], 'jobs'));
+        $ctx->message(new TranslatableMessage('export.data.preparing', ['%format%' => strtoupper($format), '%count%' => $total], 'job_steps'));
 
         $exportData = $this->exporter->export(
             $selectedEntities,
             $scope,
             static function (int $done, int $all, string $shortName) use ($ctx): void {
-                $ctx->progress($done, $all, new TranslatableMessage('export.data.loading', ['%name%' => $shortName], 'jobs'));
+                $ctx->progress($done, $all, new TranslatableMessage('export.data.loading', ['%name%' => $shortName], 'job_steps'));
             },
         );
 
-        $ctx->message(new TranslatableMessage('export.data.writing', [], 'jobs'));
+        $ctx->message(new TranslatableMessage('export.data.writing', [], 'job_steps'));
         $jobId = $ctx->getJobId();
         $path = $this->path($jobId, $format);
         $this->ensureExportDir(dirname($path));
@@ -82,7 +82,7 @@ final class ExportDataJob implements AsyncJobInterface
         }
 
         $size = (int) (@filesize($path) ?: 0);
-        $ctx->progress($total, $total, new TranslatableMessage('export.data.done', ['%file%' => basename($path), '%kb%' => (int) round($size / 1024)], 'jobs'));
+        $ctx->progress($total, $total, new TranslatableMessage('export.data.done', ['%file%' => basename($path), '%kb%' => (int) round($size / 1024)], 'job_steps'));
     }
 
     /**

@@ -9,7 +9,7 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * #1702: the step texts of a job reach the page as written. A literal or `sprintf()` text is read in one language
- * only; a `TranslatableMessage` in the `jobs` domain follows the person who started the job.
+ * only; a `TranslatableMessage` in the `job_steps` domain follows the person who started the job.
  *
  * The operator jobs below still carry literal texts (a number per file that may only shrink). Every other job,
  * and every new one, writes translatable steps.

@@ -91,6 +91,8 @@ und stehen mit Administrator und Person im Audit-Log (`mfa_token_deleted`); den 
 
 ### Geändertes Verhalten (5.x)
 
+- **Betragsfelder, Pflichtsterne, Hintergrundaufgaben (#1700, #1701, #1702):** Alle Betragsfelder in deutscher Oberfläche lesen „1.234,5“, „500.000“ und „20.5“ gleich. Felder, ohne die der Datensatz nicht gespeichert wird, tragen den Stern, auch wenn das Formular sie nicht als Pflicht führt. Ein TISAX-Label ohne Prüfziel, Scope-ID und Abschlussgespräch gilt als „unvollständig“ statt „aktuell“. Die Schrittexte der Exporte und der Zertifikatserkennung erscheinen in der Sprache der startenden Person. Nichts zu tun.
+
 - Eingaben und Anzeige (Refs #1697, #1698, #1700, #1701, #1702): Die KRITIS-Schwellenprüfung liest „20,5“, „20.5“, „1.234,5“ und „500.000“ eindeutig und meldet ungültige Eingaben am Feld; Jahresumsatz und Bilanzsumme im NIS2-Registrierungsprofil nehmen Tausenderpunkte an. „Ablehnen“ bei Betroffenenanfragen erscheint nur, wo der Ablauf es erlaubt. Die Fehlerübersicht im Formular nennt das Feld. Der Datenpannen-Assistent in der Seite ist nicht mehr in der Höhe begrenzt. Keine Aktion nötig.
 
 - Oberfläche (Refs #1661, #1662): Der runde Kürzel-Knopf unten links sitzt ab 1024 px Breite neben der Seitenleiste. Die leere Auswahl „None“ bei Ja/Nein-Feldern heißt im deutschen Interface „Keine“. Die Beschreibungen der Systemrollen erscheinen in der Sprache der Oberfläche; die gespeicherte englische Beschreibung bleibt unverändert. In der Historie steht das Aktionswort wie im Audit-Log. Keine Aktion nötig.

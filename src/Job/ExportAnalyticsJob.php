@@ -53,11 +53,11 @@ final class ExportAnalyticsJob implements AsyncJobInterface
 
         $tenant = $this->tenantScope->resolve($ctx);
 
-        $ctx->message(new TranslatableMessage('export.analytics.loading', ['%type%' => $type], 'jobs'));
+        $ctx->message(new TranslatableMessage('export.analytics.loading', ['%type%' => $type], 'job_steps'));
         $rows = $this->rows($type, $tenant);
 
         $total = max(count($rows) - 1, 0); // exclude header for progress display
-        $ctx->progress(0, max($total, 1), new TranslatableMessage('export.analytics.writing', ['%count%' => $total], 'jobs'));
+        $ctx->progress(0, max($total, 1), new TranslatableMessage('export.analytics.writing', ['%count%' => $total], 'job_steps'));
 
         $path = $this->path($ctx->getJobId());
         $this->ensureExportDir(dirname($path));
@@ -72,7 +72,7 @@ final class ExportAnalyticsJob implements AsyncJobInterface
             foreach ($rows as $i => $row) {
                 fputcsv($handle, array_map([CsvSanitizer::class, 'sanitize'], $row), escape: '\\');
                 if ($i > 0 && ($i % 100 === 0 || $i === count($rows) - 1)) {
-                    $ctx->progress($i, max($total, 1), new TranslatableMessage('export.wrote', ['%done%' => $i, '%total%' => $total], 'jobs'));
+                    $ctx->progress($i, max($total, 1), new TranslatableMessage('export.wrote', ['%done%' => $i, '%total%' => $total], 'job_steps'));
                 }
             }
         } finally {
@@ -80,7 +80,7 @@ final class ExportAnalyticsJob implements AsyncJobInterface
         }
 
         $size = (int) (@filesize($path) ?: 0);
-        $ctx->progress($total, max($total, 1), new TranslatableMessage('export.analytics.done', ['%count%' => $total, '%type%' => $type, '%file%' => basename($path), '%kb%' => (int) round($size / 1024)], 'jobs'));
+        $ctx->progress($total, max($total, 1), new TranslatableMessage('export.analytics.done', ['%count%' => $total, '%type%' => $type, '%file%' => basename($path), '%kb%' => (int) round($size / 1024)], 'job_steps'));
     }
 
     /**

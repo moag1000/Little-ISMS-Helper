@@ -70,8 +70,8 @@ final class ExportPolicyTenantZipJob implements AsyncJobInterface
             includeEvidence: (bool) $ctx->arg('includeEvidence', true),
         );
 
-        $ctx->message(new TranslatableMessage('export.policy_zip.building', ['%tenant%' => (string) ($tenant->getName() ?? $tenant->getCode() ?? $tenant->getId() ?? '')], 'jobs'));
-        $ctx->progress(1, 2, new TranslatableMessage('export.policy_zip.collecting', [], 'jobs'));
+        $ctx->message(new TranslatableMessage('export.policy_zip.building', ['%tenant%' => (string) ($tenant->getName() ?? $tenant->getCode() ?? $tenant->getId() ?? '')], 'job_steps'));
+        $ctx->progress(1, 2, new TranslatableMessage('export.policy_zip.collecting', [], 'job_steps'));
 
         $zip = $this->zipExporter->exportTenantPolicySet($tenant, $options);
 
@@ -101,7 +101,7 @@ final class ExportPolicyTenantZipJob implements AsyncJobInterface
         );
 
         $size = (int) (@filesize($path) ?: 0);
-        $ctx->progress(2, 2, new TranslatableMessage('export.policy_zip.done', ['%file%' => basename($path), '%kb%' => (int) round($size / 1024)], 'jobs'));
+        $ctx->progress(2, 2, new TranslatableMessage('export.policy_zip.done', ['%file%' => basename($path), '%kb%' => (int) round($size / 1024)], 'job_steps'));
     }
 
     private function ensureExportDir(string $dir): void
