@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Service\Suggestion\Kind;
 
 use App\Controller\EvidenceController;
+use App\Entity\ComplianceRequirementFulfillment;
 use App\Entity\Control;
 use App\Entity\Document;
 use App\Entity\Suggestion;
@@ -12,6 +13,8 @@ use App\Entity\Tenant;
 use App\Entity\User;
 use App\Enum\SuggestionOrigin;
 use App\Exception\Io\IoException;
+use App\Service\Evidence\EvidenceCascadeInvalidationService;
+use App\Service\ModuleConfigurationService;
 use App\Service\Suggestion\AbstractSuggestionKind;
 use App\Service\Suggestion\AssistantDraftSource;
 use App\Service\Suggestion\AssistantOnlyKind;
@@ -49,6 +52,8 @@ final class EvidenceOfferKind extends AbstractSuggestionKind implements Assistan
         private readonly EntityManagerInterface $entityManager,
         private readonly ProtectedUploads $uploads,
         private readonly SuggestionText $text,
+        private readonly ModuleConfigurationService $modules,
+        private readonly EvidenceCascadeInvalidationService $cascade,
     ) {
     }
 
@@ -91,12 +96,31 @@ final class EvidenceOfferKind extends AbstractSuggestionKind implements Assistan
 
     public function subjectClasses(): array
     {
-        return [Control::class];
+        return [Control::class, ComplianceRequirementFulfillment::class];
     }
 
     public function supportsRecord(object $record): bool
     {
-        return $record instanceof Control;
+        return $record instanceof Control || $record instanceof ComplianceRequirementFulfillment;
+    }
+
+    /**
+     * What the statement is about, in words: the control number, or framework and requirement number. A requirement
+     * is delivered to through the organisation's own fulfilment row (the same record that holds its evidence), and
+     * only while the compliance module is on for that organisation.
+     */
+    public static function labelOf(object $record): ?string
+    {
+        if ($record instanceof Control) {
+            return (string) $record->getControlId();
+        }
+        if ($record instanceof ComplianceRequirementFulfillment) {
+            $requirement = $record->getRequirement();
+
+            return $requirement === null ? null : trim(($requirement->getFramework()?->getCode() ?? '') . ' ' . (string) $requirement->getRequirementId());
+        }
+
+        return null;
     }
 
     public function needsModel(): bool
@@ -112,25 +136,30 @@ final class EvidenceOfferKind extends AbstractSuggestionKind implements Assistan
 
     public function assistantBrief(object $record): ?array
     {
-        if (!$record instanceof Control) {
+        $label = self::labelOf($record);
+        if ($label === null || !($record instanceof Control || $record instanceof ComplianceRequirementFulfillment)) {
             return null;
         }
 
         return [
-            'instructions' => 'Deliver evidence for this control. Send data as JSON with the keys "source" (the system or script the '
+            'instructions' => 'Deliver evidence for this ' . ($record instanceof Control ? 'control' : 'requirement') . '. Send data as JSON with the keys "source" (the system or script the '
                 . 'statement comes from, e.g. "Identity provider"), "summary" (one to three sentences: what was checked and what was found), '
                 . '"observed_at" (date of the check, YYYY-MM-DD, not in the future, at most ' . self::VALIDITY_MONTHS . ' months old), "result" (one of '
                 . implode(', ', self::RESULTS) . ': ok = control works as stated, deviation = finding, info = context only) and '
                 . 'optionally "reference" (https link to the report or ticket). Send no personal data (no names, mail addresses, account '
                 . 'lists): counts and rates only. A person decides in the suggestion queue; nothing about the control changes before that, '
                 . 'and accepting stores the statement as evidence only — status and effectiveness stay with the people responsible.',
-            'facts' => sprintf('Control %s: %s', (string) $record->getControlId(), (string) $record->getName()),
+            'facts' => $record instanceof Control
+                ? sprintf('Control %s: %s', $label, (string) $record->getName())
+                : sprintf('Requirement %s: %s', $label, (string) $record->getRequirement()?->getTitle()),
         ];
     }
 
     public function draftFromAssistant(Tenant $tenant, object $record, array $data, string $model): ?SuggestionDraft
     {
-        if (!$record instanceof Control || !is_int($record->getId())) {
+        $label = self::labelOf($record);
+        if ($label === null || !method_exists($record, 'getId') || !is_int($record->getId())
+            || ($record instanceof ComplianceRequirementFulfillment && !$this->recordsAllowed($record))) {
             return null;
         }
         $source = self::line($data['source'] ?? null, 120);
@@ -157,31 +186,35 @@ final class EvidenceOfferKind extends AbstractSuggestionKind implements Assistan
         return new SuggestionDraft(
             subject: $record,
             title: $this->text->t($tenant, 'suggestions.text.evidence_offer.title', [
-                '%control%' => (string) $record->getControlId(),
+                '%control%' => $label,
                 '%source%' => $source,
                 '%date%' => $day,
                 '%result%' => $this->text->t($tenant, 'suggestions.text.evidence_offer.result.' . $result),
             ]),
             rationale: $summary,
             payload: ['source' => $source, 'summary' => $summary, 'observed_at' => $day, 'result' => $result, 'reference' => $reference],
-            dedupKey: sprintf('evidence:%d:%s:%s:%s', $record->getId(), $source, $day, sha1($summary . '|' . $result)),
+            dedupKey: sprintf('evidence:%s%d:%s:%s:%s', $record instanceof Control ? '' : 'r', $record->getId(), $source, $day, sha1($summary . '|' . $result)),
             model: $model,
         );
     }
 
     public function apply(Suggestion $suggestion, User $by, ?string $editedText): object
     {
-        $control = $suggestion->getSubjectClass() === Control::class
-            ? $this->entityManager->find(Control::class, (int) $suggestion->getSubjectId())
+        $class = (string) $suggestion->getSubjectClass();
+        $subject = in_array($class, $this->subjectClasses(), true)
+            ? $this->entityManager->find($class, (int) $suggestion->getSubjectId())
             : null;
-        if (!$control instanceof Control || $control->getTenant() !== $suggestion->getTenant()) {
+        $label = $subject !== null ? self::labelOf($subject) : null;
+        if ($label === null || !($subject instanceof Control || $subject instanceof ComplianceRequirementFulfillment)
+            || $subject->getTenant() !== $suggestion->getTenant()
+            || ($subject instanceof ComplianceRequirementFulfillment && !$this->recordsAllowed($subject))) {
             throw new StaleSuggestionException('record_gone');
         }
         $payload = $suggestion->getPayload();
         $tenant = $suggestion->getTenant();
 
         $statement = [
-            'control' => $control->getControlId(),
+            ($subject instanceof Control ? 'control' : 'requirement') => $label,
             'source' => (string) ($payload['source'] ?? ''),
             'observed_at' => (string) ($payload['observed_at'] ?? ''),
             'result' => (string) ($payload['result'] ?? ''),
@@ -201,7 +234,7 @@ final class EvidenceOfferKind extends AbstractSuggestionKind implements Assistan
         $document = new Document();
         $document->setTenant($tenant);
         $document->setFilename($stored);
-        $document->setOriginalFilename(sprintf('nachweis-%s-%s.json', preg_replace('/[^a-z0-9]+/i', '-', (string) $control->getControlId()) ?: 'control', $statement['observed_at']));
+        $document->setOriginalFilename(sprintf('nachweis-%s-%s.json', preg_replace('/[^a-z0-9]+/i', '-', $label) ?: 'nachweis', $statement['observed_at']));
         $document->setMimeType('application/json');
         $document->setFileSize(strlen($json));
         $document->setFilePath($this->uploads->storedPath(ProtectedUploads::DOCUMENTS, $stored));
@@ -213,13 +246,24 @@ final class EvidenceOfferKind extends AbstractSuggestionKind implements Assistan
             '%result%' => $this->text->t($tenant, 'suggestions.text.evidence_offer.result.' . $statement['result']),
             '%summary%' => $statement['summary'],
         ]));
-        $document->setEntityType('control');
-        $document->setEntityId((int) $control->getId());
+        $document->setEntityType($subject instanceof Control ? 'control' : 'requirement');
+        $document->setEntityId($subject instanceof Control ? (int) $subject->getId() : (int) $subject->getRequirement()?->getId());
         $document->setUploadedBy($by);
         $this->entityManager->persist($document);
-        $control->addEvidenceDocument($document);
+        $subject->addEvidenceDocument($document);
+        if ($statement['result'] === 'deviation') {
+            $this->cascade->flagDeliveredDeviation($subject);
+        }
 
         return $document;
+    }
+
+    /** Requirement deliveries need the compliance module of the organisation (module switches apply to REST and MCP too). */
+    private function recordsAllowed(ComplianceRequirementFulfillment $fulfillment): bool
+    {
+        $tenant = $fulfillment->getTenant();
+
+        return $tenant !== null && $this->modules->isModuleActiveForTenant('compliance', $tenant);
     }
 
     private static function line(mixed $value, int $max): string
