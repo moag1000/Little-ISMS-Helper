@@ -303,7 +303,20 @@ Anlage 2 führt nie zu „besonders wichtig“. Fehlt eine Angabe (Einrichtungsa
 lautet es „offen“ und nennt, was fehlt; „nicht reguliert“ entsteht nie aus fehlenden Daten. Nicht gerechnet werden § 28 Abs. 3 (vernachlässigbare
 Geschäftstätigkeiten bleiben außer Betracht) und Abs. 4 (Partner- und verbundene Unternehmen nach Empfehlung 2003/361/EG): beides sind Wertungen,
 die die Person im Formular trifft (Hilfetexte nennen sie). Die Einrichtungsart legt zugleich den Sektor der BSI-Meldung fest (`Nis2RegistrationProfile::setNis2EntityType`).
-Die Angabe „Betreiber einer kritischen Anlage“ trägt die Person ein; die Schwellenwerte dazu sind ein eigenes Vorhaben (KRITIS, ROADMAP Abschnitt 3).
+Die Angabe „Betreiber einer kritischen Anlage“ trägt die Person ein; die Schwellenprüfung dazu steht in Abschnitt 10b.
+
+## 10b. KRITIS-Schwellenprüfung (BSI-KritisV)
+
+Seite `/kritis-schwellenpruefung` (Rolle Manager, Modul NIS-2/DORA): Anlagenkategorie wählen, je Kriterium den Versorgungsgrad eintragen, die Seite sagt
+„Schwellenwert erreicht“, „nicht erreicht“ oder „noch offen“. Ein Vorschlag: es wird nichts gespeichert (GET), die Person bestätigt „Betreiber einer
+kritischen Anlage“ im NIS-2-Profil. `App\Service\Kritis\KritisThresholdAssessor` rechnet; die Kategorien stehen in `config/kritis_categories.yaml`.
+
+Quelle: BSI-KritisV in der Fassung nach Art. 3 Abs. 1 des Gesetzes vom 15.05.2026 (BGBl. 2026 I Nr. 148), Anhänge 1 bis 5, Teil 3, am Text gelesen am 2026-12-27.
+Erreicht oder überschritten heißt Wert ≥ Schwellenwert; bei mehreren Kriterien genügt eines. Schwellenwert 0 ist ein Merkmal (etwa Schwarzstartfähigkeit):
+es gilt, sobald ein Wert eingetragen ist. Ohne Wert zu jedem Kriterium lautet das Ergebnis „offen“, nie „nicht erreicht“.
+
+Nicht übernommen und auf der Seite als offen ausgewiesen: Anhänge 6 bis 9 (Finanz- und Versicherungswesen, Transport und Verkehr, Siedlungsabfallentsorgung,
+Sozialversicherung) und die Sonderregeln der Teile 1 und 2 (Versorgungsgrad je Kalenderjahr bis 31. März, Stichtag 30. Juni bei einzelnen Kategorien, Anhang 1 Nr. 2.2.4).
 
 ## 11. Modul-Aktivierung
 

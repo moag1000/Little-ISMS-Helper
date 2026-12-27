@@ -1,0 +1,32 @@
+kritis:
+  title: 'KRITIS threshold check'
+  subtitle: 'Does a plant reach the threshold of the BSI-KritisV? A proposal that an authorised person confirms.'
+  scope_note: 'Covered are the plant categories of annexes 1 to 5 of the BSI-KritisV (energy, water, food, information technology and telecommunications, health). Annexes 6 to 9 (finance and insurance, transport, waste disposal, social insurance) are not taken over yet: there is no check for them here. Operators determine the supply level for the past calendar year by 31 March of the following year (part 1 of the respective annex).'
+  field:
+    category: 'Plant category'
+    category_placeholder: '-- Select a category --'
+  sector:
+    energy: 'Energy (annex 1)'
+    water: 'Water (annex 2)'
+    food: 'Food (annex 3)'
+    ict: 'Information technology and telecommunications (annex 4)'
+    health: 'Health (annex 5)'
+  criteria:
+    title: 'Supply level of the plant'
+    help: 'Enter the value that applies to your plant for each criterion. A criterion without a value counts as not stated. One criterion is enough.'
+    threshold: 'Threshold: %value%'
+    flag: 'Characteristic: enter a value if it applies'
+  action:
+    show: 'Show criteria'
+    check: 'Check'
+  result:
+    reached:
+      title: 'Threshold reached'
+      body: 'At least one criterion reaches or exceeds the threshold (%citation%). Proposal: the plant counts as a critical facility. Whether your organisation operates a critical facility is confirmed by an authorised person in the NIS-2 profile.'
+    not_reached:
+      title: 'Threshold not reached'
+      body: 'All stated criteria are below the threshold (%citation%). Check again when the supply level changes.'
+    open:
+      title: 'Still open'
+      body: 'No stated criterion reaches the threshold, but not every criterion has a value (%citation%). Without all values no statement is possible.'
+    to_profile: 'To the NIS-2 profile (operator of a critical facility)'

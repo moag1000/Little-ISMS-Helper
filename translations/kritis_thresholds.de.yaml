@@ -1,0 +1,32 @@
+kritis:
+  title: 'KRITIS-Schwellenprüfung'
+  subtitle: 'Erreicht eine Anlage den Schwellenwert der BSI-KritisV? Ein Vorschlag, den eine berechtigte Person bestätigt.'
+  scope_note: 'Enthalten sind die Anlagenkategorien der Anhänge 1 bis 5 der BSI-KritisV (Energie, Wasser, Ernährung, Informationstechnik und Telekommunikation, Gesundheit). Die Anhänge 6 bis 9 (Finanz- und Versicherungswesen, Transport und Verkehr, Siedlungsabfallentsorgung, Sozialversicherung) sind noch nicht übernommen: dafür gibt es hier keine Prüfung. Den Versorgungsgrad ermitteln Betreiber für das zurückliegende Kalenderjahr bis zum 31. März des Folgejahres (Teil 1 des jeweiligen Anhangs).'
+  field:
+    category: 'Anlagenkategorie'
+    category_placeholder: '-- Kategorie wählen --'
+  sector:
+    energy: 'Energie (Anhang 1)'
+    water: 'Wasser (Anhang 2)'
+    food: 'Ernährung (Anhang 3)'
+    ict: 'Informationstechnik und Telekommunikation (Anhang 4)'
+    health: 'Gesundheit (Anhang 5)'
+  criteria:
+    title: 'Versorgungsgrad der Anlage'
+    help: 'Tragen Sie je Kriterium den Wert ein, der auf Ihre Anlage zutrifft. Ein Kriterium ohne Wert gilt als nicht angegeben. Ein Kriterium genügt.'
+    threshold: 'Schwellenwert: %value%'
+    flag: 'Merkmal: Wert eintragen, wenn es zutrifft'
+  action:
+    show: 'Kriterien anzeigen'
+    check: 'Prüfen'
+  result:
+    reached:
+      title: 'Schwellenwert erreicht'
+      body: 'Mindestens ein Kriterium erreicht oder überschreitet den Schwellenwert (%citation%). Vorschlag: Die Anlage gilt als kritische Anlage. Ob Ihre Organisation eine kritische Anlage betreibt, bestätigt eine berechtigte Person im NIS-2-Profil.'
+    not_reached:
+      title: 'Schwellenwert nicht erreicht'
+      body: 'Alle angegebenen Kriterien liegen unter dem Schwellenwert (%citation%). Bei Änderungen des Versorgungsgrads erneut prüfen.'
+    open:
+      title: 'Noch offen'
+      body: 'Kein angegebenes Kriterium erreicht den Schwellenwert, aber nicht zu allen Kriterien liegt ein Wert vor (%citation%). Ohne alle Werte ist keine Aussage möglich.'
+    to_profile: 'Zum NIS-2-Profil (Betreiber einer kritischen Anlage)'

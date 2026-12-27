@@ -83,6 +83,9 @@ und stehen mit Administrator und Person im Audit-Log (`mfa_token_deleted`); den 
 
 ### Geändertes Verhalten (5.x)
 
+- **KRITIS: neue Seite „KRITIS-Schwellenprüfung“ (Modul NIS-2/DORA, Manager).** Zeigt je Anlagenkategorie der BSI-KritisV (Anhänge 1 bis 5), ob der
+  Versorgungsgrad den Schwellenwert erreicht; ein Vorschlag für das NIS-2-Profil, nichts wird gespeichert. Anhänge 6 bis 9 fehlen noch und sind auf der
+  Seite benannt. Es gibt nichts zu migrieren und nichts zu tun ([NIS-2](docs/NIS2.md) 10b).
 - **TISAX: neues Register „TISAX-Labels“ (nur mit Modul TISAX).** Je Prüfziel eines Scopes ein Eintrag mit Scope-ID, Datum
   des Abschlussgesprächs, verknüpften Standorten, Prüfdienstleister und Nachweisen; die nächste Prüfung (Gültigkeit drei Jahre)
   erscheint in den Fristen. Es gibt nichts zu migrieren und nichts zu tun; wer TISAX nutzt, trägt seine Labels dort ein

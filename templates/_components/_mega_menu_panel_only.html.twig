@@ -528,6 +528,17 @@
             </a>
             {% endif %}
             {% endif %}
+            {% if is_module_active('nis2_dora') and is_granted('ROLE_MANAGER') %}
+            {% if route_accessible('app_kritis_thresholds') %}
+            <a href="{{ path('app_kritis_thresholds') }}" class="fly-item {% if current_route == 'app_kritis_thresholds' %}is-active{% endif %}" data-turbo-action="advance" data-density="standard">
+                <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-shield-lock" aria-hidden="true"></i></span>
+                <span class="fly-item__body">
+                    <span class="fly-item__title">{{ 'nav.kritis_thresholds'|trans({}, 'nav') }}</span>
+                    <span class="fly-item__sub">{{ 'nav.mega.desc.kritis_thresholds'|trans({}, 'nav') }}</span>
+                </span>
+            </a>
+            {% endif %}
+            {% endif %}
             {% if is_module_active('eu_authority_reporting') and is_granted('ROLE_MANAGER') %}
             {% if route_accessible('authority_hub_index') %}
             <a href="{{ path('authority_hub_index') }}" class="fly-item {% if current_route starts with 'authority_hub_' %}is-active{% endif %}" data-turbo-action="advance" data-density="expert">

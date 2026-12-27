@@ -42,6 +42,7 @@ nav:
     nis2_art21_requirements: 'Art. 21(2) Maßnahmen-Katalog'
     bsi_check: IT-Grundschutz-Check
     bsi_threats: 'Elementare Gefährdungen'
+    kritis_thresholds: 'KRITIS-Schwellenprüfung'
     bsi_cross_gap: 'ISO→BSI Gap-Analyse'
     prototype_protection: 'Prototype-Protection (TISAX)'
     tisax_import: 'TISAX-Selbstauskunft starten'
@@ -269,6 +270,7 @@ nav:
             nis2: 'NIS2-Richtlinienbewertung'
             nis2_art21_requirements: 'Art. 21(2) Maßnahmen — 10 verbindliche Cybersicherheitspflichten'
             bsi_check: 'BSI IT-Grundschutz Soll/Ist pro Baustein mit MUSS/SOLLTE/KANN-Gewichtung'
+            kritis_thresholds: 'Erreicht eine Anlage den Schwellenwert der BSI-KritisV? Vorschlag für das NIS-2-Profil'
             bsi_threats: 'BSI 200-3: Welche der 47 elementaren Gefährdungen sind je Objekt bewertet?'
             bsi_cross_gap: 'ISO 27001 → BSI IT-Grundschutz Gap-Analyse: Was ist schon erledigt, was fehlt noch?'
             prototype_protection: 'TISAX Kap. 8 — Schutz von Prototypen, Erprobungsträgern und Events'
