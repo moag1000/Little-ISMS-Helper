@@ -135,7 +135,7 @@ class ResponsibilityResolver implements ResetInterface
         foreach ([1 => $responsibility->holders, 2 => $responsibility->deputies] as $tier => $people) {
             $accounts = $this->accounts($people, $tenant);
             if ($accounts !== []) {
-                return [$tier, $accounts];
+                return [$tier, $this->withWhoMayAct($accounts, $responsibility, $tenant)];
             }
         }
         foreach ([3 => $responsibility->roles, 4 => $responsibility->fallbackRoles] as $tier => $roles) {
@@ -146,6 +146,41 @@ class ResponsibilityResolver implements ResetInterface
         }
 
         return [0, []];
+    }
+
+    /**
+     * A holder with a read-only role (reviewer role without ROLE_MANAGER) may not settle most duties: the
+     * item would sit in their My Day with nobody who can act on it. They stay on it, and the roles that may
+     * act come with them: the duty's own role circle, else the admins ({@see Responsibility::withoutAdminFallback()}
+     * keeps them out where only the role may act). Anybody who may act among the holders makes this unnecessary.
+     *
+     * @param list<User> $holders
+     *
+     * @return list<User>
+     */
+    private function withWhoMayAct(array $holders, Responsibility $responsibility, Tenant $tenant): array
+    {
+        foreach ($holders as $holder) {
+            if (!$this->personaResolver->reaches($holder, 'ROLE_AUDITOR') || $this->personaResolver->reaches($holder, 'ROLE_MANAGER')) {
+                return $holders;
+            }
+        }
+        $circle = [];
+        foreach ([$responsibility->roles, $responsibility->fallbackRoles] as $roles) {
+            $circle = $roles !== [] ? $this->usersHolding($tenant, ...$roles) : [];
+            if ($circle !== []) {
+                break;
+            }
+        }
+        if ($circle === [] && $responsibility->adminFallback) {
+            $circle = $this->usersHolding($tenant, ...self::ADMIN_ROLES) ?: $this->usersReaching($tenant, ...self::ADMIN_ROLES);
+        }
+        $users = [];
+        foreach ([...$holders, ...$circle] as $user) {
+            $users[$user->getId() !== null ? 'id' . $user->getId() : 'o' . spl_object_id($user)] ??= $user;
+        }
+
+        return array_values($users);
     }
 
     /**
