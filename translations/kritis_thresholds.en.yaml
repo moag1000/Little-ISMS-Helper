@@ -1,7 +1,7 @@
 kritis:
   title: 'KRITIS threshold check'
   subtitle: 'Does a plant reach the threshold of the BSI-KritisV? A proposal that an authorised person confirms.'
-  scope_note: 'Covered are the plant categories of annexes 1 to 5 of the BSI-KritisV (energy, water, food, information technology and telecommunications, health). Annexes 6 to 9 (finance and insurance, transport, waste disposal, social insurance) are not taken over yet: there is no check for them here. Operators determine the supply level for the past calendar year by 31 March of the following year (part 1 of the respective annex).'
+  scope_note: 'Covered are the plant categories of annexes 1 to 9 of the BSI-KritisV (energy, water, food, information technology and telecommunications, health, finance, transport, municipal waste, social insurance and basic income support). The special rules of the annexes are not calculated, for example joint plants (several plants of the same kind in close connection reach the threshold together), the three-year and reference-date rules of single categories and the conversion in annex 3: they stay with the person who confirms. Operators determine the supply level for the past calendar year by 31 March of the following year (part 1 of the respective annex).'
   field:
     category: 'Plant category'
     category_placeholder: '-- Select a category --'
@@ -11,11 +11,19 @@ kritis:
     food: 'Food (annex 3)'
     ict: 'Information technology and telecommunications (annex 4)'
     health: 'Health (annex 5)'
+    finance: 'Finance (annex 6)'
+    transport: 'Transport (annex 7)'
+    waste: 'Municipal waste (annex 8)'
+    social: 'Social insurance and basic income support (annex 9)'
   criteria:
     title: 'Supply level of the plant'
     help: 'Enter the value that applies to your plant for each criterion. A criterion without a value counts as not stated. One criterion is enough.'
     threshold: 'Threshold: %value%'
-    flag: 'Characteristic: enter a value if it applies'
+    flag: 'Characteristic: enter a value above 0 if it applies'
+    flag_open: '-- open --'
+    flag_yes: 'Yes'
+    flag_no: 'No'
+    flag_hint: 'Characteristic of the plant: applies or not'
   action:
     show: 'Show criteria'
     check: 'Check'

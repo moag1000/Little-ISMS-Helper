@@ -32,10 +32,19 @@
                 <div class="mb-3">
                     <label for="kritis-v-{{ loop.index0 }}" class="form-label">{{ criterion.text }}</label>
                     <div class="d-flex align-items-center gap-3">
-                        <input id="kritis-v-{{ loop.index0 }}" type="text" inputmode="decimal" name="v[{{ loop.index0 }}]"
-                               value="{{ values[loop.index0] ?? '' }}" class="form-control fa-cyber-input__field w-auto">
+                        {% if criterion.flag ?? false %}
+                            <select id="kritis-v-{{ loop.index0 }}" name="v[{{ loop.index0 }}]" class="form-select fa-cyber-input__field w-auto">
+                                <option value="">{{ 'kritis.criteria.flag_open'|trans({}, 'kritis_thresholds') }}</option>
+                                <option value="1" {% if values[loop.index0] is same as(1.0) %}selected{% endif %}>{{ 'kritis.criteria.flag_yes'|trans({}, 'kritis_thresholds') }}</option>
+                                <option value="0" {% if values[loop.index0] is same as(0.0) %}selected{% endif %}>{{ 'kritis.criteria.flag_no'|trans({}, 'kritis_thresholds') }}</option>
+                            </select>
+                        {% else %}
+                            <input id="kritis-v-{{ loop.index0 }}" type="text" inputmode="decimal" name="v[{{ loop.index0 }}]"
+                                   value="{{ values[loop.index0] ?? '' }}" class="form-control fa-cyber-input__field w-auto">
+                        {% endif %}
                         <span class="text-muted">
-                            {% if criterion.threshold == 0 %}{{ 'kritis.criteria.flag'|trans({}, 'kritis_thresholds') }}
+                            {% if criterion.flag ?? false %}{{ 'kritis.criteria.flag_hint'|trans({}, 'kritis_thresholds') }}
+                            {% elseif criterion.threshold == 0 %}{{ 'kritis.criteria.flag'|trans({}, 'kritis_thresholds') }}
                             {% else %}{{ 'kritis.criteria.threshold'|trans({'%value%': criterion.threshold|number_format(0, ',', ' ')}, 'kritis_thresholds') }}{% endif %}
                         </span>
                     </div>

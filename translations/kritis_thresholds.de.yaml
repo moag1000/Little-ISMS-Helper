@@ -1,7 +1,7 @@
 kritis:
   title: 'KRITIS-Schwellenprüfung'
   subtitle: 'Erreicht eine Anlage den Schwellenwert der BSI-KritisV? Ein Vorschlag, den eine berechtigte Person bestätigt.'
-  scope_note: 'Enthalten sind die Anlagenkategorien der Anhänge 1 bis 5 der BSI-KritisV (Energie, Wasser, Ernährung, Informationstechnik und Telekommunikation, Gesundheit). Die Anhänge 6 bis 9 (Finanz- und Versicherungswesen, Transport und Verkehr, Siedlungsabfallentsorgung, Sozialversicherung) sind noch nicht übernommen: dafür gibt es hier keine Prüfung. Den Versorgungsgrad ermitteln Betreiber für das zurückliegende Kalenderjahr bis zum 31. März des Folgejahres (Teil 1 des jeweiligen Anhangs).'
+  scope_note: 'Enthalten sind die Anlagenkategorien der Anhänge 1 bis 9 der BSI-KritisV (Energie, Wasser, Ernährung, Informationstechnik und Telekommunikation, Gesundheit, Finanzwesen, Transport und Verkehr, Siedlungsabfallentsorgung, Sozialversicherung und Grundsicherung für Arbeitsuchende). Nicht gerechnet werden die Sonderregeln der Anhänge, zum Beispiel gemeinsame Anlagen (mehrere Anlagen derselben Art im engen Zusammenhang erreichen die Schwelle zusammen), die Dreijahres- und Stichtagsregeln einzelner Kategorien und die Umrechnung bei Anhang 3: sie bleiben Sache der Person, die bestätigt. Den Versorgungsgrad ermitteln Betreiber für das zurückliegende Kalenderjahr bis zum 31. März des Folgejahres (jeweils Teil 1 des Anhangs).'
   field:
     category: 'Anlagenkategorie'
     category_placeholder: '-- Kategorie wählen --'
@@ -11,11 +11,19 @@ kritis:
     food: 'Ernährung (Anhang 3)'
     ict: 'Informationstechnik und Telekommunikation (Anhang 4)'
     health: 'Gesundheit (Anhang 5)'
+    finance: 'Finanzwesen (Anhang 6)'
+    transport: 'Transport und Verkehr (Anhang 7)'
+    waste: 'Siedlungsabfallentsorgung (Anhang 8)'
+    social: 'Sozialversicherung und Grundsicherung für Arbeitsuchende (Anhang 9)'
   criteria:
     title: 'Versorgungsgrad der Anlage'
     help: 'Tragen Sie je Kriterium den Wert ein, der auf Ihre Anlage zutrifft. Ein Kriterium ohne Wert gilt als nicht angegeben. Ein Kriterium genügt.'
     threshold: 'Schwellenwert: %value%'
-    flag: 'Merkmal: Wert eintragen, wenn es zutrifft'
+    flag: 'Merkmal: Wert über 0 eintragen, wenn es zutrifft'
+    flag_open: '-- offen --'
+    flag_yes: 'Ja'
+    flag_no: 'Nein'
+    flag_hint: 'Merkmal der Anlage: trifft zu oder nicht'
   action:
     show: 'Kriterien anzeigen'
     check: 'Prüfen'
