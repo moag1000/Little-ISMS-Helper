@@ -6,7 +6,7 @@ Erledigtes steht im [CHANGELOG](CHANGELOG.md), nicht hier. Die bis Dezember 2026
 Phasen-Roadmap liegt unverändert in [`docs/archive/ROADMAP_bis_2026-12.md`](docs/archive/ROADMAP_bis_2026-12.md);
 ihre offenen Punkte sind unten übernommen oder ausdrücklich verworfen.
 
-Stand: 2026-12-26. Die Reihenfolge von Abschnitt 1 ist von Michel am 2026-12-26 bestätigt; in Abschnitt 2 sind 6 und 7 beschlossen (Michel, 2026-12-26), 5 und 8 noch offen.
+Stand: 2026-12-27. Die Reihenfolge von Abschnitt 1 ist von Michel am 2026-12-26 bestätigt; in Abschnitt 2 sind 6 und 7 beschlossen (Michel, 2026-12-26), 5 und 8 noch offen.
 
 ## Zielbild, an dem jeder Punkt gemessen wird
 
@@ -50,10 +50,9 @@ Quelle: Abgleich der alten Roadmap mit dem Code am 2026-12-26 (Suche, nicht ausg
 
 Offene Befunde der Stichprobe und der Katalogprüfung vom 2026-12-26; jeder Fund wird zuerst ein Testfall.
 
-- Lieferanten-Controller: Mandantenprüfung ohne Mandant und unbegrenztes `findAll()`.
-- Tests, die eine Lücke festschreiben: `assertTrue(true)` in rund 30 Tests und die Zählungen statt Invarianten in `NistIsoQualityTest`; ComplianceWizardControllerTest nimmt in 13 Fällen 200 oder 302 hin; Voter-Tests fehlen (Einzelfunde zuerst als Testfall).
+- Tests, die eine Lücke festschreiben: die Zählungen statt Invarianten in `NistIsoQualityTest`; Voter-Tests fehlen (Einzelfunde zuerst als Testfall).
 - Inline-Styles in Templates: von 1091 auf rund 930 gesenkt (Zählung 2026-12-27, #1634, #1636 und dieser PR). Bleiben bewusst: PDF- und E-Mail-Vorlagen (dompdf und Mail-Clients kennen keine Klassen), `quick_fix` (eigenständige Seite) und `dev`, etwa 190 Stellen mit Twig-Wert (Balkenbreiten, Heatmap-Farben) und die Einzelwerte (Spaltenbreiten, `transform-origin` in SVG), bei denen eine Klasse nur den Ort wechseln würde. Neue Wiederholungen werden Klassen mit Tokens (`app.css`: `text-fg-3`, `stat-tone-*`, `tint-box-*`).
-- Hartkodierte englische Oberflächentexte (rund 100, zum Beispiel in den Seiten zu Zuordnungen, Anforderungen, Gesundheit, Datenpannen) in Übersetzungsschlüssel überführen.
+- Hartkodierte englische Meldungen in JSON-Antworten der Controller (`'message' => '…'`, rund 25, zum Beispiel Sicherung, Dashboard-Layout, Lizenzbericht) in Übersetzungsschlüssel überführen; Hinweismeldungen (`addFlash`) sind erledigt und per Vertragstest gesichert.
 - Englische Richtlinientexte (`policy_soc2.en`): zehn Texte noch deutsch. Zuordnungen ohne `confidence` (TISAX→ISO, TISAX→NIS-2). Fachliche Prüfung NIS-2 Art. 21(2)(d),(e) → BSI am Primärtext.
 - Umschreibungen (ae/oe/ue) in Quellcode-Prosa und Beispieldaten; Wortliste des Richtlinien-Vertragstests auf alle Übersetzungen ausweiten statt neuer Prüfung.
 - Große Controller mit Tests zuerst zerlegen (Richtlinien-Assistent, Einrichtungsassistent). Karten-Migration der Templates bei jeder Berührung (Rest etwa 230 Dateien, Ziel über 90 %).
