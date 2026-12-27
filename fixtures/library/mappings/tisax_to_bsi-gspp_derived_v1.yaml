@@ -26,6 +26,11 @@ library:
     state: published
 mappings:
 - source: 1.1.1
+  target: GC.10.1
+  relationship: partial_overlap
+  confidence: medium
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.1): TISAX (VDA ISA 6) 1.1.1 → ISO → Grundschutz++ GC.10.1.'
+- source: 1.1.1
   target: GC.5.1.3
   relationship: partial_overlap
   confidence: medium
@@ -35,11 +40,6 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.1): TISAX (VDA ISA 6) 1.1.1 → ISO → Grundschutz++ GC.5.1.4.'
-- source: 1.1.1
-  target: GC.9.1
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.1): TISAX (VDA ISA 6) 1.1.1 → ISO → Grundschutz++ GC.9.1.'
 - source: 1.1.1
   target: PERF.1.3
   relationship: partial_overlap
@@ -126,10 +126,10 @@ mappings:
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.10): TISAX (VDA ISA 6) 1.3.2 → ISO → Grundschutz++ ASST.2.1.1.'
 - source: 1.3.2
-  target: ASST.2.4
+  target: ASST.2.5
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.12): TISAX (VDA ISA 6) 1.3.2 → ISO → Grundschutz++ ASST.2.4.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.12): TISAX (VDA ISA 6) 1.3.2 → ISO → Grundschutz++ ASST.2.5.'
 - source: 1.3.2
   target: ASST.3.1
   relationship: partial_overlap
@@ -186,15 +186,15 @@ mappings:
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.19): TISAX (VDA ISA 6) 1.3.4 → ISO → Grundschutz++ BES.5.4.'
 - source: 1.4.1
-  target: GC.9.1
+  target: GC.10.1
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.5): TISAX (VDA ISA 6) 1.4.1 → ISO → Grundschutz++ GC.9.1.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.5): TISAX (VDA ISA 6) 1.4.1 → ISO → Grundschutz++ GC.10.1.'
 - source: 1.4.1
-  target: GC.9.1.1
+  target: GC.10.1.1
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.5): TISAX (VDA ISA 6) 1.4.1 → ISO → Grundschutz++ GC.9.1.1.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.5): TISAX (VDA ISA 6) 1.4.1 → ISO → Grundschutz++ GC.10.1.1.'
 - source: 1.4.1
   target: GC.9.1.1.3
   relationship: partial_overlap
@@ -317,15 +317,15 @@ mappings:
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.29): TISAX (VDA ISA 6) 1.6.3 → ISO → Grundschutz++ NOT.2.1.'
 - source: 1.6.3
-  target: NOT.3.2
+  target: NOT.3.1
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.29): TISAX (VDA ISA 6) 1.6.3 → ISO → Grundschutz++ NOT.3.2.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.29): TISAX (VDA ISA 6) 1.6.3 → ISO → Grundschutz++ NOT.3.1.'
 - source: 1.6.3
-  target: NOT.3.6
+  target: NOT.3.3
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.29): TISAX (VDA ISA 6) 1.6.3 → ISO → Grundschutz++ NOT.3.6.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.29): TISAX (VDA ISA 6) 1.6.3 → ISO → Grundschutz++ NOT.3.3.'
 - source: 2.1.1
   target: PERS.3.5
   relationship: partial_overlap
@@ -392,10 +392,10 @@ mappings:
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.1): TISAX (VDA ISA 6) 2.1.4 → ISO → Grundschutz++ KONF.3.7.'
 - source: 2.1.4
-  target: SENS.8.1
+  target: SENS.8.3
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.6.7, A.8.1): TISAX (VDA ISA 6) 2.1.4 → ISO → Grundschutz++ SENS.8.1.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.6.7, A.8.1): TISAX (VDA ISA 6) 2.1.4 → ISO → Grundschutz++ SENS.8.3.'
 - source: 2.1.4
   target: SENS.9.1
   relationship: partial_overlap
@@ -472,10 +472,10 @@ mappings:
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.11): TISAX (VDA ISA 6) 3.1.3 → ISO → Grundschutz++ PERS.6.1.'
 - source: 3.1.3
-  target: SENS.8.6
+  target: SENS.8.9
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.11): TISAX (VDA ISA 6) 3.1.3 → ISO → Grundschutz++ SENS.8.6.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.11): TISAX (VDA ISA 6) 3.1.3 → ISO → Grundschutz++ SENS.8.9.'
 - source: 3.1.4
   target: ASST.3.13
   relationship: partial_overlap
@@ -532,10 +532,10 @@ mappings:
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.7.10): TISAX (VDA ISA 6) 3.1.4 → ISO → Grundschutz++ NOT.4.9.'
 - source: 3.1.4
-  target: SENS.8.1
+  target: SENS.8.3
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.6.7, A.8.1): TISAX (VDA ISA 6) 3.1.4 → ISO → Grundschutz++ SENS.8.1.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.6.7, A.8.1): TISAX (VDA ISA 6) 3.1.4 → ISO → Grundschutz++ SENS.8.3.'
 - source: 3.1.4
   target: SENS.9.1
   relationship: partial_overlap
@@ -567,50 +567,55 @@ mappings:
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.6.7): TISAX (VDA ISA 6) 3.1.4 → ISO → Grundschutz++ SENS.9.6.'
 - source: 4.1.1
-  target: BER.5.1
+  target: BER.4.1
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): TISAX (VDA ISA 6) 4.1.1 → ISO → Grundschutz++ BER.5.1.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): TISAX (VDA ISA 6) 4.1.1 → ISO → Grundschutz++ BER.4.1.'
 - source: 4.1.1
-  target: BER.5.2
+  target: BER.4.3
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): TISAX (VDA ISA 6) 4.1.1 → ISO → Grundschutz++ BER.5.2.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): TISAX (VDA ISA 6) 4.1.1 → ISO → Grundschutz++ BER.4.3.'
 - source: 4.1.1
-  target: BER.5.3
+  target: BER.4.4
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): TISAX (VDA ISA 6) 4.1.1 → ISO → Grundschutz++ BER.5.3.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): TISAX (VDA ISA 6) 4.1.1 → ISO → Grundschutz++ BER.4.4.'
 - source: 4.1.1
-  target: BER.5.8
+  target: BER.4.8
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): TISAX (VDA ISA 6) 4.1.1 → ISO → Grundschutz++ BER.5.8.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): TISAX (VDA ISA 6) 4.1.1 → ISO → Grundschutz++ BER.4.8.'
 - source: 4.1.2
   target: ARCH.4.1
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.15): TISAX (VDA ISA 6) 4.1.2 → ISO → Grundschutz++ ARCH.4.1.'
 - source: 4.1.2
-  target: BER.5.1
+  target: BER.4.1
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.15): TISAX (VDA ISA 6) 4.1.2 → ISO → Grundschutz++ BER.5.1.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.15): TISAX (VDA ISA 6) 4.1.2 → ISO → Grundschutz++ BER.4.1.'
 - source: 4.1.2
-  target: BER.5.3
+  target: BER.4.4
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.15): TISAX (VDA ISA 6) 4.1.2 → ISO → Grundschutz++ BER.5.3.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.15): TISAX (VDA ISA 6) 4.1.2 → ISO → Grundschutz++ BER.4.4.'
+- source: 4.1.2
+  target: BER.5.8
+  relationship: partial_overlap
+  confidence: medium
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.5): TISAX (VDA ISA 6) 4.1.2 → ISO → Grundschutz++ BER.5.8.'
+- source: 4.1.2
+  target: BER.5.9
+  relationship: partial_overlap
+  confidence: medium
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.5): TISAX (VDA ISA 6) 4.1.2 → ISO → Grundschutz++ BER.5.9.'
 - source: 4.1.2
   target: BER.6.4
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.5): TISAX (VDA ISA 6) 4.1.2 → ISO → Grundschutz++ BER.6.4.'
-- source: 4.1.2
-  target: BER.6.5
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.5): TISAX (VDA ISA 6) 4.1.2 → ISO → Grundschutz++ BER.6.5.'
 - source: 4.1.2
   target: GEB.3.3
   relationship: partial_overlap
@@ -642,40 +647,40 @@ mappings:
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.16): TISAX (VDA ISA 6) 4.1.3 → ISO → Grundschutz++ BER.3.1.'
 - source: 4.1.3
-  target: BER.3.13
+  target: BER.3.15
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.16): TISAX (VDA ISA 6) 4.1.3 → ISO → Grundschutz++ BER.3.13.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.16): TISAX (VDA ISA 6) 4.1.3 → ISO → Grundschutz++ BER.3.15.'
 - source: 4.1.3
-  target: BER.3.19
+  target: BER.3.16
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.17): TISAX (VDA ISA 6) 4.1.3 → ISO → Grundschutz++ BER.3.19.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.17): TISAX (VDA ISA 6) 4.1.3 → ISO → Grundschutz++ BER.3.16.'
 - source: 4.1.3
-  target: BER.3.4
+  target: BER.3.5
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.16): TISAX (VDA ISA 6) 4.1.3 → ISO → Grundschutz++ BER.3.4.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.16): TISAX (VDA ISA 6) 4.1.3 → ISO → Grundschutz++ BER.3.5.'
 - source: 4.1.3
-  target: BER.5.1
+  target: BER.4.1
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): TISAX (VDA ISA 6) 4.1.3 → ISO → Grundschutz++ BER.5.1.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): TISAX (VDA ISA 6) 4.1.3 → ISO → Grundschutz++ BER.4.1.'
 - source: 4.1.3
-  target: BER.5.2
+  target: BER.4.3
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): TISAX (VDA ISA 6) 4.1.3 → ISO → Grundschutz++ BER.5.2.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): TISAX (VDA ISA 6) 4.1.3 → ISO → Grundschutz++ BER.4.3.'
 - source: 4.1.3
-  target: BER.5.3
+  target: BER.4.4
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): TISAX (VDA ISA 6) 4.1.3 → ISO → Grundschutz++ BER.5.3.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): TISAX (VDA ISA 6) 4.1.3 → ISO → Grundschutz++ BER.4.4.'
 - source: 4.1.3
-  target: BER.5.8
+  target: BER.4.8
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): TISAX (VDA ISA 6) 4.1.3 → ISO → Grundschutz++ BER.5.8.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): TISAX (VDA ISA 6) 4.1.3 → ISO → Grundschutz++ BER.4.8.'
 - source: 4.1.3
   target: BER.6.1
   relationship: partial_overlap
@@ -857,15 +862,15 @@ mappings:
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.1): TISAX (VDA ISA 6) 5.2.3 → ISO → Grundschutz++ KONF.3.7.'
 - source: 5.2.3
-  target: SENS.8.1
+  target: SENS.8.3
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.1): TISAX (VDA ISA 6) 5.2.3 → ISO → Grundschutz++ SENS.8.1.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.1): TISAX (VDA ISA 6) 5.2.3 → ISO → Grundschutz++ SENS.8.3.'
 - source: 5.2.4
-  target: BER.3.19
+  target: BER.3.16
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.17): TISAX (VDA ISA 6) 5.2.4 → ISO → Grundschutz++ BER.3.19.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.17): TISAX (VDA ISA 6) 5.2.4 → ISO → Grundschutz++ BER.3.16.'
 - source: 5.2.4
   target: BER.6.1
   relationship: partial_overlap
@@ -882,20 +887,20 @@ mappings:
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): TISAX (VDA ISA 6) 5.2.4 → ISO → Grundschutz++ DET.3.1.'
 - source: 5.2.4
-  target: DET.3.2
+  target: DET.3.5
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): TISAX (VDA ISA 6) 5.2.4 → ISO → Grundschutz++ DET.3.2.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): TISAX (VDA ISA 6) 5.2.4 → ISO → Grundschutz++ DET.3.5.'
 - source: 5.2.4
-  target: DET.3.3
+  target: DET.3.7
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): TISAX (VDA ISA 6) 5.2.4 → ISO → Grundschutz++ DET.3.3.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): TISAX (VDA ISA 6) 5.2.4 → ISO → Grundschutz++ DET.3.7.'
 - source: 5.2.4
-  target: DET.3.4
+  target: DET.3.9
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): TISAX (VDA ISA 6) 5.2.4 → ISO → Grundschutz++ DET.3.4.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): TISAX (VDA ISA 6) 5.2.4 → ISO → Grundschutz++ DET.3.9.'
 - source: 5.2.4
   target: SENS.4.1
   relationship: partial_overlap
@@ -1047,20 +1052,20 @@ mappings:
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30): TISAX (VDA ISA 6) 5.2.8 → ISO → Grundschutz++ NOT.1.1.4.'
 - source: 5.2.8
-  target: NOT.3.1
+  target: NOT.3.5
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30): TISAX (VDA ISA 6) 5.2.8 → ISO → Grundschutz++ NOT.3.1.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30): TISAX (VDA ISA 6) 5.2.8 → ISO → Grundschutz++ NOT.3.5.'
+- source: 5.2.8
+  target: NOT.4.14
+  relationship: partial_overlap
+  confidence: medium
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30): TISAX (VDA ISA 6) 5.2.8 → ISO → Grundschutz++ NOT.4.14.'
 - source: 5.2.8
   target: NOT.4.15
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30): TISAX (VDA ISA 6) 5.2.8 → ISO → Grundschutz++ NOT.4.15.'
-- source: 5.2.8
-  target: NOT.4.16
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30): TISAX (VDA ISA 6) 5.2.8 → ISO → Grundschutz++ NOT.4.16.'
 - source: 5.2.8
   target: NOT.4.2
   relationship: partial_overlap
@@ -1072,10 +1077,10 @@ mappings:
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30): TISAX (VDA ISA 6) 5.2.8 → ISO → Grundschutz++ NOT.4.3.'
 - source: 5.2.9
-  target: NOT.4.10
+  target: NOT.4.13
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.13): TISAX (VDA ISA 6) 5.2.9 → ISO → Grundschutz++ NOT.4.10.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.13): TISAX (VDA ISA 6) 5.2.9 → ISO → Grundschutz++ NOT.4.13.'
 - source: 5.2.9
   target: NOT.4.14
   relationship: partial_overlap
@@ -1086,11 +1091,6 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.13): TISAX (VDA ISA 6) 5.2.9 → ISO → Grundschutz++ NOT.4.15.'
-- source: 5.2.9
-  target: NOT.4.16
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.13): TISAX (VDA ISA 6) 5.2.9 → ISO → Grundschutz++ NOT.4.16.'
 - source: 5.2.9
   target: NOT.4.2
   relationship: partial_overlap
@@ -1111,6 +1111,11 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.13): TISAX (VDA ISA 6) 5.2.9 → ISO → Grundschutz++ NOT.4.6.'
+- source: 5.2.9
+  target: NOT.4.6.1
+  relationship: partial_overlap
+  confidence: medium
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.13): TISAX (VDA ISA 6) 5.2.9 → ISO → Grundschutz++ NOT.4.6.1.'
 - source: 5.2.9
   target: NOT.4.7
   relationship: partial_overlap
@@ -1197,10 +1202,10 @@ mappings:
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.23): TISAX (VDA ISA 6) 5.3.3 → ISO → Grundschutz++ BES.6.3.'
 - source: 5.3.3
-  target: DET.3.2
+  target: DET.3.4
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.23): TISAX (VDA ISA 6) 5.3.3 → ISO → Grundschutz++ DET.3.2.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.23): TISAX (VDA ISA 6) 5.3.3 → ISO → Grundschutz++ DET.3.4.'
 - source: 5.3.3
   target: DLS.3.6
   relationship: partial_overlap
@@ -1292,15 +1297,15 @@ mappings:
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.33): TISAX (VDA ISA 6) 7.1.1 → ISO → Grundschutz++ BES.6.5.'
 - source: 7.1.1
+  target: GC.3.1.1
+  relationship: partial_overlap
+  confidence: medium
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.31): TISAX (VDA ISA 6) 7.1.1 → ISO → Grundschutz++ GC.3.1.1.'
+- source: 7.1.1
   target: GC.3.1.3
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.31): TISAX (VDA ISA 6) 7.1.1 → ISO → Grundschutz++ GC.3.1.3.'
-- source: 7.1.1
-  target: GC.7.1.1
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.31): TISAX (VDA ISA 6) 7.1.1 → ISO → Grundschutz++ GC.7.1.1.'
 - source: 7.1.1
   target: NOT.4.5
   relationship: partial_overlap
@@ -1337,15 +1342,15 @@ mappings:
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.34): TISAX (VDA ISA 6) 7.1.2 → ISO → Grundschutz++ BES.2.3.'
 - source: 7.1.2
-  target: GC.7.1.1
+  target: GC.3.1.1
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.34): TISAX (VDA ISA 6) 7.1.2 → ISO → Grundschutz++ GC.7.1.1.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.34): TISAX (VDA ISA 6) 7.1.2 → ISO → Grundschutz++ GC.3.1.1.'
 - source: 7.1.2
-  target: GC.7.1.2
+  target: GC.3.1.2
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.34): TISAX (VDA ISA 6) 7.1.2 → ISO → Grundschutz++ GC.7.1.2.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.34): TISAX (VDA ISA 6) 7.1.2 → ISO → Grundschutz++ GC.3.1.2.'
 - source: 7.1.2
   target: PERF.2.1
   relationship: partial_overlap

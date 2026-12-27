@@ -116,7 +116,7 @@
   {
    "framework": "bsi-c5-2026",
    "source": "BCM-01",
-   "target": "NOT.3.2",
+   "target": "NOT.3.1",
    "status": "approved",
    "basis": "Beide verlangen dokumentierte Geschäftsfortführungspläne; B deckt nur Punkt 9 des umfassenden BCM-Systems, passend zur Teilüberschneidung.",
    "quote_source": "Business Continuity Plan (BCP)",
@@ -125,7 +125,7 @@
   {
    "framework": "bsi-c5-2026",
    "source": "BCM-02",
-   "target": "NOT.4.16",
+   "target": "NOT.4.15",
    "status": "rejected"
   },
   {
@@ -143,7 +143,7 @@
   {
    "framework": "bsi-c5-2026",
    "source": "BCM-03",
-   "target": "NOT.3.1",
+   "target": "NOT.3.5",
    "status": "approved",
    "basis": "Beide verlangen dokumentierte Wiederanlaufverfahren für priorisierte Ressourcen; B deckt Punkt 5 von A.",
    "quote_source": "Recovery procedures, manual interim solutions",
@@ -152,7 +152,7 @@
   {
    "framework": "bsi-c5-2026",
    "source": "BCM-03",
-   "target": "NOT.3.2",
+   "target": "NOT.3.1",
    "status": "approved",
    "basis": "Beide verlangen dokumentierte Geschäftsfortführungspläne auf Basis zeitkritischer Prozesse; A stellt zusätzliche Inhaltsanforderungen.",
    "quote_source": "manual interim solutions",
@@ -161,7 +161,7 @@
   {
    "framework": "bsi-c5-2026",
    "source": "BCM-03",
-   "target": "NOT.4.15",
+   "target": "NOT.4.14",
    "status": "approved",
    "basis": "Beide verlangen dokumentierte Wiederherstellungsverfahren mit Reihenfolge und Rollen; B deckt Punkt 5 von A.",
    "quote_source": "Recovery procedures",
@@ -541,15 +541,6 @@
   },
   {
    "framework": "bsi-c5-2026",
-   "source": "DEV-07",
-   "target": "TEST.3.1.4",
-   "status": "approved",
-   "basis": "Beide verhindern, dass schützenswerte echte Daten in Tests gelangen; Teilaspekt von A, Kundenfreigabe fehlt in B.",
-   "quote_source": "anonymises the cloud service customer data",
-   "quote_target": "unkritische Testdaten verankern"
-  },
-  {
-   "framework": "bsi-c5-2026",
    "source": "DEV-11",
    "target": "KONF.6.1.3",
    "status": "rejected"
@@ -839,15 +830,6 @@
   {
    "framework": "bsi-c5-2026",
    "source": "IAM-09",
-   "target": "BER.5.1",
-   "status": "approved",
-   "basis": "Beide verlangen ein geordnetes, geschütztes Verfahren zur Ausgabe von Authentifizierungsmitteln; Passwortregeln und Speicherung fehlen in B.",
-   "quote_source": "allocation of authentication information",
-   "quote_target": "initialen Ausgabe oder Registrierung von Authentifizierungsmitteln"
-  },
-  {
-   "framework": "bsi-c5-2026",
-   "source": "IAM-09",
    "target": "GEB.3.3",
    "status": "rejected"
   },
@@ -864,7 +846,7 @@
    "status": "approved",
    "basis": "Beide verlangen eine Sicherheitsleitlinie mit Zielen, Strategie und Organisation; Bekanntgabe an Kunden fehlt in B.",
    "quote_source": "Top management of the cloud service provider has adopted an information security policy",
-   "quote_target": "MUSS eine für die Institution passende Sicherheitsleitlinie festlegen"
+   "quote_target": "MUSS eine für die Institution passende Informationssicherheitsleitlinie festlegen"
   },
   {
    "framework": "bsi-c5-2026",
@@ -965,12 +947,6 @@
   {
    "framework": "bsi-c5-2026",
    "source": "OPS-13",
-   "target": "DET.4.12",
-   "status": "rejected"
-  },
-  {
-   "framework": "bsi-c5-2026",
-   "source": "OPS-13",
    "target": "DET.4.13",
    "status": "rejected"
   },
@@ -978,6 +954,12 @@
    "framework": "bsi-c5-2026",
    "source": "OPS-13",
    "target": "DET.4.14",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "OPS-13",
+   "target": "DET.4.15",
    "status": "rejected"
   },
   {
@@ -1055,7 +1037,7 @@
   {
    "framework": "bsi-c5-2026",
    "source": "OPS-30",
-   "target": "ASST.2.4",
+   "target": "ASST.2.5",
    "status": "rejected"
   },
   {
@@ -1286,12 +1268,6 @@
   {
    "framework": "bsi-c5-2026",
    "source": "SIM-02",
-   "target": "DET.4.11",
-   "status": "rejected"
-  },
-  {
-   "framework": "bsi-c5-2026",
-   "source": "SIM-02",
    "target": "DET.4.12",
    "status": "rejected"
   },
@@ -1310,6 +1286,12 @@
   {
    "framework": "bsi-c5-2026",
    "source": "SIM-02",
+   "target": "DET.4.15",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "SIM-02",
    "target": "DET.4.2",
    "status": "rejected"
   },
@@ -1322,7 +1304,7 @@
   {
    "framework": "bsi-c5-2026",
    "source": "SIM-02",
-   "target": "DET.4.6",
+   "target": "DET.4.7",
    "status": "rejected"
   },
   {
@@ -1532,7 +1514,7 @@
   {
    "framework": "nis2-art21",
    "source": "Art.21.2.c",
-   "target": "NOT.3.1",
+   "target": "NOT.3.5",
    "status": "approved",
    "basis": "Beide verlangen Vorsorge für die Wiederherstellung ausgefallener Systeme im Notfall; B liefert den Wiederanlaufplan.",
    "quote_source": "Aufrechterhaltung des Betriebs, wie Backup-Management und Wiederherstellung nach einem Notfall, und Krisenmanagement",
@@ -1541,7 +1523,7 @@
   {
    "framework": "nis2-art21",
    "source": "Art.21.2.c",
-   "target": "NOT.3.2",
+   "target": "NOT.3.1",
    "status": "approved",
    "basis": "Beide zielen auf Aufrechterhaltung des Betriebs im Notfall; B dokumentiert den Notbetrieb zeitkritischer Prozesse.",
    "quote_source": "Aufrechterhaltung des Betriebs, wie Backup-Management und Wiederherstellung nach einem Notfall, und Krisenmanagement",
@@ -1550,7 +1532,7 @@
   {
    "framework": "nis2-art21",
    "source": "Art.21.2.c",
-   "target": "NOT.4.10",
+   "target": "NOT.4.6.1",
    "status": "approved",
    "basis": "Getrennte Aufbewahrung von Datensicherungen ist Teil des Backup-Managements und sichert die Wiederherstellbarkeit.",
    "quote_source": "Aufrechterhaltung des Betriebs, wie Backup-Management und Wiederherstellung nach einem Notfall, und Krisenmanagement",
@@ -1559,7 +1541,7 @@
   {
    "framework": "nis2-art21",
    "source": "Art.21.2.c",
-   "target": "NOT.4.14",
+   "target": "NOT.4.13",
    "status": "approved",
    "basis": "Regelmäßige Offline-Kopien sind Teil des Backup-Managements.",
    "quote_source": "Backup-Management",
@@ -1568,7 +1550,7 @@
   {
    "framework": "nis2-art21",
    "source": "Art.21.2.c",
-   "target": "NOT.4.15",
+   "target": "NOT.4.14",
    "status": "approved",
    "basis": "Beide verlangen geregelte Wiederherstellung im Notfall; B dokumentiert die Vorgehensweise dazu.",
    "quote_source": "Wiederherstellung nach einem Notfall",
@@ -1577,7 +1559,7 @@
   {
    "framework": "nis2-art21",
    "source": "Art.21.2.c",
-   "target": "NOT.4.16",
+   "target": "NOT.4.15",
    "status": "approved",
    "basis": "Regelmäßige Prüfung der Datensicherung ist Teil des Backup-Managements.",
    "quote_source": "Backup-Management",
@@ -1910,33 +1892,6 @@
   {
    "framework": "nis2-art21",
    "source": "Art.21.2.i",
-   "target": "BER.5.1",
-   "status": "approved",
-   "basis": "Geregelte Ausgabe und Zuordnung von Authentifizierungsmitteln zu Konten ist Teil der Zugriffskontrolle.",
-   "quote_source": "Konzepte für die Zugriffskontrolle",
-   "quote_target": "kontrollierten Bereitstellung von Mitteln"
-  },
-  {
-   "framework": "nis2-art21",
-   "source": "Art.21.2.i",
-   "target": "BER.5.2",
-   "status": "approved",
-   "basis": "Geregelte Zurücksetzung von Authentifizierungsmitteln verhindert unberechtigten Zugriff und ist Teil der Zugriffskontrolle.",
-   "quote_source": "Konzepte für die Zugriffskontrolle",
-   "quote_target": "Zurücksetzung oder Ersetzung von Authentifizierungsmitteln"
-  },
-  {
-   "framework": "nis2-art21",
-   "source": "Art.21.2.i",
-   "target": "BER.5.3",
-   "status": "approved",
-   "basis": "Geregelter Widerruf von Authentifizierungsmitteln entzieht Zugang und ist Teil der Zugriffskontrolle.",
-   "quote_source": "Konzepte für die Zugriffskontrolle",
-   "quote_target": "Widerruf von Authentifizierungsmitteln"
-  },
-  {
-   "framework": "nis2-art21",
-   "source": "Art.21.2.i",
    "target": "PERS.3.1",
    "status": "approved",
    "basis": "Vertraulichkeitsverpflichtung der Mitarbeitenden ist eine Maßnahme der Personalsicherheit.",
@@ -1991,7 +1946,7 @@
   {
    "framework": "nis2-art21",
    "source": "Art.21.2.j",
-   "target": "BER.3.19",
+   "target": "BER.3.5.4",
    "status": "rejected"
   },
   {
@@ -2039,7 +1994,7 @@
   {
    "framework": "dora",
    "source": "DORA-10.1",
-   "target": "DET.4.11",
+   "target": "DET.4.12",
    "status": "approved",
    "basis": "Beide verlangen, Anomalien im Netz zu erkennen; B deckt nur Netzverkehr ab.",
    "quote_source": "anomale Aktivitäten",
@@ -2048,7 +2003,7 @@
   {
    "framework": "dora",
    "source": "DORA-10.1",
-   "target": "DET.4.12",
+   "target": "DET.4.13",
    "status": "approved",
    "basis": "Beide verlangen, Netzprobleme zu erkennen; B nur Verfügbarkeit per Schwellwert.",
    "quote_source": "Probleme bei der Leistung von IKT-Netzwerken",
@@ -2066,7 +2021,7 @@
   {
    "framework": "dora",
    "source": "DORA-10.1",
-   "target": "DET.4.6",
+   "target": "DET.4.7",
    "status": "approved",
    "basis": "Beide verlangen, anomale Aktivitäten zu erkennen; B nur für die Anwendungsnutzung.",
    "quote_source": "Nutzeraktivitäten, das Auftreten von IKT-Anomalien",
@@ -2093,7 +2048,7 @@
   {
    "framework": "dora",
    "source": "DORA-12",
-   "target": "NOT.3.1",
+   "target": "NOT.3.5",
    "status": "approved",
    "basis": "Beide verlangen dokumentierte Verfahren, ausgefallene Systeme wieder verfügbar zu machen; B ohne Datensicherung.",
    "quote_source": "Wiedergewinnungs- und Wiederherstellungsverfahren und -methoden",
@@ -2102,7 +2057,7 @@
   {
    "framework": "dora",
    "source": "DORA-12",
-   "target": "NOT.4.15",
+   "target": "NOT.4.14",
    "status": "approved",
    "basis": "Beide verlangen, Wiederherstellungsverfahren für Systeme und Daten zu dokumentieren.",
    "quote_source": "entwickeln und dokumentieren Finanzunternehmen",
@@ -2111,7 +2066,7 @@
   {
    "framework": "dora",
    "source": "DORA-12",
-   "target": "NOT.4.16",
+   "target": "NOT.4.15",
    "status": "approved",
    "basis": "Beide verlangen regelmäßige Prüfung der Datensicherung; B ohne ausdrücklichen Wiederherstellungstest.",
    "quote_source": "sind regelmäßig zu testen",
@@ -2249,15 +2204,6 @@
   {
    "framework": "dora",
    "source": "DORA-5.1",
-   "target": "GC.9.1",
-   "status": "approved",
-   "basis": "Beide verlangen einen internen Organisationsrahmen zur Steuerung; B nur Rollen, Zuständigkeiten und Gremien, kein Kontrollrahmen.",
-   "quote_source": "legt klare Aufgaben und Verantwortlichkeiten",
-   "quote_target": "Rollen, Zuständigkeiten sowie Gremien"
-  },
-  {
-   "framework": "dora",
-   "source": "DORA-5.1",
    "target": "PERF.1.3",
    "status": "rejected"
   },
@@ -2282,15 +2228,6 @@
   {
    "framework": "dora",
    "source": "DORA-5.2",
-   "target": "GC.9.1",
-   "status": "approved",
-   "basis": "Gemeinsame Pflicht: Rollen, Zuständigkeiten und Governance für IKT-/Informationssicherheit festlegen (Buchst. c); übrige Leitungspflichten deckt B nicht, daher Teilüberdeckung.",
-   "quote_source": "klare Aufgaben und Verantwortlichkeiten",
-   "quote_target": "Rollen, Zuständigkeiten"
-  },
-  {
-   "framework": "dora",
-   "source": "DORA-5.2",
    "target": "PERF.1.3",
    "status": "rejected"
   },
@@ -2308,33 +2245,6 @@
    "source": "DORA-7",
    "target": "ARCH.2.4",
    "status": "rejected"
-  },
-  {
-   "framework": "dora",
-   "source": "DORA-7",
-   "target": "ARCH.9.1",
-   "status": "approved",
-   "basis": "Gemeinsame Pflicht: ausreichend dimensionierte Kapazität für den Geschäftsbetrieb; B deckt nur die Netzanbindung, daher Teilüberdeckung.",
-   "quote_source": "ausreichenden Kapazitäten",
-   "quote_target": "Engpässe erkennen"
-  },
-  {
-   "framework": "dora",
-   "source": "DORA-7",
-   "target": "ARCH.9.2",
-   "status": "approved",
-   "basis": "Gemeinsame Pflicht: Systeme sollen Lastspitzen ohne Ausfall bewältigen; B ist eine einzelne optionale Technik für Anwendungen.",
-   "quote_source": "Auftragsspitzen",
-   "quote_target": "plötzlicher Anstieg von Benutzeranfragen"
-  },
-  {
-   "framework": "dora",
-   "source": "DORA-7",
-   "target": "ARCH.9.3",
-   "status": "approved",
-   "basis": "Gemeinsame Pflicht: zusätzlichen Verarbeitungsbedarf durch mehr Kapazität auffangen; B nur für Anwendungsinstanzen und optional.",
-   "quote_source": "Auftragsspitzen",
-   "quote_target": "Anzahl der Serverinstanzen dynamisch"
   },
   {
    "framework": "dora",

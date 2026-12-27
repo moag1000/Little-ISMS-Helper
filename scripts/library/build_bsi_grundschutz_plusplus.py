@@ -186,10 +186,19 @@ def prop(obj: dict, name: str) -> list[str]:
     return [p['value'] for p in obj.get('props', []) if p.get('name') == name]
 
 
+def ident(obj: dict) -> str:
+    """Readable ID of a group or control (e.g. `GC.1.1`).
+
+    Until 2026-11 the BSI used it as the OSCAL `id`. Since the December 2026 publication `id` is
+    `_<uuid>` and the readable ID moved to the property `label`; older builds have no `label`.
+    """
+    return (prop(obj, 'label') or [obj['id']])[0]
+
+
 def walk_controls(node: dict, parent: str | None, practice: dict, topic: dict | None, out: list) -> None:
     for ctrl in node.get('controls', []):
         out.append((ctrl, parent, practice, topic))
-        walk_controls(ctrl, ctrl['id'], practice, topic, out)
+        walk_controls(ctrl, ident(ctrl), practice, topic, out)
 
 
 def render_prose(text: str, params: dict[str, dict]) -> str:
@@ -247,10 +256,10 @@ def build_catalogue(sdt: Path, commit: str) -> tuple[dict, dict[str, str], set[s
     for practice in data.get('groups', []):
         topics = []
         for topic in practice.get('groups', []):
-            topics.append({'id': topic['id'], 'title': topic.get('title', '')})
+            topics.append({'id': ident(topic), 'title': topic.get('title', '')})
             walk_controls(topic, None, practice, topic, rows)
         walk_controls(practice, None, practice, None, rows)
-        groups.append({'id': practice['id'], 'title': practice.get('title', ''), 'topics': topics})
+        groups.append({'id': ident(practice), 'title': practice.get('title', ''), 'topics': topics})
 
     requirements = []
     uuid_to_id: dict[str, str] = {}
@@ -264,7 +273,7 @@ def build_catalogue(sdt: Path, commit: str) -> tuple[dict, dict[str, str], set[s
         effort = (prop(ctrl, 'effort_level') or [None])[0]
         uuid = (prop(ctrl, 'alt-identifier') or [None])[0]
         if uuid:
-            uuid_to_id[uuid] = ctrl['id']
+            uuid_to_id[uuid] = ident(ctrl)
 
         categories = [c.strip() for v in prop(stm, 'target_object_categories') for c in v.split(',') if c.strip()]
         asset_types = sorted({t for t in (asset_type_of(c) for c in categories) if t})
@@ -274,10 +283,10 @@ def build_catalogue(sdt: Path, commit: str) -> tuple[dict, dict[str, str], set[s
             return int(v[0]) if v else None
 
         requirements.append(OrderedDict([
-            ('id', ctrl['id']),
+            ('id', ident(ctrl)),
             ('parent', parent),
-            ('practice', practice['id']),
-            ('topic', topic['id'] if topic else practice['id']),
+            ('practice', ident(practice)),
+            ('topic', ident(topic) if topic else ident(practice)),
             ('kind', CLASS_KIND.get(ctrl.get('class', ''), 'kernel')),
             ('title', ctrl.get('title', '')),
             ('statement', render_prose(stm.get('prose', ''), params)),
@@ -288,7 +297,7 @@ def build_catalogue(sdt: Path, commit: str) -> tuple[dict, dict[str, str], set[s
             ('effort_level', int(effort) if effort is not None else None),
             ('target_object_categories', categories),
             ('asset_types', asset_types),
-            ('reuse_flags', REUSE_FLAGS_BY_PRACTICE.get(practice['id'], {})),
+            ('reuse_flags', REUSE_FLAGS_BY_PRACTICE.get(ident(practice), {})),
             ('documentation', (prop(stm, 'documentation') or [None])[0]),
             ('security_targets', OrderedDict([
                 ('confidentiality', score('confidentiality')),
@@ -332,7 +341,8 @@ def library_header(lib_id: str, source: str, target: str, effective_from: str, p
         ('version', 1),
         ('effective_from', effective_from),
         ('effective_until', None),
-        ('provenance', provenance),
+        # The BSI replaces targets between publications: pairs a regenerated library no longer lists are retired on import.
+        ('provenance', OrderedDict([*provenance.items(), ('retire_dropped_pairs', True)])),
         ('methodology', OrderedDict([('type', methodology_type), ('description', methodology_desc)])),
         ('lifecycle', OrderedDict([('state', 'published'), ('state_history', history)])),
     ])
@@ -342,7 +352,7 @@ def iso_annex_id(raw: str) -> str:
     return 'A.' + raw if not raw.startswith('A.') else raw
 
 
-def build_iso_mapping(sdt: Path, commit: str, known: set[str]) -> tuple[OrderedDict, list[tuple[str, str, str, str]]]:
+def build_iso_mapping(sdt: Path, commit: str, known: set[str], uuid_to_id: dict[str, str]) -> tuple[OrderedDict, list[tuple[str, str, str, str]]]:
     coll = json.loads((sdt / ISO_MAPPING_PATH).read_text(encoding='utf-8'))['mapping-collection']
     meta = coll['metadata']
     entries = []
@@ -355,7 +365,12 @@ def build_iso_mapping(sdt: Path, commit: str, known: set[str]) -> tuple[OrderedD
             targets = []
             for t in m['targets']:
                 tid = t['id-ref']
-                tid = ISO_ID_RENAMES.get(tid, tid) if tid in ISO_ID_RENAMES else tid
+                # Since 2026-12 the ISO mapping targets are `_<uuid>` (alt-identifier); older builds ship readable IDs.
+                uuid = (prop(t, 'alt-identifier') or [None])[0]
+                if uuid and uuid in uuid_to_id:
+                    tid = uuid_to_id[uuid]
+                else:
+                    tid = ISO_ID_RENAMES.get(tid, tid) if tid in ISO_ID_RENAMES else tid
                 if tid is None or tid not in known:
                     dropped.append((src, t['id-ref']))
                     continue
@@ -456,7 +471,7 @@ def build_itgs_mapping(sdt: Path, commit: str, uuid_to_id: dict[str, str], known
                 unknown_source += 1
                 continue
             tgt = m['targets'][0]
-            uuid = (prop(tgt, 'oscal_uuid') or [None])[0]
+            uuid = (prop(tgt, 'oscal_uuid') or prop(tgt, 'alt-identifier') or [None])[0]
             tid = uuid_to_id.get(uuid) if uuid else None
             if tid is None and tgt['id-ref'] in known:
                 tid = tgt['id-ref']
@@ -610,7 +625,7 @@ def main() -> None:
 
     header = ('# GENERATED by scripts/library/build_bsi_grundschutz_plusplus.py — do not edit by hand.\n'
               f'# Source: {REPO_URL} @ {commit} (CC BY-SA 4.0)\n')
-    iso_doc, iso_pairs = build_iso_mapping(sdt, commit, known)
+    iso_doc, iso_pairs = build_iso_mapping(sdt, commit, known, uuid_to_id)
     write_yaml(MAPPINGS_DIR / 'iso27001-2022_to_bsi-gspp_official_v1.yaml', iso_doc, header)
     write_yaml(MAPPINGS_DIR / 'bsi-gspp_to_iso27001-2022_v1.yaml', build_reverse_iso(iso_pairs, commit), header)
     write_yaml(MAPPINGS_DIR / 'bsi-it-grundschutz_to_bsi-gspp_official_v1.yaml',

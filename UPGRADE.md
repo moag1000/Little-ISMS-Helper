@@ -81,6 +81,12 @@ und stehen mit Administrator und Person im Audit-Log (`mfa_token_deleted`); den 
   Das Geheimnis wird mit dem Anwendungsschlüssel verschlüsselt (`APP_SECRET` nie ändern, sonst neu eintragen). Der Server braucht
   ausgehend HTTPS zu `login.microsoftonline.com` und `graph.microsoft.com`.
 
+- **BSI Grundschutz++ (neuer Stand, nichts zu tun).** Wer den Katalog geladen hat: Der automatische Schritt nach dem Update
+  liest den Stand vom 18.12.2026 (1014 statt 1000 Anforderungen) und die amtlichen Zuordnungen neu ein. Das BSI hat 72
+  Anforderungen umnummeriert; jede Zeile bleibt bei ihrer Anforderung und trägt nur die neue Kennung, Erfüllungsstände
+  bleiben. Zuordnungen, die das BSI ersetzt hat, werden stillgelegt. Zehn bisher bestätigte abgeleitete Zuordnungen
+  (NIS-2, C5:2026, DORA) zählen nicht mehr, bis sie neu geprüft sind; die Hinweise zu ihnen bleiben sichtbar.
+
 ### Geändertes Verhalten (5.x)
 
 - **Abgelehnte Werte beim Schreiben über den Assistenten (MCP) (#1488):** Ein Wert, den die Prüfung ablehnte (z. B. eine Kategorie außerhalb der festen Liste), wurde trotz Fehlermeldung beim anschließenden Protokollieren mitgespeichert. Das ist behoben. Wer den Schreibzugang des Assistenten genutzt hat, sucht in der Oberfläche nach Einträgen mit rohem Kategoriewort (Schlüssel statt Beschriftung) und korrigiert sie von Hand. Keine Migration. Außerdem trägt das Audit-Log für Vorfallseskalationen jetzt Aktion und Objekttyp richtig.

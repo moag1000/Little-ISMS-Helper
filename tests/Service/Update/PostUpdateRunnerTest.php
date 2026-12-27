@@ -134,6 +134,11 @@ final class PostUpdateRunnerTest extends TestCase
                 return $this->fake('iso22301_catalogue');
             }
 
+            protected function gsppCatalogue(): array
+            {
+                return $this->fake('gspp_catalogue');
+            }
+
             protected function derivedMappings(): array
             {
                 return $this->fake('derived_mappings');
@@ -170,7 +175,7 @@ final class PostUpdateRunnerTest extends TestCase
 
         $this->assertTrue($runner->isDue());
         $this->assertSame(['ran' => true, 'status' => 'ok'], $runner->run('first_request'));
-        $this->assertSame(['migrations', 'workflows', 'uploads', 'defaults', 'installation_defaults', 'policy_templates', 'kritis_catalogue', 'iso22301_catalogue', 'derived_mappings', 'elementary_threats'], $called);
+        $this->assertSame(['migrations', 'workflows', 'uploads', 'defaults', 'installation_defaults', 'policy_templates', 'kritis_catalogue', 'iso22301_catalogue', 'gspp_catalogue', 'derived_mappings', 'elementary_threats'], $called);
         $this->assertFalse($runner->isDue(), 'nothing new: the next request does not run again');
         $this->assertSame(['ran' => false, 'status' => 'not_due'], $runner->run('scheduler'));
     }

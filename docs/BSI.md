@@ -16,7 +16,7 @@ Das Tool implementiert drei BSI-Produkte:
 | Produkt | Version | Scope |
 |---|---|---|
 | **BSI IT-Grundschutz-Kompendium** | Edition 2023 | 10 Schichten, 117 Bausteine, ~360 Anforderungen |
-| **BSI Grundschutz++ (BSI-Standard 300-1)** | Anwenderkatalog 2026-10 | 1000 Anforderungen (Methodik, Risikomanagement, Stand-der-Technik-Kernel), siehe § 14 |
+| **BSI Grundschutz++ (BSI-Standard 300-1)** | Anwenderkatalog, Stand 2026-12-18 | 1014 Anforderungen (Methodik, Risikomanagement, Stand-der-Technik-Kernel), siehe § 14 |
 | **BSI C5 Cloud Computing Compliance Criteria Catalogue** | 2020 + 2026 | Cloud-Sicherheit, 17 Domanen |
 
 ---
@@ -330,8 +330,25 @@ veröffentlicht (CC BY-SA 4.0).
 Der Generator erzeugt Katalog **und** Mappings aus einem festen Commit der BSI-Bibliothek;
 die erzeugten Dateien nicht von Hand ändern, sondern neu generieren.
 
+**Umnummerierung (Dezember 2026).** Das BSI nummeriert Anforderungen zwischen Veröffentlichungen um (72 beim Sprung vom
+Stand 2026-10-22 auf 2026-12-18; eine Kennung kann danach eine andere Anforderung meinen) und führt seit Dezember die
+lesbare Kennung (`GC.1.1`) in der Eigenschaft `label`, die OSCAL-`id` ist `_<UUID>`. Stabil ist die UUID
+(`alt-identifier`, im Katalog als `uuid`). Deshalb gilt: Der Ladebefehl erkennt Zeilen an der UUID (beim Laden eingetragen in
+`dataSourceMapping.gspp.uuid`, für Zeilen aus der ersten Fassung über `ids_2026-10.json`, die nie neu erzeugt wird) und
+benennt sie um; Erfüllungsstände hängen an der Zeile und bleiben bei ihrer Anforderung. Von Hand gepflegte Verweise
+(`derived_review_v1.json`, Prüfurteile für das Kompendium, `config/policy_norm_map.yaml`) folgen der UUID über
+`python3 scripts/library/remap_gspp_ids.py <git-ref der alten Fassung>`; danach die drei Ableitungsskripte erneut laufen
+lassen (Reihenfolge steht im Kopf des Skripts). Nach jedem Neuerzeugen: Diff zwischen alter und neuer Fassung lesen, nicht
+nur die Tests.
+
+**Stand des Neuerzeugens 2026-12-27 (Commit `6d4a2b8`).** 1014 statt 1000 Anforderungen (14 neu, keine zurückgezogen), 72
+umnummeriert, bei 69 Anforderungen der Text geändert, bei 20 das Modalverb. Von den 166 geprüften abgeleiteten Paaren sind
+10 nicht mehr ableitbar, weil das BSI im Mapping ISO 27001 → Grundschutz++ andere Ziele nennt; sie sind aus der Prüfdatei
+entfernt (ein Hinweis, nicht mehr zählend) und warten auf ein neues Urteil. Bei 11 weiteren geprüften Paaren hat sich der Text
+des Ziels geändert; sie bleiben bestätigt und gehören in die nächste Prüfrunde.
+
 **Aufbau.** 95 Methodik-Anforderungen (Praktik GC = Governance und Compliance usw.),
-4 Anforderungen zum Risikomanagement, 901 Kernel-Anforderungen. Jede verschachtelte
+4 Anforderungen zum Risikomanagement, 915 Kernel-Anforderungen. Jede verschachtelte
 Anforderung hat ein eigenes Modalverb und zählt deshalb als eigene Zeile im
 Erfüllungsgrad (keine `parentRequirement`; der OSCAL-Parent steht in
 `dataSourceMapping.gspp.parent`).
@@ -372,7 +389,7 @@ Urteile mit Belegstellen in `derived_review_v1.json`): je Richtung 60 von 151 be
 Eingangs-Mappings das Skript erneut laufen lassen.
 
 **Ergänzung Kompendium → GS++.** Das BSI-Mapping deckt 510 der 1834 Kompendium-Anforderungen ab
-(Stand der BSI-Bibliothek geprüft am 2026-11-07, Commit `c3f3785`: Mapping unverändert seit 2026-07-21).
+(Stand der BSI-Bibliothek: Commit `6d4a2b8` vom 2026-12-18; das BSI hat das Mapping am 2026-12-08 und 2026-12-18 geändert).
 Für die übrigen 1324 schlägt `python3 scripts/library/derive_itgs_gspp_review.py candidates <dir>` je
 Anforderung bis zu zehn GS++-Kandidaten vor: Ziele, die das BSI anderen Anforderungen desselben Bausteins
 gibt, der amtliche Pfad über ISO 27001 (BSI-CRT und BSI-Mapping ISO → GS++) und Textähnlichkeit. Zwei

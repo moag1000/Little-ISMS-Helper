@@ -74,6 +74,7 @@ quick_fix:
         step_installation_defaults: 'Voreinstellungen der Installation'
         step_policy_templates: 'Richtlinienvorlagen'
         step_kritis_catalogue: 'KRITIS-Katalog'
+        step_gspp_catalogue: 'Katalog Grundschutz++'
         step_iso22301_catalogue: 'Katalog ISO 22301'
         step_derived_mappings: 'Abgeleitete Zuordnungen'
         step_elementary_threats: 'Elementare Gefährdungen (BSI 200-3)'
