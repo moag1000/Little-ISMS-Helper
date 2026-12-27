@@ -67,12 +67,14 @@
     {# Inline POST-delete + clone kept below header (cannot be expressed via _fa_page_header GET-only actions) #}
     {% if is_granted('ROLE_USER') %}
         <div class="d-flex justify-content-end gap-2 mb-3">
+            {% if not is_read_only_user() %}
             <form method="post" action="{{ path('app_bc_exercise_clone', {id: bc_exercise.id}) }}" class="d-inline" data-turbo="false">
                 <input type="hidden" name="_token" value="{{ csrf_token('clone_bc_exercise_' ~ bc_exercise.id) }}">
                 <button type="submit" class="fa-cyber-btn fa-cyber-btn--success" title="{{ 'common.clone.help'|trans({}, 'messages') }}">
                     <i class="fa-icon fa-icon--ui-copy" aria-hidden="true"></i> {{ 'common.clone.label'|trans({}, 'messages') }}
                 </button>
             </form>
+            {% endif %}
             {% if is_granted('ROLE_ADMIN') %}
                 <form method="post" action="{{ path('app_bc_exercise_delete', {id: bc_exercise.id}) }}" class="d-inline"
                       data-controller="ui-actions"

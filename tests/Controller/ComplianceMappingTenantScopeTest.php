@@ -172,6 +172,36 @@ class ComplianceMappingTenantScopeTest extends WebTestCase
         );
     }
 
+    /**
+     * #1653: a manager could fill in the whole form for two shared catalogue requirements and met a 403
+     * at the flush, text gone. Now the form says why, keeps the values, and the choice reads "Please select".
+     */
+    #[Test]
+    public function mappingBetweenTwoSharedRequirementsIsExplainedOnTheForm(): void
+    {
+        $shared = $this->sharedMapping();
+        $this->client->loginUser($this->managerB);
+
+        $crawler = $this->client->request('GET', '/en/compliance/mapping/new');
+        $this->assertResponseIsSuccessful();
+        $this->assertStringNotContainsString('compliance_mapping.placeholder', (string) $this->client->getResponse()->getContent());
+
+        $this->client->request('POST', '/en/compliance/mapping/new', ['compliance_mapping' => [
+            '_token' => 'csrf-token',
+            'sourceRequirement' => (string) $shared->getSourceRequirement()->getId(),
+            'targetRequirement' => (string) $shared->getTargetRequirement()->getId(),
+            'mappingPercentage' => '60',
+            'mappingType' => 'partial',
+            'mappingRationale' => 'Begründung bleibt stehen',
+            'confidence' => 'medium',
+        ]], [], ['HTTP_ORIGIN' => 'http://localhost', 'HTTP_REFERER' => 'http://localhost/']);
+
+        $this->assertResponseStatusCodeSame(422, 'explained on the form, not a 403');
+        $html = (string) $this->client->getResponse()->getContent();
+        $this->assertStringContainsString('maintained by the super admin', $html);
+        $this->assertStringContainsString('Begründung bleibt stehen', $html);
+    }
+
     #[Test]
     public function otherTenantStatisticsDoNotCountMapping(): void
     {

@@ -450,9 +450,11 @@
     {% endif %}
 
     {# Action Forms (hidden) #}
+    {% if not is_read_only_user() %}
     <form id="cloneForm" method="post" action="{{ path('app_processing_activity_clone', {id: processing_activity.id}) }}" style="display:none;">
         <input type="hidden" name="_token" value="{{ csrf_token('clone' ~ processing_activity.id) }}">
     </form>
+    {% endif %}
 
 <script nonce="{{ csp_nonce() }}">
 document.querySelector('[data-pa-action="clone"]')?.addEventListener('click', async (e) => {

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repository;
 
+use App\Util\SequenceNumber;
 use DateTimeImmutable;
 use DateTimeInterface;
 use App\Entity\DataBreach;
@@ -337,24 +338,16 @@ class DataBreachRepository extends ServiceEntityRepository
         $year = date('Y');
         $prefix = sprintf('BREACH-%s-', $year);
 
-        $lastBreach = $this->createQueryBuilder('db')
+        $issued = $this->createQueryBuilder('db')
+            ->select('db.referenceNumber')
             ->where('db.tenant = :tenant')
             ->andWhere('db.referenceNumber LIKE :prefix')
             ->setParameter('tenant', $tenant)
             ->setParameter('prefix', $prefix . '%')
-            ->orderBy('db.referenceNumber', \SortDirection::Descending)
-            ->setMaxResults(1)
             ->getQuery()
-            ->getOneOrNullResult();
+            ->getSingleColumnResult();
 
-        if (!$lastBreach) {
-            return $prefix . '001';
-        }
-
-        $lastNumber = (int) substr((string) $lastBreach->getReferenceNumber(), -3);
-        $nextNumber = $lastNumber + 1;
-
-        return $prefix . str_pad((string) $nextNumber, 3, '0', STR_PAD_LEFT);
+        return SequenceNumber::next($prefix, $issued, 3);
     }
 
     /**

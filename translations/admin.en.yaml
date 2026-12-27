@@ -846,6 +846,7 @@ admin:
             col_unknown_values: 'Unknown values × count'
         # Async data-repair job progress pages (Phase 2 rollout)
         job:
+            failed_generic: 'The job failed. The technical details are in the log; please ask your administrator.'
             badge: 'Data Repair'
             generic_subtitle: 'Running in the background to keep PHP-FPM responsive.'
             fix_all_orphans_label: 'Assign all orphans'

@@ -183,6 +183,8 @@ compliance:
         confirm_question: 'Do you really want to continue?'
         second_confirm: 'Are you sure? Framework will be permanently deleted.'
     mapping:
+        error:
+            shared_catalogue: 'Mappings between two requirements of the shared catalogue are maintained by the super admin. Pick at least one requirement of your own organisation (own framework).'
         filter:
             search: 'Search'
             search_ph: 'Source/target ID or framework…'
@@ -1127,6 +1129,7 @@ compliance:
         show:
             title: 'Certificate Details'
         ocr:
+            enter_by_hand: 'Enter the details yourself'
             available_hint: 'OCR is available — after upload the certificate fields will be auto-extracted for you to review and confirm.'
             job_label: 'Extracting certificate fields'
             job_subtitle: 'Running OCR on the uploaded certificate…'
@@ -1319,6 +1322,7 @@ compliance_mapping:
         confidence: 'Confidence'
         verified_by: 'Verified by'
     placeholder:
+        select: 'Please select'
         mapping_rationale: 'Why does the source requirement (partially) cover the target requirement? Name overlaps and gaps.'
         verified_by: 'Name or role of the reviewer'
     help:

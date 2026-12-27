@@ -12,6 +12,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * Polling endpoint + shared progress page for async admin jobs.
@@ -42,6 +43,7 @@ class JobStatusController extends AbstractController
 {
     public function __construct(
         private readonly JobStatusService $jobStatusService,
+        private readonly TranslatorInterface $translator,
     ) {
     }
 
@@ -75,7 +77,15 @@ class JobStatusController extends AbstractController
             return new JsonResponse(['error' => 'Job not found'], Response::HTTP_NOT_FOUND);
         }
 
-        return new JsonResponse($this->jobStatusService->read($id));
+        $data = $this->jobStatusService->read($id);
+        // A failed job carries the raw exception: class name, server paths, stack trace. Only the
+        // administration reads that (#1654); everybody else gets a plain sentence, the log has the rest.
+        if ($data['status'] === 'failed' && !$this->isGranted('ROLE_ADMIN')) {
+            $data['message'] = $this->translator->trans('admin.job.failed_generic', [], 'admin');
+            $data['error_trace'] = null;
+        }
+
+        return new JsonResponse($data);
     }
 
     /**
@@ -143,6 +153,8 @@ class JobStatusController extends AbstractController
             'cancel_url'     => $cancelUrl,
             'download_url'   => $downloadUrl,
             'download_label' => $downloadLabel,
+            'failure_url'    => \App\Security\SafeRedirectTarget::isSafe((string) ($payload['_failure_url'] ?? '')) ? $payload['_failure_url'] : null,
+            'failure_label'  => is_string($payload['_failure_label'] ?? null) ? $payload['_failure_label'] : null,
         ]);
     }
 }

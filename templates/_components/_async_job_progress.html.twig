@@ -75,6 +75,9 @@
             <div class="fa-alert__body">
                 <div class="fa-alert__title">{{ 'admin.job.error'|trans({}, 'admin') }}</div>
                 <pre class="mt-2 mb-0 small" data-async-job-target="errorTrace" style="white-space: pre-wrap; max-height: 200px; overflow-y: auto;"></pre>
+                {% if failure_url is defined and failure_url %}
+                    <a href="{{ failure_url }}" class="fa-cyber-btn fa-cyber-btn--primary fa-cyber-btn--sm mt-3">{{ failure_label|default('common.back'|trans({}, 'messages')) }}</a>
+                {% endif %}
             </div>
         </div>
 

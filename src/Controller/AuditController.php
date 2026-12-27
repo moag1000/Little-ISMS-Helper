@@ -12,6 +12,7 @@ use App\Security\Voter\RecordResponsibleVoter;
 use Exception;
 use App\Entity\InternalAudit;
 use App\Entity\User;
+use App\Util\SequenceNumber;
 use App\Form\InternalAuditType;
 use App\Lifecycle\LifecycleService;
 use App\Repository\AuditLogRepository;
@@ -543,23 +544,13 @@ class AuditController extends AbstractController
         $year = date('Y');
         $prefix = 'AUDIT-' . $year . '-';
 
-        // Find the highest audit number for current year
-        $lastAudit = $this->internalAuditRepository->createQueryBuilder('a')
+        $issued = $this->internalAuditRepository->createQueryBuilder('a')
+            ->select('a.auditNumber')
             ->where('a.auditNumber LIKE :prefix')
             ->setParameter('prefix', $prefix . '%')
-            ->orderBy('a.auditNumber', \SortDirection::Descending)
-            ->setMaxResults(1)
             ->getQuery()
-            ->getOneOrNullResult();
+            ->getSingleColumnResult();
 
-        if ($lastAudit) {
-            // Extract number from AUDIT-2025-123 → 123
-            $lastNumber = (int) substr((string) $lastAudit->getAuditNumber(), -3);
-            $nextNumber = $lastNumber + 1;
-        } else {
-            $nextNumber = 1;
-        }
-
-        return $prefix . str_pad((string)$nextNumber, 3, '0', STR_PAD_LEFT);
+        return SequenceNumber::next($prefix, $issued, 3);
     }
 }

@@ -137,12 +137,14 @@
                     </form>
                 {% endif %}
 
+                {% if not is_read_only_user() %}
                 <form action="{{ path('app_dpia_clone', {id: dpia.id}) }}" method="post" class="d-inline">
                     <input type="hidden" name="_token" value="{{ csrf_token('clone' ~ dpia.id) }}">
                     <button type="submit" class="fa-cyber-btn fa-cyber-btn--ghost">
                         <i class="fa-icon fa-icon--ui-copy" aria-hidden="true"></i> {{ 'dpia.action.clone'|trans({}, 'privacy') }}
                     </button>
                 </form>
+                {% endif %}
 
                 {% if is_granted('ROLE_MANAGER') %}
                     <form action="{{ path('app_dpia_delete', {id: dpia.id}) }}" method="post" class="d-inline"

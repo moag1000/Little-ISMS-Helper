@@ -51,12 +51,14 @@
                 </button>
             {% endif %}
             {% if is_granted('ROLE_USER') %}
+                {% if not is_read_only_user() %}
                 <form method="post" action="{{ path('app_asset_clone', {id: asset.id}) }}" class="d-inline" data-turbo="false">
                     <input type="hidden" name="_token" value="{{ csrf_token('clone_asset_' ~ asset.id) }}">
                     <button type="submit" class="fa-cyber-btn fa-cyber-btn--success" title="{{ 'common.clone.help'|trans({}, 'messages') }}">
                         <i class="fa-icon fa-icon--ui-copy" aria-hidden="true"></i> {{ 'common.clone.label'|trans({}, 'messages') }}
                     </button>
                 </form>
+                {% endif %}
             {% endif %}
             {% if is_granted('ROLE_ADMIN') and (canEdit is not defined or canEdit) %}
                 <form method="post" action="{{ path('app_asset_delete', {id: asset.id}) }}" class="d-inline"

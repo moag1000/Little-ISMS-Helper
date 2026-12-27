@@ -15,7 +15,8 @@ use Symfony\Component\Process\Process;
  *   1. `pdftotext -layout <path> -` — pulls the embedded text layer of a
  *      digitally-generated PDF. Fast and accurate when a text layer exists.
  *   2. If that yields only whitespace (a scanned image PDF with no text
- *      layer), fall back to `tesseract <path> stdout` — true OCR.
+ *      layer), the pages are rendered to images (`pdftoppm`) and read with
+ *      `tesseract <image> stdout -l deu+eng` — true OCR (tesseract reads no PDF).
  *
  * This collaborator isolates the only part of the OCR pipeline that touches
  * external binaries, so {@see ProcessCertificateOcrJob} stays unit-testable:
@@ -34,6 +35,8 @@ class PdfTextExtractor
         private readonly string $pdftotextBin = 'pdftotext',
         private readonly string $tesseractBin = 'tesseract',
         private readonly int $timeoutSeconds = 120,
+        private readonly string $pdftoppmBin = 'pdftoppm',
+        private readonly int $maxScanPages = 10,
     ) {
     }
 
@@ -56,8 +59,49 @@ class PdfTextExtractor
             return $digital;
         }
 
-        // No text layer → scanned document; fall back to real OCR.
-        return $this->run([$this->tesseractBin, $absPath, 'stdout']);
+        // No text layer → scanned document; fall back to real OCR. Tesseract does not read PDF files
+        // ("Pdf reading is not supported", #1654): the pages become images first.
+        if (!$this->isPdf($absPath)) {
+            return $this->ocr($absPath);
+        }
+
+        $directory = sys_get_temp_dir() . '/cert-ocr-' . bin2hex(random_bytes(8));
+        if (!mkdir($directory, 0700) && !is_dir($directory)) {
+            throw new IoException('Temporary directory for OCR could not be created.', $directory);
+        }
+        try {
+            $this->run([$this->pdftoppmBin, '-r', '200', '-l', (string) $this->maxScanPages, '-png', $absPath, $directory . '/page']);
+            $pages = glob($directory . '/page*.png') ?: [];
+            sort($pages);
+            $text = '';
+            foreach ($pages as $page) {
+                $text .= $this->ocr($page) . "\n";
+            }
+
+            return $text;
+        } finally {
+            foreach (glob($directory . '/*') ?: [] as $file) {
+                @unlink($file);
+            }
+            @rmdir($directory);
+        }
+    }
+
+    private function ocr(string $imagePath): string
+    {
+        return $this->run([$this->tesseractBin, $imagePath, 'stdout', '-l', 'deu+eng']);
+    }
+
+    private function isPdf(string $absPath): bool
+    {
+        $handle = @fopen($absPath, 'rb');
+        if ($handle === false) {
+            return false;
+        }
+        $head = (string) fread($handle, 5);
+        fclose($handle);
+
+        return str_starts_with($head, '%PDF');
     }
 
     /**

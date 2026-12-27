@@ -25,6 +25,8 @@ use App\Util\ListQuery;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use App\Security\Voter\GlobalCatalogueVoter;
+use Symfony\Component\Form\FormError;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -335,6 +337,14 @@ class ComplianceMappingController extends AbstractController
 
         $form = $this->createForm(ComplianceMappingType::class, $complianceMapping);
         $form->handleRequest($request);
+
+        // A mapping between two shared catalogue requirements belongs to nobody: only the super admin
+        // writes it. Say so on the form, with the typed values kept, instead of a 403 at the flush (#1653).
+        if ($form->isSubmitted() && $form->isValid()
+            && $complianceMapping->getOwnerTenant() === null
+            && !$this->isGranted(GlobalCatalogueVoter::WRITE, $complianceMapping)) {
+            $form->addError(new FormError($this->translator?->trans('compliance.mapping.error.shared_catalogue', [], 'compliance') ?? 'compliance.mapping.error.shared_catalogue'));
+        }
 
         if ($form->isSubmitted() && $form->isValid()) {
             $this->entityManager->persist($complianceMapping);

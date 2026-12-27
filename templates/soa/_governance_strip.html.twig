@@ -18,10 +18,14 @@
     {% endif %}
     <span class="text-muted ms-2">{{ 'soa.governance.review'|trans({}, 'soa') }}:</span>
     <a href="{{ path('app_recurring_duty_index', { q: 'recurring_duty.duty.soa_review.title'|trans({}, 'recurring_duty') }) }}">{{ 'soa.governance.review_link'|trans({}, 'soa') }}</a>
+    {% if route_accessible('app_soa_snapshot_index') %}
     <a href="{{ path('app_soa_snapshot_index') }}" class="ms-2">{{ 'soa.governance.snapshots'|trans({}, 'soa') }}</a>
+    {% endif %}
     {% set _scope = isms_scope() %}
     {% if _scope %}
         <span class="text-muted ms-2">{{ 'register.scope.strip'|trans({}, 'register') }}:</span>
+        {% if route_accessible('app_context_index') %}
         <a href="{{ path('app_context_index') }}">{% for key, s in _scope.counts %}{{ s.in }} {{ ('register.scope.' ~ key)|trans({}, 'register') }}{% if not loop.last %} · {% endif %}{% endfor %}</a>
+        {% endif %}
     {% endif %}
 </div>
