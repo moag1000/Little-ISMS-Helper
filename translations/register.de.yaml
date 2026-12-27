@@ -260,7 +260,7 @@ register:
                 other: Sonstige
         tisax_label:
             title: TISAX-Labels
-            purpose: Welche Prüfziele eines Geltungsbereichs bewertet wurden, mit Scope-ID, Datum des Abschlussgesprächs, Standorten, Nachweisen und Prüfdienstleister. Ein Label gilt drei Jahre (ENX TISAX Participant Handbook 2.8, Abschnitt 3.4); das Datum der nächsten Prüfung ist das Ende der Gültigkeit.
+            purpose: Welche Prüfziele eines Geltungsbereichs bewertet wurden, mit Scope-ID, Datum des Abschlussgesprächs, Standorten, Nachweisen und Prüfdienstleister. Ein Label gilt drei Jahre (ENX TISAX Participant Handbook 2.8, Abschnitt 5.4.14.2). Das Handbuch rät, die Erneuerung mindestens ein Jahr vor Ablauf zu beginnen (5.4.14.3); das Datum der nächsten Prüfung steht deshalb auf 24 Monate nach dem Abschlussgespräch und meint den Beginn der Erneuerung. Eine Erneuerung beginnt mit einem neuen Scope, bevor der Prüfdienstleister angefragt wird.
             new: Label erfassen
             empty: Keine Labels vorhanden.
             field:
@@ -272,6 +272,12 @@ register:
                 effectiveFrom: Abschlussgespräch am
             help:
                 reference: Die Scope-ID nennt der Prüfdienstleister und steht im ENX-Portal.
+            included: Enthaltene Labels
+            catalogues: ISA-Kriterienkataloge
+            catalogue:
+                information_security: Informationssicherheit
+                prototype_protection: Prototypenschutz
+                data_protection: Datenschutz
             category:
                 info_high: 'Info high (AL 2, nur Scopes bis 31.03.2024)'
                 info_very_high: 'Info very high (AL 3, nur Scopes bis 31.03.2024)'

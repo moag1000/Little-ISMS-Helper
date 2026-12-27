@@ -68,11 +68,17 @@ final class RegisterTypeTest extends TestCase
         self::assertSame(\App\Enum\TisaxObjective::values(), $type->categories());
         self::assertSame('tisax', $type->requiredModule());
         self::assertNull(RegisterType::ROLE->requiredModule());
-        self::assertSame(36, $type->reviewMonths());
+        self::assertSame(24, $type->reviewMonths(), 'renewal starts a year before the three years end (handbook 5.4.14.3)');
         self::assertSame(2, \App\Enum\TisaxObjective::CONFIDENTIAL->assessmentLevel());
         self::assertSame(3, \App\Enum\TisaxObjective::STRICTLY_CONFIDENTIAL->assessmentLevel());
         self::assertSame(3, \App\Enum\TisaxObjective::PROTO_PARTS->assessmentLevel());
         self::assertTrue(\App\Enum\TisaxObjective::INFO_HIGH->isRetired());
+        $o = \App\Enum\TisaxObjective::class;
+        self::assertSame(['information_security', 'data_protection'], $o::SPECIAL_DATA->catalogues());
+        self::assertSame(['prototype_protection'], $o::TEST_VEHICLES->catalogues());
+        self::assertSame([$o::DATA], $o::SPECIAL_DATA->included());
+        self::assertContains($o::HIGH_AVAILABILITY, $o::INFO_VERY_HIGH->included());
+        self::assertSame([], $o::CONFIDENTIAL->included());
         self::assertFalse(\App\Enum\TisaxObjective::CONFIDENTIAL->isRetired());
     }
 }

@@ -125,15 +125,15 @@ php bin/console app:tisax:restore-snapshot var/backups/tisax_consolidate_snapsho
 Mit dem Modul `tisax` gibt es unter Register das Register „TISAX-Labels“ (`/register/tisax_label`), ein Eintrag je Prüfziel eines
 Scopes: Name des Scopes (Titel), Prüfziel, Scope-ID, Datum des Abschlussgesprächs, dazu Verknüpfungen zu **Standorten**
 (der Scope besteht aus Standorten, die alle dieselben Prüfziele haben), zum Prüfdienstleister (Lieferant) und zu Nachweisen (Prüfbericht, Label).
-Das Label gilt drei Jahre; das Datum der nächsten Prüfung (Standard heute + 36 Monate, bei Bedarf auf das Ende der
-Gültigkeit setzen) löst die Fristerinnerung des Registers aus (30 Tage vorher; eine Neubewertung braucht Vorlauf, also früher
-eintragen). Ohne das Modul gibt es das Register nicht, auch nicht für REST und Suche.
+Das Label gilt drei Jahre. Das Handbuch rät, die Erneuerung mindestens ein Jahr vor Ablauf zu beginnen (5.4.14.3: neuen Scope
+registrieren, bevor der Prüfdienstleister angefragt wird); das Datum der nächsten Prüfung steht deshalb standardmäßig auf heute + 24 Monate
+und löst die Fristerinnerung des Registers aus (30 Tage vorher). Die Seite des Eintrags zeigt zum Prüfziel die ISA-Kriterienkataloge und die
+Labels, die mitkommen (Info high enthält Confidential und High availability usw.). Ohne das Modul gibt es das Register nicht, auch nicht für REST und Suche.
 
-Quelle: ENX TISAX Participant Handbook, Version 2.8 vom 2025-03-13 (öffentlich), Abschnitte 3.4 (Gültigkeit drei Jahre),
-4.3.2 (Scope, Standorte, Scope-ID), 4.3.3.1 (die zwölf Prüfziele und ihre Assessment Levels). „Info high“ und „Info very high“ gelten
-nur für Scopes bis 31.03.2024 (danach „Confidential“ und „Strictly confidential“). Die Zuordnung der Prüfziele zu den Kriterienkatalogen
-(Informationssicherheit, Prototypenschutz, Datenschutz) und die Label-Tabelle (5.4.14) sind nicht übernommen: die Fundstellen
-lagen im Abruf nicht vor. Das Assessment Level wird nur im Namen des Prüfziels angezeigt, nicht gerechnet.
+Quelle: ENX TISAX Participant Handbook, Version 2.8 vom 2025-03-13 (öffentlich, online gelesen 2026-12-27), Abschnitte 5.4.14.2 (Gültigkeit
+drei Jahre), 5.4.14.3 (Erneuerung), 4.3.2 (Scope, Standorte, Scope-ID), 4.3.3.1 und 4.3.3.5 (die zwölf Prüfziele und ihre Assessment Levels). „Info high“ und „Info very high“ gelten
+nur für Scopes bis 31.03.2024 (danach „Confidential“ und „Strictly confidential“). Zuordnung der Prüfziele zu den Kriterienkatalogen:
+Tabelle 7 (5.2.2.1); Label-Hierarchie: 5.4.14.1 (ein Label bringt die darunterliegenden mit). Das Assessment Level wird nur im Namen des Prüfziels angezeigt, nicht gerechnet.
 
 ---
 

@@ -36,7 +36,8 @@ enum RegisterType: string
     case CRYPTO_OBJECT = 'crypto_object';
     /**
      * TISAX labels: one entry per assessment objective of a scope (name, objective, scope ID, assessment date, locations,
-     * documents, assessment provider). The label is valid for three years (ENX TISAX Participant Handbook 2.8, 3.4).
+     * documents, assessment provider). The label is valid for three years (ENX TISAX Participant Handbook 2.8, 5.4.14.2); the
+     * handbook advises starting the renewal at least a year before expiry (5.4.14.3), so the default review date is 24 months.
      */
     case TISAX_LABEL = 'tisax_label';
 
@@ -56,7 +57,7 @@ enum RegisterType: string
             self::IMPROVEMENT => 'ISO 27001 10.1 · 9.3.2 g',
             self::MONITORING_SOURCE => 'ISO 27001 A.8.16 · NIS-2 Art. 21 (2) b',
             self::CRYPTO_OBJECT => 'ISO 27001 A.8.24 · NIS-2 Art. 21 (2) h · DORA Art. 9 (4) d',
-            self::TISAX_LABEL => 'TISAX · ENX Participant Handbook 4.3',
+            self::TISAX_LABEL => 'TISAX · ENX Participant Handbook 4.3.3 · 5.4.14',
         };
     }
 
@@ -161,7 +162,7 @@ enum RegisterType: string
     {
         return match ($this) {
             self::COMMUNICATION, self::IMPROVEMENT => 3,
-            self::TISAX_LABEL => 36,
+            self::TISAX_LABEL => 24,
             default => 12,
         };
     }

@@ -227,8 +227,10 @@ wenn der neue Schutzbedarf hoeher ist. Dies triggert auch eine DPIA-Pruefung
 Modul `bsi_grundschutz`. Der Katalog der 47 elementaren Gefaehrdungen (G 0.1 bis G 0.47, Tabelle `elementary_threat`) wird nach
 jedem Update automatisch geladen und abgeglichen (Schritt `elementary_threats` des Post-Update-Laufs,
 `ElementaryThreatCatalogueRefresh`; kein Kommandozeilenaufruf noetig, `app:load-elementary-threats` bleibt fuer Entwickler).
-Nummern und Namen folgen dem IT-Grundschutz-Kompendium; die Kurztexte sind eigene Beschreibungen, nicht der BSI-Wortlaut.
-Gegen den Primaertext der Edition ist der Katalog noch nicht Zeile fuer Zeile geprueft (offen, siehe ROADMAP).
+Nummern und Namen (alle 47) sind am Original geprueft: Liste, die das BSI selbst veroeffentlicht
+(`BSI-Bund/Stand-der-Technik-Bibliothek`, `documentation/namespaces/basethreats.csv`, gelesen 2026-12-27; abweichend waren G 0.14 und G 0.28,
+korrigiert); `LoadElementaryThreatsCommandTest` haelt die Namen fest. Die Kurztexte und die englischen Namen sind eigene Formulierungen, nicht der
+BSI-Wortlaut (der steht unter CC BY-SA und wird nicht kopiert) und damit nicht am Original geprueft.
 
 - **Bewertung = ein Risiko.** `Risk.elementaryThreat` (Feld nur mit dem BSI-Modul, auch in REST und MCP) benennt die Gefaehrdung, das
   Risiko haengt am Zielobjekt (`Risk.asset`). Je Gefaehrdung und Zielobjekt gibt es also ein Risiko mit den ueblichen Skalen,

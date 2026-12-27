@@ -111,6 +111,17 @@
                 <dt class="col-sm-4">{{ type.labelKey('category')|trans({}, 'register') }}</dt>
                 <dd class="col-sm-8">{{ entry.category ? (_t ~ '.category.' ~ entry.category)|trans({}, 'register') : '—' }}</dd>
             {% endif %}
+            {% if type.value == 'tisax_label' and entry.category %}
+                {% set _objective = enum('App\\Enum\\TisaxObjective').tryFrom(entry.category) %}
+                {% if _objective %}
+                    <dt class="col-sm-4">{{ (_t ~ '.catalogues')|trans({}, 'register') }}</dt>
+                    <dd class="col-sm-8">{% for c in _objective.catalogues %}{{ (_t ~ '.catalogue.' ~ c)|trans({}, 'register') }}{% if not loop.last %}, {% endif %}{% endfor %}</dd>
+                    {% if _objective.included %}
+                        <dt class="col-sm-4">{{ (_t ~ '.included')|trans({}, 'register') }}</dt>
+                        <dd class="col-sm-8">{% for o in _objective.included %}{{ (_t ~ '.category.' ~ o.value)|trans({}, 'register') }}{% if not loop.last %}, {% endif %}{% endfor %}</dd>
+                    {% endif %}
+                {% endif %}
+            {% endif %}
             {% if type.uses('rating') %}
                 <dt class="col-sm-4">{{ type.labelKey('rating')|trans({}, 'register') }}</dt>
                 <dd class="col-sm-8">{{ entry.rating ? ('register.rating.' ~ entry.rating)|trans({}, 'register') : '—' }}</dd>
