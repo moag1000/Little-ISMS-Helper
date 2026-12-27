@@ -13,7 +13,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\RateLimiter\RateLimiterFactory;
+use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsCsrfTokenValid;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
@@ -29,7 +29,7 @@ final class PasswordLinkController extends AbstractController
         private readonly PasswordLinkService $links,
         private readonly PasswordPolicyResolver $policy,
         private readonly TranslatorInterface $translator,
-        private readonly RateLimiterFactory $passwordResetLimiter,
+        private readonly RateLimiterFactoryInterface $passwordResetLimiter,
     ) {
     }
 

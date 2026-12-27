@@ -38,6 +38,7 @@
             <div class="mt-3 text-center text-muted small">
                 <i class="fa-icon fa-icon--status-info" aria-hidden="true"></i>
                 {{ 'admin.job.worker_hint'|trans({}, 'admin') }}
+                <a href="{{ path('admin_queue_status') }}">{{ 'admin.job.worker_hint_link'|trans({}, 'admin') }}</a>
             </div>
         </div>
     </div>
