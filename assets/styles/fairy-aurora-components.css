@@ -2716,6 +2716,8 @@ html[data-theme="dark"] .nav-pills .show > .nav-link {
 .required,
 label .required,
 .form-label .required { color: var(--danger-strong); margin-left: 2px; font-weight: 600; }
+/* A required field is marked by more than the colour of its label: WCAG 1.4.1 / 3.3.2 (#1655). */
+label.required::after { content: " *"; color: var(--danger-strong); font-weight: 600; }
 
 /* Bootstrap Floating Labels (form-floating) — Aurora-Kontraste */
 .form-floating > .form-control:focus,

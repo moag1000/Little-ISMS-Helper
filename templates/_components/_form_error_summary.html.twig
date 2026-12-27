@@ -1,0 +1,24 @@
+{#
+ # Summary of everything a refused form save complained about, at the top of the page (#1651).
+ # Field errors sit at their field, often on another tab or wizard step: without this list the person sees a page that
+ # looks untouched and does not know what is missing.
+ #
+ # Usage: {% include '_components/_form_error_summary.html.twig' with { form: form } only %}
+ #}
+{% set _errors = form.vars.errors.form.getErrors(true) %}
+{% if _errors|length > 0 %}
+    {% embed '_components/_fa_alert.html.twig' with { props: { variant: 'danger', icon: 'status-critical' }, errors: _errors, form: form } only %}
+        {% block alert_body %}
+            <strong>{{ 'form.error_summary.title'|trans({}, 'messages') }}</strong>
+            <ul class="mb-0 mt-1">
+                {% for error in errors %}
+                    {% set origin = error.origin %}
+                    {% set label = origin is not null and not origin.root ? (origin.config.options.label ?? origin.name) : null %}
+                    <li>
+                        {% if label %}{{ label is same as(false) ? origin.name : label|trans({}, origin.config.options.translation_domain ?? form.vars.translation_domain ?? false) }}: {% endif %}{{ error.message }}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endblock %}
+    {% endembed %}
+{% endif %}

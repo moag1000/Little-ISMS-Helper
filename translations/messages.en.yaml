@@ -1057,6 +1057,9 @@ action:
     view_all: 'View all'
     label: 'Action'
 form:
+    required_legend: 'required'
+    error_summary:
+        title: 'The form was not saved. Please fix the following:'
     json:
         invalid: 'Invalid JSON. Please use valid JSON syntax (e.g. {"key":"value"} or [...]).'
     outline:

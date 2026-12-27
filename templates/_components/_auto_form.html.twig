@@ -176,12 +176,11 @@
     {% set listed_fields = listed_fields|merge(section.fields) %}
 {% endfor %}
 
-{# Errors on the form itself (a rule that belongs to no single field, e.g. a missing organisation):
-   without this a refused submit reloaded the page with no word (#1649). #}
-{% if form.vars.errors|length > 0 %}
-    {% embed '_components/_fa_alert.html.twig' with { props: { variant: 'danger', class: 'mb-3' } } %}
-        {% block alert_body %}{% for error in form.vars.errors %}<div>{{ error.message }}</div>{% endfor %}{% endblock %}
-    {% endembed %}
+{# Everything the refused submit complained about, field errors included: without it a reloaded long form looked
+   untouched (#1649, #1651, #1655). #}
+{% include '_components/_form_error_summary.html.twig' with { form: form } only %}
+{% if form|filter(f => f.vars.required and f.vars.name != '_token' and 'hidden' not in f.vars.block_prefixes)|length > 0 %}
+    <p class="small text-muted mb-2"><span aria-hidden="true">*</span> {{ 'form.required_legend'|trans({}, 'messages') }}</p>
 {% endif %}
 
 {# ════════════════════════════════════════════════════════════════════════════

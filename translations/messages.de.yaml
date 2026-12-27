@@ -1039,6 +1039,9 @@ action:
     view_all: 'Alle anzeigen'
     view: Anzeigen
 form:
+    required_legend: 'Pflichtangabe'
+    error_summary:
+        title: 'Das Formular wurde nicht gespeichert. Das ist zu klären:'
     json:
         invalid: 'Ungültiges JSON. Bitte korrekte JSON-Syntax verwenden (z.B. {"key":"value"} oder [...]).'
     outline:

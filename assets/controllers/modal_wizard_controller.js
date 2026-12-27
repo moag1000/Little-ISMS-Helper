@@ -64,10 +64,39 @@ export default class extends Controller {
         this._boundOnInput = this._onInput.bind(this);
         this._attachInputListeners();
         this._syncUI(this.currentStepValue);
+        this._showServerErrors();
     }
 
     disconnect() {
         this._detachInputListeners();
+    }
+
+    /**
+     * After a refused save (422) the page is rendered again with the server's field errors. The wizard must open on
+     * the first step that holds one, and mark every step with an error, not silently start at step 1 (#1651).
+     */
+    _showServerErrors() {
+        const withErrors = this.stepTargets
+            .map((step, idx) => (step.querySelector('.fa-cyber-input__errors, .is-invalid') ? idx : -1))
+            .filter((idx) => idx >= 0);
+        this._serverErrorSteps = withErrors;
+        if (withErrors.length === 0) {
+            return;
+        }
+        if (withErrors[0] !== this.currentStepValue) {
+            this._goToStep(withErrors[0]);
+        }
+        this._markServerErrorPips();
+    }
+
+    _markServerErrorPips() {
+        (this._serverErrorSteps || []).forEach((idx) => {
+            const pip = this.pipTargets[idx];
+            if (pip && idx !== this.currentStepValue) {
+                pip.classList.remove('fa-modal__wizard-pip--done', 'fa-modal__wizard-pip--pending');
+                pip.classList.add('fa-modal__wizard-pip--error');
+            }
+        });
     }
 
     // ── Navigation actions ─────────────────────────────────────────────────
@@ -281,6 +310,8 @@ export default class extends Controller {
         if (this.hasStepCounterTarget) {
             this.stepCounterTarget.textContent = String(currentIdx + 1);
         }
+
+        this._markServerErrorPips();
     }
 
     /**

@@ -28,6 +28,8 @@
        advancing. The final submit button on step 4 submits the whole form. #}
     {{ form_start(form) }}
 
+        {% include '_components/_form_error_summary.html.twig' with { form: form } only %}
+
         {{ _fa_modal_wizard.render({
             id: 'gdpr-breach-wizard',
             title: 'data_breach.wizard.new_title'|trans({}, 'privacy'),
