@@ -16,9 +16,9 @@ entra:
         title: What is fetched
         intro: 'Each statement belongs to a control of the organisation and needs its own permission. Leave empty what should not be fetched; the app registration then does not need that permission either.'
         mfa: Control for MFA registration
-        mfa_help: 'Permission AuditLog.Read.All. Number of accounts with a second factor, administrators and guests included (counted only).'
+        mfa_help: 'Permission AuditLog.Read.All, licence Entra ID P1 or P2. Number of accounts with a second factor, administrators and guests included (counted only).'
         conditional_access: Control for Conditional Access
-        conditional_access_help: 'Permission Policy.Read.All. Is a second factor required for all users and applications (enforcement)?'
+        conditional_access_help: 'Permission Policy.Read.All, licence Entra ID P1 for Conditional Access (Security Defaults need none). Is a second factor required for all users and applications (enforcement)?'
         privileged_roles: Control for privileged roles
         privileged_roles_help: 'Permission RoleManagement.Read.Directory. To how many accounts the Global Administrator role is assigned (the number only).'
     run:

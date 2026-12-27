@@ -206,6 +206,35 @@ class SupplierControllerTest extends WebTestCase
     }
 
     #[Test]
+    public function testIndexWithoutTenantListsNoSuppliersOfOtherOrganisations(): void
+    {
+        $orphan = new User();
+        $orphan->setEmail('orphan_' . uniqid() . '@example.com');
+        $orphan->setFirstName('No');
+        $orphan->setLastName('Tenant');
+        $orphan->setRoles(['ROLE_USER']);
+        $orphan->setPassword('hashed_password');
+        $orphan->setIsActive(true);
+        $this->entityManager->persist($orphan);
+        $this->entityManager->flush();
+
+        try {
+            $this->client->loginUser($orphan);
+            $this->client->request('GET', '/en/supplier');
+
+            $this->assertResponseIsSuccessful();
+            $this->assertStringNotContainsString(
+                (string) $this->testSupplier->getName(),
+                (string) $this->client->getResponse()->getContent(),
+                'A user without organisation must not see suppliers of other organisations.',
+            );
+        } finally {
+            $this->entityManager->remove($orphan);
+            $this->entityManager->flush();
+        }
+    }
+
+    #[Test]
     public function testIndexSupportsOwnViewParameter(): void
     {
         $this->loginAsUser($this->testUser);

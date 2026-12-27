@@ -31,10 +31,10 @@
         {% for tenant in tenants %}
             {% set control = matrix[cid][tenant.code]|default(null) %}
             {% if control is null %}
-                {% set _cell_html2 %}<span style="color:var(--fg-3);">·</span>{% endset %}
+                {% set _cell_html2 %}<span class="text-fg-3">·</span>{% endset %}
                 {% set _row = _row|merge([ _cell_html2 ]) %}
             {% elseif not control.applicable %}
-                {% set _cell_html3 %}<span style="font-size:.75em;color:var(--fg-3);">N/A</span>{% endset %}
+                {% set _cell_html3 %}<span class="fs-75em-fg-3">N/A</span>{% endset %}
                 {% set _row = _row|merge([ _cell_html3 ]) %}
             {% else %}
                 {% set status = control.implementationStatus %}

@@ -28,10 +28,19 @@ class GraphClient
 
     public const string REPORT_URL = self::BASE_URL . 'reports/authenticationMethods/userRegistrationDetails';
 
+    /** One object, not a list: `isEnabled` says whether Security Defaults are on (permission Policy.Read.All). */
+    public const string SECURITY_DEFAULTS_URL = self::BASE_URL . 'policies/identitySecurityDefaultsEnforcementPolicy';
+
+    /** Throttling (HTTP 429): wait for Retry-After, at most this often and this long per wait (Graph throttling guidance). */
+    public const int MAX_RETRIES = 4;
+
+    public const int MAX_WAIT_SECONDS = 30;
+
     /** Read-only endpoints of the adapter; nothing else is ever requested. */
     public const array ENDPOINTS = [
         self::REPORT_URL,
         self::BASE_URL . 'identity/conditionalAccess/policies',
+        self::SECURITY_DEFAULTS_URL,
         self::BASE_URL . 'roleManagement/directory/roleAssignments',
     ];
 
@@ -55,6 +64,20 @@ class GraphClient
     public function registrationPages(Tenant $tenant): \Generator
     {
         return $this->pages($tenant, self::REPORT_URL);
+    }
+
+    /**
+     * A single object of one of the fixed endpoints (no `value` list).
+     *
+     * @return array<string, mixed>
+     */
+    public function object(Tenant $tenant, string $url): array
+    {
+        if (!in_array($url, self::ENDPOINTS, true)) {
+            throw new EntraFetchException('graph: endpoint not allowed');
+        }
+
+        return $this->json($this->request('GET', $url, ['headers' => ['Authorization' => 'Bearer ' . $this->token($tenant), 'Accept' => 'application/json']]), 'graph');
     }
 
     /**
@@ -119,9 +142,25 @@ class GraphClient
     private function request(string $method, string $url, array $options): ResponseInterface
     {
         try {
-            return $this->http->request($method, $url, $options + ['timeout' => 20, 'max_duration' => 60, 'max_redirects' => 0]);
+            for ($attempt = 0;; ++$attempt) {
+                $response = $this->http->request($method, $url, $options + ['timeout' => 20, 'max_duration' => 60, 'max_redirects' => 0]);
+                if ($response->getStatusCode() !== 429 || $attempt >= self::MAX_RETRIES) {
+                    return $response;
+                }
+                // Same URL again after the suggested wait; without the header an exponential backoff (Graph throttling guidance).
+                $header = $response->getHeaders(false)['retry-after'][0] ?? null;
+                $wait = is_numeric($header) ? (int) $header : 2 ** $attempt;
+                $this->sleep(min(max($wait, 0), self::MAX_WAIT_SECONDS));
+            }
         } catch (ExceptionInterface $e) {
             throw new EntraFetchException('request failed: ' . $e::class, 0, $e);
+        }
+    }
+
+    protected function sleep(int $seconds): void
+    {
+        if ($seconds > 0) {
+            sleep($seconds);
         }
     }
 

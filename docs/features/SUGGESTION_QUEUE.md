@@ -107,8 +107,10 @@ not granted) stops only itself. Rows are counted and dropped; every statement ca
 | Statement | Endpoint, permission | Result |
 |---|---|---|
 | MFA registration (`mfa`) | `reports/authenticationMethods/userRegistrationDetails`, `AuditLog.Read.All` | member accounts and administrators with a registered second factor, guests counted only; `ok` = every member registered, else `deviation`. Registration, not enforcement. |
-| Conditional Access (`conditional_access`) | `identity/conditionalAccess/policies`, `Policy.Read.All` | enabled policies that require MFA for all users on all applications (report-only does not count), with how many have exclusions; `ok` if one exists, else `info` (Security Defaults, authentication strengths and per-user MFA are not recognised, so never `deviation`). |
+| Conditional Access (`conditional_access`) | `identity/conditionalAccess/policies` and `policies/identitySecurityDefaultsEnforcementPolicy`, `Policy.Read.All` | enabled policies that require MFA for all users on all applications without further narrowing (MFA alone or with `AND`; no risk, platform, location, device or client-type restriction), with how many have exclusions; narrowed, authentication-strength, report-only and unrecognised policies are counted apart and never `ok`; Security Defaults on = `ok`, not readable = unknown (never off). `ok` or `info`, never `deviation`. |
 | Privileged roles (`privileged_roles`) | `roleManagement/directory/roleAssignments` filtered to Global Administrator, `RoleManagement.Read.Directory` | number of distinct principals with an active assignment (eligible PIM assignments not included); always `info`, an input for the access review. |
+
+Sources, read dates, what to watch and what only a real directory can show: [ENTRA_SOURCES.md](ENTRA_SOURCES.md). A throttled request (429) is retried after `Retry-After`.
 
 Left out on purpose: inactive accounts (`signInActivity` needs `User.Read.All`, a broad read of all user data, plus an Entra ID
 P1/P2 licence) and a reconciliation of directory users against the organisation's persons (personal data without a norm need).

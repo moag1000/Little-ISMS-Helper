@@ -75,7 +75,7 @@ und stehen mit Administrator und Person im Audit-Log (`mfa_token_deleted`); den 
 - **Neu, aus: Abruf von Nachweisen aus Microsoft Entra ID (MFA, bedingter Zugriff, Globale Administratoren).** Ohne Einrichtung ändert sich nichts. Wer ihn will, legt in Entra
   eine App-Registrierung mit der Anwendungsberechtigung `AuditLog.Read.All` an (nur lesend, Administratorzustimmung) und trägt
   unter Admin > Microsoft Entra ID Verzeichnis-ID, Anwendungs-ID, Clientgeheimnis und je Aussage die zugehörige Maßnahme ein
-  (MFA-Registrierung: `AuditLog.Read.All`; bedingter Zugriff: `Policy.Read.All`; Zahl der Globalen Administratoren:
+  (MFA-Registrierung: `AuditLog.Read.All`; bedingter Zugriff: `Policy.Read.All` (Lizenz Entra ID P1; Sicherheitsstandards ohne Lizenz); Zahl der Globalen Administratoren:
   `RoleManagement.Read.Directory`; nur die Berechtigungen für Aussagen, die ausgefüllt sind). Der Scheduler
   holt dann am 1. jedes Monats die Zahlen und legt sie als Nachweis-Vorschlag in die Vorschlagsliste; eine Person nimmt ihn an.
   Das Geheimnis wird mit dem Anwendungsschlüssel verschlüsselt (`APP_SECRET` nie ändern, sonst neu eintragen). Der Server braucht
