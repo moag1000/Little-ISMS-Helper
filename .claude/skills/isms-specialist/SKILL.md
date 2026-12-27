@@ -424,6 +424,10 @@ giving requirement-level advice).
 4. **No official German edition of ISA 2027 exists** — do not invent German
    requirement titles.
 
+**Scope and labels in the app.** Register `tisax_label` (module `tisax`): one entry per assessment objective of a scope, with
+scope ID, closing-meeting date, linked locations, provider and evidence; label valid three years. Edition: ENX TISAX Participant
+Handbook 2.8 (2025-03-13), sections 3.4, 4.3.2, 4.3.3.1; the objective-to-catalogue mapping and label table (5.4.14) are not taken over yet.
+
 **Version fingerprint** (from `TisaxCatalogueVersionDetector`), for when a user
 pastes numbers without naming a generation:
 - ISA 2027 only: `6.1.3`, `8.1.9`–`8.1.13`

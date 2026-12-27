@@ -258,6 +258,33 @@ register:
                 library: Library
                 hardware: Hardware and firmware
                 other: Other
+        tisax_label:
+            title: TISAX labels
+            purpose: Which assessment objectives of a scope were assessed, with scope ID, date of the closing meeting, locations, evidence and assessment provider. A label is valid for three years (ENX TISAX Participant Handbook 2.8, section 3.4); the next review date is the end of the validity.
+            new: Record label
+            empty: No labels yet.
+            field:
+                title: Scope (name)
+                description: Extent, particulars, conditions of the assessment report
+                owner: Responsible
+                category: Assessment objective
+                reference: Scope ID
+                effectiveFrom: Closing meeting on
+            help:
+                reference: The assessment provider names the scope ID; it is shown in the ENX portal.
+            category:
+                info_high: 'Info high (AL 2, scopes until 31 March 2024 only)'
+                info_very_high: 'Info very high (AL 3, scopes until 31 March 2024 only)'
+                confidential: 'Confidential (AL 2)'
+                strictly_confidential: 'Strictly confidential (AL 3)'
+                high_availability: 'High availability (AL 2)'
+                very_high_availability: 'Very high availability (AL 3)'
+                proto_parts: 'Proto parts (AL 3)'
+                proto_vehicles: 'Proto vehicles (AL 3)'
+                test_vehicles: 'Test vehicles (AL 2)'
+                proto_events: 'Proto events (AL 2)'
+                data: 'Data (AL 2)'
+                special_data: 'Special data (AL 3)'
     field:
         frequency: Frequency
         next_date: Next date

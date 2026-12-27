@@ -34,6 +34,11 @@ enum RegisterType: string
      * crypto agility rests on (ISO 27001 A.8.24, NIS-2 Art. 21 (2) h, DORA RTS 2024/1774 Art. 6/7, TeleTrusT 2026).
      */
     case CRYPTO_OBJECT = 'crypto_object';
+    /**
+     * TISAX labels: one entry per assessment objective of a scope (name, objective, scope ID, assessment date, locations,
+     * documents, assessment provider). The label is valid for three years (ENX TISAX Participant Handbook 2.8, 3.4).
+     */
+    case TISAX_LABEL = 'tisax_label';
 
     /** Optional entry fields, besides title, description, owner and review date. */
     public const array OPTIONAL_FIELDS = ['category', 'rating', 'reference', 'frequency', 'effectiveFrom'];
@@ -51,6 +56,7 @@ enum RegisterType: string
             self::IMPROVEMENT => 'ISO 27001 10.1 · 9.3.2 g',
             self::MONITORING_SOURCE => 'ISO 27001 A.8.16 · NIS-2 Art. 21 (2) b',
             self::CRYPTO_OBJECT => 'ISO 27001 A.8.24 · NIS-2 Art. 21 (2) h · DORA Art. 9 (4) d',
+            self::TISAX_LABEL => 'TISAX · ENX Participant Handbook 4.3',
         };
     }
 
@@ -72,6 +78,7 @@ enum RegisterType: string
             self::IMPROVEMENT => ['category', 'rating'],
             self::MONITORING_SOURCE => ['category', 'frequency', 'reference'],
             self::CRYPTO_OBJECT => ['category', 'rating', 'reference', 'effectiveFrom'],
+            self::TISAX_LABEL => ['category', 'reference', 'effectiveFrom'],
         };
     }
 
@@ -97,8 +104,15 @@ enum RegisterType: string
             self::IMPROVEMENT => ['management_review', 'audit', 'incident', 'exercise', 'other'],
             self::MONITORING_SOURCE => ['network', 'system', 'application', 'cloud', 'identity', 'physical', 'other'],
             self::CRYPTO_OBJECT => ['certificate', 'key', 'protocol', 'storage', 'library', 'hardware', 'other'],
+            self::TISAX_LABEL => TisaxObjective::values(),
             default => [],
         };
+    }
+
+    /** Module that must be active for the register to exist; null = always there. */
+    public function requiredModule(): ?string
+    {
+        return $this === self::TISAX_LABEL ? 'tisax' : null;
     }
 
     /** @return list<string> */
@@ -125,6 +139,7 @@ enum RegisterType: string
             self::IMPROVEMENT => ['risk', 'objective', 'document'],
             self::MONITORING_SOURCE => ['asset', 'supplier', 'document'],
             self::CRYPTO_OBJECT => ['asset', 'supplier', 'document'],
+            self::TISAX_LABEL => ['location', 'supplier', 'document'],
         };
     }
 
@@ -146,6 +161,7 @@ enum RegisterType: string
     {
         return match ($this) {
             self::COMMUNICATION, self::IMPROVEMENT => 3,
+            self::TISAX_LABEL => 36,
             default => 12,
         };
     }
@@ -163,6 +179,7 @@ enum RegisterType: string
             self::IMPROVEMENT => 'util-arrow-up',
             self::MONITORING_SOURCE => 'nav-activity',
             self::CRYPTO_OBJECT => 'ui-lock',
+            self::TISAX_LABEL => 'compliance-shield',
         };
     }
 

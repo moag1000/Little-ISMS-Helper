@@ -60,4 +60,19 @@ final class RegisterTypeTest extends TestCase
         self::assertContains('certificate', $type->categories());
         self::assertSame('register.type.crypto_object.field.reference', $type->labelKey('reference'));
     }
+
+    #[Test]
+    public function tisaxLabelsFollowTheObjectivesAndAreValidForThreeYears(): void
+    {
+        $type = RegisterType::TISAX_LABEL;
+        self::assertSame(\App\Enum\TisaxObjective::values(), $type->categories());
+        self::assertSame('tisax', $type->requiredModule());
+        self::assertNull(RegisterType::ROLE->requiredModule());
+        self::assertSame(36, $type->reviewMonths());
+        self::assertSame(2, \App\Enum\TisaxObjective::CONFIDENTIAL->assessmentLevel());
+        self::assertSame(3, \App\Enum\TisaxObjective::STRICTLY_CONFIDENTIAL->assessmentLevel());
+        self::assertSame(3, \App\Enum\TisaxObjective::PROTO_PARTS->assessmentLevel());
+        self::assertTrue(\App\Enum\TisaxObjective::INFO_HIGH->isRetired());
+        self::assertFalse(\App\Enum\TisaxObjective::CONFIDENTIAL->isRetired());
+    }
 }

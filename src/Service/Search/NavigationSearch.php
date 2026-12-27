@@ -335,6 +335,16 @@ class NavigationSearch
             ],
             [
                 'route' => 'app_register_list',
+                'params' => ['type' => 'tisax_label'],
+                'label' => 'search_nav.register_tisax.label',
+                'description' => 'search_nav.register_tisax.description',
+                'aliases' => ['TISAX', 'Label', 'Scope', 'Geltungsbereich', 'Prüfziel', 'Assessment Level', 'AL2', 'AL3', 'Scope-ID', 'ENX'],
+                'icon' => 'fa-icon--compliance-shield',
+                'roles' => ['ROLE_USER'],
+                'requiresModule' => 'tisax',
+            ],
+            [
+                'route' => 'app_register_list',
                 'params' => ['type' => 'crypto_object'],
                 'label' => 'search_nav.register_crypto.label',
                 'description' => 'search_nav.register_crypto.description',
