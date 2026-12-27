@@ -42,7 +42,6 @@ Quelle: Abgleich der alten Roadmap mit dem Code am 2026-12-26 (Suche, nicht ausg
 - BSI IT-Grundschutz: 200-3-Gefährdungen ohne Oberfläche; Erweiterung der Risikoanalyse.
 - TISAX: Geltungsbereich, Label und Prüfziel (AL) als Modell; KRITIS: Schwellenwerte und Nachweiszyklus; NIS-2: Betroffenheitsprüfung.
 - Maturity-Aggregation und Heatmap darstellen; ROI-Zähler verdrahten; Hartkodiertes Deutsch in Texten bereinigen.
-- Benachrichtigungen: dauerhafte Wiederholung bei Zustellfehlern.
 - Personenbezug der Verantwortlichen: Maßnahme-Verantwortliche (`CorrectiveAction`, `AuditFinding`) und Governance-Felder (`ManagementReview`, `CorporateGovernance`) auf Person statt Benutzer umstellen (offene Teile B3 und B4 des früheren Person-Rollouts).
 - OSCAL-Import, erst wenn der Bedarf aus Grundschutz++ konkret ist. VNA-Import (verinice Classic): erst den Bedarf belegen.
 
@@ -52,7 +51,7 @@ Offene Befunde der Stichprobe und der Katalogprüfung vom 2026-12-26; jeder Fund
 
 - Tests, die eine Lücke festschreiben: die Zählungen statt Invarianten in `NistIsoQualityTest`; Voter-Tests fehlen (Einzelfunde zuerst als Testfall).
 - Inline-Styles in Templates: von 1091 auf rund 930 gesenkt (Zählung 2026-12-27, #1634, #1636 und dieser PR). Bleiben bewusst: PDF- und E-Mail-Vorlagen (dompdf und Mail-Clients kennen keine Klassen), `quick_fix` (eigenständige Seite) und `dev`, etwa 190 Stellen mit Twig-Wert (Balkenbreiten, Heatmap-Farben) und die Einzelwerte (Spaltenbreiten, `transform-origin` in SVG), bei denen eine Klasse nur den Ort wechseln würde. Neue Wiederholungen werden Klassen mit Tokens (`app.css`: `text-fg-3`, `stat-tone-*`, `tint-box-*`).
-- Hartkodierte englische Meldungen in JSON-Antworten der Controller (`'message' => '…'`, rund 25, zum Beispiel Sicherung, Dashboard-Layout, Lizenzbericht) in Übersetzungsschlüssel überführen; Hinweismeldungen (`addFlash`) sind erledigt und per Vertragstest gesichert.
+- Englische Fehlertexte der maschinenlesbaren JSON-Endpunkte (Bulk-Aktionen: `Invalid CSRF token`, `No items selected` …, rund 190) bleiben bewusst; sie tragen Statuscodes und werden von Skripten und Tests gelesen. Offen sind nur die wenigen, die eine Seite anzeigt (Mapping-Qualität, Dashboard-Layout, Mandanten-Kontext); sie nennen außerdem zum Teil `$e->getMessage()` im Klartext.
 - Englische Richtlinientexte (`policy_soc2.en`): zehn Texte noch deutsch. Zuordnungen ohne `confidence` (TISAX→ISO, TISAX→NIS-2). Fachliche Prüfung NIS-2 Art. 21(2)(d),(e) → BSI am Primärtext.
 - Umschreibungen (ae/oe/ue) in Quellcode-Prosa und Beispieldaten; Wortliste des Richtlinien-Vertragstests auf alle Übersetzungen ausweiten statt neuer Prüfung.
 - Große Controller mit Tests zuerst zerlegen (Richtlinien-Assistent, Einrichtungsassistent). Karten-Migration der Templates bei jeder Berührung (Rest etwa 230 Dateien, Ziel über 90 %).

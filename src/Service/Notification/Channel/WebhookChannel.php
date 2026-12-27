@@ -76,7 +76,9 @@ class WebhookChannel
             return;
         }
 
-        $eventId = self::newEventId();
+        // A repeated delivery keeps its event id, so the receiver can recognise it as the same event.
+        $previousId = $delivery->getResponsePayload()['event_id'] ?? null;
+        $eventId = is_string($previousId) && $previousId !== '' ? $previousId : self::newEventId();
         $payload = json_encode([
             'event_id'     => $eventId,
             'event_type'   => $rule->getEventType(),
@@ -113,6 +115,12 @@ class WebhookChannel
 
             if ($statusCode >= 200 && $statusCode < 300) {
                 $delivery->markSent(['status_code' => $statusCode, 'url' => $url, 'event_id' => $eventId]);
+            } elseif ($statusCode >= 500 || $statusCode === 408 || $statusCode === 429) {
+                $delivery->markRetryable(
+                    sprintf('Webhook returned HTTP %d', $statusCode),
+                    ['status_code' => $statusCode, 'url' => $url, 'event_id' => $eventId],
+                    $entityState,
+                );
             } else {
                 $delivery->markFailed(
                     sprintf('Webhook returned HTTP %d', $statusCode),
@@ -120,7 +128,7 @@ class WebhookChannel
                 );
             }
         } catch (ExceptionInterface | TransportException $e) {
-            $delivery->markFailed($e->getMessage(), ['url' => $url]);
+            $delivery->markRetryable($e->getMessage(), ['url' => $url, 'event_id' => $eventId], $entityState);
         }
     }
 

@@ -38,6 +38,9 @@ class NotificationDelivery
      */
     public const STATUS_PENDING_DIGEST = 'pending_digest';
 
+    /** Minutes to wait after attempt 1, 2, 3 and 4 before the next one; then the delivery is `failed` for good. */
+    public const BACKOFF_MINUTES = [15, 60, 240, 720];
+
     public const VALID_STATUSES = [
         self::STATUS_PENDING,
         self::STATUS_SENT,
@@ -245,6 +248,42 @@ class NotificationDelivery
         $this->deliveredAt = new DateTimeImmutable();
         $this->responsePayload = $responsePayload;
         return $this;
+    }
+
+    /**
+     * A failure that may pass by itself (mail server down, webhook receiver answered 5xx or timed
+     * out). The delivery waits in `retrying` with a snapshot of what to send; after the last
+     * attempt of BACKOFF_MINUTES it ends as `failed` like any permanent failure.
+     *
+     * @param array<string, mixed> $responsePayload
+     * @param array<string, mixed> $entityState what the channel needs to deliver again
+     */
+    public function markRetryable(string $errorMessage, array $responsePayload, array $entityState): static
+    {
+        if ($this->retries >= count(self::BACKOFF_MINUTES)) {
+            $this->payload = null;
+
+            return $this->markFailed($errorMessage, $responsePayload);
+        }
+        $this->status = self::STATUS_RETRYING;
+        $this->errorMessage = $errorMessage;
+        $this->responsePayload = $responsePayload;
+        $this->payload = $entityState;
+        $this->attemptedAt = new DateTimeImmutable();
+        $this->retries++;
+
+        return $this;
+    }
+
+    /** When the next attempt is due; null unless the delivery waits in `retrying`. */
+    public function nextAttemptAt(): ?DateTimeImmutable
+    {
+        if ($this->status !== self::STATUS_RETRYING || $this->attemptedAt === null || $this->retries < 1) {
+            return null;
+        }
+        $minutes = self::BACKOFF_MINUTES[min($this->retries, count(self::BACKOFF_MINUTES)) - 1];
+
+        return $this->attemptedAt->modify(sprintf('+%d minutes', $minutes));
     }
 
     public function markFailed(string $errorMessage, array $responsePayload = []): static
