@@ -183,6 +183,8 @@ compliance:
         confirm_question: 'Möchten Sie wirklich fortfahren?'
         second_confirm: 'Sind Sie sicher? Framework wird unwiderruflich gelöscht.'
     mapping:
+        error:
+            shared_catalogue: 'Zuordnungen zwischen zwei Anforderungen des gemeinsamen Katalogs pflegt der Super-Admin. Wählen Sie mindestens eine eigene Anforderung Ihrer Organisation (eigenes Rahmenwerk).'
         filter:
             search: 'Suche'
             search_ph: 'Quelle/Ziel-ID oder Framework…'
@@ -1319,6 +1321,7 @@ compliance_mapping:
         confidence: 'Konfidenz'
         verified_by: 'Verifiziert von'
     placeholder:
+        select: 'Bitte wählen'
         mapping_rationale: 'Warum deckt die Quell-Anforderung die Ziel-Anforderung (teilweise) ab? Gemeinsamkeiten und Lücken benennen.'
         verified_by: 'Name oder Rolle der prüfenden Person'
     help:
