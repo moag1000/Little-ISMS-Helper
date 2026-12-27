@@ -183,6 +183,8 @@ compliance:
         confirm_question: 'Do you really want to continue?'
         second_confirm: 'Are you sure? Framework will be permanently deleted.'
     mapping:
+        hint:
+            shared_catalogue: 'Mappings between two requirements of the shared catalogue are maintained by the super admin. Pick at least one requirement of your own organisation (own framework).'
         error:
             shared_catalogue: 'Mappings between two requirements of the shared catalogue are maintained by the super admin. Pick at least one requirement of your own organisation (own framework).'
         filter:

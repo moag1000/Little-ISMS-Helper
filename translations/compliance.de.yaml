@@ -183,6 +183,8 @@ compliance:
         confirm_question: 'Möchten Sie wirklich fortfahren?'
         second_confirm: 'Sind Sie sicher? Framework wird unwiderruflich gelöscht.'
     mapping:
+        hint:
+            shared_catalogue: 'Zuordnungen zwischen zwei Anforderungen des gemeinsamen Katalogs pflegt der Super-Admin. Wählen Sie mindestens eine eigene Anforderung Ihrer Organisation (eigenes Rahmenwerk).'
         error:
             shared_catalogue: 'Zuordnungen zwischen zwei Anforderungen des gemeinsamen Katalogs pflegt der Super-Admin. Wählen Sie mindestens eine eigene Anforderung Ihrer Organisation (eigenes Rahmenwerk).'
         filter:

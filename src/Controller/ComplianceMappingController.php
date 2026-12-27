@@ -364,6 +364,7 @@ class ComplianceMappingController extends AbstractController
         return $this->render('compliance/mapping/new.html.twig', [
             'mapping' => $complianceMapping,
             'form' => $form,
+            'shared_catalogue_hint' => !$this->isGranted(GlobalCatalogueVoter::WRITE),
         ], new Response(status: $status));
     }
 
@@ -411,6 +412,7 @@ class ComplianceMappingController extends AbstractController
         return $this->render('compliance/mapping/edit.html.twig', [
             'mapping' => $complianceMapping,
             'form' => $form,
+            'shared_catalogue_hint' => !$this->isGranted(GlobalCatalogueVoter::WRITE),
         ], new Response(status: $status));
     }
 
