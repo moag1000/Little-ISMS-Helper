@@ -173,7 +173,7 @@
                 <div class="col-md-4">
                     <div class="detail-item">
                         <span class="label">{{ 'consent.field.consent_channel'|trans({}, 'consent') }}:</span>
-                        <span class="value">{{ ('consent.channel.' ~ consent.consentChannel)|trans({}, 'consent') }}</span>
+                        <span class="value">{% if consent.consentChannel %}{{ ('consent.channel.' ~ consent.consentChannel)|trans({}, 'consent') }}{% else %}<span class="text-muted">—</span>{% endif %}</span>
                     </div>
                 </div>
             </div>

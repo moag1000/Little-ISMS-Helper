@@ -28,6 +28,7 @@ final class ScheduledReportType extends AbstractType implements SectionMapInterf
     public function __construct(
         private readonly RecipientFilter $recipientFilter,
         private readonly ModuleConfigurationService $moduleConfiguration,
+        private readonly \Symfony\Contracts\Translation\TranslatorInterface $translator,
     ) {
     }
 
@@ -190,8 +191,8 @@ final class ScheduledReportType extends AbstractType implements SectionMapInterf
 
                 $form->get('recipientsText')->addError(
                     new \Symfony\Component\Form\FormError(
+                        $this->translator->trans($key, ['{email}' => $email], 'scheduled_reports'),
                         $key,
-                        null,
                         ['{email}' => $email],
                     ),
                 );

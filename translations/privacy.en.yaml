@@ -994,6 +994,11 @@ data_breach:
         critical: 'Critical'
     data_categories:
         personal_identification: 'Personal Identification (Name, ID No.)'
+        identification: 'Personal Identification (Name, ID No.)'
+        contact: 'Contact information (address, email, phone)'
+        financial: 'Financial data (bank account, credit card)'
+        health: 'Health data'
+        behavioral: 'Behavioural data'
         contact_information: 'Contact Information (Address, Email, Phone)'
         financial_data: 'Financial Data (Bank Details, Credit Card)'
         health_data: 'Health Data'

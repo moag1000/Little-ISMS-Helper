@@ -66,6 +66,10 @@ soa:
         People: Personenbezogene
         Physical: Physische
         Technological: Technologische
+        organizational: Organisatorische
+        people: Personenbezogene
+        physical: Physische
+        technological: Technologische
     table:
         control_id: 'Control ID'
         name: Name

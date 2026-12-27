@@ -150,7 +150,7 @@ final class AlvaHintFormController extends AbstractController
             'tier' => $hint->tier,
             'title' => $this->translator->trans(
                 $hint->titleTranslationKey,
-                [],
+                $hint->bodyParams,
                 $hint->translationDomain,
             ),
             'body' => $this->translator->trans(

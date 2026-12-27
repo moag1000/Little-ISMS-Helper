@@ -30,7 +30,7 @@ scheduled_report:
         day_of_month_help: 'Nur für monatliche Berichte (1-28)'
         recipients: 'Empfänger'
         recipients_placeholder: 'E-Mail-Adressen eingeben (eine pro Zeile oder durch Komma getrennt)'
-        recipients_help: 'Geben Sie eine oder mehrere E-Mail-Adressen ein'
+        recipients_help: 'Eine oder mehrere E-Mail-Adressen. Empfänger müssen ein aktives Benutzerkonto dieser Organisation mit mindestens der Rolle Manager haben.'
         configuration: 'Konfiguration'
         schedule_settings: 'Zeitplan-Einstellungen'
         output_settings: 'Ausgabe-Einstellungen'
