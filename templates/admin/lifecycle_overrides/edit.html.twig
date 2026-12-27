@@ -51,7 +51,7 @@
                         </p>
                         <p class="small mb-2">
                             {{ 'admin.lifecycle_overrides.yaml_roles'|trans }}:
-                            <code>{{ (yaml.roles ?? [])|join(', ')|default('—') }}</code>
+                            <code>{{ ((yaml.roles ?? [])|map(r => role_label(r))|join(', '))|default('—') }}</code>
                         </p>
                         <div class="row g-2 align-items-start">
                             <div class="col-md-10">

@@ -6,6 +6,7 @@ namespace App\Form\Admin;
 
 use App\Lifecycle\Config\LifecycleOverridePolicy;
 use App\Service\ModuleConfigurationService;
+use App\Twig\RoleLabelExtension;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
@@ -30,6 +31,7 @@ final class LifecycleOverrideType extends AbstractType
 {
     public function __construct(
         private readonly ModuleConfigurationService $moduleConfiguration,
+        private readonly RoleLabelExtension $roleLabels,
     ) {
     }
 
@@ -43,6 +45,7 @@ final class LifecycleOverrideType extends AbstractType
                 'expanded' => true,
                 // S28: only roles that narrow the YAML circle (the controller passes them).
                 'choices' => array_combine($options['role_choices'], $options['role_choices']),
+                'choice_label' => fn (string $role): string => $this->roleLabels->label($role),
                 'choice_translation_domain' => false,
                 'disabled' => $options['roles_locked'],
                 'help' => $options['roles_locked']

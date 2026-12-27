@@ -644,7 +644,7 @@ admin:
             point_confirm: 'Every button shows a confirmation dialog — please read it carefully before clicking "OK".'
             action_backup: 'Check backup'
             action_audit_log: 'View audit log'
-            role_hint: 'Visible to ROLE_ADMIN only.'
+            role_hint: 'Visible to administrators only.'
         current_asset: 'Current Asset'
         assign_to_asset: 'Assign To Asset'
         no_asset: 'No Asset'
@@ -1057,7 +1057,7 @@ admin:
                 description: 'Automated report delivery via email digest on configurable schedules'
                 name: 'Scheduled Reports'
             portfolio_reports:
-                description: 'Cross-tenant roll-up reports for the group CISO and group auditor (ROLE_GROUP_CISO)'
+                description: 'Cross-tenant roll-up reports for the group CISO and group auditor'
                 name: 'Portfolio & Group Reports'
             mris:
                 description: 'Tenant-scoped custom framework after Peddi 2026, MRIS v1.5: robust/degraded/friction classification for SoA controls. Off by default — niche.'

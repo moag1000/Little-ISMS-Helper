@@ -72,7 +72,7 @@ user:
         note_existing_email: 'Users with already existing email addresses will be skipped'
         note_random_password: 'If no password is provided, a random password will be generated'
         note_role_case: 'Role names must match exactly (case-sensitive)'
-        note_default_role: 'All imported users automatically receive ROLE_USER'
+        note_default_role: 'All imported users automatically receive the “User” role'
     new: New
     create: Create
     section:
