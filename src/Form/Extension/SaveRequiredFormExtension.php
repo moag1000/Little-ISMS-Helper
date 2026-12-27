@@ -40,7 +40,10 @@ final class SaveRequiredFormExtension extends AbstractTypeExtension
         }
         $constraints = $options['constraints'] ?? [];
         $class = $form->getParent()->getConfig()->getDataClass();
-        $property = $form->getConfig()->getPropertyPath();
+        // The form's own path (`getPropertyPath()`), not the config's: the config holds one only when the form sets
+        // `property_path` itself, which almost none does. A field the record never receives (`mapped: false`, the
+        // workflow sets it) or the person cannot change (`disabled`) is not something they must fill in.
+        $property = $form->getConfig()->getMapped() && !$form->isDisabled() ? $form->getPropertyPath() : null;
         if (is_string($class) && class_exists($class) && $property !== null && $this->metadata->hasMetadataFor($class)) {
             $classMetadata = $this->metadata->getMetadataFor($class);
             $name = (string) $property;
