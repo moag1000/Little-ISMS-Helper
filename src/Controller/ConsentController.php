@@ -332,30 +332,42 @@ class ConsentController extends AbstractController
             $revocationNotes = $request->request->get('revocationReason', $request->request->get('revocation_notes', ''));
             $revocationNotes = is_string($revocationNotes) ? trim($revocationNotes) : '';
 
-            // Single source of truth — sets revocation AND withdrawal groups
-            // atomically (GDPR Art. 7(3)); the edit form no longer offers a
-            // divergent withdrawal path.
-            $consent->recordWithdrawal($revocationMethod, $revocationNotes !== '' ? $revocationNotes : null);
-            $consent->setRevocationDocumentedBy($currentUser);
-            $consent->setUpdatedAt(new DateTimeImmutable());
+            if ($revocationNotes === '') {
+                $this->addFlash('error', $this->translator->trans('consent.error.revocation_reason_required', [], 'consent'));
 
-            // Append revocation notes
-            if ($revocationNotes) {
-                $existingNotes = $consent->getNotes() ?? '';
-                $newNotes = sprintf(
-                    "%s\n\n[%s] Widerruf dokumentiert von %s %s\nMethode: %s\n%s",
-                    $existingNotes,
-                    (new DateTimeImmutable())->format('Y-m-d H:i'),
-                    $currentUser->getFirstName(),
-                    $currentUser->getLastName(),
-                    $revocationMethod,
-                    $revocationNotes
-                );
-                $consent->setNotes($newNotes);
+                return $this->redirectToRoute('app_consent_show', ['id' => $consent->getId()]);
             }
 
-            $this->entityManager->flush();
-            $this->lifecycleService->transition($consent, 'consent_lifecycle', 'revoke', $currentUser);
+            // The status step (which needs the reason) and the withdrawal fields are written in ONE
+            // transaction: a refused step leaves nothing behind (a half-written withdrawal read
+            // "revoked" in the dates and "active" in the status, #1650).
+            try {
+                $this->entityManager->wrapInTransaction(function () use ($consent, $currentUser, $revocationMethod, $revocationNotes): void {
+                    $this->lifecycleService->transition($consent, 'consent_lifecycle', 'revoke', $currentUser, $revocationNotes);
+
+                    // Single source of truth — sets revocation AND withdrawal groups
+                    // atomically (GDPR Art. 7(3)); the edit form no longer offers a
+                    // divergent withdrawal path.
+                    $consent->recordWithdrawal($revocationMethod, $revocationNotes);
+                    $consent->setRevocationDocumentedBy($currentUser);
+                    $consent->setUpdatedAt(new DateTimeImmutable());
+                    $consent->setNotes(sprintf(
+                        "%s\n\n[%s] Widerruf dokumentiert von %s %s\nMethode: %s\n%s",
+                        $consent->getNotes() ?? '',
+                        (new DateTimeImmutable())->format('Y-m-d H:i'),
+                        $currentUser->getFirstName(),
+                        $currentUser->getLastName(),
+                        $revocationMethod,
+                        $revocationNotes
+                    ));
+                    $this->entityManager->flush();
+                });
+            } catch (\RuntimeException|\DomainException) {
+                $this->entityManager->clear();
+                $this->addFlash('error', $this->translator->trans('consent.error.revocation_failed', [], 'consent'));
+
+                return $this->redirectToRoute('app_consent_show', ['id' => $consent->getId()]);
+            }
 
             $this->addFlash('success', $this->translator->trans('consent.success.revoked', [], 'consent'));
         }

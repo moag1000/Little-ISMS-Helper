@@ -176,6 +176,14 @@
     {% set listed_fields = listed_fields|merge(section.fields) %}
 {% endfor %}
 
+{# Errors on the form itself (a rule that belongs to no single field, e.g. a missing organisation):
+   without this a refused submit reloaded the page with no word (#1649). #}
+{% if form.vars.errors|length > 0 %}
+    {% embed '_components/_fa_alert.html.twig' with { props: { variant: 'danger', class: 'mb-3' } } %}
+        {% block alert_body %}{% for error in form.vars.errors %}<div>{{ error.message }}</div>{% endfor %}{% endblock %}
+    {% endembed %}
+{% endif %}
+
 {# ════════════════════════════════════════════════════════════════════════════
    OUTLINE-RAIL LAYOUT
    Delegates entirely to _fa_form_layout macro with section bodies rendered

@@ -7,6 +7,7 @@ namespace App\Service;
 use DateTimeImmutable;
 use App\Entity\DataSubjectRequest;
 use App\Entity\Tenant;
+use App\Entity\User;
 use App\Enum\DataSubjectRequestStatus;
 use App\Exception\Tenant\TenantOrphanException;
 use App\Exception\Workflow\InvalidStatusTransitionException;
@@ -200,14 +201,14 @@ final class DataSubjectRequestService
     /**
      * Reject a data subject request (Art. 12(5): manifestly unfounded or excessive)
      */
-    public function reject(DataSubjectRequest $request, string $reason): void
+    public function reject(DataSubjectRequest $request, string $reason, ?User $actor = null): void
     {
         if (in_array($request->getStatus(), [DataSubjectRequestStatus::Completed->value, DataSubjectRequestStatus::Rejected->value], true)) {
             throw new \App\Exception\BusinessRule\BusinessRuleException('Request is already in a terminal state', 'terminal_state');
         }
 
         // S22: a rejection is the response (Art. 12(4)); reason and times are stamped by the step.
-        $this->lifecycleService->transition($request, 'data_subject_request_lifecycle', 'reject', null, $reason);
+        $this->lifecycleService->transition($request, 'data_subject_request_lifecycle', 'reject', $actor, $reason);
 
         $this->auditLogger->logCustom(
             'data_subject_request.rejected',

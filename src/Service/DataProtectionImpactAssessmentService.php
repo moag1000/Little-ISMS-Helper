@@ -283,9 +283,10 @@ final class DataProtectionImpactAssessmentService
     }
 
     /**
-     * Approve DPIA (in_review → approved)
+     * What has to hold before a DPIA may be approved. Public so that the approve button can check it
+     * before it files a counter-sign request instead of approving at once.
      */
-    public function approve(DataProtectionImpactAssessment $dataProtectionImpactAssessment, User $user, ?string $comments = null): DataProtectionImpactAssessment
+    public function assertApprovable(DataProtectionImpactAssessment $dataProtectionImpactAssessment): void
     {
         if ($dataProtectionImpactAssessment->getStatus() !== DpiaStatus::InReview->value) {
             throw new InvalidStatusTransitionException(
@@ -316,6 +317,14 @@ final class DataProtectionImpactAssessmentService
                 'supervisory_consultation_required',
             );
         }
+    }
+
+    /**
+     * Approve DPIA (in_review → approved)
+     */
+    public function approve(DataProtectionImpactAssessment $dataProtectionImpactAssessment, User $user, ?string $comments = null): DataProtectionImpactAssessment
+    {
+        $this->assertApprovable($dataProtectionImpactAssessment);
 
         // S12: approver, approval date, comment and next review date are written by the
         // lifecycle step itself (LifecycleEvidenceStamper) — only after the role check passed.

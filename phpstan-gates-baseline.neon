@@ -45,12 +45,6 @@ parameters:
             path: src/Controller/AuditFreezeController.php
             reportUnmatched: true
         -
-            # form object; DataSubjectRequestService::create() sets the tenant
-            message: '#::new-no-tenant::new::DataSubjectRequest\]#'
-            identifier: gate72.newNoTenant
-            path: src/Controller/DataSubjectRequestController.php
-            reportUnmatched: true
-        -
             # clone goes through create(), which sets the tenant
             message: '#::new-no-tenant::clone::ProcessingActivity\]#'
             identifier: gate72.newNoTenant
