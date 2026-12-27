@@ -92,11 +92,25 @@ class TenantFilter extends SQLFilter
             return sprintf('%s IS NULL', $column);
         }
 
+        if ($targetEntity->getReflectionClass()->implementsInterface(SystemRowsForOperatorInterface::class) && $this->operatorSeesSystemRows()) {
+            // The instance operator also reads what the system wrote without an organisation.
+            return sprintf('(%1$s = %2$s OR %1$s IS NULL)', $column, $tenantId);
+        }
+
         if ($targetEntity->getReflectionClass()->implementsInterface(SharedTenantRowsInterface::class)) {
             // Own rows plus instance-wide shared rows (tenant = NULL).
             return sprintf('(%1$s = %2$s OR %1$s IS NULL)', $column, $tenantId);
         }
 
         return sprintf('%s = %s', $column, $tenantId);
+    }
+
+    private function operatorSeesSystemRows(): bool
+    {
+        try {
+            return trim($this->getParameter('operator_system_rows'), "'\"") === '1';
+        } catch (\InvalidArgumentException) {
+            return false;
+        }
     }
 }

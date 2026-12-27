@@ -45,6 +45,7 @@ final class TenantFilterSubscriber
         $user = $this->security->getUser();
         $tenant = $user?->getTenant();
 
+        $filter->setParameter('operator_system_rows', $user !== null && $this->security->isGranted('ROLE_SUPER_ADMIN') ? '1' : '0');
         $filter->setParameter('tenant_id', match (true) {
             $tenant !== null && $tenant->getId() !== null => (string) $tenant->getId(),
             // Anonymous requests (login, setup wizard, public share links) and the

@@ -9,6 +9,7 @@ use App\Lifecycle\DeletionPolicy;
 use App\Service\AuditLogger;
 use Doctrine\Bundle\DoctrineBundle\Attribute\AsDoctrineListener;
 use Doctrine\ORM\EntityNotFoundException;
+use App\Service\Audit\AuditLabelledInterface;
 use Doctrine\ORM\Event\PostFlushEventArgs;
 use Doctrine\ORM\Event\PostPersistEventArgs;
 use Doctrine\ORM\Event\PostRemoveEventArgs;
@@ -143,7 +144,7 @@ final class AuditLogSubscriber implements ResetInterface
             $entityType,
             $entityId,
             $values,
-            sprintf('%s created', $entityType)
+            $this->describe('created', $entity, $entityType)
         ));
     }
 
@@ -211,7 +212,7 @@ final class AuditLogSubscriber implements ResetInterface
             $updateData['entityId'],
             $updateData['oldValues'],
             $updateData['newValues'],
-            sprintf('%s updated', $updateData['entityType'])
+            $this->describe('updated', $entity, $updateData['entityType'])
         ));
 
         // Clean up
@@ -264,7 +265,7 @@ final class AuditLogSubscriber implements ResetInterface
             $entityType,
             $entityId,
             $values,
-            sprintf('%s deleted', $entityType)
+            $this->describe('deleted', $entity, $entityType)
         ));
 
         // Written after the flush (S50; S29 first): a write inside the running commit stays pending and would
@@ -443,6 +444,21 @@ final class AuditLogSubscriber implements ResetInterface
         $auditedEntities = self::AUDITED_ENTITIES;
 
         return in_array($className, $auditedEntities);
+    }
+
+    /** "ComplianceMapping updated: NIS2 NIS2-21.2.d → ISO27001 A.8.9": records that can name themselves do. */
+    private function describe(string $verb, object $entity, string $entityType): string
+    {
+        $text = sprintf('%s %s', $entityType, $verb);
+        if ($entity instanceof AuditLabelledInterface) {
+            try {
+                $text .= ': ' . $entity->getAuditLabel();
+            } catch (\Throwable) {
+                // a related row already gone behind a lazy proxy: the entry still says what happened
+            }
+        }
+
+        return $text;
     }
 
     /**
