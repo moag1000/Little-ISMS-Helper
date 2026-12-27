@@ -4090,6 +4090,12 @@ button.fa-filter-chip.fa-filter-chip--active {
     color: var(--fg-3) !important;
     cursor: not-allowed;
 }
+/* Searchable single select: the empty choice ("-- assign user --") is an .item; without nowrap the search field
+   slips into a second row and the box is 48-66 px instead of 40 (#1708, measured in the browser). */
+.ts-wrapper.single .ts-control { flex-wrap: nowrap; align-items: center; }
+.ts-wrapper.single .ts-control > .item { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ts-wrapper.single .ts-control > input { flex: 1 1 0; min-width: 0; }
+.ts-wrapper.single.input-active .ts-control > input { min-width: 4rem; }
 /* Input inside control (search field of select) */
 .ts-control > input,
 .ts-wrapper .ts-control > input {
@@ -9452,6 +9458,8 @@ table.fa-coverage-matrix td:first-child { text-align: left; font-weight: 700; co
 .sb-tenant__value { color: var(--fg); font-weight: 600; }
 .sb-tenant__value--accent   { color: var(--accent-strong); }
 /* ── Density toggle ──────────────────────────────────────── */
+/* Persona preview shares the sidebar's inner edge with the density toggle (#1708: it started at x = 0). */
+.sb-persona-switcher { padding: 10px 18px; }
 .sb-density {
     margin-top: auto; padding: 14px 18px 16px;
     border-top: 1px solid color-mix(in oklab, var(--primary) 12%, var(--border));

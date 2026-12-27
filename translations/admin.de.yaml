@@ -149,7 +149,7 @@ admin:
             users: { label: 'Benutzer', desc: 'Konten, Status, Sperrungen' }
             roles: { label: 'Rollen', desc: 'Organisations-Rollen und Vorlagen' }
             permissions: { label: 'Berechtigungen', desc: 'Wer darf was: alle Rechte je Rolle auf einen Blick' }
-            sso: { label: 'SSO', desc: 'Anmeldung über das Firmenkonto (OIDC), Freigaben, Domains' }
+            sso: { label: 'SSO', desc: 'Anmeldung über das Firmenkonto (OIDC oder SAML), Freigaben, Domains' }
             sessions: { label: 'Sitzungen', desc: 'Wer gerade angemeldet ist, Benutzer abmelden' }
             mfa: { label: 'Zwei-Faktor-Anmeldung (MFA)', desc: 'Zweiten Faktor einrichten, Backup-Codes verwalten' }
             frameworks: { label: 'Compliance-Frameworks', desc: 'ISO, BSI, NIS2, DORA aktivieren / laden' }
@@ -762,8 +762,8 @@ admin:
             assets_without_cia_hint: 'Diese Assets haben keine Vertraulichkeits-, Integritäts- oder Verfügbarkeitsklassifizierung. CIA-Werte gemäß ISO 27001 Anhang A.8.2 zuweisen.'
             breaches_overdue_72h: 'Datenpannen — 72h-Meldepflicht überschritten'
             breaches_overdue_72h_hint: 'Diese Datenpannen erfordern eine Meldung an die Aufsichtsbehörde (Art. 33 DSGVO), sind aber älter als 72 Stunden ohne eingetragenes Meldedatum.'
-            dsr_overdue_30d: 'Betroffenenanfragen — 30-Tage-Frist überschritten'
-            dsr_overdue_30d_hint: 'Diese Betroffenenanfragen haben die 30-Tage-Antwortfrist gemäß Art. 12(3) DSGVO überschritten und sind noch nicht abgeschlossen oder abgelehnt. Sofortiger Handlungsbedarf.'
+            dsr_overdue_30d: 'Betroffenenanfragen — Monatsfrist überschritten'
+            dsr_overdue_30d_hint: 'Diese Betroffenenanfragen haben die Antwortfrist von einem Monat gemäß Art. 12(3) DSGVO überschritten und sind noch nicht abgeschlossen oder abgelehnt. Sofortiger Handlungsbedarf.'
             dpia_without_dpo: 'DSFA ohne DSB-Konsultation genehmigt'
             dpia_without_dpo_hint: 'Diese DPIAs wurden genehmigt, ohne dass ein DSB-Konsultationsdatum eingetragen wurde. Gemäß Art. 35(2) DSGVO ist bei bestelltem DSB eine Konsultation vor der Genehmigung erforderlich.'
             vvt_incomplete: 'Aktive VVT-Einträge unvollständig (Art. 30)'
@@ -1073,7 +1073,7 @@ admin:
                 description: 'Automatisierte Report-Auslieferung per E-Mail-Digest zu konfigurierbaren Zeitplänen'
                 name: 'Geplante Berichte'
             portfolio_reports:
-                description: 'Mandanten-übergreifende Rollup-Reports für Holding-CISO und Konzern-Auditor'
+                description: 'Rollup-Reports über alle Organisationen für Holding-CISO und Konzern-Auditor'
                 name: 'Portfolio- & Konzern-Reports'
             mris:
                 description: 'Tenant-scoped Custom-Framework nach Peddi 2026, MRIS v1.5: Standfest/Degradiert/Reibung-Klassifikation für SoA-Controls. Off-by-default — Nische.'

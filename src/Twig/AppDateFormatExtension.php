@@ -110,10 +110,8 @@ final class AppDateFormatExtension extends AbstractExtension implements ResetInt
             $date = $this->zoned($date) ?? $date;
         }
         $today = $this->zoned($now ?? new \DateTimeImmutable('now')) ?? new \DateTimeImmutable('now');
-        $due = new \DateTimeImmutable($date->format('Y-m-d'), new \DateTimeZone('UTC'));
-        $current = new \DateTimeImmutable($today->format('Y-m-d'), new \DateTimeZone('UTC'));
 
-        return (int) $current->diff($due)->format('%r%a');
+        return \App\Util\CalendarDays::between($today, $date);
     }
 
     /** @param bool $seconds add seconds to the configured time part (audit trails, token use) */

@@ -224,7 +224,7 @@ class ComplianceFrameworkControllerTest extends WebTestCase
     #[Test]
     public function testShowRequiresAuthentication(): void
     {
-        $this->client->request('GET', '/en/compliance/framework/' . $this->testFramework->id);
+        $this->client->request('GET', '/en/compliance/framework/' . $this->testFramework->id . '/details');
         $this->assertResponseRedirects();
     }
 
@@ -232,6 +232,24 @@ class ComplianceFrameworkControllerTest extends WebTestCase
     public function testShowDisplaysFrameworkForUser(): void
     {
         $this->loginAsUser($this->testUser);
+        $this->client->request('GET', '/en/compliance/framework/' . $this->testFramework->id . '/details');
+        $this->assertResponseIsSuccessful();
+    }
+
+    /** #1713: the page with "recalculate" has its own address; the dashboard no longer hides it. */
+    #[Test]
+    public function testDetailsPageOffersRecalculateToAManager(): void
+    {
+        $manager = (new User())->setEmail('mgr_' . uniqid('', true) . '@example.com')->setFirstName('M')->setLastName('G')
+            ->setRoles(['ROLE_MANAGER'])->setPassword('x')->setTenant($this->testTenant)->setIsActive(true);
+        $this->entityManager->persist($manager);
+        $this->entityManager->flush();
+        $this->loginAsUser($manager);
+
+        $crawler = $this->client->request('GET', '/en/compliance/framework/' . $this->testFramework->id . '/details');
+
+        $this->assertResponseIsSuccessful();
+        self::assertCount(1, $crawler->filter('form[action$="/assess"]'));
         $this->client->request('GET', '/en/compliance/framework/' . $this->testFramework->id);
         $this->assertResponseIsSuccessful();
     }
@@ -240,7 +258,7 @@ class ComplianceFrameworkControllerTest extends WebTestCase
     public function testShowReturns404ForNonexistent(): void
     {
         $this->loginAsUser($this->testUser);
-        $this->client->request('GET', '/en/compliance/framework/999999');
+        $this->client->request('GET', '/en/compliance/framework/999999/details');
         $this->assertResponseStatusCodeSame(Response::HTTP_NOT_FOUND);
     }
 

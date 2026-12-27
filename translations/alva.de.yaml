@@ -336,7 +336,7 @@ global:
         action: 'Compliance prüfen'
     keine_leitung_benannt:
         title: 'Keine Leitung benannt — Freigaben warten'
-        body: 'Niemand im Mandanten hat die Rolle Leitung (ROLE_TOP_MGMT). Admins erben sie nicht; Richtlinienfreigaben und Leitungsentscheidungen bleiben offen. ISO 27001 Kl. 5.1, 5.3, 9.3; NIS-2 Art. 20.'
+        body: 'Niemand in der Organisation hat die Rolle Leitung (ROLE_TOP_MGMT). Admins erben sie nicht; Richtlinienfreigaben und Leitungsentscheidungen bleiben offen. ISO 27001 Kl. 5.1, 5.3, 9.3; NIS-2 Art. 20.'
         action: 'Benutzer verwalten'
     sso_ohne_oeffentliche_adresse:
         title: 'SSO aktiv, aber keine öffentliche Adresse gesetzt'

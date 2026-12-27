@@ -630,10 +630,7 @@ class Patch
             return null;
         }
 
-        $now = new DateTimeImmutable();
-        $diff = $now->diff($this->deploymentDeadline);
-
-        return $diff->invert ? -$diff->days : $diff->days;
+        return \App\Util\CalendarDays::until($this->deploymentDeadline);
     }
 
     public function getTenant(): ?Tenant

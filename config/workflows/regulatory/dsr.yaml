@@ -54,7 +54,7 @@ framework:
                 regulatory_metadata:
                     # Name and record type of the database row that runs this chain (RegulatoryWorkflowMirror).
                     title: "Data Subject Request Processing (GDPR Art. 12-22)"
-                    description: "Workflow for processing data subject rights requests with 30-day response deadline"
+                    description: "Workflow for processing data subject rights requests with a response deadline of one month (Art. 12(3) GDPR)"
                     entity_type: DataSubjectRequest
                     standard: "GDPR Art. 12(3) / Art. 12-22"
                     sla_hours: 720
@@ -91,7 +91,7 @@ framework:
                         days_to_complete: 3
                         is_required: true
                     -   name: "Deadline Extension (Art. 12(3))"
-                        description: "If complex request requires more time: notify data subject of extension within original 30-day period"
+                        description: "If complex request requires more time: notify data subject of extension within the original one-month period"
                         order: 5
                         approver_role: ROLE_DPO
                         step_type: notification

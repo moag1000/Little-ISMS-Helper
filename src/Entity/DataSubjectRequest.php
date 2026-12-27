@@ -388,10 +388,7 @@ class DataSubjectRequest
             return 0;
         }
 
-        $now = new DateTimeImmutable();
-        $diff = $now->diff($deadline);
-
-        return $diff->invert ? -$diff->days : $diff->days;
+        return \App\Util\CalendarDays::until($deadline);
     }
 
     /**

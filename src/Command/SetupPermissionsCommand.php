@@ -42,6 +42,12 @@ class SetupPermissionsCommand
         string $adminLastname = 'User',
         ?SymfonyStyle $symfonyStyle = null
     ): int {
+        // Before anything is written: a weak first password must not leave a half-built installation behind (#1710).
+        if ($adminEmail && $adminPassword && ($refusal = \App\Service\PasswordPolicyResolver::setupRefusal($adminPassword)) !== null) {
+            $symfonyStyle->error('Admin account not created. ' . $refusal);
+
+            return Command::FAILURE;
+        }
         if ($reset) {
             if (!$symfonyStyle->confirm('This will delete all existing permissions and roles. Continue?', false)) {
                 $symfonyStyle->warning('Operation cancelled.');

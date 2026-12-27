@@ -282,9 +282,12 @@ if [[ ! $REPLY =~ ^[Nn]$ ]]; then
     read -p "Admin email [admin@example.com]: " ADMIN_EMAIL
     ADMIN_EMAIL=${ADMIN_EMAIL:-admin@example.com}
 
-    read -s -p "Admin password [admin123]: " ADMIN_PASSWORD
+    read -s -p "Admin password (empty = generate a random one): " ADMIN_PASSWORD
     echo
-    ADMIN_PASSWORD=${ADMIN_PASSWORD:-admin123}
+    if [ -z "$ADMIN_PASSWORD" ]; then
+        ADMIN_PASSWORD=$(LC_ALL=C tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 20)
+        echo "Generated admin password (shown once, note it now): $ADMIN_PASSWORD"
+    fi
 
     php bin/console app:setup-permissions \
         --admin-email="$ADMIN_EMAIL" \

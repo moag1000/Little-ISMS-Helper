@@ -201,7 +201,7 @@ ui:
         bulk_actions:
             assign_error: 'Zuweisen fehlgeschlagen'
             assign_inactive: 'Die gewählte Person ist nicht aktiv.'
-            assign_no_assignees: 'Keine aktiven Benutzer im Mandanten zum Zuweisen gefunden.'
+            assign_no_assignees: 'Keine aktiven Benutzer in der Organisation zum Zuweisen gefunden.'
             assign_partial: '%changed% zugewiesen, %rejected% ohne Berechtigung übersprungen'
             assign_prompt: 'Zuständige Person für %count% Einträge:'
             assign_prompt_one: 'Zuständige Person für diesen Eintrag:'

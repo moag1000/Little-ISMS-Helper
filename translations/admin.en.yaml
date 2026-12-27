@@ -133,7 +133,7 @@ admin:
             users: { label: 'Users', desc: 'Accounts, status, lockouts' }
             roles: { label: 'Roles', desc: 'Organization roles and templates' }
             permissions: { label: 'Permissions', desc: 'Who may do what: all permissions per role at a glance' }
-            sso: { label: 'SSO', desc: 'Sign-in with the company account (OIDC), approvals, domains' }
+            sso: { label: 'SSO', desc: 'Sign-in with the company account (OIDC or SAML), approvals, domains' }
             sessions: { label: 'Sessions', desc: 'Who is signed in right now, sign users out' }
             mfa: { label: 'Two-factor sign-in (MFA)', desc: 'Set up second factors, manage backup codes' }
             frameworks: { label: 'Compliance frameworks', desc: 'Activate / load ISO, BSI, NIS2, DORA' }
@@ -746,7 +746,7 @@ admin:
             assets_without_cia_hint: 'These assets have no confidentiality, integrity, or availability classification. Assign CIA values to ensure proper risk scoping per ISO 27001 Annex A.8.2.'
             breaches_overdue_72h: 'Breaches Overdue 72h Notification'
             breaches_overdue_72h_hint: 'These data breaches require supervisory authority notification (Art. 33 GDPR) but are past the 72-hour deadline without a notification date recorded.'
-            dsr_overdue_30d: 'DSR Past 30-Day Deadline'
+            dsr_overdue_30d: 'Data subject requests past the one-month deadline'
             dsr_overdue_30d_hint: 'These data subject requests are past their Art. 12(3) GDPR response deadline and are not yet completed or rejected. Immediate action required.'
             dpia_without_dpo: 'DPIA Approved Without DPO Consultation'
             dpia_without_dpo_hint: 'These DPIAs have been approved but no DPO consultation date is recorded. Art. 35(2) GDPR requires DPO consultation before approval when a DPO is appointed.'

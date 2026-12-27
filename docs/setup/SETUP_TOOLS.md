@@ -65,9 +65,9 @@ Steps:
 6. "Load Annex A controls?" runs `isms:load-annex-a-controls` (93 controls).
 7. `doctrine:schema:validate --skip-sync` and a summary.
 
-> **Warning:** the prompts show `admin@example.com` and `admin123` as defaults. Pressing Enter at the
-> password prompt creates the admin with the password `admin123`. Always type a password, or set a new
-> one right after the first login.
+> **Password:** an empty answer generates a random password and shows it once; note it right away.
+> `app:setup-permissions` refuses passwords shorter than 8 characters and well-known defaults such as
+> `admin123` and creates nothing in that case.
 
 ---
 
@@ -86,8 +86,8 @@ It asks for one of two modes and then for confirmation (`Continue? (y/N)`):
 2. Drop all tables including the migration history, keep the database.
 
 Afterwards it runs the migrations and asks, step by step, whether to run `app:setup-permissions`
-(with optional admin, same `admin123` default as above), load the Annex A controls and load German
-frameworks (BSI C5:2020 and C5:2025, KRITIS, KRITIS-Health, DiGAV, TKG-2024, GxP; each with its own
+(with optional admin, generated password as above), load the Annex A controls and load German
+frameworks (BSI C5:2020 and C5:2026, KRITIS, KRITIS-Health, DiGAV, TKG-2024, GxP; each with its own
 `app:load-…-requirements` command).
 
 Use it for development and after failed migrations on a database you can lose. On a production
