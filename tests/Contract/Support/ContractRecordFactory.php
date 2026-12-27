@@ -65,7 +65,7 @@ final class ContractRecordFactory
             if (($mapping->nullable ?? false) || ($property->isInitialized($record) && $property->getValue($record) !== null)) {
                 continue;
             }
-            $value = $this->valueFor($mapping->type, $mapping->enumType ?? null, $mapping->length ?? null);
+            $value = $this->valueFor($mapping->type, $mapping->enumType ?? null, $mapping->length ?? null, $field);
             if ($value !== null) {
                 $property->setValue($record, $value);
             }
@@ -148,8 +148,16 @@ final class ContractRecordFactory
         return false;
     }
 
-    private function valueFor(string $type, ?string $enumType, ?int $length): mixed
+    /**
+     * A date that decides "overdue" must not sit on the day boundary: a test that crosses midnight (UTC or
+     * the organisation's day) would see the same record due today in one call and overdue in the next.
+     * Such dates lie three days ahead; everything else stays "now".
+     */
+    private function valueFor(string $type, ?string $enumType, ?int $length, string $field = ''): mixed
     {
+        $dueLike = preg_match('/due|deadline|until|expir|review|next|target|schedul|remind|valid|end/i', $field) === 1;
+        $ahead = '+3 days noon';
+
         if ($enumType !== null && enum_exists($enumType)) {
             return $enumType::cases()[0] ?? null;
         }
@@ -162,10 +170,10 @@ final class ContractRecordFactory
             'decimal' => '1.00',
             'boolean' => false,
             'json', 'simple_array' => [],
-            'datetime' => new \DateTime(),
-            'datetime_immutable', 'datetimetz_immutable' => new \DateTimeImmutable(),
-            'date' => new \DateTime('today'),
-            'date_immutable' => new \DateTimeImmutable('today'),
+            'datetime' => new \DateTime($dueLike ? $ahead : 'now'),
+            'datetime_immutable', 'datetimetz_immutable' => new \DateTimeImmutable($dueLike ? $ahead : 'now'),
+            'date' => new \DateTime($ahead),
+            'date_immutable' => new \DateTimeImmutable($ahead),
             'time' => new \DateTime(),
             'time_immutable' => new \DateTimeImmutable(),
             'guid' => '00000000-0000-4000-8000-' . substr(bin2hex(random_bytes(6)), 0, 12),
