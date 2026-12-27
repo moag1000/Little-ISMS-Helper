@@ -4053,6 +4053,16 @@ button.fa-filter-chip.fa-filter-chip--active {
     padding: 6px 10px;
     box-shadow: none !important;
 }
+/* Tom-Select kopiert die Klassen des Original-Felds (form-select, form-control) auf den Wrapper: Rahmen und Pfeil
+   des Wrappers lägen sonst als zweiter Rahmen um den eigenen Rahmen des Steuerelements. */
+.ts-wrapper.ts-wrapper.form-select,
+.ts-wrapper.ts-wrapper.form-control {
+    border: 0 !important;
+    padding: 0 !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    min-height: 0;
+}
 .ts-wrapper.ts-wrapper .ts-control:hover { border-color: var(--border-strong) !important; }
 .ts-wrapper.ts-wrapper.focus .ts-control,
 .ts-wrapper.ts-wrapper .ts-control:focus-within {

@@ -64,7 +64,7 @@
                     </td>
                     <td class="fa-table__cell">
                         <small class="text-muted-color">
-                            {{ role.description|default('—') }}
+                            {% set _sk = 'role_management.description.system.' ~ role.name %}{% set _st = role.isSystemRole ? _sk|trans({}, 'role_management') : _sk %}{{ (_st != _sk) ? _st : role.description|default('—') }}
                         </small>
                     </td>
                     <td class="fa-table__cell fa-table__cell--center">

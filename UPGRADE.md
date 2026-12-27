@@ -83,6 +83,8 @@ und stehen mit Administrator und Person im Audit-Log (`mfa_token_deleted`); den 
 
 ### Geändertes Verhalten (5.x)
 
+- Oberfläche (Refs #1661, #1662): Der runde Kürzel-Knopf unten links sitzt ab 1024 px Breite neben der Seitenleiste. Die leere Auswahl „None“ bei Ja/Nein-Feldern heißt im deutschen Interface „Keine“. Die Beschreibungen der Systemrollen erscheinen in der Sprache der Oberfläche; die gespeicherte englische Beschreibung bleibt unverändert. In der Historie steht das Aktionswort wie im Audit-Log. Keine Aktion nötig.
+
 - **Meldungen und Startseite (#1655, #1657, #1661):** Eine abgelehnte Anfrage in einem Dialog zeigt jetzt immer eine Meldung. Die Startseite bietet die Bewertungskarten der Rahmenwerke nur Rollen an, die sie öffnen dürfen. Pflichtfelder tragen überall ein Sternchen. Keine Aktion nötig.
 
 - **Abgelehnte Werte beim Schreiben über den Assistenten (MCP) (#1488):** Ein Wert, den die Prüfung ablehnte (z. B. eine Kategorie außerhalb der festen Liste), wurde trotz Fehlermeldung beim anschließenden Protokollieren mitgespeichert. Das ist behoben. Wer den Schreibzugang des Assistenten genutzt hat, sucht in der Oberfläche nach Einträgen mit rohem Kategoriewort (Schlüssel statt Beschriftung) und korrigiert sie von Hand. Keine Migration. Außerdem trägt das Audit-Log für Vorfallseskalationen jetzt Aktion und Objekttyp richtig.

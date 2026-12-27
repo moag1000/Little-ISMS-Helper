@@ -1,3 +1,4 @@
+None: 'None'
 app:
     title: 'Little ISMS Helper'
     subtitle: 'Information Security Management according to ISO 27001'
