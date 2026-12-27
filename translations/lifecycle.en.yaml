@@ -1,4 +1,12 @@
 lifecycle:
+    record_type:
+        document: Document
+        policy-template: Policy template
+        consent: Consent
+        data-subject-request: Data subject request
+        workflow-instance: Workflow instance
+        notification-delivery: Notification
+        transfer-impact-assessment: Transfer impact assessment
     analyzing: 'Analyzing'
     conducted: 'Conducted'
     delivered: 'Delivered'
