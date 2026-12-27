@@ -426,7 +426,7 @@ html[data-theme="dark"] .fa-cyber-btn--danger:not(:hover) {
 
 /* Zeilen im Raster: ein Feld in einer Bootstrap-Spalte hat keinen Abstand nach unten, die Beschriftung des nächsten
    Feldes klebte am Rahmen darüber (#1662). `.mb-3` an der Spalte gewinnt weiter (Utility mit !important). */
-.row:not([class*="g-"]):not([class*="gy-"]) > [class*="col"]:has(> .fa-cyber-input) {
+.row:not([class*="g-"], [class*="gy-"]) > [class*="col"]:has(> .fa-cyber-input) {
     margin-bottom: var(--space-4);
 }
 
