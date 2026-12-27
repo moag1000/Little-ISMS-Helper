@@ -10,6 +10,7 @@ use App\Entity\Tenant;
 use App\Security\UserAdministrationGuard;
 use App\Service\PasswordPolicyResolver;
 use App\Service\TenantContext;
+use App\Twig\RoleLabelExtension;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
@@ -41,6 +42,7 @@ final class UserType extends AbstractType implements SectionMapInterface
         private readonly PasswordPolicyResolver $passwordPolicyResolver,
         private readonly TenantContext $tenantContext,
         private readonly UserAdministrationGuard $userAdministrationGuard,
+        private readonly RoleLabelExtension $roleLabels,
     ) {
     }
 
@@ -238,11 +240,10 @@ final class UserType extends AbstractType implements SectionMapInterface
             ->add('customRoles', EntityType::class, [
                 'label' => 'user.field.custom_roles',
                 'class' => Role::class,
-                'choice_label' => fn (Role $role): string => $role->getName() . ' - ' . $role->getDescription(),
+                'choice_label' => fn (Role $role): string => $this->roleLabels->label($role->getName()) . ' - ' . $role->getDescription(),
                 'multiple' => true,
                 'expanded' => true,
                 'required' => false,
-                'help' => 'Benutzerdefinierte Rollen mit spezifischen Berechtigungen',
                 // Security hotfix: hide privileged / reserved-name custom roles
                 // from non-SUPER_ADMIN actors (server rejects them anyway).
                 'choice_filter' => $canManagePrivileged
