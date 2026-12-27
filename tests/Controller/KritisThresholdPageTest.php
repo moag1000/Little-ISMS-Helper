@@ -30,7 +30,7 @@ final class KritisThresholdPageTest extends WebTestCase
 
         $crawler = $client->request('GET', '/de/kritis-schwellenpruefung');
         self::assertResponseIsSuccessful();
-        self::assertCount(5, $crawler->filter('optgroup'));
+        self::assertCount(9, $crawler->filter('optgroup'));
         self::assertStringNotContainsString('Schwellenwert erreicht', (string) $client->getResponse()->getContent());
 
         $client->request('GET', '/de/kritis-schwellenpruefung?category=a5_1_1');
@@ -44,5 +44,9 @@ final class KritisThresholdPageTest extends WebTestCase
 
         $client->request('GET', '/de/kritis-schwellenpruefung?category=a5_1_1&v[0]=100');
         self::assertSelectorTextContains('body', 'Schwellenwert nicht erreicht');
+
+        $crawler = $client->request('GET', '/de/kritis-schwellenpruefung?category=a7_1_2_4&v[0]=1');
+        self::assertCount(1, $crawler->filter('select[name="v[0]"] option[selected][value="1"]'));
+        self::assertSelectorTextContains('body', 'Schwellenwert erreicht');
     }
 }
