@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repository;
 
+use App\Util\SequenceNumber;
 use App\Entity\Tenant;
 use App\Entity\Incident;
 use App\Service\Deadline\PeopleCollectionPreloader;
@@ -38,24 +39,16 @@ class IncidentRepository extends ServiceEntityRepository
         $year = date('Y');
         $prefix = "INC-{$year}-";
 
-        $result = $this->createQueryBuilder('i')
-            ->select('MAX(i.incidentNumber) as maxNumber')
+        $issued = $this->createQueryBuilder('i')
+            ->select('i.incidentNumber')
             ->where('i.tenant = :tenant')
             ->andWhere('i.incidentNumber LIKE :prefix')
             ->setParameter('tenant', $tenant)
             ->setParameter('prefix', $prefix . '%')
             ->getQuery()
-            ->getSingleScalarResult();
+            ->getSingleColumnResult();
 
-        if ($result) {
-            // Extract number part and increment
-            $lastNumber = (int) substr((string) $result, -4);
-            $nextNumber = $lastNumber + 1;
-        } else {
-            $nextNumber = 1;
-        }
-
-        return $prefix . str_pad((string) $nextNumber, 4, '0', STR_PAD_LEFT);
+        return SequenceNumber::next($prefix, $issued, 4);
     }
 
     /**

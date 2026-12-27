@@ -222,12 +222,14 @@
 
     <div class="d-flex gap-2 mt-4">
         {% if is_granted('AUDIT_WORK', finding) %}
+            {% if not is_read_only_user() %}
             <form method="post" action="{{ path('app_audit_finding_clone', {id: finding.id}) }}" class="d-inline" data-turbo="false">
                 <input type="hidden" name="_token" value="{{ csrf_token('clone_audit_finding_' ~ finding.id) }}">
                 <button type="submit" class="fa-cyber-btn fa-cyber-btn--success fa-cyber-btn--sm" title="{{ 'common.clone.help'|trans({}, 'messages') }}">
                     <i class="fa-icon fa-icon--ui-copy" aria-hidden="true"></i> {{ 'common.clone.label'|trans({}, 'messages') }}
                 </button>
             </form>
+            {% endif %}
         {% endif %}
         <form method="post" action="{{ path('app_audit_finding_delete', {id: finding.id}) }}" class="d-inline"
               data-controller="ui-actions"

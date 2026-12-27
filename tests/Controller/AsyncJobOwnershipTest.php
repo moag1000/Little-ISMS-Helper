@@ -77,6 +77,40 @@ final class AsyncJobOwnershipTest extends WebTestCase
         self::assertResponseIsSuccessful();
     }
 
+    /**
+     * #1654: a failed job carries the raw exception (class, server paths, stack trace). A person without
+     * the administration role reads one plain sentence; the administration keeps the details.
+     */
+    #[Test]
+    public function aFailedJobShowsServerPathsOnlyToTheAdministration(): void
+    {
+        $tenant = new Tenant();
+        $tenant->setName('Job Failure Tenant');
+        $tenant->setCode('job_fail_' . uniqid());
+        $this->em->persist($tenant);
+        $plain = $this->user($tenant, 'plain');
+        $admin = $this->user($tenant, 'admin');
+        $admin->setRoles(['ROLE_ADMIN']);
+        $this->em->flush();
+        $this->cleanup = [$tenant, $plain, $admin];
+
+        foreach ([[$plain, false], [$admin, true]] as [$who, $seesDetails]) {
+            $this->client->loginUser($who);
+            $this->client->request('POST', '/en/risk/export/dispatch', ['_token' => $this->seedCsrf('risk_export_dispatch')]);
+            preg_match('#/admin/jobs/([0-9a-f-]{36})/progress#', (string) $this->client->getResponse()->headers->get('Location'), $m);
+            static::getContainer()->get(\App\Service\Job\JobStatusService::class)->markFailed(
+                $m[1],
+                'IoException: Text extraction failed in /var/www/html/src/Service/X.php:60',
+                "#0 /var/www/html/src/Service/X.php(60): run()\n#1 {main}",
+            );
+
+            $this->client->request('GET', '/en/admin/jobs/' . $m[1] . '/status');
+            $json = (string) json_encode(json_decode((string) $this->client->getResponse()->getContent(), true), JSON_UNESCAPED_SLASHES);
+            self::assertSame($seesDetails, str_contains($json, '/var/www/html'), $seesDetails ? 'the administration sees the details' : 'no server path for a plain user');
+            self::assertSame($seesDetails, str_contains($json, 'IoException'));
+        }
+    }
+
     private function user(Tenant $tenant, string $marker): User
     {
         $user = new User();

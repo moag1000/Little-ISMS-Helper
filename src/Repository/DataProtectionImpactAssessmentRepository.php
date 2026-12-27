@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repository;
 
+use App\Util\SequenceNumber;
 use App\Util\LikePattern;
 use DateTimeImmutable;
 use App\Entity\DataProtectionImpactAssessment;
@@ -355,26 +356,16 @@ class DataProtectionImpactAssessmentRepository extends ServiceEntityRepository
         $year = date('Y');
         $prefix = sprintf('DPIA-%s-', $year);
 
-        $lastDpia = $this->createQueryBuilder('dpia')
+        $issued = $this->createQueryBuilder('dpia')
+            ->select('dpia.referenceNumber')
             ->where('dpia.tenant = :tenant')
             ->andWhere('dpia.referenceNumber LIKE :prefix')
             ->setParameter('tenant', $tenant)
             ->setParameter('prefix', $prefix . '%')
-            ->orderBy('dpia.referenceNumber', \SortDirection::Descending)
-            ->setMaxResults(1)
             ->getQuery()
-            ->getOneOrNullResult();
+            ->getSingleColumnResult();
 
-        if (!$lastDpia) {
-            return $prefix . '001';
-        }
-
-        // Extract number from last reference (DPIA-2024-001 -> 001)
-        $lastRef = $lastDpia->getReferenceNumber();
-        $lastNumber = (int) substr((string) $lastRef, -3);
-        $nextNumber = $lastNumber + 1;
-
-        return $prefix . str_pad((string) $nextNumber, 3, '0', STR_PAD_LEFT);
+        return SequenceNumber::next($prefix, $issued, 3);
     }
 
     /**

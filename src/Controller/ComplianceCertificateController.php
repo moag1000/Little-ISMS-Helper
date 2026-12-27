@@ -137,6 +137,9 @@ class ComplianceCertificateController extends AbstractController
                     payload: [
                         '_label' => $this->trans('compliance.certificate.ocr.job_label'),
                         '_subtitle' => $this->trans('compliance.certificate.ocr.job_subtitle'),
+                        // When the reading fails the person continues on the same form, by hand.
+                        '_failure_url' => $this->generateUrl('app_compliance_certificate_confirm_draft', ['_locale' => $request->getLocale(), 'id' => $cert->getId()]),
+                        '_failure_label' => $this->trans('compliance.certificate.ocr.enter_by_hand'),
                     ],
                     returnUrl: $this->generateUrl('app_compliance_certificate_confirm_draft', [
                         '_locale' => $request->getLocale(),
