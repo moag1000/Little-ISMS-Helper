@@ -38,6 +38,7 @@ final class WorkflowStepLabelExtension extends AbstractExtension
             new TwigFilter('workflow_step_label', $this->label(...)),
             new TwigFilter('workflow_step_description', $this->description(...)),
             new TwigFilter('workflow_name_label', $this->name(...)),
+            new TwigFilter('workflow_text_label', $this->text(...)),
         ];
     }
 
@@ -70,9 +71,19 @@ final class WorkflowStepLabelExtension extends AbstractExtension
         return $this->translated('workflow.name_label.', $workflowName) ?? $workflowName;
     }
 
+    /** Description of a workflow or a step in the language of the page; an own text keeps its words. */
+    public function text(?string $text): string
+    {
+        if ($text === null || $text === '') {
+            return '';
+        }
+
+        return $this->translated('workflow.text.', $text) ?? $text;
+    }
+
     private function translated(string $prefix, string $name): ?string
     {
-        $slug = trim((string) preg_replace('/[^a-z0-9]+/', '_', strtolower($name)), '_');
+        $slug = trim(substr(trim((string) preg_replace('/[^a-z0-9]+/', '_', strtolower($name)), '_'), 0, 100), '_');
         $key = $prefix . $slug;
         $translated = $this->translator->trans($key, [], 'workflows');
 
