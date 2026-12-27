@@ -1,7 +1,7 @@
 risk:
   residual:
     not_assessed: 'Restrisiko noch nicht bewertet'
-    not_assessed_short: 'noch offen'
+    not_assessed_short: 'noch nicht bewertet'
   quant:
     section:
       title: 'Monetäre Risikoquantifizierung (SLE/ARO/ALE)'

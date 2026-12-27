@@ -140,7 +140,7 @@ class EvidenceReverificationController extends AbstractController
         // Audit event
         $this->auditLogger->logCustom(
             action: 'update',
-            entityType: 'evidence_reverification.task',
+            entityType: 'EvidenceReverificationTask',
             entityId: $task->getId(),
             oldValues: ['status' => 'in_progress'],
             newValues: ['status' => EvidenceReverificationTask::STATUS_COMPLETED, 'notes' => $notes],
@@ -180,7 +180,7 @@ class EvidenceReverificationController extends AbstractController
 
         $this->auditLogger->logCustom(
             action: 'update',
-            entityType: 'evidence_reverification.task',
+            entityType: 'EvidenceReverificationTask',
             entityId: $task->getId(),
             oldValues: ['status' => 'pending'],
             newValues: ['status' => EvidenceReverificationTask::STATUS_SKIPPED, 'notes' => $notes],
