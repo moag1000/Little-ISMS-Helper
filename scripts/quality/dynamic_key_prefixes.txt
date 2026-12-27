@@ -149,8 +149,8 @@ dsr.verification	1
 eu_authorities.dora_roi.scope	1
 eu_authorities.hub.status	1
 eu_authorities.hub.type	1
-eu_authorities.nis2_registration.category	1
-eu_authorities.nis2_registration.sector	2
+eu_authorities.nis2_registration.category	2
+eu_authorities.nis2_registration.sector	1
 evidence_reverification.status	2
 form.section	1
 four_eyes.action	3
@@ -235,6 +235,9 @@ nis2.art21.measure	1
 nis2.dashboard.letter	1
 nis2.dashboard.status	1
 nis2.incident_report.severity_value	1
+nis2_applicability.annex	1
+nis2_applicability.input	2
+nis2_applicability.type	2
 notification.channel.type	2
 notification.delivery.status	1
 notification.event_type	1

@@ -282,6 +282,29 @@ verpasst, wenn zu spät gemeldet). Offene Meldungen stehen in „Mein Tag“ unt
 
 ---
 
+## 10a. Betroffenheitsprüfung (BSIG § 28)
+
+Das Registrierungsprofil (`/authority/nis2-registration`) schlägt die Einstufung vor; bestätigt wird sie von einer Person im Profilformular
+(sie gilt für die ganze Organisation, `Tenant.nis2Classification`). `App\Service\Nis2\Nis2ApplicabilityAssessor` ist die einzige Stelle, die rechnet.
+
+Quelle: BSIG (BGBl. 2025 I Nr. 301), § 28 Abs. 1 bis 4 und Anlagen 1 und 2, gesetze-im-internet.de/bsig_2025, am Text gelesen am 2026-12-27.
+
+| Fall | Ergebnis |
+|---|---|
+| Betreiber einer kritischen Anlage | besonders wichtig, jede Größe (§ 28 Abs. 1 Nr. 1) |
+| Qualifizierter Vertrauensdiensteanbieter, TLD-Registry, DNS-Diensteanbieter | besonders wichtig, jede Größe (Nr. 2) |
+| Telekommunikation (öffentliches Netz, öffentlich zugänglicher Dienst) | ab 50 Beschäftigten oder Umsatz und Bilanzsumme je über 10 Mio. EUR besonders wichtig (Nr. 3), darunter wichtig (Abs. 2 Nr. 2) |
+| Nicht qualifizierter Vertrauensdiensteanbieter | wichtig in jeder Größe (Abs. 2 Nr. 1), groß besonders wichtig (Abs. 1 Nr. 4) |
+| Einrichtungsart der Anlage 1, groß: ab 250 Beschäftigten oder Umsatz über 50 Mio. EUR und zugleich Bilanzsumme über 43 Mio. EUR | besonders wichtig (Abs. 1 Nr. 4) |
+| Einrichtungsart der Anlage 1 oder 2, mittel: ab 50 Beschäftigten oder Umsatz und Bilanzsumme je über 10 Mio. EUR | wichtig (Abs. 2 Nr. 3) |
+| darunter, oder keine Einrichtungsart der Anlagen | nicht reguliert |
+
+Anlage 2 führt nie zu „besonders wichtig“. Fehlt eine Angabe (Einrichtungsart, Beschäftigte, Umsatz, Bilanzsumme) und hängt das Ergebnis davon ab,
+lautet es „offen“ und nennt, was fehlt; „nicht reguliert“ entsteht nie aus fehlenden Daten. Nicht gerechnet werden § 28 Abs. 3 (vernachlässigbare
+Geschäftstätigkeiten bleiben außer Betracht) und Abs. 4 (Partner- und verbundene Unternehmen nach Empfehlung 2003/361/EG): beides sind Wertungen,
+die die Person im Formular trifft (Hilfetexte nennen sie). Die Einrichtungsart legt zugleich den Sektor der BSI-Meldung fest (`Nis2RegistrationProfile::setNis2EntityType`).
+Die Angabe „Betreiber einer kritischen Anlage“ trägt die Person ein; die Schwellenwerte dazu sind ein eigenes Vorhaben (KRITIS, ROADMAP Abschnitt 3).
+
 ## 11. Modul-Aktivierung
 
 Admin → Module (`/admin/modules`), siehe [MODULE_AKTIVIERUNG.md](user-guide/MODULE_AKTIVIERUNG.md).
