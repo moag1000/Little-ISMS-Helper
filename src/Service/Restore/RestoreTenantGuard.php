@@ -61,7 +61,7 @@ final class RestoreTenantGuard
     private const array PROTECTED_FIELDS = [
         'User' => ['password', 'passwordLinkHash', 'passwordLinkExpiresAt', 'authProvider', 'azureObjectId', 'azureTenantId', 'azureMetadata', 'ssoExternalId'],
         'Tenant' => [
-            'isActive', 'status', 'isCorporateParent', 'azureTenantId', 'apiRateLimitPerMinute', 'ssoEnforced',
+            'isActive', 'status', 'isCorporateParent', 'azureTenantId', 'ssoEnforced',
         ],
         'TenantBranding' => ['headerHtml', 'footerHtml'],
     ];
