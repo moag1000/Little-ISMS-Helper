@@ -372,14 +372,7 @@ lifecycle:
         no_transitions: 'No transitions available.'
         load_error: 'Could not load transitions.'
         conflict: 'The record was changed in the meantime – the page will reload.'
-        withheld: 'This step is reserved for %roles%.'
-        role:
-            ROLE_TOP_MGMT: 'top management'
-            ROLE_DPO: 'the data protection officer'
-            ROLE_CISO: 'the CISO'
-            ROLE_ISB: 'the ISO'
-            ROLE_MANAGER: 'managers'
-            ROLE_ADMIN: 'administrators'
+        withheld: 'The next step is up to: %roles%.'
 
     field:
         status: Status

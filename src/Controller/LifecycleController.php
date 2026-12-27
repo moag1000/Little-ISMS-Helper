@@ -21,6 +21,7 @@ use App\Security\TenantOwnership;
 use App\Service\AuditLogger;
 use App\Service\ModuleConfigurationService;
 use App\Service\TenantContext;
+use App\Twig\RoleLabelExtension;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\OptimisticLockException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -60,6 +61,7 @@ class LifecycleController extends AbstractController
         private readonly LifecycleCountersign $countersign,
         private readonly ModuleConfigurationService $moduleConfiguration,
         private readonly TranslatorInterface $translator,
+        private readonly RoleLabelExtension $roleLabels,
     ) {
     }
 
@@ -322,7 +324,7 @@ class LifecycleController extends AbstractController
             if (!$this->isGranted($attr, $entity)) {
                 foreach ((array) ($effective['roles'] ?? []) as $role) {
                     if (is_string($role)) {
-                        $withheldRoles[$role] = $this->translator->trans('lifecycle.dropdown.role.' . $role, [], 'lifecycle');
+                        $withheldRoles[$role] = $this->roleLabels->label($role);
                     }
                 }
                 continue;
@@ -351,7 +353,7 @@ class LifecycleController extends AbstractController
             'allowed_transitions' => $allowed,
             // An empty menu says who can do what is withheld from this person (#1662), not just "nothing".
             'withheld_hint' => $allowed === [] && $withheldRoles !== []
-                ? $this->translator->trans('lifecycle.dropdown.withheld', ['%roles%' => implode(', ', array_map(static fn (string $r, string $label): string => str_starts_with($label, 'lifecycle.dropdown.role.') ? $r : $label, array_keys($withheldRoles), $withheldRoles))], 'lifecycle')
+                ? $this->translator->trans('lifecycle.dropdown.withheld', ['%roles%' => implode(', ', $withheldRoles)], 'lifecycle')
                 : null,
         ]);
     }
