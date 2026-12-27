@@ -20,10 +20,14 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
  * set `required: false` to keep the browser from blocking a wizard step; the star must not depend on that. The rule
  * is read from the entity (NotBlank, NotNull, Count of at least one) and from the form's own `constraints` — one
  * source, not a list per form. Only the label shows it (`save_required`): the widget keeps its own `required`.
- * Conditional rules (`when`, own groups) are not unconditional and get no star.
+ * Conditional rules (`when`, own groups) are not unconditional and get no star. Callback rules (either-or) count
+ * when they fire on a new, empty record.
  */
 final class SaveRequiredFormExtension extends AbstractTypeExtension
 {
+    /** @var array<string, list<string>> */
+    private array $refusedWhenEmpty = [];
+
     public function __construct(private readonly ValidatorInterface $metadata)
     {
     }
@@ -60,6 +64,50 @@ final class SaveRequiredFormExtension extends AbstractTypeExtension
                 return;
             }
         }
+        // Rules written as a callback (either-or, "at least one of") name their field only when they fire.
+        if (is_string($class) && class_exists($class) && $property !== null && in_array((string) $property, $this->refusedWhenEmptyFor($class, $form->getRoot()), true)) {
+            $view->vars['save_required'] = true;
+        }
+    }
+
+    /**
+     * Fields the record refuses when it is new and empty: the property paths of the violations of a fresh instance.
+     * A rule that depends on another value (a status, a role) does not fire on an empty record and gets no star.
+     *
+     * The rules of the entity and the callback rules the form itself carries on its root.
+     *
+     * @param class-string $class
+     * @return list<string>
+     */
+    private function refusedWhenEmptyFor(string $class, FormInterface $root): array
+    {
+        $key = $class . '|' . $root->getConfig()->getType()->getInnerType()::class;
+        if (isset($this->refusedWhenEmpty[$key])) {
+            return $this->refusedWhenEmpty[$key];
+        }
+        $rootConstraints = array_values(array_filter(
+            (array) $root->getConfig()->getOption('constraints', []),
+            static fn ($c): bool => $c instanceof Constraint,
+        ));
+        $paths = [];
+        try {
+            $reflection = new \ReflectionClass($class);
+            if ($reflection->isInstantiable() && ($reflection->getConstructor()?->getNumberOfRequiredParameters() ?? 0) === 0
+                && $this->metadata->hasMetadataFor($class)) {
+                $record = new $class(); // @dynamic-call-ok: a fresh, unsaved instance of the form's own data class, only validated, never persisted
+                $violations = [...$this->metadata->validate($record)];
+                if ($rootConstraints !== []) {
+                    $violations = [...$violations, ...$this->metadata->validate($record, $rootConstraints)];
+                }
+                foreach ($violations as $violation) {
+                    $paths[] = explode('.', explode('[', $violation->getPropertyPath())[0])[0];
+                }
+            }
+        } catch (\Throwable) {
+            $paths = [];
+        }
+
+        return $this->refusedWhenEmpty[$key] = array_values(array_unique($paths));
     }
 
     private static function refusesEmpty(Constraint $constraint): bool

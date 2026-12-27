@@ -29,6 +29,7 @@
     {{ form_start(form) }}
 
         {% include '_components/_form_error_summary.html.twig' with { form: form } only %}
+        {% include '_components/_form_required_legend.html.twig' with { form: form } only %}
 
         {# In the page (not in a dialog) nothing limits the height: the card grows and the footer stays below it (#1697). #}
         <div class="fa-wizard-inline">

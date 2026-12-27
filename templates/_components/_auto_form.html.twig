@@ -179,9 +179,7 @@
 {# Everything the refused submit complained about, field errors included: without it a reloaded long form looked
    untouched (#1649, #1651, #1655). #}
 {% include '_components/_form_error_summary.html.twig' with { form: form } only %}
-{% if form|filter(f => f.vars.required and f.vars.name != '_token' and 'hidden' not in f.vars.block_prefixes)|length > 0 %}
-    <p class="small text-muted mb-2"><span aria-hidden="true">*</span> {{ 'form.required_legend'|trans({}, 'messages') }}</p>
-{% endif %}
+{% include '_components/_form_required_legend.html.twig' with { form: form } only %}
 
 {# ════════════════════════════════════════════════════════════════════════════
    OUTLINE-RAIL LAYOUT

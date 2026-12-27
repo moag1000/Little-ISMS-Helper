@@ -1,0 +1,9 @@
+{#
+ # Legend "* Pflichtangabe", shown when at least one field of the form carries the star: required by the widget or
+ # refused empty by the record's own rules (save_required, SaveRequiredFormExtension).
+ #
+ # Usage: {% include '_components/_form_required_legend.html.twig' with { form: form } only %}
+ #}
+{% if form|filter(f => (f.vars.required or f.vars.save_required|default(false)) and f.vars.name != '_token' and 'hidden' not in f.vars.block_prefixes)|length > 0 %}
+    <p class="small text-muted mb-2"><span aria-hidden="true">*</span> {{ 'form.required_legend'|trans({}, 'messages') }}</p>
+{% endif %}
