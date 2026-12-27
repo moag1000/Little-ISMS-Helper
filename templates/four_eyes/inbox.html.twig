@@ -34,7 +34,7 @@
                                 {% endif %}
                             </div>
                             {% if v and v.from and v.to %}
-                                <div class="small">{{ v.from }} → {{ v.to }}</div>
+                                <div class="small">{{ v.from|status_label }} → {{ v.to|status_label }}</div>
                             {% endif %}
                             {% if v and v.reason %}
                                 <div class="small text-muted">{{ 'four_eyes.reason'|trans({}, 'four_eyes') }}: {{ v.reason }}</div>
@@ -76,7 +76,7 @@
                     <span class="fa-status-pill fa-status-pill--neutral">{{ ('four_eyes.action.' ~ r.actionType)|trans({}, 'four_eyes') }}</span>
                     {% if v and v.record != '' %}
                         {% if v.link %}<a href="{{ v.link }}"><strong>{{ v.record }}</strong></a>{% else %}<strong>{{ v.record }}</strong>{% endif %}
-                        {% if v.from and v.to %}<span class="small"> · {{ v.from }} → {{ v.to }}</span>{% endif %}
+                        {% if v.from and v.to %}<span class="small"> · {{ v.from|status_label }} → {{ v.to|status_label }}</span>{% endif %}
                     {% endif %}
                     <div class="small text-muted">{{ 'four_eyes.expires_at'|trans({}, 'four_eyes') }}: {{ r.expiresAt|fa_datetime }}</div>
                 </div>

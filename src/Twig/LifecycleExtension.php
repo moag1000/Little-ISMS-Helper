@@ -6,12 +6,13 @@ namespace App\Twig;
 
 use App\Lifecycle\LifecycleRegistry;
 use Symfony\Bundle\SecurityBundle\Security;
+use Symfony\Component\Workflow\Registry;
 use Twig\Attribute\AsTwigFunction;
 
 /**
  * Twig glue for the LifecycleRegistry.
  *
- * Exposes three functions:
+ * Exposes four functions:
  *  - `lifecycle_tone(entityClass, statusKey)` — Aurora-v4 status-pill
  *    tone of the status: `metadata.tone` of the place in the entity's
  *    workflow (config/workflows/*.yaml).
@@ -25,6 +26,7 @@ final class LifecycleExtension
     public function __construct(
         private readonly LifecycleRegistry $registry,
         private readonly Security $security,
+        private readonly Registry $workflowRegistry,
     ) {
     }
 
@@ -47,6 +49,16 @@ final class LifecycleExtension
     public function lifecycleTransitions(string $entityClass, string $currentStatus): array
     {
         return $this->registry->getAllowedTransitions($entityClass, $currentStatus);
+    }
+
+    /**
+     * True when the workflow allows the transition from the record's CURRENT status (the role check is
+     * `lifecycle_can`). A button that the status menu does not offer must not appear on the page either (#1698).
+     */
+    #[AsTwigFunction('lifecycle_enabled')]
+    public function lifecycleEnabled(object $entity, string $workflowName, string $transitionName): bool
+    {
+        return $this->workflowRegistry->get($entity, $workflowName)->can($entity, $transitionName);
     }
 
     /**

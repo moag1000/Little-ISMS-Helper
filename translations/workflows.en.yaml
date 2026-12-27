@@ -390,4 +390,8 @@ lifecycle:
         due: 'Due by'
 
 business_rule:
+    terminal_state: 'The request is already completed or rejected.'
+    identity_not_verified: 'The identity of the data subject must be verified before completion (Art. 12(6) GDPR).'
+    already_extended: 'The deadline has already been extended.'
+    invalid_transition: 'This status change is not possible.'
     dpo_consultation_required: 'The data protection officer must be consulted before a DPIA can be approved (GDPR Art. 35(2)).'

@@ -299,7 +299,8 @@
                             </button>
                         </form>
 
-                        {# Reject Action #}
+                        {# Reject Action — only where the workflow allows it from the current status (#1698) #}
+                        {% if lifecycle_enabled(dsr, 'data_subject_request_lifecycle', 'reject') %}
                         <hr>
                         <h6>{{ 'dsr.action.reject_request'|trans({}, 'data_subject_request') }}</h6>
                         <form method="post" action="{{ path('app_data_subject_request_reject', {id: dsr.id}) }}">
@@ -313,6 +314,11 @@
                                 <i class="fa-icon fa-icon--status-critical" aria-hidden="true"></i> {{ 'dsr.action.reject'|trans({}, 'data_subject_request') }}
                             </button>
                         </form>
+                        {% else %}
+                            <hr>
+                            <h6>{{ 'dsr.action.reject_request'|trans({}, 'data_subject_request') }}</h6>
+                            <p class="small text-muted mb-2">{{ 'dsr.hint.reject_not_yet'|trans({'%status%': dsr.status|status_label}, 'data_subject_request') }}</p>
+                        {% endif %}
 
                         {# Extend Deadline Action (only if not already extended) #}
                         {% if dsr.extendedDeadlineAt is null %}
