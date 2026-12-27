@@ -23,10 +23,11 @@ use Doctrine\ORM\Events;
  * reading purpose must not silently gain the new rights. The browser session
  * re-authenticates on its own (Symfony compares the roles on refresh).
  *
- * A new password or a changed second factor (S41, on every path: profile, reset, admin, import)
- * ends the OAuth grants of the person: a stolen refresh token would otherwise outlive the
- * reaction to a compromise. Hand-made tokens stay (their lifetime is capped at 365 days).
- * A password re-hash on login counts as a change too; the app reconnects once.
+ * A new password (on every path: profile, reset link, administrator, import) ends every API token
+ * of the account, hand-made and OAuth alike: whoever held the old password or a stolen token must not keep
+ * access. A changed second factor (S41) ends the OAuth grants of the person; hand-made tokens stay for
+ * that (their lifetime is capped at 365 days). A login re-hash of the same password changes nothing
+ * ({@see User::upgradePasswordHash()}).
  */
 #[AsDoctrineListener(event: Events::onFlush)]
 final class RevokeApiTokensOnDeactivationListener
@@ -62,8 +63,13 @@ final class RevokeApiTokensOnDeactivationListener
         /** @var array<int, User> $credentialChanged */
         $credentialChanged = [];
         foreach ($uow->getScheduledEntityUpdates() as $entity) {
-            if ($entity instanceof User && $entity->getId() !== null && array_key_exists('password', $uow->getEntityChangeSet($entity))) {
-                $credentialChanged[$entity->getId()] = $entity;
+            if (!$entity instanceof User || $entity->getId() === null || !array_key_exists('password', $uow->getEntityChangeSet($entity))) {
+                continue;
+            }
+            // A login re-hash is the same password: it ends nothing. Every other new password (profile,
+            // administrator, reset link, import) puts the account in $affected: every token of it ends.
+            if (!$entity->consumePasswordHashUpgradeMark()) {
+                $affected[$entity->getId()] = $entity;
             }
         }
         foreach ([...$uow->getScheduledEntityInsertions(), ...$uow->getScheduledEntityDeletions()] as $entity) {

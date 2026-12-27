@@ -83,6 +83,8 @@ und stehen mit Administrator und Person im Audit-Log (`mfa_token_deleted`); den 
 
 ### Geändertes Verhalten (5.x)
 
+- **Abgelehnte Werte beim Schreiben über den Assistenten (MCP) (#1488):** Ein Wert, den die Prüfung ablehnte (z. B. eine Kategorie außerhalb der festen Liste), wurde trotz Fehlermeldung beim anschließenden Protokollieren mitgespeichert. Das ist behoben. Wer den Schreibzugang des Assistenten genutzt hat, sucht in der Oberfläche nach Einträgen mit rohem Kategoriewort (Schlüssel statt Beschriftung) und korrigiert sie von Hand. Keine Migration. Außerdem trägt das Audit-Log für Vorfallseskalationen jetzt Aktion und Objekttyp richtig.
+
 - **Formulare und Texte (#1651, #1655, #1659, #1661, #1662):** Ein abgelehntes Formular zeigt oben eine Fehlerübersicht; in Assistenten öffnet sich der erste Schritt mit Fehler. Pflichtfelder tragen ein Sternchen. Eine neue Datenpanne ist mit der einzigen Datenschutzbeauftragten und der erfassenden Person vorbelegt. Die Krisenstab-Seite zeigt Leitung, Vertretung, Kontakte, Mitglieder und Pläne. Ein leeres Statusmenü nennt die zuständige Rolle; ein neuer Geschäftsprozess öffnet seine Seite. Keine Aktion nötig.
 
 - **Benachrichtigungs-Mails: Betreff und Inhalt in der Sprache der empfangenden Person (#1668).** Maßgeblich ist die Sprache im Konto, sonst die Vorgabe der Instanz. Bisher kamen Betreffzeilen wie „GDPR 72h Notification Required“ auch für deutsche Konten auf Englisch. Betreffzeilen stehen in den Übersetzungen (`emails`); wer Postfachregeln auf die alten englischen Betreffe gebaut hat, muss sie anpassen.
@@ -96,8 +98,10 @@ und stehen mit Administrator und Person im Audit-Log (`mfa_token_deleted`); den 
 - **Neues Risiko: Restrisiko startet „noch nicht bewertet“ statt 1 × 1 (#1660).** Die Spalten dürfen leer sein (Migration läuft nach dem Update von selbst); bestehende Risiken behalten ihre Werte. Liste und Kopf zeigen „noch offen“, solange das Restrisiko fehlt; REST/MCP liefern `null`. Der Antrag auf Risikoakzeptanz nennt fehlenden Risikoappetit oder fehlende Restrisiko-Bewertung schon beim Öffnen, mit Link, und behält bei Ablehnung die eingetippte Begründung.
 - **TISAX: neues Register „TISAX-Labels“ (nur mit Modul TISAX).** Je Prüfziel eines Scopes ein Eintrag mit Scope-ID, Datum
   des Abschlussgesprächs, verknüpften Standorten, Prüfdienstleister und Nachweisen; die nächste Prüfung (Gültigkeit drei Jahre)
-  erscheint in den Fristen. Es gibt nichts zu migrieren und nichts zu tun; wer TISAX nutzt, trägt seine Labels dort ein
-  ([TISAX-Onboarding](docs/user-guide/TISAX_ONBOARDING.md) 4a).
+  erscheint in den Fristen. Die nächste Prüfung steht standardmäßig auf 24 Monate (Beginn der Erneuerung, das Handbuch rät zu mindestens einem Jahr
+  Vorlauf vor Ablauf der drei Jahre). Es gibt nichts zu migrieren und nichts zu tun; wer TISAX nutzt, trägt seine Labels dort ein
+  ([TISAX-Onboarding](docs/user-guide/TISAX_ONBOARDING.md) 4a). Die Namen der elementaren Gefährdungen G 0.14 und G 0.28 sind an die BSI-Schreibweise
+  angeglichen und werden beim Update von selbst nachgezogen.
 - **4-Augen-Eingang: Knopf „Freigeben“ nur für Personen, die bestätigen dürfen (#1656).** Wer die Anfrage gestellt hat, sieht sie in „Mein Tag“ und im Eingang als „wartet auf Gegenzeichnung“ ohne Knopf; Personen ohne die Rolle des Schritts sehen sie nicht und zählen sie nicht im Zähler. Der Eingang zeigt Vorgang, Datensatz mit Link, Statuswechsel und Begründung statt des gespeicherten JSON. Keine Betreiberaktion nötig.
 - **BSI 200-3: Risiken benennen die elementare Gefährdung, neue Übersicht je Zielobjekt.** Mit dem Modul BSI IT-Grundschutz
   hat das Risikoformular das Feld „Elementare Gefährdung (BSI 200-3)“, und unter IT-Grundschutz gibt es die Seite „Elementare
@@ -325,9 +329,11 @@ und stehen mit Administrator und Person im Audit-Log (`mfa_token_deleted`); den 
   (`MAILER_DSN`); ohne ihn zeigt die Benutzerverwaltung „Einladung konnte nicht gesendet werden“. Jeder Link und jede Benutzung steht im
   Audit-Log (`user.password_link_issued`, `user.password_link_used`), nie der Link selbst. CSV-Import mit leerer Passwortspalte legt
   weiter ein unbekanntes Zufallspasswort an; die Person nutzt „Passwort vergessen?“.
-- **Passwort per Link gesetzt beendet alle API-Token des Kontos; zwei unbenutzte Spalten entfallen (Migration, nichts zu tun):**
-  Wer sein Passwort über „Passwort vergessen?“ oder eine Einladung setzt, verliert damit alle API-Token, Assistenten-Token und
-  verbundenen Apps (`api_token.revoked_all` im Audit-Log); sie müssen neu angelegt oder neu verbunden werden. Die Anfrage selbst wird
+- **Ein neues Passwort beendet alle API-Token des Kontos; zwei unbenutzte Spalten entfallen (Migration, nichts zu tun):**
+  Wer sein Passwort ändert (Profil, durch einen Administrator, „Passwort vergessen?“, Einladung, Import), verliert damit alle API-Token,
+  Assistenten-Token und verbundenen Apps; sie müssen neu angelegt oder neu verbunden werden. Bisher endeten nur die OAuth-Verbindungen,
+  von Hand angelegte Token blieben. Das erneute Hashen desselben Passworts beim Login beendet nichts. Das Formular sagt es am
+  Passwortfeld. Die Anfrage zum Zurücksetzen selbst wird
   erst nach der Antwort bearbeitet, damit die Antwortzeit nicht verrät, ob die Adresse ein Konto hat. Die Spalten
   `tenant.financial_year_start_month` und `tenant.api_rate_limit_per_minute` (nie gelesen, nie editierbar) werden entfernt; eine
   Sicherungsdatei, die sie noch enthält, lässt sich weiter einspielen.

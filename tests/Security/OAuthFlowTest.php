@@ -517,15 +517,23 @@ final class OAuthFlowTest extends WebTestCase
     }
 
     #[Test]
-    public function aNewPasswordEndsTheOauthGrantsButNotAHandMadeToken(): void
+    public function aNewPasswordEndsEveryTokenOfTheAccountButALoginRehashDoesNot(): void
     {
         $c = $this->register();
         $this->client->loginUser($this->user);
         $t = $this->consentAndExchange($c['client_id']);
-        static::getContainer()->get(ApiTokenManager::class)->mint($this->em->find(User::class, $this->user->getId()), 'hand', 30);
+        $manager = static::getContainer()->get(ApiTokenManager::class);
+        $manager->mint($this->em->find(User::class, $this->user->getId()), 'hand', 30);
         self::assertSame(1, $this->liveOauthTokens());
 
+        // the same password in a stronger hash (login re-hash) ends nothing
         $user = $this->em->find(User::class, $this->user->getId());
+        $user->upgradePasswordHash('stronger-hash-of-the-same-password');
+        $this->em->flush();
+        self::assertSame(1, $this->liveOauthTokens(), 'a re-hash keeps the OAuth grant');
+        self::assertFalse($this->em->getRepository(ApiToken::class)->findOneBy(['user' => $user, 'oauthClient' => null])->isRevoked(), 'a re-hash keeps the hand-made token');
+
+        // a new password (profile, administrator, reset link, import) ends all of them
         $user->setPassword('another-hash');
         $this->em->flush();
 
@@ -535,7 +543,7 @@ final class OAuthFlowTest extends WebTestCase
         $this->token(['grant_type' => 'refresh_token', 'client_id' => $c['client_id'], 'refresh_token' => $t['refresh_token']]);
         self::assertResponseStatusCodeSame(400);
         $handRow = $this->em->getRepository(ApiToken::class)->findOneBy(['user' => $user, 'oauthClient' => null]);
-        self::assertFalse($handRow->isRevoked(), 'a hand-made token has its own capped lifetime and stays');
+        self::assertTrue($handRow->isRevoked(), 'a hand-made token ends with the old password too');
     }
 
     #[Test]

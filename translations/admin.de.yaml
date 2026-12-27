@@ -660,7 +660,7 @@ admin:
             point_confirm: 'Jeder Button zeigt einen Bestätigungs-Dialog — bitte sorgfältig lesen, bevor Sie „OK" klicken.'
             action_backup: 'Backup prüfen'
             action_audit_log: 'Audit-Log ansehen'
-            role_hint: 'Nur für ROLE_ADMIN sichtbar.'
+            role_hint: 'Nur für Administratoren sichtbar.'
         current_asset: 'Aktuelles Asset'
         assign_to_asset: 'Asset zuweisen'
         no_asset: 'Kein Asset'
@@ -1073,7 +1073,7 @@ admin:
                 description: 'Automatisierte Report-Auslieferung per E-Mail-Digest zu konfigurierbaren Zeitplänen'
                 name: 'Geplante Berichte'
             portfolio_reports:
-                description: 'Mandanten-übergreifende Rollup-Reports für Holding-CISO und Konzern-Auditor (ROLE_GROUP_CISO)'
+                description: 'Mandanten-übergreifende Rollup-Reports für Holding-CISO und Konzern-Auditor'
                 name: 'Portfolio- & Konzern-Reports'
             mris:
                 description: 'Tenant-scoped Custom-Framework nach Peddi 2026, MRIS v1.5: Standfest/Degradiert/Reibung-Klassifikation für SoA-Controls. Off-by-default — Nische.'

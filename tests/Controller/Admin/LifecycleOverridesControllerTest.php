@@ -197,6 +197,9 @@ final class LifecycleOverridesControllerTest extends WebTestCase
         // S15: roles are checkboxes from the role list, no free text
         self::assertStringContainsString('lifecycle_override[roles][]', $html);
         self::assertStringNotContainsString('value="ROLE_USER"', $html);
+        // the person sees the role names, not the codes
+        self::assertStringContainsString('Administrator', (string) preg_replace('/<code>.*?<\/code>/s', '', $html));
+        self::assertDoesNotMatchRegularExpression('/<label[^>]*>\s*ROLE_/', $html);
     }
 
     #[Test]

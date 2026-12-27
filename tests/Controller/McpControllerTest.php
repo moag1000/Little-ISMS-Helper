@@ -159,6 +159,39 @@ final class McpControllerTest extends WebTestCase
         self::assertStringContainsString('financial', $text);
     }
 
+    /**
+     * #1488: a refused value must not stay behind. The sub-request deserialises into the managed entity before it
+     * validates; the audit write that follows in the same request flushed that half-applied entity.
+     */
+    #[Test]
+    public function aRefusedValueIsNeverStored(): void
+    {
+        $this->enable();
+        $token = static::getContainer()->get(ApiTokenManager::class)->mint($this->user, 'Schreiben', canWrite: true);
+        $owner = (new Person())->setFullName('Bea Buchhaltung')->setTenant($this->tenant);
+        $this->em->persist($owner);
+        $this->em->flush();
+        $ownerIri = static::getContainer()->get(IriConverterInterface::class)->getIriFromResource($owner);
+        $created = $this->rpc('tools/call', ['name' => 'save_record', 'arguments' => ['resource' => 'Risk', 'data' => [
+            'title' => 'Ausgangswert', 'description' => 'x', 'category' => 'security', 'probability' => 3, 'impact' => 3,
+            'riskOwnerPerson' => $ownerIri, 'person' => $ownerIri,
+        ]]], $token)['result'] ?? [];
+        $id = $created['structuredContent']['record']['id'] ?? null;
+        self::assertIsInt($id, (string) ($created['content'][0]['text'] ?? ''));
+
+        $refused = $this->rpc('tools/call', ['name' => 'save_record', 'arguments' => ['resource' => 'Risk', 'id' => $id, 'data' => ['category' => 'zz_not_allowed']]], $token)['result'] ?? [];
+        self::assertTrue($refused['isError'] ?? false, 'an invalid choice is refused');
+
+        $risk = $this->freshEm()->find(Risk::class, $id);
+        self::assertSame('security', $risk?->getCategory(), 'the refused value was stored anyway');
+
+        // The same refusal over REST in the person's own session.
+        $this->client->loginUser($this->user);
+        $this->client->request('PUT', '/api/risks/' . $id, [], [], ['CONTENT_TYPE' => 'application/ld+json', 'HTTP_ACCEPT' => 'application/ld+json'], '{"category":"zz_not_allowed"}');
+        self::assertContains($this->client->getResponse()->getStatusCode(), [403, 422, 400], 'REST refuses it as well: ' . substr((string) $this->client->getResponse()->getContent(), 0, 300));
+        self::assertSame('security', $this->freshEm()->find(Risk::class, $id)?->getCategory(), 'REST stored the refused value');
+    }
+
     #[Test]
     public function aWritingTokenCreatesAndChangesARecordInItsOrganisation(): void
     {

@@ -84,6 +84,11 @@ class LoadElementaryThreatsCommand
     }
 
     /**
+     * IDs and German names (`name`) follow the list of the elementary threats that the BSI itself publishes
+     * (BSI-Bund/Stand-der-Technik-Bibliothek, documentation/namespaces/basethreats.csv, read 2026-12-27, commit
+     * 6d4a2b8; IT-Grundschutz-Kompendium). Not taken from the BSI: `nameEn`, `category` and `description` are our own
+     * wording (the BSI texts are licensed CC BY-SA and are not copied), so they are unchecked against the original.
+     *
      * @return array<int, array{threatId: string, name: string, nameEn: string, category: string, description: string}>
      */
     private function getElementaryThreats(): array
@@ -187,7 +192,7 @@ class LoadElementaryThreatsCommand
             // Human (G 0.14 - G 0.17)
             [
                 'threatId' => 'G 0.14',
-                'name' => 'Ausspähen von Informationen',
+                'name' => 'Ausspähen von Informationen (Spionage)',
                 'nameEn' => 'Espionage',
                 'category' => 'human',
                 'description' => 'Durch gezieltes Ausspähen können vertrauliche Informationen in unbefugte Hände gelangen, z.B. durch Wirtschaftsspionage oder Konkurrenzausspähung.',
@@ -295,7 +300,7 @@ class LoadElementaryThreatsCommand
             // Technical (G 0.28)
             [
                 'threatId' => 'G 0.28',
-                'name' => 'Software-Schwachstellen',
+                'name' => 'Software-Schwachstellen oder -Fehler',
                 'nameEn' => 'Software vulnerabilities',
                 'category' => 'technical',
                 'description' => 'Software-Schwachstellen durch Programmierfehler oder Design-Mängel können von Angreifern ausgenutzt werden, um Systeme zu kompromittieren.',

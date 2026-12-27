@@ -7,10 +7,11 @@ namespace App\Enum;
 /**
  * TISAX assessment objectives (Prüfziele) and the assessment level (AL) each one requires.
  *
- * Source: ENX TISAX Participant Handbook, version 2.8 of 2025-03-13, section 4.3.3.1. The handbook names the objectives
- * "Info high" / "Info very high" only for scopes registered until 31 March 2024; "Confidential" and "Strictly
- * confidential" replace them from 1 April 2024. An objective is what a label states; the label itself carries
- * the objective's name. The assignment of objectives to the three ISA catalogues is not repeated here.
+ * Source: ENX TISAX Participant Handbook, version 2.8 of 2025-03-13 (read online 2026-12-27): objectives and assessment
+ * levels 4.3.3.1 and 4.3.3.5 (table 5), ISA criteria catalogues 5.2.2.1 (table 7), label hierarchy 5.4.14.1. The handbook
+ * names "Info high" / "Info very high" only for scopes registered until 31 March 2024; "Confidential" and "Strictly
+ * confidential" replace them from 1 April 2024. An objective is what a label states; the label itself carries the
+ * objective's name, and a label brings the labels below it in the hierarchy ({@see self::included()}).
  */
 enum TisaxObjective: string
 {
@@ -41,6 +42,39 @@ enum TisaxObjective: string
     public function isRetired(): bool
     {
         return $this === self::INFO_HIGH || $this === self::INFO_VERY_HIGH;
+    }
+
+    /**
+     * ISA criteria catalogues the objective is assessed against (handbook table 7).
+     *
+     * @return list<string> `information_security`, `prototype_protection`, `data_protection`
+     */
+    public function catalogues(): array
+    {
+        return match ($this) {
+            self::PROTO_PARTS, self::PROTO_VEHICLES, self::TEST_VEHICLES, self::PROTO_EVENTS => ['prototype_protection'],
+            self::DATA, self::SPECIAL_DATA => ['information_security', 'data_protection'],
+            default => ['information_security'],
+        };
+    }
+
+    /**
+     * Labels that come with this one, all levels below it (handbook 5.4.14.1: "Info high" contains "Confidential" and
+     * "High availability"; "Info very high" "Strictly confidential" and "Very high availability"; "Strictly
+     * confidential" "Confidential"; "Very high availability" "High availability"; "Special data" "Data").
+     *
+     * @return list<self>
+     */
+    public function included(): array
+    {
+        return match ($this) {
+            self::INFO_HIGH => [self::CONFIDENTIAL, self::HIGH_AVAILABILITY],
+            self::INFO_VERY_HIGH => [self::STRICTLY_CONFIDENTIAL, self::CONFIDENTIAL, self::VERY_HIGH_AVAILABILITY, self::HIGH_AVAILABILITY],
+            self::STRICTLY_CONFIDENTIAL => [self::CONFIDENTIAL],
+            self::VERY_HIGH_AVAILABILITY => [self::HIGH_AVAILABILITY],
+            self::SPECIAL_DATA => [self::DATA],
+            default => [],
+        };
     }
 
     /** @return list<string> */

@@ -260,7 +260,7 @@ register:
                 other: Other
         tisax_label:
             title: TISAX labels
-            purpose: Which assessment objectives of a scope were assessed, with scope ID, date of the closing meeting, locations, evidence and assessment provider. A label is valid for three years (ENX TISAX Participant Handbook 2.8, section 3.4); the next review date is the end of the validity.
+            purpose: Which assessment objectives of a scope were assessed, with scope ID, date of the closing meeting, locations, evidence and assessment provider. A label is valid for three years (ENX TISAX Participant Handbook 2.8, section 5.4.14.2). The handbook advises starting the renewal at least a year before expiry (5.4.14.3), so the next review date is 24 months after the closing meeting and means the start of the renewal. A renewal begins with a new scope, before the audit provider is approached.
             new: Record label
             empty: No labels yet.
             field:
@@ -272,6 +272,12 @@ register:
                 effectiveFrom: Closing meeting on
             help:
                 reference: The assessment provider names the scope ID; it is shown in the ENX portal.
+            included: Labels included
+            catalogues: ISA criteria catalogues
+            catalogue:
+                information_security: Information security
+                prototype_protection: Prototype protection
+                data_protection: Data protection
             category:
                 info_high: 'Info high (AL 2, scopes until 31 March 2024 only)'
                 info_very_high: 'Info very high (AL 3, scopes until 31 March 2024 only)'

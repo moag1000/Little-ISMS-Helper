@@ -263,7 +263,8 @@ async function rawWords(page: Page, target: PageSpec, slug: string): Promise<voi
         if (/^c[0-9a-f]{12,}$/.test(t) || /\.c[0-9a-f]{8,}$/.test(t) || /\.(com|de|org|php|js|css|html|json|yaml|xml|csv)$/.test(t)) {
             continue;
         }
-        const rawKey = /^[a-z][a-z0-9_]*(\.[a-z0-9_]+)+$/.test(t);
+        // A version number ("v1.0" of a policy) is data, not a key: only "v" + digits + dots is exempt.
+        const rawKey = /^[a-z][a-z0-9_]*(\.[a-z0-9_]+)+$/.test(t) && !/^v\d+(\.\d+)+$/.test(t);
         const snake = /^[a-z]+(_[a-z0-9]+)+$/.test(t);
         const word = STATUS_WORDS.has(t);
         if ((rawKey || snake || word) && !seen.has(t)) {

@@ -130,7 +130,7 @@ final class EvidenceVersioningService
         // Audit event
         $this->auditLogger->logCustom(
             action: 'create',
-            entityType: 'document.version',
+            entityType: 'DocumentVersion',
             entityId: $version->getId(),
             newValues: [
                 'document_id' => $document->getId(),
