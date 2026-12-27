@@ -6501,3 +6501,8 @@ html[data-bs-theme="dark"] .alert h6 {
 .scroll-y-300 { max-height: 300px; overflow-y: auto; }
 .chart-box-300 { height: 300px; position: relative; }
 .chart-box-250 { height: 250px; position: relative; }
+.tint-box-primary { background-color: var(--primary-tint); border: 1px solid var(--primary); }
+.tint-box-success { background-color: var(--success-tint); border: 1px solid var(--success); }
+.tint-box-warning { background-color: var(--warning-tint); border: 1px solid var(--warning); }
+.tint-box-danger { background-color: var(--danger-tint); border: 1px solid var(--danger); }
+.tint-box-info { background-color: var(--info-tint); border: 1px solid var(--info); }
