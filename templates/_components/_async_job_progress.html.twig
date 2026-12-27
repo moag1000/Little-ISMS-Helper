@@ -28,6 +28,8 @@
  #                           a file to var/exports/<uuid>.<ext> and serve it
  #                           via a separate download endpoint.
  #   download_label (string) Optional label override for the download button.
+ #   next_label    (string)  Optional label of the button shown after completion
+ #                           (default "Back"); name the next step, e.g. "Next: check fields".
  #}
 {% trans_default_domain 'admin' %}
 {% import '_components/_fa_progress.html.twig' as _fa_progress %}
@@ -112,7 +114,7 @@
         </small>
         {% if cancel_url is defined and cancel_url %}
             <a href="{{ cancel_url }}" class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm" data-async-job-target="backLink" style="display: none;">
-                {{ 'common.back'|trans({}, 'messages') }}
+                {{ next_label|default('common.back'|trans({}, 'messages')) }}
             </a>
         {% endif %}
     </div>

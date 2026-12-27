@@ -21,6 +21,7 @@
  #   cancel_url     (string)  Where the "Back" button returns to
  #   download_url   (string|null) Optional download link revealed on success
  #   download_label (string|null) Optional label for the download button
+ #   next_label     (string|null) Optional label of the follow-on button (payload `_next_label`), default "Back"
  #}
 {% extends 'base.html.twig' %}
 {% trans_default_domain 'admin' %}
@@ -56,6 +57,7 @@
                 download_label: download_label|default(null),
                 failure_url:    failure_url|default(null),
                 failure_label:  failure_label|default(null),
+                next_label:     next_label|default(null),
             } %}
 
             <div class="mt-3 text-center text-muted small">

@@ -140,6 +140,7 @@ class ComplianceCertificateController extends AbstractController
                         // When the reading fails the person continues on the same form, by hand.
                         '_failure_url' => $this->generateUrl('app_compliance_certificate_confirm_draft', ['_locale' => $request->getLocale(), 'id' => $cert->getId()]),
                         '_failure_label' => $this->trans('compliance.certificate.ocr.enter_by_hand'),
+                        '_next_label' => $this->trans('compliance.certificate.ocr.next_check_fields'),
                     ],
                     returnUrl: $this->generateUrl('app_compliance_certificate_confirm_draft', [
                         '_locale' => $request->getLocale(),

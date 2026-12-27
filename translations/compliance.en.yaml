@@ -1135,8 +1135,9 @@ compliance:
         ocr:
             enter_by_hand: 'Enter the details yourself'
             available_hint: 'OCR is available — after upload the certificate fields will be auto-extracted for you to review and confirm.'
-            job_label: 'Extracting certificate fields'
-            job_subtitle: 'Running OCR on the uploaded certificate…'
+            job_label: 'Read certificate'
+            job_subtitle: 'The uploaded certificate is being read. Afterwards you check the recognised fields.'
+            next_check_fields: 'Next: check fields'
         confirm_draft:
             title: 'Confirm Extracted Fields'
             subtitle: 'OCR pre-filled the fields below from your uploaded certificate.'

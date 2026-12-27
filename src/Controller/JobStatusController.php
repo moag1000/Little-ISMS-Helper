@@ -155,6 +155,7 @@ class JobStatusController extends AbstractController
             'download_label' => $downloadLabel,
             'failure_url'    => \App\Security\SafeRedirectTarget::isSafe((string) ($payload['_failure_url'] ?? '')) ? $payload['_failure_url'] : null,
             'failure_label'  => is_string($payload['_failure_label'] ?? null) ? $payload['_failure_label'] : null,
+            'next_label'     => is_string($payload['_next_label'] ?? null) && $payload['_next_label'] !== '' ? $payload['_next_label'] : null,
         ]);
     }
 }

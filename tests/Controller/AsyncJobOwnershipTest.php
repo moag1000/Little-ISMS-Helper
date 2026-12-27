@@ -111,6 +111,33 @@ final class AsyncJobOwnershipTest extends WebTestCase
         }
     }
 
+    /**
+     * #1702: after completion the one button names the next step, not just "Back".
+     */
+    #[Test]
+    public function theProgressPageNamesTheNextStepWhenTheDispatcherGivesOne(): void
+    {
+        $tenant = new Tenant();
+        $tenant->setName('Job Next Tenant');
+        $tenant->setCode('job_next_' . uniqid());
+        $this->em->persist($tenant);
+        $owner = $this->user($tenant, 'next');
+        $this->em->flush();
+        $this->cleanup = [$tenant, $owner];
+
+        $this->client->loginUser($owner);
+        $this->client->request('POST', '/en/risk/export/dispatch', ['_token' => $this->seedCsrf('risk_export_dispatch')]);
+        preg_match('#/admin/jobs/([0-9a-f-]{36})/progress#', (string) $this->client->getResponse()->headers->get('Location'), $m);
+        $jobs = static::getContainer()->get(\App\Service\Job\JobStatusService::class);
+
+        $this->client->request('GET', '/en/admin/jobs/' . $m[1] . '/progress?return=/en/risk/');
+        self::assertSelectorTextContains('[data-async-job-target="backLink"]', 'Back');
+
+        $jobs->updatePayload($m[1], ['_next_label' => 'Next: check fields']);
+        $this->client->request('GET', '/en/admin/jobs/' . $m[1] . '/progress?return=/en/risk/');
+        self::assertSelectorTextContains('[data-async-job-target="backLink"]', 'Next: check fields');
+    }
+
     private function user(Tenant $tenant, string $marker): User
     {
         $user = new User();
