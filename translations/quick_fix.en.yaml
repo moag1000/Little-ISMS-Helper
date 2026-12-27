@@ -76,6 +76,7 @@ quick_fix:
         step_kritis_catalogue: 'KRITIS catalogue'
         step_iso22301_catalogue: 'ISO 22301 catalogue'
         step_derived_mappings: 'Derived mappings'
+        step_elementary_threats: 'Elementary threats (BSI 200-3)'
         button: 'Run update steps now'
         flash:
             ok: 'Update steps completed.'

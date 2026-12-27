@@ -169,13 +169,13 @@ incident	1
 incident.bcm_impact_page	1
 incident.bcm_impact_page.level	1
 incident.category	5
-incident.nis2_category	1
-incident.nis2_compliance	1
-incident.nis2_reason	1
 incident.dora_assessment.criterion	1
 incident.dora_assessment.reason	1
 incident.dora_assessment.state	1
 incident.dora_assessment.verdict	1
+incident.nis2_category	1
+incident.nis2_compliance	1
+incident.nis2_reason	1
 incident.reporting.duty	2
 incident.severity	7
 incident.status	3
@@ -381,6 +381,7 @@ supplier.questionnaire.status	1
 tags.type	1
 tenant.action	1
 threat_intelligence.tlp	1
+threats.category	1
 tia.mechanism	4
 tia.risk	5
 tia.status	1

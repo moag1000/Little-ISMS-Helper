@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'threats.asset_title'|trans({'%name%': asset.name}, 'bsi_threats') }}{% endblock %}
+
+{% block body %}
+{% import '_components/_fa_page_header.html.twig' as _fa_page_header %}
+{{ _fa_page_header.render({
+    title: 'threats.asset_title'|trans({'%name%': asset.name}, 'bsi_threats'),
+    subtitle: 'threats.asset_subtitle'|trans({'%assessed%': coverage.assessed, '%total%': coverage.total}, 'bsi_threats')
+}) }}
+<div class="container-fluid">
+    <p class="mb-3">
+        <a href="{{ path('app_bsi_grundschutz_threats') }}">{{ 'threats.back'|trans({}, 'bsi_threats') }}</a>
+    </p>
+    {% if coverage.total == 0 %}
+        {% include '_components/_empty_state.html.twig' with {
+            icon: 'nav-collection',
+            title: 'threats.no_catalogue.title'|trans({}, 'bsi_threats'),
+            message: 'threats.no_catalogue.message'|trans({}, 'bsi_threats'),
+        } %}
+    {% else %}
+        {% embed '_components/_fa_table.html.twig' with { compact: true, coverage: coverage, asset: asset } %}
+            {% block table_head %}
+                <tr>
+                    <th scope="col" class="fa-table__th">{{ 'threats.col.id'|trans({}, 'bsi_threats') }}</th>
+                    <th scope="col" class="fa-table__th">{{ 'threats.col.threat'|trans({}, 'bsi_threats') }}</th>
+                    <th scope="col" class="fa-table__th">{{ 'threats.col.category'|trans({}, 'bsi_threats') }}</th>
+                    <th scope="col" class="fa-table__th">{{ 'threats.col.assessment'|trans({}, 'bsi_threats') }}</th>
+                </tr>
+            {% endblock %}
+            {% block table_body %}
+                {% for row in coverage.rows %}
+                    <tr class="fa-table__row">
+                        <th scope="row" class="fa-table__cell">{{ row.threat.threatId }}</th>
+                        <td class="fa-table__cell">{{ app.request.locale == 'en' and row.threat.nameEn ? row.threat.nameEn : row.threat.name }}</td>
+                        <td class="fa-table__cell">{{ ('threats.category.' ~ row.threat.category)|trans({}, 'bsi_threats') }}</td>
+                        <td class="fa-table__cell">
+                            {% for risk in row.risks %}
+                                <a href="{{ path('app_risk_show', {id: risk.id}) }}">{{ risk.title }}</a>
+                                {% include '_components/_badge.html.twig' with {
+                                    variant: 'severity',
+                                    severity: risk_level_band(risk.inherentRiskLevel, risk.tenant),
+                                    content: risk.inherentRiskLevel,
+                                } %}
+                            {% else %}
+                                <span class="text-muted">{{ 'threats.open'|trans({}, 'bsi_threats') }}</span>
+                                <a href="{{ path('app_risk_new', {fromAsset: asset.id, fromElementaryThreat: row.threat.id}) }}">{{ 'threats.assess'|trans({}, 'bsi_threats') }}</a>
+                            {% endfor %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            {% endblock %}
+        {% endembed %}
+    {% endif %}
+</div>
+{% endblock %}

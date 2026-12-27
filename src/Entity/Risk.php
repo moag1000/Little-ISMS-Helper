@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Util\ImmutableDate;
+use App\Entity\Trait\RiskThreatLinksTrait;
 use App\Entity\Trait\RiskOwnerPersonTrait;
 use App\Entity\Trait\RiskReviewTrailTrait;
 use App\Risk\RiskMatrixThresholds;
@@ -80,6 +81,7 @@ use Symfony\Component\Validator\Context\ExecutionContextInterface;
 )]
 class Risk
 {
+    use RiskThreatLinksTrait;
     use RiskOwnerPersonTrait;
     use RiskReviewTrailTrait;
 
@@ -384,24 +386,6 @@ class Risk
     #[ORM\Column(type: Types::JSON, nullable: true)]
     #[Groups(['risk:read', 'risk:write'])]
     private ?array $communicationPlan = null;
-
-    /**
-     * Link to ThreatIntelligence entity for structured threat data
-     */
-    #[ORM\ManyToOne(targetEntity: ThreatIntelligence::class)]
-    #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
-    #[Groups(['risk:read', 'risk:write']), ModuleField('vulnerability_intel')]
-    #[MaxDepth(1)]
-    private ?ThreatIntelligence $threatIntelligence = null;
-
-    /**
-     * Link to Vulnerability entity for structured vulnerability data
-     */
-    #[ORM\ManyToOne(targetEntity: Vulnerability::class)]
-    #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
-    #[Groups(['risk:read', 'risk:write']), ModuleField('vulnerability_intel')]
-    #[MaxDepth(1)]
-    private ?Vulnerability $linkedVulnerability = null;
 
     /**
      * @var Collection<int, Control>
@@ -1180,28 +1164,6 @@ class Risk
     public function setCommunicationPlan(?array $communicationPlan): static
     {
         $this->communicationPlan = $communicationPlan;
-        return $this;
-    }
-
-    public function getThreatIntelligence(): ?ThreatIntelligence
-    {
-        return $this->threatIntelligence;
-    }
-
-    public function setThreatIntelligence(?ThreatIntelligence $threatIntelligence): static
-    {
-        $this->threatIntelligence = $threatIntelligence;
-        return $this;
-    }
-
-    public function getLinkedVulnerability(): ?Vulnerability
-    {
-        return $this->linkedVulnerability;
-    }
-
-    public function setLinkedVulnerability(?Vulnerability $linkedVulnerability): static
-    {
-        $this->linkedVulnerability = $linkedVulnerability;
         return $this;
     }
 

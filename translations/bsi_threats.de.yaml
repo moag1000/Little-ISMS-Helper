@@ -1,0 +1,27 @@
+threats:
+  title: 'Elementare Gefährdungen (BSI 200-3)'
+  subtitle: 'Je Zielobjekt die %total% elementaren Gefährdungen: bewertet, wenn ein Risiko des Objekts sie benennt.'
+  asset_title: 'Gefährdungen für %name%'
+  asset_subtitle: '%assessed% von %total% Gefährdungen bewertet. Ob eine Gefährdung für das Objekt unerheblich ist, entscheidet die verantwortliche Person und hält es im Risiko fest.'
+  back: 'Zurück zur Objektliste'
+  open: 'Nicht bewertet'
+  assess: 'Risiko anlegen'
+  col:
+    asset: 'Zielobjekt'
+    protection: 'Höchster Schutzbedarf'
+    assessed: 'Bewertet'
+    id: 'Nr.'
+    threat: 'Gefährdung'
+    category: 'Gruppe'
+    assessment: 'Bewertung'
+  category:
+    force_majeure: 'Höhere Gewalt'
+    human: 'Menschliche Handlungen'
+    organizational: 'Organisatorische Mängel'
+    technical: 'Technisches Versagen'
+  empty:
+    title: 'Keine aktiven Assets'
+    message: 'Gefährdungen werden je Zielobjekt bewertet. Erfassen Sie zuerst ein Asset.'
+  no_catalogue:
+    title: 'Katalog nicht geladen'
+    message: 'Die elementaren Gefährdungen werden nach dem nächsten Update automatisch geladen.'

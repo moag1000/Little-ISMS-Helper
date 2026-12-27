@@ -71,7 +71,7 @@ Detailed standards references are in separate files. **Read only when needed:**
 |-----------|------|----------|
 | BSI 200-1 ISMS | `references/BSI_200_1.md` | ISMS requirements, management system |
 | BSI 200-2 Methodik | `references/BSI_200_2.md` | Grundschutz methodology, Absicherung levels |
-| BSI 200-3 Risikoanalyse | `references/BSI_200_3.md` | Risk analysis, threat/vulnerability pairing |
+| BSI 200-3 Risikoanalyse | `references/BSI_200_3.md` | Risk analysis, threat/vulnerability pairing; in the app: `Risk.elementaryThreat` (G 0.1–G 0.47, Kompendium numbering), page `/bsi-grundschutz-gefaehrdungen`, [docs/BSI.md](../../../docs/BSI.md) §9a. The app uses its own risk scales, not the 200-3 levels; the catalogue texts are not yet checked against the primary text of the Kompendium edition |
 | BSI 200-4 BCM | `references/BSI_200_4.md` | Business continuity, BIA, Notfallplanung |
 | IT-Grundschutz Bausteine | `references/BSI_KOMPENDIUM.md` | Building blocks, requirements, implementation |
 | BSI C5:2020 | `references/BSI_C5_2020.md` | Cloud criteria, audit, compliance |
