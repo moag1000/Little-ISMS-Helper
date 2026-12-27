@@ -2510,3 +2510,13 @@ show:
         fulfillment: 'Erfüllung'
         requirements: 'Anforderungen'
         comments: 'Kommentare'
+flash:
+    owasp_2025_report_missing: 'Der OWASP-Sicherheitsbericht 2025 liegt auf dieser Installation nicht vor.'
+    owasp_2021_report_missing: 'Der OWASP-Sicherheitsbericht 2021 liegt auf dieser Installation nicht vor.'
+    wizard_unavailable: 'Der Assistent ist nicht verfügbar oder ein dafür nötiges Modul ist nicht aktiv.'
+    assessment_failed: 'Die Bewertung ist fehlgeschlagen.'
+    snapshot_unavailable: 'Der Snapshot ist auf dieser Installation nicht verfügbar.'
+    snapshot_needs_tenant: 'Für einen Snapshot müssen Sie angemeldet und einer Organisation zugeordnet sein.'
+    sso_provider_unavailable: 'Der Anmeldedienst wurde nicht gefunden oder ist abgeschaltet.'
+    logo_upload_invalid: 'Das Logo wurde nicht hochgeladen: %error%'
+    logo_upload_failed: 'Das Logo konnte nicht hochgeladen werden. Bitte erneut versuchen.'

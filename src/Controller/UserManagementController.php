@@ -169,7 +169,7 @@ class UserManagementController extends AbstractController
     ): Response {
 
         if (!$this->isCsrfTokenValid('bulk_actions', $request->request->getString('_token'))) {
-            $this->addFlash('error', 'Invalid CSRF token');
+            $this->addFlash('error', 'common.csrf_invalid');
             return $this->redirectToRoute('user_management_index');
         }
 
@@ -786,7 +786,7 @@ class UserManagementController extends AbstractController
             $validation = $this->fileUploadSecurityService->validateImage($uploadedFile);
 
             if (!$validation['valid']) {
-                $this->addFlash('warning', 'Avatar upload failed: ' . $validation['error']);
+                $this->addFlash('warning', 'profile.error.avatar_upload_failed');
                 $this->logger->warning('Avatar upload validation failed', [
                     'user_email' => $user->getEmail(),
                     'error' => $validation['error'],
@@ -826,7 +826,7 @@ class UserManagementController extends AbstractController
                 'user_email' => $user->getEmail(),
                 'error' => $e->getMessage(),
             ]);
-            $this->addFlash('warning', 'Avatar upload failed. Please try again.');
+            $this->addFlash('warning', 'profile.error.avatar_upload_failed');
             return null;
         }
     }

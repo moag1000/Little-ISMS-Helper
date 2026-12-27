@@ -2509,3 +2509,13 @@ show:
         fulfillment: 'Fulfillment'
         requirements: 'Requirements'
         comments: 'Comments'
+flash:
+    owasp_2025_report_missing: 'The OWASP 2025 security report is not available on this installation.'
+    owasp_2021_report_missing: 'The OWASP 2021 security report is not available on this installation.'
+    wizard_unavailable: 'The wizard is not available or a module it needs is not active.'
+    assessment_failed: 'The assessment failed.'
+    snapshot_unavailable: 'The snapshot is not available on this installation.'
+    snapshot_needs_tenant: 'A snapshot needs a signed-in user who belongs to an organisation.'
+    sso_provider_unavailable: 'The sign-in provider was not found or is switched off.'
+    logo_upload_invalid: 'The logo was not uploaded: %error%'
+    logo_upload_failed: 'The logo could not be uploaded. Please try again.'

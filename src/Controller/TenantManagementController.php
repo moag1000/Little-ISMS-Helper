@@ -487,7 +487,7 @@ class TenantManagementController extends AbstractController
             $validation = $this->fileUploadSecurityService->validateImage($uploadedFile);
 
             if (!$validation['valid']) {
-                $this->addFlash('warning', 'Logo upload failed: ' . $validation['error']);
+                $this->addFlash('warning', $this->translator->trans('flash.logo_upload_invalid', ['%error%' => $validation['error']], 'messages'));
                 $this->logger->warning('Logo upload validation failed', [
                     'tenant_code' => $tenant->getCode(),
                     'error' => $validation['error'],
@@ -521,7 +521,7 @@ class TenantManagementController extends AbstractController
                 'tenant_code' => $tenant->getCode(),
                 'error' => $e->getMessage(),
             ]);
-            $this->addFlash('warning', 'Logo upload failed. Please try again.');
+            $this->addFlash('warning', 'flash.logo_upload_failed');
             return null;
         }
     }
