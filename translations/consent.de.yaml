@@ -149,6 +149,8 @@ consent:
         revoked: Einwilligung widerrufen.
         deleted: Einwilligung gelöscht.
     error:
+        revocation_reason_required: 'Bitte einen Grund für den Widerruf angeben.'
+        revocation_failed: 'Der Widerruf konnte nicht gespeichert werden. Es wurde nichts geändert.'
         cannot_edit_status: 'Einwilligungen mit diesem Status können nicht bearbeitet werden.'
         invalid_token: 'Ungültiger Sicherheitstoken.'
     warning:

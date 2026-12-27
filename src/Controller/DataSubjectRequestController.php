@@ -14,6 +14,8 @@ use App\Controller\Trait\InPageFormTrait;
 use App\Controller\Trait\ModuleGatedControllerTrait;
 use App\Controller\Trait\BulkActionTrait;
 use App\Entity\DataSubjectRequest;
+use App\Entity\User;
+use App\Lifecycle\FourEyes\LifecycleCountersign;
 use App\Enum\DataSubjectRequestStatus;
 use App\Form\DataSubjectRequestType;
 use App\Repository\CommentRepository;
@@ -63,6 +65,7 @@ class DataSubjectRequestController extends AbstractController
         private readonly ModuleConfigurationService $moduleService,
         private readonly Security $security,
         private readonly PersonalDataVisibility $personalData,
+        private readonly LifecycleCountersign $countersign,
         private readonly ?TenantContext $tenantContext = null,
         private readonly ?CommentRepository $commentRepository = null,
         private readonly ?DataSubjectRequestRepository $dataSubjectRequestRepository = null,
@@ -138,6 +141,8 @@ class DataSubjectRequestController extends AbstractController
         }
 
         $dsr = new DataSubjectRequest();
+        // The organisation is validated with the form, so it is set before, not only when saving (#1649).
+        $dsr->setTenant($this->tenantContext?->getCurrentTenant());
 
         $form = $this->createForm(DataSubjectRequestType::class, $dsr);
         $form->handleRequest($request);
@@ -394,9 +399,15 @@ class DataSubjectRequestController extends AbstractController
         }
 
         try {
-            $this->dataSubjectRequestService->reject($dsr, $rejectionReason);
+            $actor = $this->security->getUser();
+            // Rejecting is a four-eyes step: ask for the second person the way the status menu does.
+            if ($actor instanceof User && $this->countersign->requestIfNeeded($dsr, 'data_subject_request_lifecycle', 'reject', $actor, $rejectionReason) !== null) {
+                $this->flashInfo('dsr.flash.countersign_requested');
+                return $this->redirectToRoute('app_data_subject_request_show', ['id' => $dsr->getId()]);
+            }
+            $this->dataSubjectRequestService->reject($dsr, $rejectionReason, $actor instanceof User ? $actor : null);
             $this->flashSuccess('dsr.flash.rejected');
-        } catch (RuntimeException $e) {
+        } catch (RuntimeException|\DomainException $e) {
             $this->addFlash('error', $e->getMessage());
         }
 

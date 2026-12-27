@@ -149,6 +149,8 @@ consent:
         revoked: Consent revoked.
         deleted: Consent deleted.
     error:
+        revocation_reason_required: 'Please give a reason for the withdrawal.'
+        revocation_failed: 'The withdrawal could not be saved. Nothing was changed.'
         cannot_edit_status: 'Consents with this status cannot be edited.'
         invalid_token: 'Invalid security token.'
     warning:
