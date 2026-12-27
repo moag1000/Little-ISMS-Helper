@@ -43,6 +43,7 @@ final class AdminHubCatalog
      *         requiredAttribute?: string,
      *         requiredRole?: string,
      *         requiredModule?: string,
+     *         requiresDoraObligation?: bool,
      *     }>,
      * }>
      *
@@ -58,6 +59,8 @@ final class AdminHubCatalog
      *  - `requiredRole` — hard role guard (fallback when no voter
      *    attribute applies)
      *  - `requiredModule` — feature-flag (`ModuleConfigurationService`)
+     *  - `requiresDoraObligation` — hidden for organisations that are not DORA-obliged
+     *    (their page would only bounce to the dashboard)
      */
     public function getGroups(): array
     {
@@ -339,15 +342,6 @@ final class AdminHubCatalog
                         'route' => 'app_admin_incident_sla_config',
                         'requiredAttribute' => 'ADMIN_OWN_TENANT',
                     ],
-                    // scope: own-tenant audit-log monitoring
-                    [
-                        'key' => 'audit_log_monitoring',
-                        'icon' => 'fa-icon--nav-activity',
-                        'label' => 'admin.hub.module.audit_log_monitoring.label',
-                        'description' => 'admin.hub.module.audit_log_monitoring.desc',
-                        'route' => 'monitoring_audit_log',
-                        'requiredAttribute' => 'ADMIN_OWN_TENANT',
-                    ],
                     // scope: own-tenant workflow overlay configuration
                     [
                         'key' => 'workflow_overlay',
@@ -395,6 +389,7 @@ final class AdminHubCatalog
                         'description' => 'admin.hub.module.dora_roi.desc',
                         'route' => 'dora_roi_index',
                         'requiredModule' => 'nis2_dora',
+                        'requiresDoraObligation' => true,
                         'requiredAttribute' => 'ADMIN_OWN_TENANT',
                     ],
                 ],
