@@ -79,26 +79,4 @@ final class ApiTokenManager
             description: sprintf('API token "%s" revoked', $token->getLabel()),
         );
     }
-
-    /**
-     * Revokes every token of one account (access tokens, assistant tokens and connected apps). Used when the
-     * password is reset through a link: whoever held the old password or a stolen token must not keep access.
-     *
-     * @return int number of tokens that were still active
-     */
-    public function revokeAllFor(User $user): int
-    {
-        $count = (int) $this->entityManager->createQuery('UPDATE ' . ApiToken::class . ' t SET t.revoked = true WHERE t.user = :u AND t.revoked = false')
-            ->setParameter('u', $user)->execute();
-        if ($count > 0) {
-            $this->auditLogger->logCustom(
-                action: 'api_token.revoked_all',
-                entityType: 'User',
-                entityId: $user->getId(),
-                description: sprintf('%d API token(s) revoked because the password was reset', $count),
-            );
-        }
-
-        return $count;
-    }
 }

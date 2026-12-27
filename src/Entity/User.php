@@ -88,6 +88,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(type: Types::BOOLEAN)]
     private bool $isVerified = false;
 
+    /** Not stored: set for the one flush of a login re-hash. */
+    private bool $passwordHashUpgradeOnly = false;
+
     /** SHA-256 of the one-time link that sets a first or a new password; never the link itself. */
     #[ORM\Column(length: 64, nullable: true)]
     private ?string $passwordLinkHash = null;
@@ -362,8 +365,29 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this->password;
     }
 
+    /**
+     * The same password in a stronger hash (login re-hash): no new password, so nothing that hangs on "the
+     * password changed" (API tokens, see RevokeApiTokensOnDeactivationListener) reacts.
+     */
+    public function upgradePasswordHash(string $hash): static
+    {
+        $this->password = $hash;
+        $this->passwordHashUpgradeOnly = true;
+
+        return $this;
+    }
+
+    public function consumePasswordHashUpgradeMark(): bool
+    {
+        $was = $this->passwordHashUpgradeOnly;
+        $this->passwordHashUpgradeOnly = false;
+
+        return $was;
+    }
+
     public function setPassword(?string $password): static
     {
+        $this->passwordHashUpgradeOnly = false;
         $this->password = $password;
         // Any new password (profile, administrator, import, restore) ends an open invitation or reset link.
         $this->passwordLinkHash = null;
