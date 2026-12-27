@@ -67,6 +67,7 @@ final class MyDayAggregator
         private readonly UrlGeneratorInterface $urls,
         private readonly PersonaResolver $personaResolver,
         private readonly ObligationInbox $inbox,
+        private readonly \App\Lifecycle\FourEyes\CountersignDecisions $countersign,
     ) {
     }
 
@@ -92,7 +93,10 @@ final class MyDayAggregator
             if (in_array($bucket, self::OWN_BUCKETS, true)) {
                 continue;
             }
-            $buckets[$bucket][] = $this->mapObligation($obligation);
+            $item = $this->mapObligation($obligation, $user);
+            if ($item !== null) {
+                $buckets[$bucket][] = $item;
+            }
         }
         $deadlineBuckets = array_keys($buckets);
 
@@ -115,25 +119,35 @@ final class MyDayAggregator
     }
 
     /**
-     * @return array<string, mixed>
+     * @return array<string, mixed>|null null = not for this person
      */
-    private function mapObligation(Obligation $obligation): array
+    private function mapObligation(Obligation $obligation, User $user): ?array
     {
         $record = $obligation->record;
         if ($record instanceof WorkflowInstance) {
             return $this->mapWorkflow($record, false); // the approver decides here, overdue or not
         }
         if ($record instanceof FourEyesApprovalRequest) {
+            // #1656: only a person who may really confirm gets the button; the requester sees that the request waits.
+            $mayConfirm = $this->countersign->mayConfirm($record, $user);
+            $isRequester = $record->getRequestedBy()?->getId() === $user->getId();
+            if (!$mayConfirm && !$isRequester) {
+                return null;
+            }
+            $view = $record->getActionType() === FourEyesApprovalRequest::ACTION_LIFECYCLE_TRANSITION ? $this->countersign->describe($record) : null;
+
             return [
                 'priority'    => 'medium',
                 'due_date'    => $record->getExpiresAt(),
-                'link'        => $this->urls->generate('app_four_eyes_inbox'),
+                'link'        => $view['link'] ?? $this->urls->generate('app_four_eyes_inbox'),
                 'entity_type' => 'four_eyes',
-                'tone'        => 'warning',
+                'tone'        => $mayConfirm ? 'warning' : 'info',
                 'title'       => $record->getActionType(), // translated by MyDayInboxEnricher
                 'subtitle'    => $record->getRequestedBy()?->getFullName() ?? '—',
                 'badge'       => 'pending',
-                'four_eyes_id' => $record->getId(),
+                'four_eyes_id' => $mayConfirm ? $record->getId() : null,
+                'four_eyes_waiting' => !$mayConfirm,
+                'four_eyes_view' => $view,
             ];
         }
 

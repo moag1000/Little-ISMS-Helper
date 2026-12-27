@@ -134,6 +134,38 @@ final class PrivacyStepButtonsTest extends WebTestCase
     }
 
     #[Test]
+    public function onlyAPersonWhoMayConfirmGetsTheButtonAndTheRequesterSeesItWaiting(): void
+    {
+        $dsr = (new DataSubjectRequest())->setTenant($this->tenant)->setRequestType('access')->setDataSubjectName('X Y')
+            ->setDescription('d')->setReceivedAt(new DateTimeImmutable())->setStatus('in_progress');
+        $this->em->persist($dsr);
+        $outsider = $this->user('outsider_' . uniqid(), ['ROLE_MANAGER']);
+        $this->em->flush();
+        $this->client->request('POST', '/en/data-subject-request/' . $dsr->getId() . '/reject', [
+            '_token' => $this->token('reject' . $dsr->getId(), '/en/data-subject-request'),
+            'rejection_reason' => 'offensichtlich unbegründet',
+        ]);
+        $request = $this->em->getRepository(FourEyesApprovalRequest::class)->findOneBy(['actionType' => FourEyesApprovalRequest::ACTION_LIFECYCLE_TRANSITION], ['id' => 'DESC']);
+        self::assertNotNull($request);
+
+        $decisions = static::getContainer()->get(\App\Lifecycle\FourEyes\CountersignDecisions::class);
+        self::assertFalse($decisions->mayConfirm($request, $this->dpo), 'the requester never confirms their own request');
+        self::assertTrue($decisions->mayConfirm($request, $this->secondDpo), 'the second person with the role may');
+        self::assertFalse($decisions->mayConfirm($request, $outsider), 'a manager without the role of the step is not offered the button');
+
+        $this->client->request('GET', '/en/four-eyes/inbox');
+        $own = (string) $this->client->getResponse()->getContent();
+        self::assertStringContainsString('Waits for a counter-signature', $own, 'the requester sees it waiting');
+        self::assertStringNotContainsString('/four-eyes/' . $request->getId() . '/approve', $own, 'and gets no approve button');
+
+        $this->client->loginUser($this->secondDpo);
+        $this->client->request('GET', '/en/four-eyes/inbox');
+        $second = (string) $this->client->getResponse()->getContent();
+        self::assertStringContainsString('/four-eyes/' . $request->getId() . '/approve', $second);
+        self::assertStringNotContainsString('entity_type', $second, 'words, not the stored JSON');
+    }
+
+    #[Test]
     public function notifyingTheAuthorityDoesNotWaitForASecondPerson(): void
     {
         $breach = (new DataBreach())->setTenant($this->tenant)->setReferenceNumber('B-' . uniqid())->setTitle('Panne')

@@ -11,13 +11,17 @@
         subtitle: 'four_eyes.inbox.lead'|trans({}, 'four_eyes')
     }) }}
 
-    {% if requests is empty %}
+    {% if requests is empty and own is empty %}
         {% embed '_components/_fa_alert.html.twig' with { props: { variant: 'success', icon: 'status-ok' } } %}
             {% block alert_body %}{{ 'four_eyes.inbox.empty'|trans({}, 'four_eyes') }}{% endblock %}
         {% endembed %}
-    {% else %}
-        <div class="list-group">
-            {% for r in requests %}
+    {% endif %}
+
+    {% if requests is not empty %}
+        <div class="list-group mb-4">
+            {% for row in requests %}
+                {% set r = row.request %}
+                {% set v = row.view %}
                 <div class="list-group-item">
                     <div class="d-flex justify-content-between align-items-start gap-3">
                         <div class="flex-grow-1">
@@ -25,17 +29,24 @@
                                 <span class="fa-status-pill fa-status-pill--primary">
                                     {{ ('four_eyes.action.' ~ r.actionType)|trans({}, 'four_eyes') }}
                                 </span>
-                                <strong>#{{ r.id }}</strong>
-                                <span class="text-muted">·</span>
-                                <small class="text-muted">
-                                    {{ 'four_eyes.requested_by'|trans({}, 'four_eyes') }}
-                                    {{ r.requestedBy.fullName|default(r.requestedBy.email) }}
-                                </small>
+                                {% if v and v.record != '' %}
+                                    {% if v.link %}<a href="{{ v.link }}"><strong>{{ v.record }}</strong></a>{% else %}<strong>{{ v.record }}</strong>{% endif %}
+                                {% endif %}
                             </div>
-                            <div class="small">
-                                {{ 'four_eyes.expires_at'|trans({}, 'four_eyes') }}: {{ r.expiresAt|fa_datetime }}
+                            {% if v and v.from and v.to %}
+                                <div class="small">{{ v.from }} → {{ v.to }}</div>
+                            {% endif %}
+                            {% if v and v.reason %}
+                                <div class="small text-muted">{{ 'four_eyes.reason'|trans({}, 'four_eyes') }}: {{ v.reason }}</div>
+                            {% endif %}
+                            <div class="small text-muted">
+                                {{ 'four_eyes.requested_by'|trans({}, 'four_eyes') }}
+                                {{ r.requestedBy.fullName|default(r.requestedBy.email) }}
+                                · {{ 'four_eyes.expires_at'|trans({}, 'four_eyes') }}: {{ r.expiresAt|fa_datetime }}
                             </div>
-                            <pre class="small bg-body-secondary p-2 mt-2 mb-0">{{ r.payload|json_encode(constant('JSON_PRETTY_PRINT')) }}</pre>
+                            {% if not v %}
+                                <pre class="small bg-body-secondary p-2 mt-2 mb-0">{{ r.payload|json_encode(constant('JSON_PRETTY_PRINT') b-or constant('JSON_UNESCAPED_UNICODE') b-or constant('JSON_UNESCAPED_SLASHES')) }}</pre>
+                            {% endif %}
                         </div>
                         <div class="d-flex flex-column gap-2">
                             {% include 'four_eyes/_decision_buttons.html.twig' with { requestId: r.id } only %}
@@ -50,6 +61,25 @@
                 </div>
 
                 {% include 'four_eyes/_reject_modal.html.twig' with { requestId: r.id } only %}
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% if own is not empty %}
+        <h2 class="h5">{{ 'four_eyes.own.title'|trans({}, 'four_eyes') }}</h2>
+        <p class="text-muted small">{{ 'four_eyes.waiting'|trans({}, 'four_eyes') }}</p>
+        <div class="list-group">
+            {% for row in own %}
+                {% set r = row.request %}
+                {% set v = row.view %}
+                <div class="list-group-item">
+                    <span class="fa-status-pill fa-status-pill--info">{{ ('four_eyes.action.' ~ r.actionType)|trans({}, 'four_eyes') }}</span>
+                    {% if v and v.record != '' %}
+                        {% if v.link %}<a href="{{ v.link }}"><strong>{{ v.record }}</strong></a>{% else %}<strong>{{ v.record }}</strong>{% endif %}
+                        {% if v.from and v.to %}<span class="small"> · {{ v.from }} → {{ v.to }}</span>{% endif %}
+                    {% endif %}
+                    <div class="small text-muted">{{ 'four_eyes.expires_at'|trans({}, 'four_eyes') }}: {{ r.expiresAt|fa_datetime }}</div>
+                </div>
             {% endfor %}
         </div>
     {% endif %}

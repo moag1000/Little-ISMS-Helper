@@ -89,19 +89,32 @@ final class TransitionAccess
             return;
         }
 
+        if (!$this->mayApply($entity, $workflowName, $transitionName, $actor)) {
+            throw new TransitionAccessDeniedException($workflowName, $transitionName, $this->rolesOf($entity, $workflowName, $transitionName));
+        }
+    }
+
+    /**
+     * Whether this person holds what the step asks (role or responsibility). The one rule behind
+     * {@see assertAllowed()}, also asked beforehand by the counter-sign inbox so that nobody is offered a button
+     * the step would refuse (#1656).
+     */
+    public function mayApply(object $entity, string $workflowName, string $transitionName, User $actor): bool
+    {
         $effective = $this->resolver->resolve($entity, $workflowName, $transitionName);
-        /** @var list<string> $roles */
-        $roles = array_values(array_filter((array) ($effective['roles'] ?? []), 'is_string'));
-        if ($roles === [] && ($effective['responsible'] ?? false) !== true) {
-            return;
+        if ($this->rolesOf($entity, $workflowName, $transitionName) === [] && ($effective['responsible'] ?? false) !== true) {
+            return true;
         }
 
-        $attribute = LifecycleVoter::ATTRIBUTE_PREFIX . $workflowName . '.' . $transitionName;
-        if ($this->security->isGrantedForUser($actor, $attribute, $entity)) {
-            return;
-        }
+        return $this->security->isGrantedForUser($actor, LifecycleVoter::ATTRIBUTE_PREFIX . $workflowName . '.' . $transitionName, $entity);
+    }
 
-        throw new TransitionAccessDeniedException($workflowName, $transitionName, $roles);
+    /** @return list<string> */
+    private function rolesOf(object $entity, string $workflowName, string $transitionName): array
+    {
+        $effective = $this->resolver->resolve($entity, $workflowName, $transitionName);
+
+        return array_values(array_filter((array) ($effective['roles'] ?? []), 'is_string'));
     }
 
     /**
