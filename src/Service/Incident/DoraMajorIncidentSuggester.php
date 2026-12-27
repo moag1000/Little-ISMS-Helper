@@ -19,7 +19,8 @@ use DateTimeImmutable;
  * not assessable}. A fact the incident does not record is "not assessable",
  * never "not met": the verdict "likely major" is only given when the recorded
  * facts alone meet the rule (worst case: every open criterion not met);
- * otherwise it stays "open". It never says "not major".
+ * otherwise it says "not major" only when even the best case (every open
+ * criterion met) cannot reach the rule, else it stays "open".
  *
  * @phpstan-type Row array{key: string, article: string, state: string, reason: string, params: array<string, string>}
  *
@@ -31,19 +32,22 @@ use DateTimeImmutable;
  * does not hold and stay "not assessable". Recurring incidents (Art. 8(2))
  * are shown as a hint only.
  */
-final class DoraMajorIncidentAssessor
+final class DoraMajorIncidentSuggester
 {
     public const string MET = 'met';
     public const string NOT_MET = 'not_met';
     public const string UNKNOWN = 'unknown';
 
     public const string VERDICT_LIKELY_MAJOR = 'likely_major';
+    public const string VERDICT_NOT_MAJOR = 'not_major';
     public const string VERDICT_OPEN = 'open';
 
     /** CDR Art. 9(1)(b). */
     public const int CLIENTS_THRESHOLD = 100_000;
     /** CDR Art. 9(3)(a), hours. */
     public const int DURATION_HOURS = 24;
+    /** CDR Art. 9(3)(b), minutes (2 hours). */
+    public const int DOWNTIME_MINUTES = 120;
     /** CDR Art. 9(6), EUR. */
     public const int COST_THRESHOLD_EUR = 100_000;
 
@@ -51,7 +55,7 @@ final class DoraMajorIncidentAssessor
      * @return array{
      *   verdict: string,
      *   critical: Row,
-     *   data: Row,
+     *   access: Row,
      *   thresholds: list<Row>,
      *   thresholdsMet: int,
      *   thresholdsOpen: int,
@@ -63,17 +67,17 @@ final class DoraMajorIncidentAssessor
         $now ??= new DateTimeImmutable();
 
         $critical = $this->critical($incident);
-        $data = $this->dataAccess();
+        $access = $this->dataAccess($incident);
         $thresholds = [
-            $this->clientsShare(),
+            $this->clientsShare($incident),
             $this->clientsCount($incident),
-            $this->counterpartsShare(),
-            $this->transactionsShare(),
-            $this->transactionsValue(),
-            $this->relevantClients(),
+            $this->counterpartsShare($incident),
+            $this->transactionsShare($incident),
+            $this->transactionsValue($incident),
+            $this->relevantClients($incident),
             $this->reputation($incident),
             $this->duration($incident, $now),
-            $this->downtime(),
+            $this->downtime($incident),
             $this->memberStates($incident),
             $this->dataImpact($incident),
             $this->costs($incident),
@@ -83,9 +87,9 @@ final class DoraMajorIncidentAssessor
         $open = count(array_filter($thresholds, static fn (array $c): bool => $c['state'] === self::UNKNOWN));
 
         return [
-            'verdict' => $this->verdict($critical, $data, $met),
+            'verdict' => $this->verdict($critical, $access, $met, $open),
             'critical' => $critical,
-            'data' => $data,
+            'access' => $access,
             'thresholds' => $thresholds,
             'thresholdsMet' => $met,
             'thresholdsOpen' => $open,
@@ -98,31 +102,45 @@ final class DoraMajorIncidentAssessor
      * The data-impact threshold of Art. 9(5)(a) is one of the "further" ones.
      *
      * @param Row $critical
-     * @param Row $data
+     * @param Row $access
      */
-    private function verdict(array $critical, array $data, int $met): string
+    private function verdict(array $critical, array $access, int $met, int $open): string
     {
         $reaches = static fn (bool $criticalOk, bool $dataOk, int $count): bool => $criticalOk && ($dataOk || $count >= 2);
 
         // Worst case: everything not recorded turns out "not met".
         $worst = $reaches(
             $critical['state'] === self::MET,
-            $data['state'] === self::MET,
+            $access['state'] === self::MET,
             $met,
         );
-        // The incident cannot state "no" for the criteria it has no field for,
-        // so the best case (everything open turns out "met") always stays
-        // reachable and a "not major" verdict is never given from here.
-        return $worst ? self::VERDICT_LIKELY_MAJOR : self::VERDICT_OPEN;
+        if ($worst) {
+            return self::VERDICT_LIKELY_MAJOR;
+        }
+
+        // Best case: everything not recorded turns out "met".
+        $best = $reaches(
+            $critical['state'] !== self::NOT_MET,
+            $access['state'] !== self::NOT_MET,
+            $met + $open,
+        );
+
+        return $best ? self::VERDICT_OPEN : self::VERDICT_NOT_MAJOR;
     }
 
     /**
-     * CDR Art. 6: services criticality. Only "supports critical or important functions" is recorded.
+     * CDR Art. 6: criticality of the services. An explicit answer wins; without
+     * one, a service for critical or important functions on the incident counts.
      *
      * @return Row
      */
     private function critical(Incident $incident): array
     {
+        $flag = $incident->isCriticalFunctionsAffected();
+        if ($flag !== null) {
+            return $this->row('critical', 'Art. 6', $flag ? self::MET : self::NOT_MET, $flag ? 'critical_yes' : 'critical_no');
+        }
+
         $count = $incident->getCriticalServicesAffected()->count();
         if ($count > 0) {
             return $this->row('critical', 'Art. 6(a)', self::MET, 'critical_met', ['%count%' => (string) $count]);
@@ -132,19 +150,23 @@ final class DoraMajorIncidentAssessor
     }
 
     /**
-     * CDR Art. 9(5)(b): successful malicious unauthorised access. Not recorded on the incident.
+     * CDR Art. 9(5)(b): successful malicious unauthorised access.
      *
      * @return Row
      */
-    private function dataAccess(): array
+    private function dataAccess(Incident $incident): array
     {
-        return $this->row('unauthorised_access', 'Art. 9(5)(b)', self::UNKNOWN, 'unauthorised_access_unknown');
+        return $this->flag('unauthorised_access', 'Art. 9(5)(b)', $incident->isUnauthorisedAccessSucceeded(), 'unauthorised_access');
     }
 
-    /** @return Row */
-    private function clientsShare(): array
+    /**
+     * CDR Art. 9(1)(a): share above 10 %.
+     *
+     * @return Row
+     */
+    private function clientsShare(Incident $incident): array
     {
-        return $this->row('clients_share', 'Art. 9(1)(a)', self::UNKNOWN, 'share_unknown');
+        return $this->share('clients_share', 'Art. 9(1)(a)', $incident->getClientsSharePercent(), 10);
     }
 
     /** @return Row */
@@ -164,37 +186,57 @@ final class DoraMajorIncidentAssessor
         );
     }
 
-    /** @return Row */
-    private function counterpartsShare(): array
+    /**
+     * CDR Art. 9(1)(c): share above 30 %.
+     *
+     * @return Row
+     */
+    private function counterpartsShare(Incident $incident): array
     {
-        return $this->row('counterparts_share', 'Art. 9(1)(c)', self::UNKNOWN, 'share_unknown');
-    }
-
-    /** @return Row */
-    private function transactionsShare(): array
-    {
-        return $this->row('transactions_share', 'Art. 9(1)(d)', self::UNKNOWN, 'share_unknown');
-    }
-
-    /** @return Row */
-    private function transactionsValue(): array
-    {
-        return $this->row('transactions_value', 'Art. 9(1)(e)', self::UNKNOWN, 'share_unknown');
-    }
-
-    /** @return Row */
-    private function relevantClients(): array
-    {
-        return $this->row('relevant_clients', 'Art. 9(1)(f)', self::UNKNOWN, 'relevant_unknown');
+        return $this->share('counterparts_share', 'Art. 9(1)(c)', $incident->getCounterpartsSharePercent(), 30);
     }
 
     /**
-     * Art. 9(2) refers to Art. 2(1)(a)-(d). The 1-5 reputation score is no such fact.
+     * CDR Art. 9(1)(d): share above 10 %.
+     *
+     * @return Row
+     */
+    private function transactionsShare(Incident $incident): array
+    {
+        return $this->share('transactions_share', 'Art. 9(1)(d)', $incident->getTransactionsCountSharePercent(), 10);
+    }
+
+    /**
+     * CDR Art. 9(1)(e): share above 10 %.
+     *
+     * @return Row
+     */
+    private function transactionsValue(Incident $incident): array
+    {
+        return $this->share('transactions_value', 'Art. 9(1)(e)', $incident->getTransactionsValueSharePercent(), 10);
+    }
+
+    /**
+     * CDR Art. 9(1)(f).
+     *
+     * @return Row
+     */
+    private function relevantClients(Incident $incident): array
+    {
+        return $this->flag('relevant_clients', 'Art. 9(1)(f)', $incident->isRelevantClientsAffected(), 'relevant');
+    }
+
+    /**
+     * CDR Art. 9(2) with Art. 2(1)(a)-(d). The 1-5 reputation score is no such fact and only a hint.
      *
      * @return Row
      */
     private function reputation(Incident $incident): array
     {
+        $reaction = $incident->isPublicOrClientReaction();
+        if ($reaction !== null) {
+            return $this->flag('reputation', 'Art. 9(2)', $reaction, 'reputation');
+        }
         $score = $incident->getReputationalImpact();
 
         return $this->row(
@@ -238,27 +280,35 @@ final class DoraMajorIncidentAssessor
     }
 
     /**
-     * CDR Art. 9(3)(b): service downtime above 2 h. No downtime figure on the incident.
+     * CDR Art. 9(3)(b): service downtime above 2 h.
      *
      * @return Row
      */
-    private function downtime(): array
+    private function downtime(Incident $incident): array
     {
-        return $this->row('downtime', 'Art. 9(3)(b)', self::UNKNOWN, 'downtime_unknown');
+        $minutes = $incident->getServiceDowntimeMinutes();
+        if ($minutes === null) {
+            return $this->row('downtime', 'Art. 9(3)(b)', self::UNKNOWN, 'downtime_unknown');
+        }
+        $met = $minutes > self::DOWNTIME_MINUTES;
+
+        return $this->row('downtime', 'Art. 9(3)(b)', $met ? self::MET : self::NOT_MET, $met ? 'downtime_met' : 'downtime_not_met', ['%minutes%' => (string) $minutes]);
     }
 
     /**
-     * CDR Art. 9(4): impact in at least two Member States. Only a yes/no for "cross-border" is recorded.
+     * CDR Art. 9(4): impact in at least two Member States.
      *
      * @return Row
      */
     private function memberStates(Incident $incident): array
     {
-        if (!$incident->isCrossBorderImpact()) {
-            return $this->row('member_states', 'Art. 9(4)', self::UNKNOWN, 'member_states_no_flag');
+        $count = $incident->getMemberStatesAffected();
+        if ($count === null) {
+            return $this->row('member_states', 'Art. 9(4)', self::UNKNOWN, 'member_states_unknown');
         }
+        $met = $count >= 2;
 
-        return $this->row('member_states', 'Art. 9(4)', self::UNKNOWN, 'member_states_count_missing');
+        return $this->row('member_states', 'Art. 9(4)', $met ? self::MET : self::NOT_MET, $met ? 'member_states_met' : 'member_states_not_met', ['%count%' => (string) $count]);
     }
 
     /**
@@ -296,6 +346,31 @@ final class DoraMajorIncidentAssessor
             $exceeded ? 'costs_met' : 'costs_not_met',
             ['%amount%' => number_format((float) $raw, 0, ',', '.')],
         );
+    }
+
+    /**
+     * @return Row
+     */
+    private function share(string $key, string $article, ?string $percent, int $threshold): array
+    {
+        if ($percent === null || !is_numeric($percent)) {
+            return $this->row($key, $article, self::UNKNOWN, 'share_unknown');
+        }
+        $met = (float) $percent > $threshold;
+
+        return $this->row($key, $article, $met ? self::MET : self::NOT_MET, $met ? 'share_met' : 'share_not_met', ['%percent%' => (string) (float) $percent, '%threshold%' => (string) $threshold]);
+    }
+
+    /**
+     * @return Row
+     */
+    private function flag(string $key, string $article, ?bool $value, string $reason): array
+    {
+        if ($value === null) {
+            return $this->row($key, $article, self::UNKNOWN, $reason . '_unknown');
+        }
+
+        return $this->row($key, $article, $value ? self::MET : self::NOT_MET, $reason . ($value ? '_yes' : '_no'));
     }
 
     /**

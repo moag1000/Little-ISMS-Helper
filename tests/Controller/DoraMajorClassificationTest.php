@@ -116,6 +116,28 @@ final class DoraMajorClassificationTest extends WebTestCase
     }
 
     #[Test]
+    public function theFactsForTheSuggestionAreOnTheFormOnlyForDoraOrganisations(): void
+    {
+        $url = static::getContainer()->get('router')->generate('app_incident_edit', ['id' => $this->incident->getId()]);
+        $field = 'select[name="incident[unauthorisedAccessSucceeded]"]';
+
+        $this->em->find(Tenant::class, $this->tenant->getId())->setDoraEntityCategory('financial_entity');
+        $this->em->flush();
+        $this->client->loginUser($this->user(['ROLE_MANAGER']));
+        $this->client->request('GET', $url);
+        self::assertResponseIsSuccessful();
+        self::assertSelectorExists($field);
+        self::assertSelectorExists('input[name="incident[serviceDowntimeMinutes]"]');
+
+        $this->em->find(Tenant::class, $this->tenant->getId())->setDoraEntityCategory(Tenant::DORA_NONE);
+        $this->em->flush();
+        $this->client->loginUser($this->user(['ROLE_MANAGER']));
+        $this->client->request('GET', $url);
+        self::assertResponseIsSuccessful();
+        self::assertSelectorNotExists($field);
+    }
+
+    #[Test]
     public function anIncidentCreatedAsMajorIsStampedOnCreation(): void
     {
         $incident = (new Incident())->setTitle('Neu ' . uniqid())->setIncidentNumber('INC-N-' . uniqid())
