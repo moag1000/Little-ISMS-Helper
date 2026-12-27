@@ -36,6 +36,7 @@ final class DoraRoiGapPresenter
                 'reason' => $gap['reason'],
                 'subject' => $gap['subject'],
                 'url' => $this->url($gap),
+                'route' => $this->route($gap),
             ];
         }
 
@@ -45,19 +46,41 @@ final class DoraRoiGapPresenter
     /** @param array{template: string, column: string, reason: string, subject: string, ref: string} $gap */
     private function url(array $gap): string
     {
+        [$route, $params] = $this->target($gap);
+
+        return $this->urls->generate($route, $params);
+    }
+
+    /**
+     * The route behind the link, so the page can show the link only to people it opens for (#1669): the
+     * organisation's own details are the administration's to maintain, a compliance manager sees who is responsible.
+     *
+     * @param array{template: string, column: string, reason: string, subject: string, ref: string} $gap
+     */
+    private function route(array $gap): string
+    {
+        return $this->target($gap)[0];
+    }
+
+    /**
+     * @param array{template: string, column: string, reason: string, subject: string, ref: string} $gap
+     * @return array{0: string, 1: array<string, int>}
+     */
+    private function target(array $gap): array
+    {
         [$type, $id] = array_pad(explode(':', $gap['ref'], 2), 2, '');
         if ($id !== '' && ctype_digit($id)) {
             if ($type === 'supplier') {
-                return $this->urls->generate('app_supplier_edit', ['id' => (int) $id]);
+                return ['app_supplier_edit', ['id' => (int) $id]];
             }
             if ($type === 'business_process') {
-                return $this->urls->generate('app_business_process_edit', ['id' => (int) $id]);
+                return ['app_business_process_edit', ['id' => (int) $id]];
             }
         }
         if (str_starts_with($gap['template'], 'B_01.')) {
-            return $this->urls->generate('admin_tenant_compliance_settings_current');
+            return ['admin_tenant_compliance_settings_current', []];
         }
 
-        return $this->urls->generate(self::TEMPLATE_LISTS[$gap['template']] ?? 'app_supplier_index');
+        return [self::TEMPLATE_LISTS[$gap['template']] ?? 'app_supplier_index', []];
     }
 }

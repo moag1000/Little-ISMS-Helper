@@ -179,11 +179,11 @@ final class VvtExportController extends AbstractController
     // ─── Private helpers ──────────────────────────────────────────────────────
 
     /**
-     * Render a friendly 404 page when no ProcessingActivities are recorded.
-     * Links to the creation form.
+     * "Nothing recorded yet" is a state, not an error (#1670): the notice with the link to the creation form,
+     * status 200 — a new organisation clicking the menu entry must not land on an error page.
      */
     private function renderNoActivities(): Response
     {
-        return $this->render('authority/vvt_export_no_activities.html.twig', [], new Response('', Response::HTTP_NOT_FOUND));
+        return $this->render('authority/vvt_export_no_activities.html.twig', [], new Response());
     }
 }

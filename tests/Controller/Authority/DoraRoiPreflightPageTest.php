@@ -67,7 +67,8 @@ final class DoraRoiPreflightPageTest extends WebTestCase
         self::assertResponseIsSuccessful();
         $links = $crawler->filter('#dora-roi-gaps a')->each(static fn ($a): string => (string) $a->attr('href'));
         self::assertContains('/en/supplier/' . $supplier->getId() . '/edit', $links, 'the contract gap links to the supplier');
-        self::assertNotEmpty(array_filter($links, static fn (string $h): bool => str_contains($h, 'tenant-compliance-settings')), 'entity gaps link to the organisation settings');
+        self::assertSame([], array_filter($links, static fn (string $h): bool => str_contains($h, 'tenant-compliance-settings')), 'a manager is not sent to a page that answers 403 (#1669)');
+        self::assertStringContainsString('maintained by the administration', $crawler->filter('#dora-roi-gaps')->text(), 'the gap says who maintains it');
         self::assertStringContainsString('Cloud ' . $uid, $crawler->filter('#dora-roi-gaps')->text());
     }
 

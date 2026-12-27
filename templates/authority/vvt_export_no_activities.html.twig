@@ -24,16 +24,16 @@
         {{ _fa_empty_state.render({
             mood:    'warning',
             title:   'eu_authorities.vvt.error.no_processing_activities'|trans,
-            text:    'Bitte legen Sie mindestens eine Verarbeitungstätigkeit an, bevor Sie das Verfahrensverzeichnis exportieren.',
+            text:    'eu_authorities.vvt.empty.text'|trans,
             actions: [
                 {
-                    label:   'Verarbeitungstätigkeit anlegen',
+                    label:   'eu_authorities.vvt.empty.create'|trans,
                     variant: 'primary',
                     icon:    'plus-lg',
                     href:    path('app_processing_activity_new')
                 },
                 {
-                    label:   'Zum Verfahrensverzeichnis',
+                    label:   'eu_authorities.vvt.empty.back'|trans,
                     variant: 'ghost',
                     icon:    'arrow-left',
                     href:    path('app_processing_activity_index')
