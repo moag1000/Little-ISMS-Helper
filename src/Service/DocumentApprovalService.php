@@ -279,7 +279,7 @@ class DocumentApprovalService
             }
 
             $this->emailNotificationService->sendGenericNotification(
-                sprintf('Document Approval Required: %s', $document->getOriginalFilename() ?? '(untitled)'),
+                new \Symfony\Component\Translation\TranslatableMessage('emails.subject.document_approval', ['%name%' => $document->getOriginalFilename() ?? '—'], 'emails'),
                 'emails/document_approval_notification.html.twig',
                 $context,
                 [$user],

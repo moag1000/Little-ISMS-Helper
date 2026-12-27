@@ -19,6 +19,10 @@ eu_authorities:
             export_xlsx: 'BfDI-XLSX exportieren'
             export_csv: 'BfDI-CSV exportieren'
             export_pdf: 'BfDI-PDF exportieren'
+        empty:
+            text: 'Legen Sie mindestens eine Verarbeitungstätigkeit an, bevor Sie das Verfahrensverzeichnis exportieren.'
+            create: 'Verarbeitungstätigkeit anlegen'
+            back: 'Zum Verfahrensverzeichnis'
         error:
             no_processing_activities: 'Keine Verarbeitungstätigkeiten erfasst — bitte mindestens eine anlegen.'
         column:
@@ -196,6 +200,7 @@ eu_authorities:
             what: 'Was fehlt'
             subject: 'Betrifft'
             fix: 'Pflegen'
+            by_admin: 'pflegt die Administration'
         placeholder:
             confirmation_number: 'z.B. EBA-2026-DORA-ROI-XXXX'
         scope:

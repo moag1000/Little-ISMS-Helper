@@ -171,10 +171,7 @@ final class AutoReactionTrainingAudienceAssignListener
         }
         try {
             $this->emailNotifier->sendGenericNotification(
-                sprintf(
-                    'Mandatory training assigned: %s',
-                    (string) ($training->getTitle() ?? '—')
-                ),
+                new \Symfony\Component\Translation\TranslatableMessage('emails.subject.training_assigned', ['%title%' => (string) ($training->getTitle() ?? '—')], 'emails'),
                 'emails/auto_reaction_training_assigned.html.twig',
                 [
                     'trainings' => [$training],

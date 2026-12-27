@@ -130,7 +130,7 @@ final class AssetSchutzbedarfDpiaListener
                 return;
             }
             $this->emailNotifier->sendGenericNotification(
-                sprintf('Asset Schutzbedarf raised — DPIA-Bedarf for %d PA(s)', count($pasNeedingDpia)),
+                new \Symfony\Component\Translation\TranslatableMessage('emails.subject.asset_protection_dpia', ['%count%' => count($pasNeedingDpia)], 'emails'),
                 'emails/asset_schutzbedarf_dpia_check.html.twig',
                 [
                     'asset' => $asset,

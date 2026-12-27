@@ -224,10 +224,7 @@ final class DocumentApprovalListener
                 return;
             }
 
-            $subject = sprintf(
-                'Approved ICT-Policy: %s',
-                (string) ($document->getOriginalFilename() ?? $document->getFilename() ?? 'document')
-            );
+            $subject = new \Symfony\Component\Translation\TranslatableMessage('emails.subject.ict_policy_approved', ['%name%' => (string) ($document->getOriginalFilename() ?? $document->getFilename() ?? '—')], 'emails');
             $this->emailNotifier->sendGenericNotification(
                 $subject,
                 'emails/document_approved_ict_policy.html.twig',

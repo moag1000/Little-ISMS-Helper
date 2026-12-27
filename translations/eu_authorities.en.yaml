@@ -19,6 +19,10 @@ eu_authorities:
             export_xlsx: 'Export BfDI-XLSX'
             export_csv: 'Export BfDI-CSV'
             export_pdf: 'Export BfDI-PDF'
+        empty:
+            text: 'Create at least one processing activity before you export the record of processing activities.'
+            create: 'Create processing activity'
+            back: 'To the record of processing activities'
         error:
             no_processing_activities: 'No processing activities recorded — please create at least one.'
         column:
@@ -196,6 +200,7 @@ eu_authorities:
             what: 'What is missing'
             subject: 'Concerns'
             fix: 'Maintain'
+            by_admin: 'maintained by the administration'
         placeholder:
             confirmation_number: 'e.g. EBA-2026-DORA-ROI-XXXX'
         scope:

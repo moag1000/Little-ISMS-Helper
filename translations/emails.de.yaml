@@ -1,4 +1,25 @@
 emails:
+    # Betreffzeilen in der Sprache der empfangenden Person (#1668)
+    subject:
+        treatment_plan_approval: 'Freigabe des Risikobehandlungsplans erforderlich'
+        document_approval: 'Freigabe eines Dokuments erforderlich: %name%'
+        corrective_action_30d: 'Korrekturmaßnahme, Ziel in 30 Tagen: %title%'
+        source_fulfillment_changed: '[ISMS] Quell-Erfüllung geändert, %count% Ableitung(en) neu prüfen'
+        dpia_suggested: 'DSFA vorgeschlagen für die Verarbeitungstätigkeit „%name%“'
+        ict_policy_approved: 'IKT-Richtlinie freigegeben: %name%'
+        training_assigned_count: 'Ihnen wurden %count% Pflichtschulung(en) zugewiesen'
+        asset_protection_dpia: 'Schutzbedarf eines Assets erhöht, DSFA-Bedarf für %count% Verarbeitungstätigkeit(en)'
+        training_assigned: 'Pflichtschulung zugewiesen: %title%'
+        access_review_escalation: 'Eskalation der Zugriffsprüfung: %role% für %user% braucht Ihre Prüfung'
+        incident_new: '[ISMS Warnung] Neuer Vorfall: %title%'
+        incident_updated: '[ISMS Update] Vorfall geändert: %title%'
+        approval_needed: '[ISMS Handlung nötig] Freigabe erforderlich: %step% – %workflow%'
+        workflow_update: '[ISMS Info] Ablauf aktualisiert: %step% – %workflow%'
+        risk_acceptance_request: '[ISMS Handlung nötig] Freigabe der Risikoakzeptanz: %title%'
+        risk_acceptance_approved: '[ISMS Info] Risikoakzeptanz freigegeben: %title%'
+        risk_acceptance_rejected: '[ISMS Warnung] Risikoakzeptanz abgelehnt: %title%'
+        incident_escalation: '[ISMS Warnung – %severity%] Eskalation eines Vorfalls: %title%'
+        data_breach_72h: '[DRINGEND – DATENPANNE] Meldung nach 72 Stunden erforderlich (DSGVO Art. 33): %title%'
     ui_text:
         planned_completion: 'Geplanter Abschluss:'
     # Gemeinsame E-Mail-Elemente

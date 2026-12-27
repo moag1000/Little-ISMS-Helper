@@ -252,10 +252,7 @@ final class AutoReactionDpiaSuggestListener implements ResetInterface
             if (empty($recipients)) {
                 return;
             }
-            $subject = sprintf(
-                'Auto-DPIA suggested for processing activity "%s"',
-                (string) ($activity->getName() ?? '—')
-            );
+            $subject = new \Symfony\Component\Translation\TranslatableMessage('emails.subject.dpia_suggested', ['%name%' => (string) ($activity->getName() ?? '—')], 'emails');
             $this->emailNotifier->sendGenericNotification(
                 $subject,
                 'emails/auto_reaction_dpia_suggested.html.twig',

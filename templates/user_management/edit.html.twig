@@ -67,6 +67,9 @@
                         {{ form_row(form._token) }}
                     {% endif %}
 
+                    {# The version this form was opened with (parallel editing); not printed, nobody is warned (#1667). #}
+                    {% if form._lock_version is defined %}{{ form_widget(form._lock_version) }}{% endif %}
+
                     {# Auth Provider Info (Edit Mode Only) #}
                     {% embed '_components/_fa_alert.html.twig' with { props: { variant: 'info' } } %}
                         {% block alert_body %}

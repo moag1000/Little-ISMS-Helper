@@ -108,7 +108,11 @@
                         <td class="fa-table__cell">{{ ('dora.roi.gap.' ~ gap.reason)|trans }}</td>
                         <td class="fa-table__cell">{{ gap.subject ?: '—' }}</td>
                         <td class="fa-table__cell fa-table__cell--actions">
-                            <a href="{{ gap.url }}" class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm">{{ 'eu_authorities.dora_roi.gap.fix'|trans }}</a>
+                            {% if route_accessible(gap.route) %}
+                                <a href="{{ gap.url }}" class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm">{{ 'eu_authorities.dora_roi.gap.fix'|trans }}</a>
+                            {% else %}
+                                <span class="text-muted small">{{ 'eu_authorities.dora_roi.gap.by_admin'|trans }}</span>
+                            {% endif %}
                         </td>
                     </tr>
                 {% endfor %}

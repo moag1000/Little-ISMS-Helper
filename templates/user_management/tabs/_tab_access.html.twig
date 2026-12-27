@@ -29,6 +29,11 @@
     </div>
 {% endif %}
 
+{% if form.accessExpiresAt is defined %}
+    {# Time-limited access (ISO 27001 A.5.18): a form without this field wipes the stored date on every save (#1667). #}
+    {{ form_row(form.accessExpiresAt) }}
+{% endif %}
+
 {% if form.isVerified is defined %}
     <div class="form-group mb-3">
         <div class="form-check form-switch">

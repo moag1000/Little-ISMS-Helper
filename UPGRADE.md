@@ -83,6 +83,11 @@ und stehen mit Administrator und Person im Audit-Log (`mfa_token_deleted`); den 
 
 ### Geändertes Verhalten (5.x)
 
+- **Benachrichtigungs-Mails: Betreff und Inhalt in der Sprache der empfangenden Person (#1668).** Maßgeblich ist die Sprache im Konto, sonst die Vorgabe der Instanz. Bisher kamen Betreffzeilen wie „GDPR 72h Notification Required“ auch für deutsche Konten auf Englisch. Betreffzeilen stehen in den Übersetzungen (`emails`); wer Postfachregeln auf die alten englischen Betreffe gebaut hat, muss sie anpassen.
+- **Konto- und Organisationsformular geben alle Felder aus (#1667).** „Zugang gültig bis“ steht jetzt im Kontoformular; bisher löschte jedes Speichern ein in der Datenbank gesetztes Ablaufdatum. Ebenso waren LEI und Berichtswährung im Organisationsformular nicht sichtbar und wurden beim Speichern geleert; bitte prüfen, ob sie nach dem Update noch gesetzt sind (sonst neu eintragen). Beide Formulare tragen jetzt die Versionsmarke gegen gleichzeitiges Bearbeiten. Außerdem: Das leere Verfahrensverzeichnis zeigt einen Hinweis mit Link statt eines 404 (#1670), und in der DORA-Lückenliste führt „Pflegen“ nur noch dorthin, wo die Rolle die Seite öffnen darf; sonst steht „pflegt die Administration“ (#1669).
+- **KRITIS: neue Seite „KRITIS-Schwellenprüfung“ (Modul NIS-2/DORA, Manager).** Zeigt je Anlagenkategorie der BSI-KritisV (Anhänge 1 bis 5), ob der
+  Versorgungsgrad den Schwellenwert erreicht; ein Vorschlag für das NIS-2-Profil, nichts wird gespeichert. Anhänge 6 bis 9 fehlen noch und sind auf der
+  Seite benannt. Es gibt nichts zu migrieren und nichts zu tun ([NIS-2](docs/NIS2.md) 10b).
 - **KRITIS: neue Seite „KRITIS-Schwellenprüfung“ (Modul NIS-2/DORA, Manager).** Zeigt je Anlagenkategorie der BSI-KritisV (Anhänge 1 bis 9), ob der
   Versorgungsgrad den Schwellenwert erreicht; ein Vorschlag für das NIS-2-Profil, nichts wird gespeichert. Sonderregeln (gemeinsame Anlagen, Stichtage)
   rechnet die Seite nicht, die Hilfe nennt sie. Es gibt nichts zu migrieren und nichts zu tun ([NIS-2](docs/NIS2.md) 10b).

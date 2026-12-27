@@ -137,7 +137,7 @@ final class AutoReactionTrainingAssignListener
         }
         try {
             $this->emailNotifier->sendGenericNotification(
-                sprintf('You have been assigned %d mandatory training(s)', count($trainings)),
+                new \Symfony\Component\Translation\TranslatableMessage('emails.subject.training_assigned_count', ['%count%' => count($trainings)], 'emails'),
                 'emails/auto_reaction_training_assigned.html.twig',
                 [
                     'user' => $user,

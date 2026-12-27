@@ -70,6 +70,9 @@
                         {{ form_row(form._token) }}
                     {% endif %}
 
+                    {# The version this form was opened with (parallel editing); not printed, nobody is warned (#1667). #}
+                    {% if form._lock_version is defined %}{{ form_widget(form._lock_version) }}{% endif %}
+
                     {# Form Actions #}
                     <div class="d-flex justify-content-between mt-4">
                         <a href="{% if isEdit %}{{ path('tenant_management_show', {id: tenant.id}) }}{% else %}{{ path('tenant_management_index') }}{% endif %}"

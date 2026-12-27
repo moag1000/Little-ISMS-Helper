@@ -21,7 +21,7 @@ use Symfony\Component\HttpFoundation\Response;
  *  - XLSX endpoint streams a valid XLSX response for ROLE_DPO
  *  - CSV endpoint streams a valid CSV response
  *  - PDF endpoint returns a PDF response
- *  - 404 when no ProcessingActivities are recorded (friendly error page)
+ *  - the empty notice (status 200) when no ProcessingActivities are recorded
  *  - 403 for users without ROLE_DPO or ROLE_MANAGER
  *  - Anonymous users are redirected to login
  */
@@ -221,10 +221,10 @@ class VvtExportControllerTest extends WebTestCase
         );
     }
 
-    // ─── No activities — 404 with friendly page ───────────────────────────────
+    // ─── No activities — the empty notice ───────────────────────────────
 
     #[Test]
-    public function xlsxEndpointReturns404WhenNoActivitiesExist(): void
+    public function xlsxEndpointShowsTheEmptyNoticeWhenNoActivitiesExist(): void
     {
         // Remove the test activity
         if ($this->activity !== null) {
@@ -239,11 +239,12 @@ class VvtExportControllerTest extends WebTestCase
         $this->client->loginUser($this->dpoUser);
         $this->client->request('GET', '/de/verfahrensverzeichnis/export/xlsx');
 
-        $this->assertResponseStatusCodeSame(Response::HTTP_NOT_FOUND);
+        $this->assertResponseIsSuccessful('an empty record is a state, not an error (#1670)');
+        self::assertStringContainsString('/processing-activity/new', strtolower((string) $this->client->getResponse()->getContent()), 'with the way to create one');
     }
 
     #[Test]
-    public function csvEndpointReturns404WhenNoActivitiesExist(): void
+    public function csvEndpointShowsTheEmptyNoticeWhenNoActivitiesExist(): void
     {
         if ($this->activity !== null) {
             $toRemove = $this->em->find(ProcessingActivity::class, $this->activity->getId());
@@ -257,6 +258,7 @@ class VvtExportControllerTest extends WebTestCase
         $this->client->loginUser($this->dpoUser);
         $this->client->request('GET', '/de/verfahrensverzeichnis/export/csv');
 
-        $this->assertResponseStatusCodeSame(Response::HTTP_NOT_FOUND);
+        $this->assertResponseIsSuccessful('an empty record is a state, not an error (#1670)');
+        self::assertStringContainsString('/processing-activity/new', strtolower((string) $this->client->getResponse()->getContent()), 'with the way to create one');
     }
 }
