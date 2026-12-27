@@ -80,6 +80,7 @@ final class MyDayAggregatorTest extends TestCase
             $this->urls,
             PersonaResolverFactory::create(),
             new ObligationInbox($registry, new ResponsibilityResolver($users, PersonaResolverFactory::create(), $registry)),
+            $this->createStub(\App\Lifecycle\FourEyes\CountersignDecisions::class),
         );
     }
 

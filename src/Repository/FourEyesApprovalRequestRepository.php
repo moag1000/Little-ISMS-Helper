@@ -43,6 +43,27 @@ class FourEyesApprovalRequestRepository extends ServiceEntityRepository
     }
 
     /**
+     * Open requests this person filed and that wait for somebody else (#1656).
+     *
+     * @return list<FourEyesApprovalRequest>
+     */
+    public function findPendingOwn(User $requester, Tenant $tenant): array
+    {
+        return $this->createQueryBuilder('r')
+            ->where('r.tenant = :tenant')
+            ->andWhere('r.status = :status')
+            ->andWhere('r.expiresAt > :now')
+            ->andWhere('r.requestedBy = :user')
+            ->setParameter('tenant', $tenant)
+            ->setParameter('status', FourEyesApprovalRequestStatus::Pending->value)
+            ->setParameter('now', new DateTimeImmutable())
+            ->setParameter('user', $requester)
+            ->orderBy('r.createdAt', \SortDirection::Ascending)
+            ->getQuery()
+            ->getResult();
+    }
+
+    /**
      * Requests of one kind in one organisation, newest first.
      *
      * @return list<FourEyesApprovalRequest>

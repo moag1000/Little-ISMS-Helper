@@ -33,6 +33,11 @@ four_eyes:
     error:
         approver_required_user_or_person: 'Mindestens einer von Genehmiger (Benutzer) oder Genehmiger (Person) muss gesetzt sein.'
 
+    waiting: 'Wartet auf Gegenzeichnung durch eine andere Person.'
+    reason: 'Begründung'
+    own:
+        title: 'Von Ihnen angefordert'
+
     approve: 'Freigeben'
     reject: 'Ablehnen'
     reassign_approver: 'Genehmiger neu zuweisen'

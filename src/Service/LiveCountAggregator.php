@@ -38,6 +38,7 @@ class LiveCountAggregator
         private readonly FourEyesApprovalRequestRepository $fourEyesRepo,
         private readonly WorkflowInstanceRepository $workflowInstanceRepo,
         private readonly MyDayInboxEnricher $myDayEnricher,
+        private readonly \App\Lifecycle\FourEyes\CountersignDecisions $countersign,
         private readonly ?WorkflowService $workflowService = null,
     ) {
     }
@@ -94,7 +95,11 @@ class LiveCountAggregator
             return 0;
         }
 
-        return count($this->fourEyesRepo->findPendingFor($user, $tenant));
+        // Only what this person may really confirm counts (#1656): not own requests, not a step they lack the role for.
+        return count(array_filter(
+            $this->fourEyesRepo->findPendingFor($user, $tenant),
+            fn (\App\Entity\FourEyesApprovalRequest $r): bool => $this->countersign->mayConfirm($r, $user),
+        ));
     }
 
     /**

@@ -36,7 +36,7 @@ use Symfony\Component\Workflow\Registry;
  * applied at once with the documented reason (single-approver escape of
  * {@see FourEyesValidator}).
  */
-final class LifecycleCountersign
+final class LifecycleCountersign implements CountersignDecisions
 {
     public function __construct(
         private readonly EntityTypeRegistry $entityTypes,
@@ -48,6 +48,8 @@ final class LifecycleCountersign
         private readonly FourEyesApprovalRequestRepository $requests,
         private readonly Registry $workflowRegistry,
         private readonly TenantContext $tenantContext,
+        private readonly \App\Lifecycle\TransitionAccess $access,
+        private readonly \Symfony\Component\Routing\Generator\UrlGeneratorInterface $urls,
     ) {
     }
 
@@ -146,6 +148,85 @@ final class LifecycleCountersign
             $requester,
             $designatedApprover,
         );
+    }
+
+    /**
+     * May this person confirm the request now? One answer for the inbox, Mein Tag and the button: pending, not the
+     * requester, the named approver if one is named, and for a status change the role the step asks (#1656).
+     */
+    public function mayConfirm(FourEyesApprovalRequest $request, User $user): bool
+    {
+        if (!$request->isPending() || $request->getExpiresAt() <= new \DateTimeImmutable()) {
+            return false;
+        }
+        $requester = $request->getRequestedBy();
+        if ($requester instanceof User && $requester->getId() === $user->getId()) {
+            return false;
+        }
+        $designated = $request->getRequestedApprover();
+        if ($designated instanceof User && $designated->getId() !== $user->getId()) {
+            return false;
+        }
+        if ($request->getActionType() !== FourEyesApprovalRequest::ACTION_LIFECYCLE_TRANSITION) {
+            return true;
+        }
+        $record = $this->recordOf($request);
+        if ($record === null) {
+            return false;
+        }
+
+        return $this->access->mayApply($record['entity'], $record['workflow'], (string) ($request->getPayload()['transition'] ?? ''), $user);
+    }
+
+    /**
+     * What a person needs to decide, in words: the process, the record with a link, from and to status, the reason.
+     *
+     * @return array{process: string, record: string, link: ?string, from: ?string, to: ?string, reason: ?string}
+     */
+    public function describe(FourEyesApprovalRequest $request): array
+    {
+        $payload = $request->getPayload();
+        $record = $this->recordOf($request);
+        $to = null;
+        if ($record !== null) {
+            foreach ($this->workflowRegistry->get($record['entity'], $record['workflow'])->getDefinition()->getTransitions() as $t) {
+                if ($t->getName() === ($payload['transition'] ?? null)) {
+                    $to = (string) ($t->getTos()[0] ?? '');
+                    break;
+                }
+            }
+        }
+        $link = null;
+        $slug = (string) ($payload['entity_type'] ?? '');
+        foreach (['app_' . $slug . '_show', 'app_' . str_replace('-', '_', $slug) . '_show'] as $route) {
+            try {
+                $link = $this->urls->generate($route, ['id' => (int) ($payload['entity_id'] ?? 0)]);
+                break;
+            } catch (\Throwable) {
+            }
+        }
+
+        return [
+            'process' => $slug,
+            'record' => is_string($payload['record'] ?? null) ? $payload['record'] : '',
+            'link' => $link,
+            'from' => is_string($payload['from_status'] ?? null) ? $payload['from_status'] : null,
+            'to' => $to !== '' ? $to : null,
+            'reason' => is_string($payload['reason'] ?? null) && $payload['reason'] !== '' ? $payload['reason'] : null,
+        ];
+    }
+
+    /** @return array{entity: object, workflow: string}|null */
+    private function recordOf(FourEyesApprovalRequest $request): ?array
+    {
+        $payload = $request->getPayload();
+        $mapping = $this->entityTypes->lookup((string) ($payload['entity_type'] ?? ''));
+        $entity = $mapping !== null ? $this->entityManager->find($mapping['class'], (int) ($payload['entity_id'] ?? 0)) : null;
+        if ($mapping === null || $entity === null || $mapping['workflow'] !== ($payload['workflow'] ?? null)) {
+            return null;
+        }
+
+        return ['entity' => $entity, 'workflow' => $mapping['workflow']];
     }
 
     /**
