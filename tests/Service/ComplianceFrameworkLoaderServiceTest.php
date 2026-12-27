@@ -50,8 +50,8 @@ class ComplianceFrameworkLoaderServiceTest extends KernelTestCase
         $frameworks = $this->service->getAvailableFrameworks();
 
         $this->assertIsArray($frameworks);
-        // 29 base + BSI Grundschutz++ + 3 DACH frameworks (NISG-AT, REVDSG-CH, IKT-MINSTD-CH) + 1 EUCS + BSI AIC4.
-        $this->assertCount(35, $frameworks);
+        // 29 base + BSI Grundschutz++ + 3 DACH frameworks (NISG-AT, REVDSG-CH, IKT-MINSTD-CH) + 1 EUCS + BSI AIC4 + BSI risk management (BSI-RRM).
+        $this->assertCount(36, $frameworks);
 
         // Verify TISAX framework structure
         $this->assertEquals('TISAX', $frameworks[0]['code']);
@@ -84,7 +84,7 @@ class ComplianceFrameworkLoaderServiceTest extends KernelTestCase
     {
         $stats = $this->service->getFrameworkStatistics();
 
-        $this->assertEquals(35, $stats['total_available']);
+        $this->assertEquals(36, $stats['total_available']);
         $this->assertArrayHasKey('total_loaded', $stats);
         $this->assertArrayHasKey('total_not_loaded', $stats);
         $this->assertArrayHasKey('compliance_percentage', $stats);
@@ -152,7 +152,7 @@ class ComplianceFrameworkLoaderServiceTest extends KernelTestCase
         $voluntary = [
             'ISO27001', 'ISO27701', 'ISO27701_2025', 'BSI-C5', 'BSI-C5-2026', 'BSI-AIC4',
             'SOC2', 'NIST-CSF-2.0', 'CIS-CONTROLS', 'ISO-22301', 'ISO27005',
-            'EUCS',
+            'EUCS', 'BSI-RRM',
         ];
 
         foreach ($frameworks as $framework) {

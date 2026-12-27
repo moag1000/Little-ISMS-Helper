@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Service\Compliance;
 
 use App\Command\LoadBsiGrundschutzPlusPlusCommand;
+use App\Command\LoadBsiRiskManagementCommand;
 use App\Entity\ComplianceFramework;
 use App\Service\MappingLibraryLoader;
 use Doctrine\ORM\EntityManagerInterface;
@@ -14,7 +15,8 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
  * Re-reads the BSI Grundschutz++ catalogue and the official BSI mappings after a deploy (post-update step, no
  * command line). The BSI renumbers requirements between publications; the loader follows each row by its UUID, so
  * fulfilments stay with their requirement. Must run before {@see DerivedMappingLibraryRefresh}: the derived
- * mappings cite the new numbering. Never loads the framework itself.
+ * mappings cite the new numbering. Also re-reads the BSI risk management catalogue (BSI-RRM, same renumbering
+ * rule) where that is loaded. Never loads a framework itself.
  */
 final class GsppRequirementCatalogueRefresh
 {
@@ -30,6 +32,7 @@ final class GsppRequirementCatalogueRefresh
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
         private readonly LoadBsiGrundschutzPlusPlusCommand $loader,
+        private readonly LoadBsiRiskManagementCommand $riskLoader,
         private readonly MappingLibraryLoader $mappings,
         #[Autowire('%kernel.project_dir%')]
         private readonly string $projectDir,
@@ -39,8 +42,11 @@ final class GsppRequirementCatalogueRefresh
     /** @return int number of mapping libraries re-read; -1 when the framework is not loaded */
     public function refresh(): int
     {
-        $framework = $this->entityManager->getRepository(ComplianceFramework::class)->findOneBy(['code' => 'BSI-GSPP']);
-        if (!$framework instanceof ComplianceFramework) {
+        $repository = $this->entityManager->getRepository(ComplianceFramework::class);
+        if ($repository->findOneBy(['code' => 'BSI-RRM']) instanceof ComplianceFramework) {
+            $this->riskLoader->loadRequirements(true);
+        }
+        if (!$repository->findOneBy(['code' => 'BSI-GSPP']) instanceof ComplianceFramework) {
             return -1;
         }
         $this->loader->loadRequirements(true);

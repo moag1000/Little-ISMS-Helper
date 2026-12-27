@@ -469,6 +469,25 @@ wurden mit dem Weben der Richtlinien (Dezember 2026) entfernt.
 
 ---
 
+## 14a. BSI Anforderungen zum Risikomanagement (`BSI-RRM`)
+
+Eigener Katalog mit 41 Anforderungen aus der Stand-der-Technik-Bibliothek (CC BY-SA 4.0; Rahmenwerk `RRM`, Risikobeurteilung
+`RBU`, Risikobehandlung `RBT`, Überwachung, Dokumentation und Kommunikation `RUDK`). Er ist eine Orientierung ohne eigene
+Verbindlichkeit und ergänzt ISO 27001 Kapitel 6.1 und ISO 27005; Grundschutz++ übernimmt nur vier davon (`RISK.1.1`, `RISK.1.3`,
+`RISK.1.5`, `RISK.1.10`, gleiche UUID), die übrigen 37 gibt es nur hier. Ohne Klick ändert sich nichts: Admin > Compliance >
+Frameworks lädt ihn.
+
+| Was | Wo |
+|---|---|
+| Loader | `php bin/console app:load-bsi-risk-management [-u]` (`LoadBsiRiskManagementCommand`) |
+| Katalog | `fixtures/library/catalogues/bsi-risikomanagement/catalogue.json`, erzeugt von `python3 scripts/library/build_bsi_risikomanagement.py /tmp/sdt` |
+| Identität | Die UUID (`alt-identifier`) steht in `dataSourceMapping.rrm.uuid`; bei einer Umnummerierung folgt die Zeile ihrer Anforderung |
+| Nach dem Update | Der Post-Update-Schritt `gspp_catalogue` liest ihn neu ein, falls geladen |
+
+Zuordnungen zu ISO 27001 oder Grundschutz++ gibt es bewusst noch nicht; abgeleitete Zuordnungen zählen nur nach Prüfung.
+
+---
+
 ## 15. Referenzen
 
 | Norm | Version | Implementierung |

@@ -24,6 +24,7 @@ claim the same code the container fails to compile.
 | BSI-AIC4         | `app:load-aic4-full-catalogue`             | `LoadAic4FullCatalogueCommand`            |
 | BSI_GRUNDSCHUTZ  | `app:load-bsi-grundschutz-catalogue`       | `LoadBsiItGrundschutzCatalogueCommand`    |
 | BSI-GSPP         | `app:load-bsi-grundschutz-plusplus`        | `LoadBsiGrundschutzPlusPlusCommand`       |
+| BSI-RRM          | `app:load-bsi-risk-management`             | `LoadBsiRiskManagementCommand`            |
 | CIS-CONTROLS     | `app:load-cis-controls-requirements`       | `LoadCisControlsRequirementsCommand`      |
 | DIGAV            | `app:load-digav-requirements`              | `LoadDigavRequirementsCommand`            |
 | DORA             | `app:load-dora-requirements`               | `LoadDoraRequirementsCommand`             |
