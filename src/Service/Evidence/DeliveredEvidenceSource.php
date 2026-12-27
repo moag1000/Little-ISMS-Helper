@@ -30,6 +30,10 @@ use Doctrine\ORM\EntityManagerInterface;
  * delivery of the same system for the same control replaces it — so a monthly delivery that stays away reminds
  * without a reminder of its own. Archiving the evidence document closes the item (the system is retired).
  *
+ * A delivery that reports a deviation does not wait for the validity: it is open at once, until a newer accepted delivery
+ * of the same system replaces it (the same rule as for a statement that has aged) — so a finding reaches a person without a
+ * flag nobody could clear.
+ *
  * The control's status, effectiveness and the derived fulfilment are not touched: the item only asks a person to
  * look. The cascade of re-verification tasks (new document version) is a different trigger and stays as it is.
  */
@@ -98,7 +102,10 @@ final class DeliveredEvidenceSource implements DeadlineSource
     {
         assert($item instanceof Suggestion);
 
-        return (self::observedAt($item) ?? $item->getCreatedAt())->modify(sprintf('+%d months', EvidenceOfferKind::VALIDITY_MONTHS));
+        $observed = self::observedAt($item) ?? $item->getCreatedAt();
+
+        // A reported deviation is due at once (the day it was observed); a statement that is fine ages.
+        return self::isDeviation($item) ? $observed : $observed->modify(sprintf('+%d months', EvidenceOfferKind::VALIDITY_MONTHS));
     }
 
     public function titleOf(object $item): string
@@ -106,7 +113,7 @@ final class DeliveredEvidenceSource implements DeadlineSource
         assert($item instanceof Suggestion);
         $subject = $this->subjectOf($item);
 
-        return $this->translator->trans('suggestions.text.evidence_offer.expired_title', [
+        return $this->translator->trans('suggestions.text.evidence_offer.' . (self::isDeviation($item) ? 'deviation_title' : 'expired_title'), [
             '%control%' => $subject !== null ? (EvidenceOfferKind::labelOf($subject) ?? '') : '',
             '%source%' => (string) ($item->getPayload()['source'] ?? ''),
             '%date%' => (string) ($item->getPayload()['observed_at'] ?? ''),
@@ -168,6 +175,11 @@ final class DeliveredEvidenceSource implements DeadlineSource
             : null;
 
         return ($subject instanceof Control || $subject instanceof ComplianceRequirementFulfillment) && $subject->getTenant() === $item->getTenant() ? $subject : null;
+    }
+
+    private static function isDeviation(Suggestion $suggestion): bool
+    {
+        return ($suggestion->getPayload()['result'] ?? null) === 'deviation';
     }
 
     private static function observedAt(Suggestion $suggestion): ?DateTimeImmutable

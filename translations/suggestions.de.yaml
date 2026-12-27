@@ -244,6 +244,7 @@ suggestions:
     text:
         evidence_offer:
             expired_title: 'Nachweis zu %control% erneuern: %source%, Stand %date%'
+            deviation_title: 'Abweichung in Nachweis zu %control% prüfen: %source%, Stand %date%'
             title: 'Nachweis zu %control%: %source% (%date%), %result%'
             description: 'Geliefert von %source%, geprüft am %date%, Ergebnis: %result%. %summary%'
             result:

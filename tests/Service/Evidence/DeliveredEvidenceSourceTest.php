@@ -103,6 +103,27 @@ final class DeliveredEvidenceSourceTest extends KernelTestCase
         self::assertEmpty(array_filter($this->inboxTitles(), static fn (string $t): bool => str_contains($t, 'Identity provider')));
     }
 
+    /** A reported deviation is open at once (not after 13 months), and a newer statement of the same system ends it. */
+    #[Test]
+    public function aReportedDeviationIsOpenAtOnceUntilANewerStatementOfTheSameSystemReplacesIt(): void
+    {
+        $fulfillment = $this->fulfillment(substr(md5(uniqid('', true)), 0, 8));
+        $this->accepted('Scanner', (new \DateTimeImmutable('-3 days'))->format('Y-m-d'), ComplianceRequirementFulfillment::class, (int) $fulfillment->getId(), 'deviation');
+
+        $titles = array_values(array_filter($this->inboxTitles(), static fn (string $t): bool => str_contains($t, 'Scanner')));
+        self::assertCount(1, $titles);
+        self::assertStringContainsString('Abweichung', $titles[0]);
+    }
+
+    #[Test]
+    public function aNewerStatementEndsTheDeviationItem(): void
+    {
+        $this->accepted('Scanner', (new \DateTimeImmutable('-3 days'))->format('Y-m-d'), null, null, 'deviation');
+        $this->accepted('Scanner', (new \DateTimeImmutable('-1 day'))->format('Y-m-d'));
+
+        self::assertEmpty(array_filter($this->inboxTitles(), static fn (string $t): bool => str_contains($t, 'Scanner')));
+    }
+
     private function fulfillment(string $uid): ComplianceRequirementFulfillment
     {
         $framework = (new ComplianceFramework())->setCode('DEF_' . $uid)->setName('F')->setVersion('1')->setApplicableIndustry('all')->setRegulatoryBody('t');
@@ -126,7 +147,7 @@ final class DeliveredEvidenceSourceTest extends KernelTestCase
         );
     }
 
-    private function accepted(string $source, string $observedAt, ?string $class = null, ?int $subjectId = null): Suggestion
+    private function accepted(string $source, string $observedAt, ?string $class = null, ?int $subjectId = null, string $result = 'ok'): Suggestion
     {
         $document = (new Document())->setTenant($this->tenant)->setFilename('x' . uniqid('', true) . '.json')->setOriginalFilename('x.json')
             ->setMimeType('application/json')->setFileSize(2)->setFilePath('/uploads/documents/x.json')->setCategory('evidence');
@@ -134,7 +155,7 @@ final class DeliveredEvidenceSourceTest extends KernelTestCase
         $this->em->flush();
         $suggestion = (new Suggestion($this->tenant, EvidenceOfferKind::KEY, SuggestionOrigin::Delivery, 'T', 'R', uniqid('k', true)))
             ->setSubject($class ?? Control::class, $subjectId ?? (int) $this->control->getId())
-            ->setPayload(['source' => $source, 'summary' => 's', 'observed_at' => $observedAt, 'result' => 'ok', 'reference' => null]);
+            ->setPayload(['source' => $source, 'summary' => 's', 'observed_at' => $observedAt, 'result' => $result, 'reference' => null]);
         $suggestion->decide(SuggestionStatus::Accepted, $this->isb, null, $document);
         $this->em->persist($suggestion);
         $this->em->flush();

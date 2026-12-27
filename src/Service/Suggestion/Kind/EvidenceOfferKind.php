@@ -13,7 +13,6 @@ use App\Entity\Tenant;
 use App\Entity\User;
 use App\Enum\SuggestionOrigin;
 use App\Exception\Io\IoException;
-use App\Service\Evidence\EvidenceCascadeInvalidationService;
 use App\Service\ModuleConfigurationService;
 use App\Service\Suggestion\AbstractSuggestionKind;
 use App\Service\Suggestion\AssistantDraftSource;
@@ -53,7 +52,6 @@ final class EvidenceOfferKind extends AbstractSuggestionKind implements Assistan
         private readonly ProtectedUploads $uploads,
         private readonly SuggestionText $text,
         private readonly ModuleConfigurationService $modules,
-        private readonly EvidenceCascadeInvalidationService $cascade,
     ) {
     }
 
@@ -251,9 +249,6 @@ final class EvidenceOfferKind extends AbstractSuggestionKind implements Assistan
         $document->setUploadedBy($by);
         $this->entityManager->persist($document);
         $subject->addEvidenceDocument($document);
-        if ($statement['result'] === 'deviation') {
-            $this->cascade->flagDeliveredDeviation($subject);
-        }
 
         return $document;
     }

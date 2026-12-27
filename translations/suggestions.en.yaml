@@ -244,6 +244,7 @@ suggestions:
     text:
         evidence_offer:
             expired_title: 'Renew evidence for %control%: %source%, as of %date%'
+            deviation_title: 'Review the deviation reported for %control%: %source%, as of %date%'
             title: 'Evidence for %control%: %source% (%date%), %result%'
             description: 'Delivered by %source%, checked on %date%, result: %result%. %summary%'
             result:
