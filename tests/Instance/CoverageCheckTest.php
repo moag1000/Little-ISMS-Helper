@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Instance;
 
+use App\Tests\Instance\Probe\BrowserMerge;
 use App\Tests\Instance\Probe\CoverageCheck;
 use App\Tests\Instance\Probe\ServerLogDigest;
 use PHPUnit\Framework\Attributes\Test;
@@ -31,6 +32,29 @@ final class CoverageCheckTest extends TestCase
         self::assertCount(1, CoverageCheck::failures('rest', ['numbers' => ['cells' => 0, 'sessions' => 16], 'expect' => $expect]));
         self::assertCount(1, CoverageCheck::failures('rest', ['numbers' => ['cells' => 900], 'expect' => $expect]));
         self::assertCount(2, CoverageCheck::failures('rest', ['numbers' => [], 'expect' => $expect]));
+    }
+
+    #[Test]
+    public function theBrowserShardsAddUpAndAMissingShardIsRed(): void
+    {
+        $part = static fn (int $pages, int $max, int $min, array $failures = []): array => [
+            'expect' => ['pagesChecked' => $pages], 'ok' => $failures === [], 'failures' => $failures, 'failureCount' => count($failures),
+            'numbers' => ['pagesChecked' => $pages, 'axeRuns' => 2 * $pages, 'pagesListed' => 34, 'dashboardQueriesMax' => $max, 'dashboardQueriesMin' => $min, 'myDayQueriesMin' => 0],
+            'matrix' => ['queries' => ['dashboard' => ['a' => $max]]], 'axe' => [], 'reflow' => [],
+        ];
+        $merged = BrowserMerge::merge([1 => $part(250, 500, 470), 2 => $part(264, 540, 480, ['x'])]);
+        self::assertSame(514, $merged['expect']['pagesChecked']);
+        self::assertSame(514, $merged['numbers']['pagesChecked']);
+        self::assertSame(34, $merged['numbers']['pagesListed'], 'page count of the list is not summed');
+        self::assertSame(540, $merged['numbers']['dashboardQueriesMax']);
+        self::assertSame(470, $merged['numbers']['dashboardQueriesMin']);
+        self::assertSame(0, $merged['numbers']['myDayQueriesMin'], 'no shard measured the page: stays 0 (not measured)');
+        self::assertFalse($merged['ok']);
+        self::assertSame(1, $merged['failureCount']);
+
+        $missing = BrowserMerge::merge([1 => $part(250, 500, 470), 2 => null]);
+        self::assertFalse($missing['ok'], 'a shard without a result file is a failure');
+        self::assertSame(250, $missing['expect']['pagesChecked']);
     }
 
     #[Test]

@@ -5,7 +5,8 @@ import { defineConfig, devices } from '@playwright/test';
 export default defineConfig({
     testDir: '.',
     testMatch: /.*\.spec\.ts$/,
-    outputDir: '../../../var/instance/playwright',
+    // One output folder per shard: parallel processes clean their folder at the start.
+    outputDir: `../../../var/instance/playwright${process.env.PAGES_SHARD ? '-' + process.env.PAGES_SHARD.replace('/', 'of') : ''}`,
     fullyParallel: false,
     workers: 1,
     retries: 0,
