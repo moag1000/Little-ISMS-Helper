@@ -177,6 +177,24 @@ final class HubControllerTest extends WebTestCase
     }
 
     #[Test]
+    public function doraCardOnlyForDoraObligedOrganisations(): void
+    {
+        $href = $this->router()->generate('dora_roi_index');
+
+        $this->testTenant->setDoraEntityCategory(Tenant::DORA_NONE);
+        $this->entityManager->flush();
+        $this->client->loginUser($this->tenantAdmin);
+        $this->client->request('GET', '/de/admin/hub');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorNotExists(sprintf('a[href="%s"]', $href), 'Without DORA obligation the card would only bounce to the dashboard.');
+
+        $this->testTenant->setDoraEntityCategory(Tenant::DORA_FINANCIAL_ENTITY);
+        $this->entityManager->flush();
+        $this->client->request('GET', '/de/admin/hub');
+        self::assertSelectorExists(sprintf('a[href="%s"]', $href), 'A DORA-obliged organisation must see the card.');
+    }
+
+    #[Test]
     public function tenantAdminDoesNotSeeGlobalOpCards(): void
     {
         $this->client->loginUser($this->tenantAdmin);

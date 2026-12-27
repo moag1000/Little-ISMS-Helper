@@ -152,17 +152,16 @@ admin:
             mfa: { label: 'Zwei-Faktor-Anmeldung (MFA)', desc: 'Zweiten Faktor einrichten, Backup-Codes verwalten' }
             frameworks: { label: 'Compliance-Frameworks', desc: 'ISO, BSI, NIS2, DORA aktivieren / laden' }
             mappings: { label: 'Normen-Zuordnungen', desc: 'Welche Anforderung einer Norm welcher einer anderen entspricht' }
-            mapping_quality: { label: 'Qualität der Zuordnungen', desc: 'Vorgeschlagene Zuordnungen prüfen und freigeben' }
-            industry_baselines: { label: 'Branchen-Baselines', desc: 'Vorbefüllte Risk-/Asset-/Control-Sets pro NACE' }
-            industry_preset: { label: 'Branchen-Presets', desc: 'Demo-Organisation aus Branchen-Bundle erstellen' }
-            compliance_mapping_seeds: { label: 'Mapping-Seeds', desc: 'Vorbefüllte Cross-Framework-Mapping-Vorschläge' }
+            mapping_quality: { label: 'Qualität der Zuordnungen', desc: 'Vorgeschlagene Verknüpfungen zwischen Normen prüfen und freigeben' }
+            industry_baselines: { label: 'Branchen-Baselines', desc: 'Branchentypische Risiken, Assets und Maßnahmen in die eigene Organisation übernehmen' }
+            industry_preset: { label: 'Branchen-Presets', desc: 'Neue Demo-Organisation mit Beispieldaten einer Branche anlegen (nur zum Ausprobieren)' }
+            compliance_mapping_seeds: { label: 'Mapping-Seeds', desc: 'Mitgelieferte Verknüpfungen zwischen Normen einspielen, wenn sie fehlen' }
             tags: { label: 'Tags', desc: 'Schlagwörter für Anforderungen, auch für viele auf einmal setzen' }
             audit_log: { label: 'Audit-Log', desc: 'Wer wann was geändert hat, manipulationssicher' }
             audit_retention: { label: 'Audit-Log aufbewahren', desc: 'Wie lange das Audit-Log aufbewahrt wird' }
             compliance_policy: { label: 'Compliance-Policy', desc: 'Wie Vorgaben vererbt werden und wann Prüfungen fällig sind' }
             risk_approval_config: { label: 'Risikokriterien', desc: 'Risikoskala, Stufenbedeutung und Freigabestufen für Risikoakzeptanz' }
             incident_sla: { label: 'Incident-SLAs', desc: 'Reaktionszeiten je Schweregrad' }
-            audit_log_monitoring: { label: 'Audit-Log-Monitoring', desc: 'Aktuelle Audit-Log-Einträge live ansehen, Auffälliges filtern' }
             scheduled_reports: { label: 'Geplante Reports', desc: 'Wiederkehrende Report-Versendung verwalten' }
             compliance_import: { label: 'Compliance-Import', desc: 'CSV/YAML-Bulk-Import von Anforderungen' }
             gstool_import: { label: 'GSTool-Import', desc: 'BSI-IT-Grundschutz aus GSTool-Export' }
@@ -172,10 +171,10 @@ admin:
             system_health: { label: 'System-Health', desc: 'Service-Status, Disk, Cache, Logs' }
             modules: { label: 'Module', desc: 'Aktive ISMS-Module verwalten' }
             data_repair: { label: 'Daten-Reparatur', desc: 'Verwaiste Datensätze und Zuordnungsfehler finden und beheben' }
-            quick_fix_settings: { label: 'Quick-Fix (Update-Reparatur)', desc: 'Reparaturseite nach Updates und ihre automatischen Schritte' }
+            quick_fix_settings: { label: 'Quick-Fix (Update-Reparatur)', desc: 'Reparaturschritte nach einem Update: was automatisch läuft, und manuell anstoßen' }
             kpi_threshold: { label: 'KPI-Schwellen', desc: 'Ampel-Grenzen für Dashboard-KPIs' }
             fte_tracking: { label: 'FTE-Tracking', desc: 'Aufwands-Einsparungen durch Automatisierung messen und berichten' }
-            loader_fixer: { label: 'Loader-Fixer', desc: 'Compliance-Loader-Diff-Repair' }
+            loader_fixer: { label: 'Loader-Fixer', desc: 'Normkataloge mit dem Mitgelieferten abgleichen und fehlende Anforderungen nachladen' }
             monitoring_performance: { label: 'Performance-Monitor', desc: 'Request-Times, Slow-Query-Log' }
             licensing: { label: 'Lizenz', desc: 'Plan, Limits, Lizenz-Report' }
             application_settings: { label: 'Systemeinstellungen', desc: 'Zeitzone, Datumsformat, Passwort- und MFA-Regeln' }

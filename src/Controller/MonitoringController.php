@@ -406,37 +406,22 @@ class MonitoringController extends AbstractController
             'available_channels' => $availableChannels,
         ]);
     }
+    /**
+     * Old address of the audit log. One page only: the audit log under /admin/audit-log; the quick
+     * filters of the old page map to its date and action filters.
+     */
     #[Route('/admin/monitoring/audit-log', name: 'monitoring_audit_log', methods: ['GET'])]
     #[IsGranted('AUDIT_VIEW')]
-    public function auditLog(
-        AuditLogRepository $auditLogRepository,
-        Request $request
-    ): Response {
-        // Quick filters
-        $filter = $request->query->get('filter', 'all');
-        $limit = \App\Util\BoundedQuery::clamped($request, 'limit', 100, 1, 1000);
-
-        $logs = match ($filter) {
-            'today' => $auditLogRepository->getRecentActivity(24, $limit),
-            'week' => $auditLogRepository->getRecentActivity(168, $limit),
-            'critical' => $auditLogRepository->search([
-                'action' => ['delete', 'destroy', 'remove'],
-                'limit' => $limit,
-            ]),
-            default => $auditLogRepository->findAllOrdered($limit),
+    public function auditLog(Request $request): Response
+    {
+        $query = match ($request->query->get('filter')) {
+            'today' => ['dateFrom' => new \DateTimeImmutable('-1 day')->format('Y-m-d')],
+            'week' => ['dateFrom' => new \DateTimeImmutable('-7 days')->format('Y-m-d')],
+            'critical' => ['action' => 'delete'],
+            default => [],
         };
 
-        $statistics = [
-            'total' => $auditLogRepository->countAll(),
-            'action_stats' => $auditLogRepository->getActionStatistics(),
-            'entity_stats' => $auditLogRepository->getEntityTypeStatistics(),
-        ];
-
-        return $this->render('monitoring/audit_log.html.twig', [
-            'logs' => $logs,
-            'statistics' => $statistics,
-            'current_filter' => $filter,
-        ]);
+        return $this->redirectToRoute('app_audit_log_index', $query, Response::HTTP_MOVED_PERMANENTLY);
     }
     /**
      * Parse log file and extract errors
