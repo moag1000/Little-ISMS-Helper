@@ -53,6 +53,9 @@ final class AuditDeleteNamesTheRecordTest extends KernelTestCase
 
         self::assertSame(['create', 'update', 'delete'], array_keys($actions), 'create, change and delete are all found by the id of the record');
         self::assertStringContainsString('manualPercentage', (string) $actions['update']->getNewValues());
+        foreach ($actions as $action => $row) {
+            self::assertStringContainsString($fw->getCode() . ' A1 → ' . $fw->getCode() . ' A2', (string) $row->getDescription(), $action . ' names the pair in words (#1722)');
+        }
         $old = $actions['delete']->getOldValues();
         $old = is_string($old) ? json_decode($old, true) : $old;
         self::assertSame($id, $old['id'] ?? null, 'the old values of a delete carry the id too');

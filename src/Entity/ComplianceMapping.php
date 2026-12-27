@@ -22,7 +22,7 @@ use Symfony\Component\Validator\Constraints as Assert;
     'this.getSourceRequirement() === null or this.getSourceRequirement() !== this.getTargetRequirement()',
     message: 'compliance_mapping.validation.same_requirement',
 )]
-class ComplianceMapping
+class ComplianceMapping implements \App\Service\Audit\AuditLabelledInterface
 {
     /**
      * Provenance sentinel of pairs that were chained over ISO 27001 by
@@ -761,6 +761,16 @@ class ComplianceMapping
      * @var list<string>
      */
     public const OPERATIONAL_STATES = ['approved', 'published'];
+
+    /** "NIS2 NIS2-21.2.d → ISO27001 A.8.9": the pair in the words of the catalogues, for the audit trail. */
+    public function getAuditLabel(): string
+    {
+        $name = static fn (?ComplianceRequirement $requirement): string => $requirement instanceof ComplianceRequirement
+            ? trim(($requirement->getFramework()?->getCode() ?? '') . ' ' . ($requirement->getRequirementId() ?? ''))
+            : '?';
+
+        return $name($this->sourceRequirement) . ' → ' . $name($this->targetRequirement);
+    }
 
     public function getLifecycleState(): string
     {

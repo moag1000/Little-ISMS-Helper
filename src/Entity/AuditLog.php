@@ -23,7 +23,7 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\Index(name: 'idx_audit_tenant_action', columns: ['tenant_id', 'action'])]
 #[ORM\Index(name: 'idx_audit_tenant_entity_type', columns: ['tenant_id', 'entity_type'])]
 #[ORM\Index(name: 'idx_audit_chain', columns: ['chain_id', 'id'])]
-class AuditLog
+class AuditLog implements \App\Doctrine\SystemRowsForOperatorInterface
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
