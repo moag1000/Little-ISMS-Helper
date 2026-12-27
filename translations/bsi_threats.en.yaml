@@ -1,0 +1,27 @@
+threats:
+  title: 'Elementary threats (BSI 200-3)'
+  subtitle: 'The %total% elementary threats per target object: assessed when a risk of the object names them.'
+  asset_title: 'Threats for %name%'
+  asset_subtitle: '%assessed% of %total% threats assessed. Whether a threat is irrelevant for the object is decided by the responsible person and recorded in the risk.'
+  back: 'Back to the object list'
+  open: 'Not assessed'
+  assess: 'Create risk'
+  col:
+    asset: 'Target object'
+    protection: 'Highest protection need'
+    assessed: 'Assessed'
+    id: 'No.'
+    threat: 'Threat'
+    category: 'Group'
+    assessment: 'Assessment'
+  category:
+    force_majeure: 'Force majeure'
+    human: 'Human actions'
+    organizational: 'Organisational shortcomings'
+    technical: 'Technical failure'
+  empty:
+    title: 'No active assets'
+    message: 'Threats are assessed per target object. Record an asset first.'
+  no_catalogue:
+    title: 'Catalogue not loaded'
+    message: 'The elementary threats load automatically after the next update.'

@@ -29,9 +29,28 @@ class LoadElementaryThreatsCommand
         $symfonyStyle->title('Loading BSI 200-3 Elementary Threats (Elementare Gefährdungen)');
         $symfonyStyle->text(sprintf('Mode: %s', $update ? 'UPDATE existing' : 'CREATE new (skip existing)'));
 
+        $stats = $this->loadThreats($update);
+
+        $symfonyStyle->success(sprintf(
+            'Elementary Threats: %d created, %d updated, %d skipped (total catalog: %d)',
+            $stats['created'],
+            $stats['updated'],
+            $stats['skipped'],
+            $stats['created'] + $stats['updated'] + $stats['skipped']
+        ));
+
+        return Command::SUCCESS;
+    }
+
+    /**
+     * Writes the catalogue (idempotent). Also used by the post-update step, so no command line is needed.
+     *
+     * @return array{created: int, updated: int, skipped: int}
+     */
+    public function loadThreats(bool $update): array
+    {
         $threats = $this->getElementaryThreats();
         $stats = ['created' => 0, 'updated' => 0, 'skipped' => 0];
-
         foreach ($threats as $threatData) {
             $existing = $this->entityManager->getRepository(ElementaryThreat::class)
                 ->findOneBy(['threatId' => $threatData['threatId']]);
@@ -61,15 +80,7 @@ class LoadElementaryThreatsCommand
 
         $this->entityManager->flush();
 
-        $symfonyStyle->success(sprintf(
-            'Elementary Threats: %d created, %d updated, %d skipped (total catalog: %d)',
-            $stats['created'],
-            $stats['updated'],
-            $stats['skipped'],
-            count($threats)
-        ));
-
-        return Command::SUCCESS;
+        return $stats;
     }
 
     /**

@@ -11,7 +11,7 @@
 {% set form_sections = {
     'basic_info': {
         'label': 'risk.section.basic_info'|trans({}, 'risk'),
-        'fields': ['title', 'asset', 'description', 'threat', 'vulnerability', 'category', 'person', 'location', 'supplier', 'threatIntelligence', 'linkedVulnerability']
+        'fields': ['title', 'asset', 'description', 'threat', 'vulnerability', 'category', 'person', 'location', 'supplier', 'threatIntelligence', 'linkedVulnerability', 'elementaryThreat']
     }
 } %}
 {% if is_module_active('privacy') %}
@@ -85,6 +85,7 @@
         'supplier': 6,
         'threatIntelligence': 6,
         'linkedVulnerability': 6,
+        'elementaryThreat': 6,
         'involvesPersonalData': 6,
         'involvesSpecialCategoryData': 6,
         'legalBasis': 6,

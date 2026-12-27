@@ -39,6 +39,7 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
  *  7. KRITIS requirement catalogue, only where the framework is loaded ({@see KritisRequirementCatalogueRefresh}).
  *  8. ISO 22301 requirement catalogue, only where the framework is loaded ({@see Iso22301RequirementCatalogueRefresh}).
  *  9. derived mapping libraries re-read, so the central review reaches existing rows ({@see DerivedMappingLibraryRefresh}).
+ * 10. elementary threats of BSI 200-3 (G 0.1 to G 0.47) loaded or aligned ({@see ElementaryThreatCatalogueRefresh}).
  *
  * Triggers (no request parameter chooses anything): the scheduler command `app:update:run` and
  * {@see \App\EventSubscriber\PostUpdateSubscriber} (after the response, for hosts without a worker).
@@ -224,6 +225,7 @@ class PostUpdateRunner
                 $this->step($state, 'kritis_catalogue', $this->kritisCatalogue(...));
                 $this->step($state, 'iso22301_catalogue', $this->iso22301Catalogue(...));
                 $this->step($state, 'derived_mappings', $this->derivedMappings(...));
+                $this->step($state, 'elementary_threats', $this->elementaryThreats(...));
             }
         });
 
@@ -369,5 +371,13 @@ class PostUpdateRunner
         $read = $this->catalogues->derivedMappings->refresh();
 
         return $read > 0 ? ['ok', $read . ' derived mapping libraries re-read'] : ['skipped', 'no derived mapping library loadable'];
+    }
+
+    /** @return array{0: 'ok'|'skipped', 1: string} */
+    protected function elementaryThreats(): array
+    {
+        $written = $this->catalogues->elementaryThreats->refresh();
+
+        return $written > 0 ? ['ok', $written . ' elementary threats (BSI 200-3) aligned'] : ['skipped', 'elementary threats already up to date'];
     }
 }

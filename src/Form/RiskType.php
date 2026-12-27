@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Form;
 
 use App\Entity\Asset;
+use App\Entity\ElementaryThreat;
 use App\Entity\Location;
 use App\Entity\Person;
 use App\Entity\Risk;
@@ -390,6 +391,19 @@ final class RiskType extends AbstractType implements SectionMapInterface
             LegacyFreeTextField::hideWhenEmpty($builder, 'vulnerability');
         }
 
+        // ── BSI 200-3: elementary threat (G 0.x) this risk assesses — only with the BSI module.
+        if ($this->isModuleActive('bsi_grundschutz')) {
+            $builder->add('elementaryThreat', EntityType::class, [
+                'label' => 'risk.field.elementary_threat',
+                'class' => ElementaryThreat::class,
+                'choice_label' => static fn (ElementaryThreat $t): string => $t->getThreatId() . ' ' . $t->getName(),
+                'query_builder' => static fn (\Doctrine\ORM\EntityRepository $r) => $r->createQueryBuilder('t')->orderBy('t.id', \SortDirection::Ascending),
+                'required' => false,
+                'placeholder' => 'risk.placeholder.elementary_threat',
+                'help' => 'risk.help.elementary_threat',
+            ]);
+        }
+
         // ── Quantitative Risk (SLE/ARO/ALE) — only when 'risk_quant' module active.
         // NIST SP 800-30 / ISO 27005 monetary quantification. Supplementary only —
         // qualitative probability×impact stays the default primary scoring.
@@ -561,6 +575,8 @@ final class RiskType extends AbstractType implements SectionMapInterface
                 // vulnerability_intel module fields (NIS2/DORA — conditional)
                 'threatIntelligence',
                 'linkedVulnerability',
+                // bsi_grundschutz module field
+                'elementaryThreat',
             ],
             'treatment' => [
                 'treatmentStrategy',
