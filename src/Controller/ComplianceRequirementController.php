@@ -32,6 +32,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use App\Security\Voter\TenantScopedAdminVoter;
+use App\Service\Bsi\GsppProfiles;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -56,6 +57,7 @@ class ComplianceRequirementController extends AbstractController
         private readonly UserRepository $userRepository,
         private readonly PersonRepository $personRepository,
         private readonly TranslatorInterface $translator,
+        private readonly GsppProfiles $gsppProfiles,
         private readonly RequirementEvidence $requirementEvidence,
     ) {
     }
@@ -100,6 +102,7 @@ class ComplianceRequirementController extends AbstractController
         $frameworkId = $request->query->get('framework');
         $absicherungsStufe = $request->query->get('absicherungs_stufe');
         $anforderungsTyp = $request->query->get('anforderungs_typ');
+        $profileKey = (string) $request->query->get('profile', '');
 
         $tenant = $this->tenantContext->getCurrentTenant();
         if (!$tenant && !$this->isGranted('ROLE_ADMIN')) {
@@ -134,6 +137,17 @@ class ComplianceRequirementController extends AbstractController
                 ->andWhere($notJunk);
         }
 
+        // Grundschutz++ profile (supply chain, DIVA, WLAN, web server): a selection of that catalogue's requirements.
+        $isGspp = $framework?->getCode() === 'BSI-GSPP';
+        if ($isGspp && $profileKey !== '') {
+            $profileIds = $this->gsppProfiles->requirementIds($profileKey);
+            if ($profileIds === null) {
+                $qb->andWhere('1 = 0');
+            } else {
+                $qb->andWhere('cr.requirementId IN (:profileIds)')->setParameter('profileIds', $profileIds);
+            }
+        }
+
         // BSI 3.3: Filter by Absicherungsstufe (basis/standard/kern) and Anforderungstyp (MUSS/SOLLTE/KANN)
         $page = ListQuery::of($qb)
             ->with('cr.framework', 'fw')
@@ -157,6 +171,8 @@ class ComplianceRequirementController extends AbstractController
             'fulfillments' => $fulfillments,
             'frameworks' => $this->complianceFrameworkRepository->findAll(), // @bounded-load: global framework catalogue
             'selected_framework' => $frameworkId,
+            'profiles' => $isGspp ? $this->gsppProfiles->all() : [],
+            'selected_profile' => $isGspp ? $profileKey : '',
         ]);
     }
 

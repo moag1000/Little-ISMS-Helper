@@ -22,7 +22,7 @@
     {% embed '_components/_fa_list_page.html.twig' with {
         page: page,
         search_action: path('app_compliance_requirement_index'),
-        filter_keys: ['framework', 'absicherungs_stufe', 'anforderungs_typ'],
+        filter_keys: ['framework', 'profile', 'absicherungs_stufe', 'anforderungs_typ'],
         list_title: 'compliance.requirement.list_heading'|trans({}, 'compliance'),
         empty: {
             mood: 'sleeping',
@@ -42,6 +42,17 @@
                     {% endfor %}
                 </select>
             </div>
+            {% if profiles %}
+                <div class="col-md-4">
+                    <label for="profile" class="form-label">{{ 'compliance.requirement.filter_by_profile'|trans({}, 'compliance') }}</label>
+                    <select name="profile" id="profile" class="form-select fa-cyber-input__field" data-controller="ui-actions" data-action="change->ui-actions#autoSubmit">
+                        <option value="">{{ 'compliance.requirement.all_profiles'|trans({}, 'compliance') }}</option>
+                        {% for key, profile in profiles %}
+                            <option value="{{ key }}" {% if selected_profile == key %}selected{% endif %}>{{ profile.title }} ({{ profile.requirements|length }})</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            {% endif %}
             <div class="col-md-4">
                 <label for="absicherungs_stufe" class="form-label">{{ 'compliance.requirement.filter_by_absicherungs_stufe'|trans({}, 'compliance') }}</label>
                 <select name="absicherungs_stufe" id="absicherungs_stufe" class="form-select fa-cyber-input__field" data-controller="ui-actions" data-action="change->ui-actions#autoSubmit">

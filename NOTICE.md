@@ -93,6 +93,9 @@ The above copyright notice and this permission notice shall be included in all c
   Die Dateien `fixtures/library/catalogues/bsi-grundschutz-plusplus/` und die daraus erzeugten Dateien
   `fixtures/library/mappings/*bsi-gspp*` bleiben unter **CC BY-SA 4.0** (Lizenztext: https://creativecommons.org/licenses/by-sa/4.0/legalcode),
   getrennt von der AGPL für den Quellcode.
+- **Profile zu Grundschutz++** (Lieferkettensicherheit, DIVA, WLAN Enterprise, WLAN Personal und Gastnetze, Webserver), © Bundesamt für Sicherheit in der
+  Informationstechnik (BSI), CC BY-SA 4.0, https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek —
+  `fixtures/library/catalogues/bsi-grundschutz-plusplus/profiles.json` (Auswahl der Anforderungen je Profil, auf deren Kennungen aufgelöst; bleibt unter CC BY-SA 4.0).
 - **BSI Anforderungen zum Risikomanagement**, © Bundesamt für Sicherheit in der Informationstechnik (BSI), CC BY-SA 4.0,
   https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek (Commit in `fixtures/library/catalogues/bsi-risikomanagement/catalogue.json`).
   Geändert: Parameter-Platzhalter aufgelöst, Struktur für den Import vereinfacht. Die Datei bleibt unter **CC BY-SA 4.0**, getrennt von der AGPL.

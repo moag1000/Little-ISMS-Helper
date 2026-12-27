@@ -761,6 +761,8 @@ compliance:
         all_frameworks: 'All Frameworks'
         all_stufen: 'All Levels'
         all_typen: 'All Types'
+        filter_by_profile: 'Filter by profile'
+        all_profiles: 'All profiles'
         list_heading: Requirements
         none: 'No requirements yet.'
         load_frameworks: 'Load frameworks'

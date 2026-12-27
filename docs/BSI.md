@@ -467,6 +467,14 @@ Alle anderen Standards (IT-Grundschutz, C5, NIS-2, DORA, TISAX, SOC 2, ISO 27701
 als Zeilen in der Normtabelle; die früheren angehängten Ergänzungsabschnitte und ihre Kataloge
 wurden mit dem Weben der Richtlinien (Dezember 2026) entfernt.
 
+**Profile.** Das BSI veröffentlicht Profile von Grundschutz++ (Lieferkettensicherheit 164, DIVA 181, WLAN Enterprise 47,
+WLAN Personal und Gastnetze 37, Webserver 45 Anforderungen). Jedes Profil ist eine Auswahl aus den 1014 Anforderungen. In der
+Anforderungsliste (`/compliance/requirement?framework=<Grundschutz++>`) filtert „Nach Profil filtern“ darauf; in die
+Datenbank wird nichts kopiert. Die Auswahl steht in `fixtures/library/catalogues/bsi-grundschutz-plusplus/profiles.json`, erzeugt
+von `python3 scripts/library/build_gspp_profiles.py /tmp/sdt` direkt nach `build_bsi_grundschutz_plusplus.py` (gleicher
+Bibliotheks-Commit, die Kennungen folgen der Umnummerierung; `GsppProfilesTest` schlägt bei Abweichung fehl). Der Entwurf
+„Mindeststandard TLS“ ist bewusst nicht dabei (Entwurf, nur 8 von 17 Anforderungen in Grundschutz++).
+
 ---
 
 ## 14a. BSI Anforderungen zum Risikomanagement (`BSI-RRM`)
