@@ -6,6 +6,7 @@ namespace App\Controller;
 
 use App\Attribute\RequiresModule;
 use App\Service\Kritis\KritisThresholdAssessor;
+use App\Util\LocalizedNumber;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -29,13 +30,21 @@ class KritisThresholdController extends AbstractController
     {
         $category = $this->assessor->category((string) $request->query->get('category', ''));
         $values = [];
+        $inputs = [];
+        $invalid = [];
         $result = null;
         if ($category !== null) {
             $raw = $request->query->all('v');
             foreach (array_keys($category['criteria']) as $index) {
-                $values[$index] = self::number($raw[$index] ?? null);
+                $text = is_string($raw[$index] ?? null) ? trim($raw[$index]) : '';
+                $values[$index] = $text === '' ? null : LocalizedNumber::parse($text);
+                if ($text !== '' && $values[$index] === null) {
+                    $invalid[$index] = true;
+                }
+                // A valid value is shown in the form that is read back unchanged; a refused input stays as typed.
+                $inputs[$index] = $values[$index] !== null ? LocalizedNumber::format($values[$index]) : $text;
             }
-            if (array_filter($values, static fn (?float $v): bool => $v !== null) !== []) {
+            if ($invalid === [] && array_filter($values, static fn (?float $v): bool => $v !== null) !== []) {
                 $result = $this->assessor->assess($category['id'], $values);
             }
         }
@@ -45,18 +54,9 @@ class KritisThresholdController extends AbstractController
             'categories' => $this->assessor->categories(),
             'category' => $category,
             'values' => $values,
+            'inputs' => $inputs,
+            'invalid' => $invalid,
             'result' => $result,
         ]);
-    }
-
-    private static function number(mixed $raw): ?float
-    {
-        if (!is_string($raw)) {
-            return null;
-        }
-        $clean = str_replace([' ', "\u{a0}", '.'], '', trim($raw));
-        $clean = str_replace(',', '.', $clean);
-
-        return $clean !== '' && is_numeric($clean) && (float) $clean >= 0 ? (float) $clean : null;
     }
 }

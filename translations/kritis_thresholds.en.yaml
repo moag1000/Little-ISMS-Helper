@@ -20,6 +20,7 @@ kritis:
     help: 'Enter the value that applies to your plant for each criterion. A criterion without a value counts as not stated. One criterion is enough.'
     threshold: 'Threshold: %value%'
     flag: 'Characteristic: enter a value above 0 if it applies'
+    invalid: 'Not a valid number. Examples: 20,5 or 1.234,5. The value must not be negative.'
     flag_open: '-- open --'
     flag_yes: 'Yes'
     flag_no: 'No'

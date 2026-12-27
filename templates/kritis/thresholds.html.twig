@@ -40,7 +40,8 @@
                             </select>
                         {% else %}
                             <input id="kritis-v-{{ loop.index0 }}" type="text" inputmode="decimal" name="v[{{ loop.index0 }}]"
-                                   value="{{ values[loop.index0] ?? '' }}" class="form-control fa-cyber-input__field w-auto">
+                                   value="{{ inputs[loop.index0] ?? '' }}" class="form-control fa-cyber-input__field w-auto{% if invalid[loop.index0] is defined %} is-invalid{% endif %}"{% if invalid[loop.index0] is defined %} aria-invalid="true" aria-describedby="kritis-e-{{ loop.index0 }}"{% endif %}>
+                            {% if invalid[loop.index0] is defined %}<div id="kritis-e-{{ loop.index0 }}" class="invalid-feedback d-block">{{ 'kritis.criteria.invalid'|trans({}, 'kritis_thresholds') }}</div>{% endif %}
                         {% endif %}
                         <span class="text-muted">
                             {% if criterion.flag ?? false %}{{ 'kritis.criteria.flag_hint'|trans({}, 'kritis_thresholds') }}
