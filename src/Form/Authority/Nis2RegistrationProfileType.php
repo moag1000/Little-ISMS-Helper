@@ -8,9 +8,11 @@ use App\Entity\Authority\Nis2RegistrationProfile;
 use App\Entity\User;
 use App\Form\SectionMapInterface;
 use App\Form\Type\OwnerUserType;
-use App\Service\FrameworkApplicabilityService;
+use App\Service\Nis2\Nis2Applicability;
+use App\Service\Nis2\Nis2ApplicabilityAssessor;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\CollectionType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
@@ -33,7 +35,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 final class Nis2RegistrationProfileType extends AbstractType implements SectionMapInterface
 {
     public function __construct(
-        private readonly FrameworkApplicabilityService $applicability,
+        private readonly Nis2ApplicabilityAssessor $assessor,
         private readonly TranslatorInterface $translator,
     ) {
     }
@@ -43,33 +45,30 @@ final class Nis2RegistrationProfileType extends AbstractType implements SectionM
         return [
             'overview'              => ['organizationLegalName', 'organizationLegalForm'],
             'registration'         => ['commercialRegisterCity', 'commercialRegisterNumber', 'vatId'],
-            'entity_classification' => ['nis2Sector', 'nis2EntityCategory', 'affectedHeadcount', 'affectedAnnualTurnoverEur', 'ictDependencyDescription'],
+            'entity_classification' => ['nis2EntityType', 'operatesCriticalFacility', 'affectedHeadcount', 'affectedAnnualTurnoverEur', 'affectedBalanceSheetEur', 'nis2EntityCategory', 'ictDependencyDescription'],
             'contact'              => ['incidentReportingContact', 'securityResponsibleContact', 'backupSecurityContact'],
         ];
     }
 
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        $sectorChoices = [];
-        foreach (Nis2RegistrationProfile::VALID_SECTORS as $sector) {
-            $sectorChoices['eu_authorities.nis2_registration.sector.' . $sector] = $sector;
+        // Entity types of BSIG Anlage 1 and 2, grouped by annex; the type fixes the sector of the registration.
+        $typeChoices = [];
+        foreach (Nis2ApplicabilityAssessor::TYPES as $code => $entry) {
+            $group = 'nis2_applicability.annex.' . $entry['annex'];
+            $typeChoices[$group]['nis2_applicability.type.' . $code] = $code;
         }
+        $typeChoices['nis2_applicability.annex.none']['nis2_applicability.type.none'] = Nis2ApplicabilityAssessor::TYPE_NONE;
 
         $categoryChoices = [];
         foreach (Nis2RegistrationProfile::CLASSIFICATIONS as $category) {
             $categoryChoices['eu_authorities.nis2_registration.category.' . $category] = $category;
         }
 
-        // The thresholds (sector, staff, turnover) suggest the category; the
-        // value itself is the organisation's classification (one place).
+        // The thresholds of BSIG § 28 propose the category; the value itself is the
+        // organisation's classification, confirmed here by a person (one place).
         $profile = $options['data'] ?? null;
-        $suggestion = $profile instanceof Nis2RegistrationProfile && $profile->getNis2Sector() !== ''
-            ? $this->applicability->nis2Category(
-                $profile->getNis2Sector(),
-                $profile->getAffectedHeadcount(),
-                $profile->getAffectedAnnualTurnoverEur() !== null ? (float) $profile->getAffectedAnnualTurnoverEur() : null,
-            )
-            : null;
+        $proposal = $profile instanceof Nis2RegistrationProfile ? $profile->applicability($this->assessor) : null;
 
         $builder
             ->add('organizationLegalName', TextType::class, [
@@ -110,13 +109,20 @@ final class Nis2RegistrationProfileType extends AbstractType implements SectionM
             ])
             // @no-module-gate-required: whole Nis2RegistrationProfileType form is NIS-2-scoped
             //   (only rendered behind nis2_dora module). Per-field gating would be redundant.
-            ->add('nis2Sector', ChoiceType::class, [
-                'label' => 'eu_authorities.nis2_registration.field.sector',
-                'choices' => $sectorChoices,
+            ->add('nis2EntityType', ChoiceType::class, [
+                'label' => 'eu_authorities.nis2_registration.field.entity_type',
+                'choices' => $typeChoices,
                 'required' => true,
                 'constraints' => [new NotBlank()],
-                'placeholder' => 'eu_authorities.nis2_registration.placeholder.sector',
-                'choice_translation_domain' => 'eu_authorities',
+                'placeholder' => 'eu_authorities.nis2_registration.placeholder.entity_type',
+                'help' => 'eu_authorities.nis2_registration.help.entity_type',
+                'choice_translation_domain' => 'nis2_applicability',
+                'translation_domain' => 'eu_authorities',
+            ])
+            ->add('operatesCriticalFacility', CheckboxType::class, [
+                'label' => 'eu_authorities.nis2_registration.field.critical_facility',
+                'required' => false,
+                'help' => 'eu_authorities.nis2_registration.help.critical_facility',
                 'translation_domain' => 'eu_authorities',
             ])
             // @no-module-gate-required: see above — form is NIS-2-scoped.
@@ -125,10 +131,8 @@ final class Nis2RegistrationProfileType extends AbstractType implements SectionM
                 'choices' => $categoryChoices,
                 'required' => true,
                 'constraints' => [new NotBlank()],
-                'help' => $suggestion !== null ? 'eu_authorities.nis2_registration.help.category' : null,
-                'help_translation_parameters' => $suggestion !== null
-                    ? ['%suggestion%' => $this->translator->trans('eu_authorities.nis2_registration.category.' . $suggestion, [], 'eu_authorities')]
-                    : [],
+                'help' => 'eu_authorities.nis2_registration.help.category',
+                'help_translation_parameters' => ['%proposal%' => $this->describe($proposal)],
                 'choice_translation_domain' => 'eu_authorities',
                 'translation_domain' => 'eu_authorities',
             ])
@@ -143,6 +147,13 @@ final class Nis2RegistrationProfileType extends AbstractType implements SectionM
                 'required' => false,
                 'scale' => 2,
                 'help' => 'eu_authorities.nis2_registration.help.turnover',
+                'translation_domain' => 'eu_authorities',
+            ])
+            ->add('affectedBalanceSheetEur', NumberType::class, [
+                'label' => 'eu_authorities.nis2_registration.field.balance_sheet',
+                'required' => false,
+                'scale' => 2,
+                'help' => 'eu_authorities.nis2_registration.help.balance_sheet',
                 'translation_domain' => 'eu_authorities',
             ])
             ->add('ictDependencyDescription', TextareaType::class, [
@@ -175,6 +186,22 @@ final class Nis2RegistrationProfileType extends AbstractType implements SectionM
                 'translation_domain' => 'eu_authorities',
             ])
         ;
+    }
+
+    /** The proposal in one sentence: category and citation, or what is missing. */
+    private function describe(?Nis2Applicability $proposal): string
+    {
+        if ($proposal === null || !$proposal->isDetermined()) {
+            $missing = array_map(
+                fn (string $key): string => $this->translator->trans('nis2_applicability.input.' . $key, [], 'nis2_applicability'),
+                $proposal->missing ?? ['entity_type'],
+            );
+
+            return $this->translator->trans('nis2_applicability.undetermined', ['%missing%' => implode(', ', $missing)], 'nis2_applicability');
+        }
+
+        return $this->translator->trans('eu_authorities.nis2_registration.category.' . $proposal->category, [], 'eu_authorities')
+            . ' (' . implode('; ', array_map(static fn (array $r): string => $r[1], $proposal->reasons)) . ')';
     }
 
     public function configureOptions(OptionsResolver $resolver): void

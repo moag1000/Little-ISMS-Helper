@@ -40,7 +40,7 @@ Quelle: Abgleich der alten Roadmap mit dem Code am 2026-12-26 (Suche, nicht ausg
 
 - DORA-Hauptvorfall: automatische Klassifizierung nach Delegierter VO (EU) 2024/1772 (die 4-Stunden-Frist wird bereits geführt).
 - BSI IT-Grundschutz: 200-3-Gefährdungen ohne Oberfläche; Erweiterung der Risikoanalyse.
-- TISAX: Geltungsbereich, Label und Prüfziel (AL) als Modell; KRITIS: Schwellenwerte und Nachweiszyklus; NIS-2: Betroffenheitsprüfung.
+- TISAX: Geltungsbereich, Label und Prüfziel (AL) als Modell; KRITIS: Schwellenwerte und Nachweiszyklus. Reihenfolge der fünf Fachpakete nach Marktbedarf (Michel, 2026-12-27): NIS-2-Betroffenheit (**gebaut**, [docs/NIS2.md](docs/NIS2.md) Abschnitt 10a), KRITIS-Schwellen, BSI 200-3, TISAX-Geltungsbereich, Personenbezug der Verantwortlichen.
 - Maturity-Aggregation und Heatmap darstellen; ROI-Zähler verdrahten; Hartkodiertes Deutsch in Texten bereinigen.
 - Personenbezug der Verantwortlichen: Maßnahme-Verantwortliche (`CorrectiveAction`, `AuditFinding`) und Governance-Felder (`ManagementReview`, `CorporateGovernance`) auf Person statt Benutzer umstellen (offene Teile B3 und B4 des früheren Person-Rollouts).
 - OSCAL-Import, erst wenn der Bedarf aus Grundschutz++ konkret ist. VNA-Import (verinice Classic): erst den Bedarf belegen.
