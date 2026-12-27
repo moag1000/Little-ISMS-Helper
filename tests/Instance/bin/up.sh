@@ -38,7 +38,7 @@ for loader in app:load-iso27001-clauses app:load-iso27001-requirements app:load-
 done
 
 # The policy templates: a real install gets them from the seed migrations, schema:create skips those.
-for seed in iso27001 nis2 dora bsi bcm c5 iso27701 kritis privacy soc2 tisax; do
+for seed in iso27001 dora kritis privacy bsi-extra bundles; do
     php bin/console "app:policy-wizard:seed-$seed" --no-interaction -q || echo "policy template seed $seed skipped"
 done
 
