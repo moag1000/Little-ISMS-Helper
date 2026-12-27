@@ -240,7 +240,7 @@ final class UserType extends AbstractType implements SectionMapInterface
             ->add('customRoles', EntityType::class, [
                 'label' => 'user.field.custom_roles',
                 'class' => Role::class,
-                'choice_label' => fn (Role $role): string => $this->roleLabels->label($role->getName()) . ' - ' . $role->getDescription(),
+                'choice_label' => fn (Role $role): string => $this->roleLabels->label($role->getName()) . ' - ' . $this->roleLabels->description($role->getName(), $role->getDescription()),
                 'multiple' => true,
                 'expanded' => true,
                 'required' => false,

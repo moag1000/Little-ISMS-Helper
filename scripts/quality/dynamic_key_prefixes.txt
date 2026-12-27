@@ -349,6 +349,7 @@ risk.subject	1
 risk.treatment	3
 risk_treatment_plan.priority	7
 risk_treatment_plan.status	8
+role_management.description.system	1
 role_management.permissions.action	1
 role_management.permissions.category	1
 role_management.permissions.module	1
