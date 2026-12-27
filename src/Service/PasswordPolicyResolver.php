@@ -37,7 +37,26 @@ final class PasswordPolicyResolver
     public const SETTING_KEY = 'security.password_min_length';
     public const GLOBAL_FLOOR = 8;
 
+    /**
+     * Passwords that setup tools and handbooks have used as examples: never accepted for the first account
+     * (#1710). Lower case; compared case-insensitively.
+     */
+    private const KNOWN_DEFAULTS = ['admin123', 'admin1234', 'password', 'password1', 'passwort', 'changeme', 'change-me', 'letmein', '12345678', 'qwertz123', 'qwerty123'];
+
     private readonly TenantSettingResolver $settingResolver;
+
+    /** Why a password may not be set at setup, in words; null when it passes (floor length, no known default). */
+    public static function setupRefusal(string $password): ?string
+    {
+        if (mb_strlen($password) < self::GLOBAL_FLOOR) {
+            return sprintf('The password needs at least %d characters.', self::GLOBAL_FLOOR);
+        }
+        if (in_array(mb_strtolower($password), self::KNOWN_DEFAULTS, true)) {
+            return 'This password is a well-known default and is not accepted.';
+        }
+
+        return null;
+    }
 
     public function __construct(
         private readonly SystemSettingsRepository $systemSettingsRepository,

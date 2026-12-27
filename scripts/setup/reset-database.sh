@@ -444,9 +444,12 @@ if [[ ! $REPLY =~ ^[Nn]$ ]]; then
         read -p "Admin email [admin@example.com]: " ADMIN_EMAIL
         ADMIN_EMAIL=${ADMIN_EMAIL:-admin@example.com}
 
-        read -s -p "Admin password [admin123]: " ADMIN_PASSWORD
+        read -s -p "Admin password (empty = generate a random one): " ADMIN_PASSWORD
         echo
-        ADMIN_PASSWORD=${ADMIN_PASSWORD:-admin123}
+        if [ -z "$ADMIN_PASSWORD" ]; then
+            ADMIN_PASSWORD=$(LC_ALL=C tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 20)
+            echo "Generated admin password (shown once, note it now): $ADMIN_PASSWORD"
+        fi
 
         if php bin/console app:setup-permissions \
             --admin-email="$ADMIN_EMAIL" \
@@ -491,7 +494,7 @@ info "Step 6: (Optional) Load German Compliance Frameworks..."
 echo ""
 info "Available frameworks:"
 echo "  1. BSI C5:2020 (Cloud Security - 121 criteria)"
-echo "  2. BSI C5:2025 Community Draft (43 new requirements)"
+echo "  2. BSI C5:2026"
 echo "  3. KRITIS (Critical Infrastructure - 135 controls)"
 echo "  4. KRITIS-Health (Hospital IT Security - 37 requirements)"
 echo "  5. DiGAV (Digital Health Apps - 38 requirements)"
@@ -508,10 +511,10 @@ if [[ $REPLY =~ ^[Yy]$ ]]; then
         php bin/console app:load-c5-requirements 2>&1 && success "  ✓ BSI C5:2020 loaded" || warning "  ⚠ C5:2020 failed"
     fi
 
-    read -p "  Load BSI C5:2025 Community Draft? (Y/n) " -n 1 -r
+    read -p "  Load BSI C5:2026? (Y/n) " -n 1 -r
     echo
     if [[ ! $REPLY =~ ^[Nn]$ ]]; then
-        php bin/console app:load-c5-2025-requirements 2>&1 && success "  ✓ BSI C5:2025 loaded" || warning "  ⚠ C5:2025 failed"
+        php bin/console app:load-c5-2026-full-catalogue 2>&1 && success "  ✓ BSI C5:2026 loaded" || warning "  ⚠ C5:2026 failed"
     fi
 
     read -p "  Load KRITIS? (Y/n) " -n 1 -r
