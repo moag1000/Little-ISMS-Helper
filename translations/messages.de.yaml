@@ -528,7 +528,7 @@ email_notification:
 entity_history:
     title: Entitätsverlauf
     section: Verlauf
-    entry_count: '%count% Einträge'
+    entry_count: '%count% Eintrag|%count% Einträge'
     show_details: 'Details anzeigen'
     no_entries: 'Keine Einträge vorhanden'
     subtitle: 'Änderungsverlauf und Audit-Trail'

@@ -182,13 +182,13 @@ audit_log:
         entity_id: Entitäts-ID
         ip_address: IP-Adresse
         user_agent: Benutzeragent
-    title: Titel
+    title: 'Audit-Log-Eintrag'
     detail:
-        subtitle: Untertitel
-    entry: Entry
-    changes: Changes
-    old_values: 'Old Values'
-    new_values: 'New Values'
+        subtitle: 'Ein Eintrag mit Zeitpunkt, Benutzer und Änderung, bei Änderungen mit den Werten davor und danach.'
+    entry: 'Eintrag %id%'
+    changes: Änderungen
+    old_values: 'Alte Werte'
+    new_values: 'Neue Werte'
     user_activity:
         title: 'Benutzeraktivität'
         subtitle: 'Aktivitätsverlauf eines Benutzers'
