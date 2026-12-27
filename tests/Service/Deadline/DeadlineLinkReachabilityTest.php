@@ -86,8 +86,11 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
  */
 final class DeadlineLinkReachabilityTest extends WebTestCase
 {
+    /** Holder roles that read only: a duty held by one of them reaches somebody who may act as well. */
+    private const array READ_ONLY_HOLDERS = ['ROLE_AUDITOR'];
+
     /** Holder accounts every source with record holders must reach. */
-    private const array HOLDER_ACTORS = ['ROLE_USER', 'ROLE_TOP_MGMT'];
+    private const array HOLDER_ACTORS = ['ROLE_USER', 'ROLE_TOP_MGMT', 'ROLE_AUDITOR'];
 
     /**
      * Sources whose holder field can only name an account with a given role,
@@ -271,6 +274,11 @@ final class DeadlineLinkReachabilityTest extends WebTestCase
     {
         $tenant = $this->tenant($source);
         $user = $this->user($actor, $tenant);
+        if ($asHolder && in_array($actor, self::READ_ONLY_HOLDERS, true)) {
+            // somebody who may act: the admins as last resort, and the DSB where only that role may act
+            $this->user('ROLE_ADMIN', $tenant);
+            $this->user('ROLE_DPO', $tenant);
+        }
         // Building the record is test setup, not an act of the previous request's account (S20 guard).
         static::getContainer()->get('security.token_storage')->setToken(null);
         $connection = $this->em()->getConnection();
@@ -308,6 +316,18 @@ final class DeadlineLinkReachabilityTest extends WebTestCase
         call_user_func([$resolver, 'reset']);
         if (!in_array($user, $resolver->recipients($source->responsibleOf($item), $this->managed($tenant)), true)) {
             return 'test setup: the reminder does not go to this account (fix the role/holder list, not the app)';
+        }
+
+        // A holder with a read-only role may not settle most duties: somebody who may act must be reminded too
+        // (ResponsibilityResolver::withWhoMayAct), or the item sits in their My Day with nobody to act on it.
+        if ($asHolder && in_array($actor, self::READ_ONLY_HOLDERS, true)) {
+            $others = array_filter(
+                $resolver->recipients($source->responsibleOf($item), $this->managed($tenant)),
+                static fn (User $recipient): bool => $recipient !== $user,
+            );
+            if ($others === []) {
+                return 'a holder with the read-only role ' . $actor . ' is the only one reminded: nobody who may act is';
+            }
         }
 
         $link = $source->linkOf($item);

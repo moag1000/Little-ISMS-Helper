@@ -147,6 +147,11 @@ One record belongs to one source at a time: a change request waiting for
 approval to `ChangeApprovalSource`, afterwards to `ChangeRequestAdapter`;
 both decide `supports()` by status.
 
+**A holder who only reads.** A holder with a reviewer role but without ROLE_MANAGER (auditor) may not settle
+most duties; `ResponsibilityResolver` keeps them on the item and adds the duty's role circle (else the admins,
+not where only the role may act). `DeadlineLinkReachabilityTest` checks it for every source (an auditor as
+holder must come with somebody else), `ResponsibilityResolverTest` the rule itself.
+
 **NIS-2 registration** (`Nis2RegistrationSource`): with the NIS-2 module an
 organisation is due at once, also before anyone opened the registration page
 (the profile is built on the spot). A registration date recorded on the
