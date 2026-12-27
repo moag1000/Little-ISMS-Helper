@@ -104,7 +104,7 @@ class ComplianceFrameworkLoaderService
                 'mandatory' => false,
                 'applicability' => 'conditional',
                 'applicability_condition_key' => 'admin.compliance.applicability.condition.bsi_gspp',
-                'version' => 'Anwenderkatalog 2026-10',
+                'version' => 'Anwenderkatalog 2026-12',
                 'loaded' => in_array('BSI-GSPP', $loadedCodes),
                 'icon' => '🇩🇪',
                 'required_modules' => ['compliance', 'controls', 'risks', 'assets'],
