@@ -209,9 +209,9 @@ class UserRepositoryTest extends TestCase
         $user = $this->createMock(User::class);
         $newPassword = 'new-hashed-password-123';
 
-        // Verify that setPassword is called with the new password
+        // Verify that the hash is stored as a re-hash (ends no API token) with the new password
         $user->expects($this->once())
-            ->method('setPassword')
+            ->method('upgradePasswordHash')
             ->with($newPassword);
 
         // Verify that the entity manager persists and flushes
