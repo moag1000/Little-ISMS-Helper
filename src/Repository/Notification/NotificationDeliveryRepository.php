@@ -97,4 +97,20 @@ class NotificationDeliveryRepository extends ServiceEntityRepository
             ->getQuery()
             ->getResult();
     }
+
+    /**
+     * Deliveries waiting for their next attempt (all organisations; the retry run is a system task).
+     *
+     * @return NotificationDelivery[]
+     */
+    public function findRetrying(): array
+    {
+        return $this->createQueryBuilder('d')
+            ->where('d.status = :status')
+            ->setParameter('status', NotificationDelivery::STATUS_RETRYING)
+            ->orderBy('d.attemptedAt', \SortDirection::Ascending)
+            ->setMaxResults(200)
+            ->getQuery()
+            ->getResult();
+    }
 }

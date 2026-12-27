@@ -83,7 +83,7 @@ class EmailChannel
             $this->mailer->send($email);
             $delivery->markSent(['recipients' => $recipients]);
         } catch (TransportExceptionInterface $e) {
-            $delivery->markFailed($e->getMessage(), ['recipients' => $recipients]);
+            $delivery->markRetryable($e->getMessage(), ['recipients' => $recipients], $entityState);
         }
     }
 
