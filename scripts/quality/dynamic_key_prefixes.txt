@@ -43,6 +43,7 @@ audit_finding.status	5
 audit_finding.type	3
 audit_freeze.purpose	3
 audit_log.chain_alert	1
+audit_log.entity_label	1
 audit_program.frequency	3
 audit_program.status	3
 audits.audit_package.readme	1

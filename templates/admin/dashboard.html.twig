@@ -319,7 +319,7 @@
                                                 {{ audit_action_label(log.action) }}
                                             </div>
                                             <p class="mb-1 small text-muted">
-                                                {{ log.entityType }} #{{ log.entityId }}
+                                                {{ audit_entity_label(log.entityType) }}{% if log.entityId %} #{{ log.entityId }}{% endif %}
                                                 {% if log.username %}
                                                     <span class="fa-status-pill fa-status-pill--neutral border">{{ log.username }}</span>
                                                 {% endif %}
