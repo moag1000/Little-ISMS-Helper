@@ -40,7 +40,7 @@ final class LifecycleModuleChoiceTypeTest extends TypeTestCase
 
         return [
             new PreloadedExtension([
-                new LifecycleOverrideType($modules),
+                new LifecycleOverrideType($modules, new \App\Twig\RoleLabelExtension($this->createStub(TranslatorInterface::class))),
             ], []),
             new ValidatorExtension(
                 Validation::createValidatorBuilder()->setConstraintValidatorFactory($validators)->getValidator(),
