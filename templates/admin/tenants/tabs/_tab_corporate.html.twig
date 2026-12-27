@@ -1,7 +1,7 @@
 {#
  # Tenant form — tab: corporate
  # Fields: parent, isCorporateParent, corporateNotes,
- #         legalName, legalForm, naceCode,
+ #         legalName, legalForm, naceCode, leiCode, reportingCurrency,
  #         nis2Classification, nis2Sector, nis2TrustServiceProvider, craManufacturer, nis2ContactPoint, nis2RegisteredAt
  #}
 {% trans_default_domain 'tenant' %}
@@ -30,6 +30,12 @@
 </div>
 
 {{ form_row(form.naceCode) }}
+
+{# LEI and reporting currency (DORA register): not printed, every save of the organisation wiped them (#1667). #}
+<div class="row g-3">
+    <div class="col-md-6">{{ form_row(form.leiCode) }}</div>
+    <div class="col-md-6">{{ form_row(form.reportingCurrency) }}</div>
+</div>
 
 <h3 class="h6 fw-semibold border-bottom pb-2 mb-3 mt-4">{{ 'corporate.section.nis2'|trans({}, 'tenant') }}</h3>
 

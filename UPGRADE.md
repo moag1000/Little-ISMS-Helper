@@ -83,6 +83,7 @@ und stehen mit Administrator und Person im Audit-Log (`mfa_token_deleted`); den 
 
 ### Geändertes Verhalten (5.x)
 
+- **Konto- und Organisationsformular geben alle Felder aus (#1667).** „Zugang gültig bis“ steht jetzt im Kontoformular; bisher löschte jedes Speichern ein in der Datenbank gesetztes Ablaufdatum. Ebenso waren LEI und Berichtswährung im Organisationsformular nicht sichtbar und wurden beim Speichern geleert; bitte prüfen, ob sie nach dem Update noch gesetzt sind (sonst neu eintragen). Beide Formulare tragen jetzt die Versionsmarke gegen gleichzeitiges Bearbeiten. Außerdem: Das leere Verfahrensverzeichnis zeigt einen Hinweis mit Link statt eines 404 (#1670), und in der DORA-Lückenliste führt „Pflegen“ nur noch dorthin, wo die Rolle die Seite öffnen darf; sonst steht „pflegt die Administration“ (#1669).
 - **Neues Risiko: Restrisiko startet „noch nicht bewertet“ statt 1 × 1 (#1660).** Die Spalten dürfen leer sein (Migration läuft nach dem Update von selbst); bestehende Risiken behalten ihre Werte. Liste und Kopf zeigen „noch offen“, solange das Restrisiko fehlt; REST/MCP liefern `null`. Der Antrag auf Risikoakzeptanz nennt fehlenden Risikoappetit oder fehlende Restrisiko-Bewertung schon beim Öffnen, mit Link, und behält bei Ablehnung die eingetippte Begründung.
 - **TISAX: neues Register „TISAX-Labels“ (nur mit Modul TISAX).** Je Prüfziel eines Scopes ein Eintrag mit Scope-ID, Datum
   des Abschlussgesprächs, verknüpften Standorten, Prüfdienstleister und Nachweisen; die nächste Prüfung (Gültigkeit drei Jahre)
