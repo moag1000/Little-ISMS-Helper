@@ -1129,6 +1129,7 @@ compliance:
         show:
             title: 'Certificate Details'
         ocr:
+            enter_by_hand: 'Enter the details yourself'
             available_hint: 'OCR is available — after upload the certificate fields will be auto-extracted for you to review and confirm.'
             job_label: 'Extracting certificate fields'
             job_subtitle: 'Running OCR on the uploaded certificate…'

@@ -862,6 +862,7 @@ admin:
             col_unknown_values: 'Unbekannte Werte × Anzahl'
         # Async-Datenreparatur-Fortschrittsseiten (Phase-2-Rollout)
         job:
+            failed_generic: 'Der Auftrag ist fehlgeschlagen. Die technischen Einzelheiten stehen im Protokoll; bitte die Administration fragen.'
             badge: 'Datenreparatur'
             generic_subtitle: 'Läuft im Hintergrund, damit PHP-FPM antwortbereit bleibt.'
             fix_all_orphans_label: 'Alle Orphans zuweisen'
