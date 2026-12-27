@@ -26,7 +26,7 @@ final class DoraExtensionTest extends TestCase
         $context = $this->createMock(TenantContext::class);
         $context->method('getCurrentTenant')->willReturn(null);
 
-        $extension = new DoraExtension($context);
+        $extension = new DoraExtension($context, new \App\Service\Incident\DoraMajorIncidentAssessor());
 
         self::assertFalse($extension->isDoraObligated());
     }
@@ -40,7 +40,7 @@ final class DoraExtensionTest extends TestCase
         $context = $this->createMock(TenantContext::class);
         $context->method('getCurrentTenant')->willReturn($tenant);
 
-        $extension = new DoraExtension($context);
+        $extension = new DoraExtension($context, new \App\Service\Incident\DoraMajorIncidentAssessor());
 
         self::assertFalse($extension->isDoraObligated());
     }
@@ -54,7 +54,7 @@ final class DoraExtensionTest extends TestCase
         $context = $this->createMock(TenantContext::class);
         $context->method('getCurrentTenant')->willReturn($tenant);
 
-        $extension = new DoraExtension($context);
+        $extension = new DoraExtension($context, new \App\Service\Incident\DoraMajorIncidentAssessor());
 
         self::assertTrue($extension->isDoraObligated());
     }
@@ -68,8 +68,19 @@ final class DoraExtensionTest extends TestCase
         $context = $this->createMock(TenantContext::class);
         $context->method('getCurrentTenant')->willReturn($tenant);
 
-        $extension = new DoraExtension($context);
+        $extension = new DoraExtension($context, new \App\Service\Incident\DoraMajorIncidentAssessor());
 
         self::assertTrue($extension->isDoraObligated());
+    }
+
+    #[Test]
+    public function majorAssessmentIsHiddenForOrganisationsWithoutDoraCategory(): void
+    {
+        $context = $this->createMock(TenantContext::class);
+        $context->method('getCurrentTenant')->willReturn(null);
+
+        $extension = new DoraExtension($context, new \App\Service\Incident\DoraMajorIncidentAssessor());
+
+        self::assertNull($extension->majorAssessment(new \App\Entity\Incident()));
     }
 }

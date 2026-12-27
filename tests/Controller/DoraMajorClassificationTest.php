@@ -91,6 +91,31 @@ final class DoraMajorClassificationTest extends WebTestCase
     }
 
     #[Test]
+    public function theMajorIncidentSuggestionShowsOnlyForDoraOrganisationsAndOnlyToThoseWhoClassify(): void
+    {
+        $url = static::getContainer()->get('router')->generate('app_incident_show', ['id' => $this->incident->getId()]);
+
+        $this->em->find(Tenant::class, $this->tenant->getId())->setDoraEntityCategory('financial_entity');
+        $this->em->flush();
+        $this->client->loginUser($this->user(['ROLE_MANAGER']));
+        $this->client->request('GET', $url);
+        self::assertResponseIsSuccessful();
+        self::assertSelectorExists('[data-testid="dora-assessment"]');
+        self::assertSelectorExists('[data-testid="dora-assessment-costs"]');
+        self::assertStringContainsString('nicht bewertbar', (string) $this->client->getResponse()->getContent());
+
+        $this->client->loginUser($this->user(['ROLE_USER']));
+        $this->client->request('GET', $url);
+        self::assertSelectorNotExists('[data-testid="dora-assessment"]');
+
+        $this->em->find(Tenant::class, $this->tenant->getId())->setDoraEntityCategory(Tenant::DORA_NONE);
+        $this->em->flush();
+        $this->client->loginUser($this->user(['ROLE_MANAGER']));
+        $this->client->request('GET', $url);
+        self::assertSelectorNotExists('[data-testid="dora-assessment"]');
+    }
+
+    #[Test]
     public function anIncidentCreatedAsMajorIsStampedOnCreation(): void
     {
         $incident = (new Incident())->setTitle('Neu ' . uniqid())->setIncidentNumber('INC-N-' . uniqid())

@@ -532,6 +532,56 @@ incident:
     affected_persons: at least 100 persons affected
     financial_loss: loss of EUR 500,000 or more
     malicious: suspected malicious act
+  dora_assessment:
+    title: 'Assessment as major ICT incident (suggestion)'
+    intro: 'A suggestion based on what this incident records. An authorised person sets the classification. What the incident does not record shows as "not assessable", never as "no".'
+    verdict:
+      likely_major: 'Points to a major incident: the recorded facts meet the conditions.'
+      open: 'Open: the recorded facts do not decide it yet. Complete the rows marked "not assessable".'
+    counts: '%met% thresholds met, %open% not assessable. Major: critical services affected and either unauthorised access or at least two thresholds.'
+    state:
+      met: 'met'
+      not_met: 'not met'
+      unknown: 'not assessable'
+    recurring: 'Recurring incident: several incidents with the same cause can count together as one major incident (Art. 8(2)). The authorised person checks this monthly.'
+    criterion:
+      critical: 'Critical services affected'
+      unauthorised_access: 'Malicious unauthorised access succeeded'
+      clients_share: 'Share of clients affected'
+      clients_count: 'Number of clients affected'
+      counterparts_share: 'Share of financial counterparts affected'
+      transactions_share: 'Share of transactions affected'
+      transactions_value: 'Value of transactions affected'
+      relevant_clients: 'Clients or counterparts identified as relevant'
+      reputation: 'Reputational impact'
+      duration: 'Duration'
+      downtime: 'Service downtime'
+      member_states: 'Impact in several Member States'
+      data_impact: 'Impact on data'
+      costs: 'Costs and losses'
+    reason:
+      critical_met: '%count% critical or important services recorded on the incident.'
+      critical_unknown: 'No service for critical or important functions is recorded on the incident.'
+      unauthorised_access_unknown: 'The incident does not record whether malicious unauthorised access succeeded.'
+      share_unknown: 'The incident does not record shares of all clients, counterparts or transactions.'
+      clients_unknown: 'Number of affected clients not recorded.'
+      clients_met: '%count% clients affected, threshold is more than 100,000.'
+      clients_not_met: '%count% clients affected, threshold is more than 100,000.'
+      relevant_unknown: 'The incident does not record whether clients or counterparts identified as relevant are affected.'
+      reputation_unknown: 'No reputational impact recorded; media coverage and repeated complaints are not recorded.'
+      reputation_score: 'Reputation score %score% of 5 recorded. It does not show media coverage, complaints or loss of clients.'
+      duration_unknown: 'Time of occurrence not recorded.'
+      duration_running: 'Incident running for %hours% hours, threshold is more than 24 hours.'
+      duration_met: 'Duration %hours% hours, threshold is more than 24 hours.'
+      duration_not_met: 'Duration %hours% hours, threshold is more than 24 hours.'
+      downtime_unknown: 'The incident does not record service downtime, threshold is more than 2 hours.'
+      member_states_no_flag: 'No cross-border impact recorded; the number of Member States is missing.'
+      member_states_count_missing: 'Cross-border, but the number of Member States is missing (threshold: at least two).'
+      data_met: 'Data loss or leakage recorded. Whether business objectives or regulatory duties suffer is for the authorised person to judge.'
+      data_none_recorded: 'Neither data loss nor leakage recorded; "no" cannot be concluded from that.'
+      costs_unknown: 'Estimated costs not recorded.'
+      costs_met: 'EUR %amount% estimated, threshold is more than EUR 100,000.'
+      costs_not_met: 'EUR %amount% estimated, threshold is more than EUR 100,000.'
   reporting:
     mark_reported: Mark as reported
     reported_at: Time of report
