@@ -1,5 +1,7 @@
 # Person-Rollout Audit (User → Person FK Migration)
 
+**Stand 2026-12-27: Phasen B3 und B4 sind umgesetzt** (Person-Felder an `CorrectiveAction`, `AuditFinding`, `ManagementReview`; `CorporateGovernance` und `Training` brauchen keins). Der Text unten ist der alte Plan.
+
 **Status (2026-05-25):** Phase A live. Phase B1 (BCM cluster) + B2
 (Privacy + Incident + Audit narrow-scope) live via
 `Version20260509050000_person_rollout_b2_privacy_incident`. **Phase B3
