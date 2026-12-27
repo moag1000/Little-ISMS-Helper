@@ -1,16 +1,22 @@
-# Anlagenkategorien und Schwellenwerte der BSI-KritisV, Anhänge 1 bis 5 (Teil 3, Spalten B bis D).
+# Anlagenkategorien und Schwellenwerte der BSI-KritisV, Anhänge 1 bis 9 (Teil 3, Spalten B bis D; Anhang 9: Teil 2).
 # Quelle: BSI-KritisV, Stand: zuletzt geändert durch Art. 3 Abs. 1 G v. 15.5.2026 I Nr. 148 (gesetze-im-internet.de).
-# Aus dem Verordnungstext gelesen und von Hand gegen die Anhänge geprüft: Anhang 1 (Energie), 2 (Wasser), 3 (Ernährung),
-# 4 (Informationstechnik und Telekommunikation), 5 (Gesundheit). Anhänge 6 bis 9 (Finanz- und Versicherungswesen, Transport und
-# Verkehr, Siedlungsabfallentsorgung, Sozialversicherung) sind NICHT übernommen und gelten als offen.
+# Aus dem Verordnungstext gelesen und gegen die Anhänge geprüft: Anhang 1 (Energie), 2 (Wasser), 3 (Ernährung),
+# 4 (Informationstechnik und Telekommunikation), 5 (Gesundheit), 6 (Finanzwesen), 7 (Transport und Verkehr),
+# 8 (Siedlungsabfallentsorgung), 9 (Leistungen der Sozialversicherung sowie Grundsicherung für Arbeitsuchende).
 # Schwellenwert: Versorgungsgrad erreicht oder überschreitet ihn (>=); mehrere Kriterien einer Kategorie: eines genügt.
-# Schwellenwert 0: das Kriterium gilt, sobald sein Merkmal zutrifft (zum Beispiel Schwarzstartanlage).
+# Schwellenwert 0: das Kriterium gilt, sobald ein Wert über 0 eingetragen ist (zum Beispiel Schwarzstartanlage).
+# flag: true: Merkmal ohne Zahl (zum Beispiel "deutscher Teil des Kernnetzes"); Ja = 1, Nein = 0, Schwellenwert 1.
+# part: Teil des Anhangs, in dem die Tabelle steht (Standard 3; Anhang 9 hat nur Teil 2).
 sectors:
   energy: 1
   water: 2
   food: 3
   ict: 4
   health: 5
+  finance: 6
+  transport: 7
+  waste: 8
+  social: 9
 categories:
   - id: 'a1_1_1_1'
     annex: 1
@@ -500,3 +506,508 @@ categories:
     group: 'Laboratoriumsdiagnostik'
     criteria:
       - { text: 'Kumulierte Anzahl der Aufträge im Verbund/Jahr', threshold: 1500000 }
+  - id: 'a6_1_1_1'
+    annex: 6
+    code: '1.1.1'
+    name: 'Autorisierungssystem'
+    group: 'Bargeldversorgung – Autorisierung einer Abhebung'
+    criteria:
+      - { text: 'Anzahl der Transaktionen/Jahr', threshold: 15000000 }
+  - id: 'a6_1_1_2'
+    annex: 6
+    code: '1.1.2'
+    name: 'System zur Anbindung an ein Autorisierungssystem aus Sicht des Geldautomatenbetreibers'
+    group: 'Bargeldversorgung – Autorisierung einer Abhebung'
+    criteria:
+      - { text: 'Anzahl der Transaktionen/Jahr', threshold: 15000000 }
+  - id: 'a6_1_2_1'
+    annex: 6
+    code: '1.2.1'
+    name: 'System zur Aufbereitung durch den Geldautomatenbetreiber'
+    group: 'Bargeldversorgung – Einbringen in den Zahlungsverkehr'
+    criteria:
+      - { text: 'Anzahl der Transaktionen/Jahr', threshold: 15000000 }
+  - id: 'a6_1_2_2'
+    annex: 6
+    code: '1.2.2'
+    name: 'System zur Anbindung an ein Interbanken-Zahlungsverkehrssystem (Clearing und Settlement)'
+    group: 'Bargeldversorgung – Einbringen in den Zahlungsverkehr'
+    criteria:
+      - { text: 'Anzahl der Transaktionen/Jahr', threshold: 18000000 }
+  - id: 'a6_1_2_3'
+    annex: 6
+    code: '1.2.3'
+    name: 'Clearing-System'
+    group: 'Bargeldversorgung – Einbringen in den Zahlungsverkehr'
+    criteria:
+      - { text: 'Anzahl der Transaktionen/Jahr', threshold: 18000000 }
+  - id: 'a6_1_2_4'
+    annex: 6
+    code: '1.2.4'
+    name: 'Settlement-System'
+    group: 'Bargeldversorgung – Einbringen in den Zahlungsverkehr'
+    criteria:
+      - { text: 'Anzahl der Transaktionen des zugehörigen Clearing-Systems/Jahr', threshold: 18000000 }
+  - id: 'a6_1_3_1'
+    annex: 6
+    code: '1.3.1'
+    name: 'Kontoführungssystem'
+    group: 'Bargeldversorgung – Belastung Kundenkonto'
+    criteria:
+      - { text: 'Anzahl der in diesem System bei der Erbringung einer kritischen Dienstleistung verbuchten Transaktionen', threshold: 15000000 }
+  - id: 'a6_1_4_1'
+    annex: 6
+    code: '1.4.1'
+    name: 'Cash Center'
+    group: 'Bargeldversorgung – Bargeldlogistik'
+    criteria:
+      - { text: 'Anzahl bearbeiteter Banknoten/Jahr', threshold: 93500000 }
+  - id: 'a6_1_4_2'
+    annex: 6
+    code: '1.4.2'
+    name: 'IT-System für das Cash Management'
+    group: 'Bargeldversorgung – Bargeldlogistik'
+    criteria:
+      - { text: 'Anzahl bearbeiteter Banknoten/Jahr', threshold: 93500000 }
+  - id: 'a6_2_1_1'
+    annex: 6
+    code: '2.1.1'
+    name: 'Autorisierungssystem'
+    group: 'Kartengestützter Zahlungsverkehr – Autorisierung'
+    criteria:
+      - { text: 'Anzahl der in diesem System bei der Erbringung einer kritischen Dienstleistung autorisierten Transaktionen', threshold: 21500000 }
+  - id: 'a6_2_1_2'
+    annex: 6
+    code: '2.1.2'
+    name: 'System zur Anbindung an ein Autorisierungssystem aus Sicht des Terminalbetreibers'
+    group: 'Kartengestützter Zahlungsverkehr – Autorisierung'
+    criteria:
+      - { text: 'Anzahl der in diesem System bei der Erbringung einer kritischen Dienstleistung autorisierten Transaktionen', threshold: 21500000 }
+  - id: 'a6_2_2_1'
+    annex: 6
+    code: '2.2.1'
+    name: 'System zur Aufbereitung durch den POS-Terminalbetreiber'
+    group: 'Kartengestützter Zahlungsverkehr – Einbringen in den Zahlungsverkehr'
+    criteria:
+      - { text: 'Anzahl der Transaktionen/Jahr', threshold: 21500000 }
+  - id: 'a6_2_2_2'
+    annex: 6
+    code: '2.2.2'
+    name: 'System zur Annahme der POS-Transaktionsdaten beim Zahlungsdienstleister des Zahlungsempfängers'
+    group: 'Kartengestützter Zahlungsverkehr – Einbringen in den Zahlungsverkehr'
+    criteria:
+      - { text: 'Anzahl der Transaktionen/Jahr', threshold: 21500000 }
+  - id: 'a6_2_2_3'
+    annex: 6
+    code: '2.2.3'
+    name: 'System zur Anbindung an ein Interbanken-Zahlungsverkehrssystem (Clearing und Settlement)'
+    group: 'Kartengestützter Zahlungsverkehr – Einbringen in den Zahlungsverkehr'
+    criteria:
+      - { text: 'Anzahl der Transaktionen/Jahr', threshold: 18000000 }
+  - id: 'a6_2_2_4'
+    annex: 6
+    code: '2.2.4'
+    name: 'Clearing-System'
+    group: 'Kartengestützter Zahlungsverkehr – Einbringen in den Zahlungsverkehr'
+    criteria:
+      - { text: 'Anzahl der Transaktionen/Jahr', threshold: 18000000 }
+  - id: 'a6_2_2_5'
+    annex: 6
+    code: '2.2.5'
+    name: 'Settlement-System'
+    group: 'Kartengestützter Zahlungsverkehr – Einbringen in den Zahlungsverkehr'
+    criteria:
+      - { text: 'Anzahl der Transaktionen des zugehörigen Clearing-Systems/Jahr', threshold: 18000000 }
+  - id: 'a6_2_3_1'
+    annex: 6
+    code: '2.3.1'
+    name: 'Kontoführungssystem'
+    group: 'Kartengestützter Zahlungsverkehr – Belastung auf dem Konto des Zahlers und Gutschrift auf dem Konto des Zahlungsempfängers'
+    criteria:
+      - { text: 'Anzahl der in diesem System bei der Erbringung der jeweiligen kritischen Dienstleistung verbuchten Transaktionen', threshold: 21500000 }
+  - id: 'a6_3_1_1'
+    annex: 6
+    code: '3.1.1'
+    name: 'System zur Annahme einer Überweisung oder Lastschrift'
+    group: 'Konventioneller Zahlungsverkehr – Annahme einer Überweisung oder Lastschrift'
+    criteria:
+      - { text: 'Anzahl der Transaktionen/Jahr', threshold: 100000000 }
+  - id: 'a6_3_2_1'
+    annex: 6
+    code: '3.2.1'
+    name: 'System zur Anbindung an ein Interbanken-Zahlungsverkehrssystem (Clearing und Settlement)'
+    group: 'Konventioneller Zahlungsverkehr – Einbringen in den Zahlungsverkehr'
+    criteria:
+      - { text: 'Anzahl der Transaktionen/Jahr', threshold: 100000000 }
+  - id: 'a6_3_2_2'
+    annex: 6
+    code: '3.2.2'
+    name: 'Clearing-System'
+    group: 'Konventioneller Zahlungsverkehr – Einbringen in den Zahlungsverkehr'
+    criteria:
+      - { text: 'Anzahl der Transaktionen/Jahr', threshold: 100000000 }
+  - id: 'a6_3_2_3'
+    annex: 6
+    code: '3.2.3'
+    name: 'Settlement-System'
+    group: 'Konventioneller Zahlungsverkehr – Einbringen in den Zahlungsverkehr'
+    criteria:
+      - { text: 'Anzahl der Transaktionen des zugehörigen Clearing-Systems/Jahr', threshold: 100000000 }
+  - id: 'a6_3_3_1'
+    annex: 6
+    code: '3.3.1'
+    name: 'Kontoführungssystem'
+    group: 'Konventioneller Zahlungsverkehr – Belastung und Gutschrift auf Kundenkonten'
+    criteria:
+      - { text: 'Anzahl der Transaktionen/Jahr', threshold: 100000000 }
+  - id: 'a6_4_1_1'
+    annex: 6
+    code: '4.1.1'
+    name: 'System einer Clearingstelle oder zentralen Gegenpartei zur Verrechnung von Wertpapier- und Derivatgeschäften'
+    group: 'Handel, Verrechnung und Abwicklung von Wertpapier- und Derivatgeschäften – Verrechnung'
+    criteria:
+      - { text: 'Anzahl der Transaktionen/Jahr', threshold: 850000 }
+  - id: 'a6_4_1_2'
+    annex: 6
+    code: '4.1.2'
+    name: 'System zur Anbindung für die Verrechnung und Verbuchung von Wertpapier- und Derivatgeschäften'
+    group: 'Handel, Verrechnung und Abwicklung von Wertpapier- und Derivatgeschäften – Verrechnung'
+    criteria:
+      - { text: 'Anzahl der Transaktionen/Jahr', threshold: 850000 }
+  - id: 'a6_4_2_1'
+    annex: 6
+    code: '4.2.1'
+    name: 'Wertpapier-Settlement-System'
+    group: 'Handel, Verrechnung und Abwicklung von Wertpapier- und Derivatgeschäften – Verbuchung Wertpapiere'
+    criteria:
+      - { text: 'Anzahl der Transaktionen/Jahr', threshold: 850000 }
+  - id: 'a6_4_2_2'
+    annex: 6
+    code: '4.2.2'
+    name: 'Depotführungssystem eines Finanzmarktinfrastrukturbetreibers'
+    group: 'Handel, Verrechnung und Abwicklung von Wertpapier- und Derivatgeschäften – Verbuchung Wertpapiere'
+    criteria:
+      - { text: 'Anzahl der Transaktionen/Jahr', threshold: 850000 }
+  - id: 'a6_4_2_3'
+    annex: 6
+    code: '4.2.3'
+    name: 'System eines Zentralverwahrers'
+    group: 'Handel, Verrechnung und Abwicklung von Wertpapier- und Derivatgeschäften – Verbuchung Wertpapiere'
+    criteria:
+      - { text: 'Anzahl der Transaktionen/Jahr', threshold: 850000 }
+  - id: 'a6_4_3_1'
+    annex: 6
+    code: '4.3.1'
+    name: 'System zur Aufbereitung der Zahlungsanweisung'
+    group: 'Handel, Verrechnung und Abwicklung von Wertpapier- und Derivatgeschäften – Verbuchung Geld'
+    criteria:
+      - { text: 'Anzahl der Transaktionen/Jahr', threshold: 850000 }
+  - id: 'a6_4_4_1'
+    annex: 6
+    code: '4.4.1'
+    name: 'System für das Erzeugen von Aufträgen zum Handel von Wertpapieren und Derivaten und Weiterleiten an einen Handelsplatz'
+    group: 'Handel, Verrechnung und Abwicklung von Wertpapier- und Derivatgeschäften – Einbringen von Aufträgen in den Handel'
+    criteria:
+      - { text: 'Anzahl der Transaktionen/Jahr', threshold: 6750000 }
+  - id: 'a6_4_5_1'
+    annex: 6
+    code: '4.5.1'
+    name: 'System eines Handelsplatzes'
+    group: 'Handel, Verrechnung und Abwicklung von Wertpapier- und Derivatgeschäften – Ausführung des Handels'
+    criteria:
+      - { text: 'Anzahl der Transaktionen/Jahr', threshold: 850000 }
+  - id: 'a6_4_6_1'
+    annex: 6
+    code: '4.6.1'
+    name: 'Sonstiges Depotführungssystem'
+    group: 'Handel, Verrechnung und Abwicklung von Wertpapier- und Derivatgeschäften – Bestandsführung für den Kunden'
+    criteria:
+      - { text: 'Anzahl der Transaktionen/Jahr', threshold: 6750000 }
+  - id: 'a7_1_1_1'
+    annex: 7
+    code: '1.1.1'
+    name: 'Anlage oder System zur Passagierabfertigung an Flugplätzen'
+    group: 'Personen- und Güterverkehr – Luftverkehr'
+    criteria:
+      - { text: 'Anzahl der Passagiere/Jahr', threshold: 20000000 }
+  - id: 'a7_1_1_2'
+    annex: 7
+    code: '1.1.2'
+    name: 'Anlage oder System zur Frachtabfertigung an Flugplätzen'
+    group: 'Personen- und Güterverkehr – Luftverkehr'
+    criteria:
+      - { text: 'Gütermenge in Tonnen/Jahr', threshold: 750000 }
+  - id: 'a7_1_1_3'
+    annex: 7
+    code: '1.1.3'
+    name: 'Infrastrukturbetrieb eines Flugplatzes'
+    group: 'Personen- und Güterverkehr – Luftverkehr'
+    criteria:
+      - { text: 'Anzahl der Passagiere/Jahr', threshold: 20000000 }
+      - { text: 'Gütermenge in Tonnen/Jahr', threshold: 750000 }
+  - id: 'a7_1_1_4'
+    annex: 7
+    code: '1.1.4'
+    name: 'Anlage zur Erbringung von Flugsicherungsdiensten'
+    group: 'Personen- und Güterverkehr – Luftverkehr'
+    criteria:
+      - { text: 'Anzahl der Flugbewegungen/Jahr', threshold: 17500 }
+  - id: 'a7_1_1_5'
+    annex: 7
+    code: '1.1.5'
+    name: 'Verkehrszentrale einer Fluggesellschaft'
+    group: 'Personen- und Güterverkehr – Luftverkehr'
+    criteria:
+      - { text: 'Anzahl der Passagiere/Jahr', threshold: 20000000 }
+      - { text: 'Gütermenge in Tonnen/Jahr', threshold: 750000 }
+  - id: 'a7_1_1_6'
+    annex: 7
+    code: '1.1.6'
+    name: 'Flughafenleitungsorgan'
+    group: 'Personen- und Güterverkehr – Luftverkehr'
+    criteria:
+      - { text: 'Anzahl der Passagiere/Jahr', threshold: 20000000 }
+      - { text: 'Gütermenge in Tonnen/Jahr', threshold: 750000 }
+  - id: 'a7_1_2_1'
+    annex: 7
+    code: '1.2.1'
+    name: 'Personenbahnhof der Eisenbahn'
+    group: 'Personen- und Güterverkehr – Eisenbahnverkehr'
+    criteria:
+      - { text: 'Bahnhof der jeweils höchsten Bahnhofskategorie', threshold: 1, flag: true }
+  - id: 'a7_1_2_2'
+    annex: 7
+    code: '1.2.2'
+    name: 'Güterbahnhof'
+    group: 'Personen- und Güterverkehr – Eisenbahnverkehr'
+    criteria:
+      - { text: 'Anzahl ausgehender Züge/Jahr', threshold: 23000 }
+  - id: 'a7_1_2_3'
+    annex: 7
+    code: '1.2.3'
+    name: 'Zugbildungsbahnhof'
+    group: 'Personen- und Güterverkehr – Eisenbahnverkehr'
+    criteria:
+      - { text: 'Anzahl gebildete Züge/Jahr', threshold: 23000 }
+  - id: 'a7_1_2_4'
+    annex: 7
+    code: '1.2.4'
+    name: 'Schienennetz und Stellwerke der Eisenbahn'
+    group: 'Personen- und Güterverkehr – Eisenbahnverkehr'
+    criteria:
+      - { text: 'Das Schienennetz gehört nach der Verordnung (EU) Nr. 1315/2013 zum deutschen Teil des Kernnetzes', threshold: 1, flag: true }
+  - id: 'a7_1_2_5'
+    annex: 7
+    code: '1.2.5'
+    name: 'Verkehrssteuerungs- und Leitsystem der Eisenbahn'
+    group: 'Personen- und Güterverkehr – Eisenbahnverkehr'
+    criteria:
+      - { text: 'Das zum System gehörende Schienennetz gehört nach der Verordnung (EU) Nr. 1315/2013 zum deutschen Teil des Kernnetzes', threshold: 1, flag: true }
+  - id: 'a7_1_2_6'
+    annex: 7
+    code: '1.2.6'
+    name: 'Leitzentrale der Eisenbahn'
+    group: 'Personen- und Güterverkehr – Eisenbahnverkehr'
+    criteria:
+      - { text: 'Disponierte Transportleistung (Personenverkehr) in Zugkilometer/Jahr pro Netz/Teilnetz', threshold: 8200000 }
+      - { text: 'Disponierte Transportleistung (Güterverkehr) in Tonnenkilometer/Jahr', threshold: 730000000 }
+  - id: 'a7_1_3_1'
+    annex: 7
+    code: '1.3.1'
+    name: 'Anlage oder System zum Betrieb von Bundeswasserstraßen'
+    group: 'Personen- und Güterverkehr – See- und Binnenschifffahrt'
+    criteria:
+      - { text: 'Güterverkehrsdichte in Tonnen', threshold: 17000000 }
+  - id: 'a7_1_3_2'
+    annex: 7
+    code: '1.3.2'
+    name: 'Verkehrssteuerungs- und Leitsystem der See- und Binnenschifffahrt'
+    group: 'Personen- und Güterverkehr – See- und Binnenschifffahrt'
+    criteria:
+      - { text: 'Güterverkehrsdichte in Tonnen', threshold: 17000000 }
+  - id: 'a7_1_3_3'
+    annex: 7
+    code: '1.3.3'
+    name: 'Hafenleitungsorgan (nur Güterverkehr)'
+    group: 'Personen- und Güterverkehr – See- und Binnenschifffahrt'
+    criteria:
+      - { text: 'Gesamtmenge der bereitgestellten, verteilten, gelagerten oder umgeschlagenen Güter im Zuständigkeitsbereich des Hafens in Tonnen/Jahr', threshold: 50000000 }
+  - id: 'a7_1_3_4'
+    annex: 7
+    code: '1.3.4'
+    name: 'Hafeninformationssystem'
+    group: 'Personen- und Güterverkehr – See- und Binnenschifffahrt'
+    criteria:
+      - { text: 'Gesamtmenge der bereitgestellten, verteilten, gelagerten oder umgeschlagenen Güter im Zuständigkeitsbereich des Hafens, in dem die Anlage oder das System eingesetzt wird, in Tonnen/Jahr', threshold: 50000000 }
+  - id: 'a7_1_3_5'
+    annex: 7
+    code: '1.3.5'
+    name: 'Umschlaganlage in See- und Binnenhäfen'
+    group: 'Personen- und Güterverkehr – See- und Binnenschifffahrt'
+    criteria:
+      - { text: 'Abgefertigte Fracht in Tonnen/Jahr', threshold: 3270000 }
+  - id: 'a7_1_3_6'
+    annex: 7
+    code: '1.3.6'
+    name: 'Leitzentrale von Betreibern und Verkehrsunternehmen der Seeschifffahrt'
+    group: 'Personen- und Güterverkehr – See- und Binnenschifffahrt'
+    criteria:
+      - { text: 'Disponierte Frachtmenge der Seeschiffe des Betreibers einschließlich gecharterter Schiffe in Tonnen/Jahr', threshold: 1875000 }
+  - id: 'a7_1_3_7'
+    annex: 7
+    code: '1.3.7'
+    name: 'Leitzentrale von Betreibern und Verkehrsunternehmen der Binnenschifffahrt (nur Güterverkehr)'
+    group: 'Personen- und Güterverkehr – See- und Binnenschifffahrt'
+    criteria:
+      - { text: 'Disponierte Transportleistung der Binnenschiffe des Betreibers einschließlich gecharterter Schiffe in Tonnenkilometer/Jahr', threshold: 345500000 }
+  - id: 'a7_1_4_1'
+    annex: 7
+    code: '1.4.1'
+    name: 'Verkehrssteuerungs- und Leitsystem'
+    group: 'Personen- und Güterverkehr – Straßenverkehr'
+    criteria:
+      - { text: 'Zu dem Verkehrssteuerungs- und Leitsystem gehören Bundesautobahnen', threshold: 1, flag: true }
+  - id: 'a7_1_4_2'
+    annex: 7
+    code: '1.4.2'
+    name: 'Verkehrssteuerungs- und Leitsystem im kommunalen Straßenverkehr'
+    group: 'Personen- und Güterverkehr – Straßenverkehr'
+    criteria:
+      - { text: 'Anzahl Einwohner der versorgten Stadt', threshold: 500000 }
+  - id: 'a7_1_4_3'
+    annex: 7
+    code: '1.4.3'
+    name: 'Intelligentes Verkehrssystem'
+    group: 'Personen- und Güterverkehr – Straßenverkehr'
+    criteria:
+      - { text: 'Anzahl angeschlossener Nutzer oder durchschnittlich im Versorgungsgebiet versorgter Nutzer', threshold: 500000 }
+  - id: 'a7_1_5_1'
+    annex: 7
+    code: '1.5.1'
+    name: 'Schienennetz und Stellwerke des öffentlichen Straßenpersonenverkehrs (ÖSPV)'
+    group: 'Personen- und Güterverkehr – ÖPNV'
+    criteria:
+      - { text: 'Anzahl unternehmensbezogene Fahrgastfahrten/Jahr', threshold: 125000000 }
+  - id: 'a7_1_5_2'
+    annex: 7
+    code: '1.5.2'
+    name: 'Leitzentrale des ÖSPV'
+    group: 'Personen- und Güterverkehr – ÖPNV'
+    criteria:
+      - { text: 'Anzahl unternehmensbezogene Fahrgastfahrten/Jahr', threshold: 125000000 }
+  - id: 'a7_1_6_1'
+    annex: 7
+    code: '1.6.1'
+    name: 'Anlage oder System zum Betrieb eines Logistikzentrums in den Segmenten Massengut-, Ladungs-, Stückgut-, Kontrakt-, See- oder Luftfrachtlogistik'
+    group: 'Personen- und Güterverkehr – Logistik'
+    criteria:
+      - { text: 'Transportmengen im Im- und Export sowie im Binnenverkehr in Tonnen/Jahr, soweit diese im Unternehmen erfasst werden', threshold: 17550000 }
+      - { text: 'im Übrigen: Anzahl der Sendungen pro Jahr', threshold: 53200000 }
+  - id: 'a7_1_6_2'
+    annex: 7
+    code: '1.6.2'
+    name: 'Anlage oder IT-System zur Logistiksteuerung oder -verwaltung in den Segmenten Massengut, Ladungsverkehr, Stückgut, Kontraktlogistik sowie See- und Luftfracht'
+    group: 'Personen- und Güterverkehr – Logistik'
+    criteria:
+      - { text: 'Gesamtmenge bereitgestellte, verteilte, gelagerte, bearbeitete oder umgeschlagene Transporte im Im- und Export sowie im Binnenverkehr in Tonnen/Jahr, soweit diese im Unternehmen erfasst werden', threshold: 17550000 }
+      - { text: 'im Übrigen: Anzahl der Sendungen pro Jahr', threshold: 53200000 }
+  - id: 'a7_1_7_1'
+    annex: 7
+    code: '1.7.1'
+    name: 'Anlage zur Wettervorhersage, zur Gezeitenvorhersage oder zur Wasserstandsvorhersage'
+    group: 'Personen- und Güterverkehr – Verkehrsträgerübergreifende Anlagen'
+    criteria:
+      - { text: 'Die Anlage wird zur Erbringung von Wettervorhersagen, insbesondere im Kürzestfristbereich (bis zu 12 Stunden), zur Erfüllung der gesetzlichen Aufgaben nach § 4 Absatz 1 des Gesetzes über den Deutschen Wetterdienst eingesetzt', threshold: 1, flag: true }
+      - { text: 'Die Anlage wird zur Erfüllung der gesetzlichen Aufgaben nach § 1 Nummer 9 des Seeaufgabengesetzes eingesetzt', threshold: 1, flag: true }
+  - id: 'a7_1_7_2'
+    annex: 7
+    code: '1.7.2'
+    name: 'Bodenstation eines Satellitennavigationssystems'
+    group: 'Personen- und Güterverkehr – Verkehrsträgerübergreifende Anlagen'
+    criteria:
+      - { text: 'Die Anlage ist nach der Verordnung (EU) Nr. 1285/2013 eine Bodenstation', threshold: 1, flag: true }
+  - id: 'a8_1_1'
+    annex: 8
+    code: '1.1'
+    name: 'Anlage zur Disposition der Siedlungsabfallsammlung oder -beförderung'
+    group: 'Sammlung und Beförderung'
+    criteria:
+      - { text: 'Anzahl Einwohner, die an die Abfallsammlung angeschlossen sind', threshold: 500000 }
+      - { text: 'gesammelter oder beförderter Rest- oder gemischter Gewerbeabfall in Mg/Jahr', threshold: 79500 }
+      - { text: 'gesammelter oder beförderter Bioabfall in Mg/Jahr', threshold: 33500 }
+      - { text: 'gesammelter oder beförderter LVP- und Kunststoffabfall in Mg/Jahr', threshold: 18500 }
+      - { text: 'gesammelter PPK-Abfall in Mg/Jahr', threshold: 32500 }
+      - { text: 'gesammelter Glasabfall in Mg/Jahr', threshold: 12000 }
+  - id: 'a8_1_2'
+    annex: 8
+    code: '1.2'
+    name: 'Anlage zur Lagerung, Zwischenlagerung und Umladung von Siedlungsabfällen'
+    group: 'Sammlung und Beförderung'
+    criteria:
+      - { text: 'Zugang an Rest- oder gemischtem Gewerbeabfall in Mg/Jahr', threshold: 79500 }
+      - { text: 'Zugang an Bioabfall in Mg/Jahr', threshold: 33500 }
+      - { text: 'Zugang an LVP- und Kunststoffabfall in Mg/Jahr', threshold: 18500 }
+  - id: 'a8_2_1'
+    annex: 8
+    code: '2.1'
+    name: 'Anlage zur thermischen Behandlung von Siedlungsabfällen'
+    group: 'Verwertung und Beseitigung'
+    criteria:
+      - { text: 'Genehmigte Behandlungskapazität von Rest- oder gemischtem Gewerbeabfall in Mg/Jahr', threshold: 79500 }
+  - id: 'a8_2_2'
+    annex: 8
+    code: '2.2'
+    name: 'Anlage zur mechanisch-biologischen oder mechanisch-physikalischen Behandlung von Siedlungsabfällen'
+    group: 'Verwertung und Beseitigung'
+    criteria:
+      - { text: 'Genehmigte Behandlungskapazität von Rest- oder gemischtem Gewerbeabfall in Mg/Jahr', threshold: 79500 }
+  - id: 'a8_2_3'
+    annex: 8
+    code: '2.3'
+    name: 'Anlage zur biologischen Behandlung von Siedlungsabfällen'
+    group: 'Verwertung und Beseitigung'
+    criteria:
+      - { text: 'Genehmigte Behandlungskapazität von Bioabfall in Mg/Jahr', threshold: 33500 }
+  - id: 'a8_2_4'
+    annex: 8
+    code: '2.4'
+    name: 'Anlage zur mechanischen Behandlung von Siedlungsabfällen'
+    group: 'Verwertung und Beseitigung'
+    criteria:
+      - { text: 'Genehmigte Behandlungskapazität von Rest- oder gemischtem Gewerbeabfall in Mg/Jahr', threshold: 79500 }
+  - id: 'a8_2_5'
+    annex: 8
+    code: '2.5'
+    name: 'Anlage zur Sortierung von Siedlungsabfällen'
+    group: 'Verwertung und Beseitigung'
+    criteria:
+      - { text: 'Genehmigte Behandlungskapazität von Rest- oder gemischtem Gewerbeabfall in Mg/Jahr', threshold: 79500 }
+      - { text: 'genehmigte Behandlungskapazität von LVP- und Kunststoffabfall in Mg/Jahr', threshold: 18500 }
+  - id: 'a9_1_1_1'
+    annex: 9
+    code: '1.1.1'
+    name: 'Verwaltungs- und Zahlungssystem der gesetzlichen Kranken- und Pflegeversicherung'
+    group: 'Leistungen der Sozialversicherung sowie der Grundsicherung für Arbeitsuchende'
+    part: 2
+    criteria:
+      - { text: 'Anzahl der Versicherten', threshold: 500000 }
+  - id: 'a9_1_1_2'
+    annex: 9
+    code: '1.1.2'
+    name: 'Leistungssystem'
+    group: 'Leistungen der Sozialversicherung sowie der Grundsicherung für Arbeitsuchende'
+    part: 2
+    criteria:
+      - { text: 'Leistungsfälle Sozialversicherungsträger der gesetzlichen Unfall- und Arbeitslosenversicherung/Jahr', threshold: 500000 }
+      - { text: 'Anzahl der Versicherungskonten des Sozialversicherungsträgers der gesetzlichen Rentenversicherung', threshold: 500000 }
+      - { text: 'Leistungsfälle zur Sicherung des Lebensunterhalts in der Grundsicherung für Arbeitsuchende nach dem Zweiten Buch Sozialgesetzbuch', threshold: 500000 }
+  - id: 'a9_1_1_3'
+    annex: 9
+    code: '1.1.3'
+    name: 'Auszahlungssystem'
+    group: 'Leistungen der Sozialversicherung sowie der Grundsicherung für Arbeitsuchende'
+    part: 2
+    criteria:
+      - { text: 'Leistungsfälle Sozialversicherungsträger der gesetzlichen Unfall- und Arbeitslosenversicherung/Jahr', threshold: 500000 }
+      - { text: 'Anzahl der Versicherungskonten des Sozialversicherungsträgers der gesetzlichen Rentenversicherung', threshold: 500000 }
+      - { text: 'Leistungsfälle zur Sicherung des Lebensunterhalts in der Grundsicherung für Arbeitsuchende nach dem Zweiten Buch Sozialgesetzbuch', threshold: 500000 }

@@ -311,12 +311,16 @@ Seite `/kritis-schwellenpruefung` (Rolle Manager, Modul NIS-2/DORA): Anlagenkate
 „Schwellenwert erreicht“, „nicht erreicht“ oder „noch offen“. Ein Vorschlag: es wird nichts gespeichert (GET), die Person bestätigt „Betreiber einer
 kritischen Anlage“ im NIS-2-Profil. `App\Service\Kritis\KritisThresholdAssessor` rechnet; die Kategorien stehen in `config/kritis_categories.yaml`.
 
-Quelle: BSI-KritisV in der Fassung nach Art. 3 Abs. 1 des Gesetzes vom 15.05.2026 (BGBl. 2026 I Nr. 148), Anhänge 1 bis 5, Teil 3, am Text gelesen am 2026-12-27.
+Quelle: BSI-KritisV in der Fassung nach Art. 3 Abs. 1 des Gesetzes vom 15.05.2026 (BGBl. 2026 I Nr. 148), Anhänge 1 bis 9, Teil 3 (Anhang 9: Teil 2), am Text gelesen am 2026-12-27.
 Erreicht oder überschritten heißt Wert ≥ Schwellenwert; bei mehreren Kriterien genügt eines. Schwellenwert 0 ist ein Merkmal (etwa Schwarzstartfähigkeit):
 es gilt, sobald ein Wert eingetragen ist. Ohne Wert zu jedem Kriterium lautet das Ergebnis „offen“, nie „nicht erreicht“.
 
-Nicht übernommen und auf der Seite als offen ausgewiesen: Anhänge 6 bis 9 (Finanz- und Versicherungswesen, Transport und Verkehr, Siedlungsabfallentsorgung,
-Sozialversicherung) und die Sonderregeln der Teile 1 und 2 (Versorgungsgrad je Kalenderjahr bis 31. März, Stichtag 30. Juni bei einzelnen Kategorien, Anhang 1 Nr. 2.2.4).
+Übernommen sind alle neun Anhänge (133 Kategorien; Anhang 9 steht in Teil 2, die Fundstelle nennt den richtigen Teil). Merkmale ohne Zahl (zum Beispiel „deutscher Teil des
+Kernnetzes“, Anhang 7 Nr. 1.2.4) beantwortet die Person mit Ja oder Nein. Anhang 6 Nr. 5 (Versicherungen) ist weggefallen und nicht enthalten.
+
+Nicht gerechnet, in der Hilfe der Seite benannt und bei der bestätigenden Person: gemeinsame Anlagen (mehrere Anlagen derselben Art im engen Zusammenhang erreichen
+die Schwelle zusammen), Dreijahresdurchschnitt und Stichtage einzelner Kategorien (Anhang 2 Nr. 5: 30. Juni), Anhang 1 Nr. 2.2.4, die pauschale Umrechnung nach
+Anhang 3 Teil 1 Nr. 6 und die Ermittlung des Versorgungsgrads je Kalenderjahr bis 31. März.
 
 ## 11. Modul-Aktivierung
 
