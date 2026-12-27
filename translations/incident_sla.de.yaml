@@ -1,9 +1,9 @@
 incident_sla:
     title: 'Incident-SLAs'
-    subtitle: 'Response-Zeiten pro Severity pro Organisation. Gilt zusätzlich zu regulatorischen Fristen (GDPR 72h / NIS2 24h / DORA 4h — die bleiben fix).'
+    subtitle: 'Reaktionszeiten je Schweregrad für Ihre Organisation. Sie gelten zusätzlich zu den gesetzlichen Meldefristen (DSGVO 72 Stunden, NIS-2 24 Stunden, DORA 4 Stunden), die fest bleiben.'
     empty: 'Keine SLA-Konfigurationen vorhanden.'
     section:
-        list: 'Severity-Liste'
+        list: 'Schweregrade'
         edit: 'SLA bearbeiten'
     edit:
         title: 'SLA: %severity%'
@@ -13,21 +13,21 @@ incident_sla:
         medium: 'Mittel'
         high: 'Hoch'
         critical: 'Kritisch'
-        breach: 'Data-Breach'
+        breach: 'Datenschutzverletzung'
     field:
-        severity: 'Severity'
-        response_hours: 'Response-Zeit (Stunden)'
+        severity: 'Schweregrad'
+        response_hours: 'Reaktionszeit (Stunden)'
         escalation_hours: 'Eskalations-Zeit (Stunden)'
-        resolution_hours: 'Resolution-Zeit (Stunden)'
+        resolution_hours: 'Lösungszeit (Stunden)'
         note: 'Notiz'
     help:
-        response_hours: 'Frist für die erste Reaktion nach Detection. Muss größer als 0 sein.'
+        response_hours: 'Frist für die erste Reaktion nach der Entdeckung. Muss größer als 0 sein.'
         escalation_hours: 'Optional: ist der Vorfall nach dieser Zeit seit Entdeckung noch offen, erhalten ISB und CISO ihn zusätzlich in Mein Tag und in der Erinnerung.'
         resolution_hours: 'Optional: Frist bis zur Lösung, ab Entdeckung. Erscheint in Mein Tag und in den Erinnerungen der verantwortlichen Person.'
     updated_at: 'Zuletzt geändert'
     saved: 'SLA gespeichert.'
     hint:
-        regulatory: 'Regulatorische Fristen (GDPR Art. 33, NIS2 Art. 23, DORA Art. 19) gelten zusätzlich und bleiben unveränderbar. Die hier gesetzten Werte sind interne Business-SLAs.'
+        regulatory: 'Gesetzliche Fristen (DSGVO Art. 33, NIS2 Art. 23, DORA Art. 19) gelten zusätzlich und bleiben unveränderbar. Die hier gesetzten Werte sind interne Zielzeiten.'
     saved_significance: 'Schwellen gespeichert.'
     significance_out_of_range: 'Schwellen außerhalb des zulässigen Bereichs (Verlust 1 bis 100.000.000 EUR, Personen 1 bis 1.000.000), nichts gespeichert.'
     significance:
