@@ -38,7 +38,7 @@ standardmäßig aus; „Mein Tag“ ist der Einstieg, kein weiteres Dashboard.
 
 Quelle: Abgleich der alten Roadmap mit dem Code am 2026-12-26 (Suche, nicht ausgeführt).
 
-- DORA-Hauptvorfall: Vorschlag je Kriterium ist da (Delegierte VO (EU) 2024/1772, nur Vorschlag, die Einstufung setzt eine Person). Offen: Felder für Anteile an Kunden, Partnern und Transaktionen, Ausfallzeit und unbefugten Zugriff, damit mehr Zeilen bewertbar werden.
+- DORA-Hauptvorfall: Vorschlag je Kriterium ist da, mit eigenen optionalen Feldern für Anteile, Ausfallzeit, Mitgliedstaaten, unbefugten Zugriff und Reaktion (Delegierte VO (EU) 2024/1772). Die Einstufung setzt weiter eine berechtigte Person.
 - BSI IT-Grundschutz 200-3: Gefährdungsübersicht je Zielobjekt ist da ([docs/BSI.md](docs/BSI.md) Abschnitt 9a). Offen: Katalogtexte gegen den Primärtext der Kompendium-Edition prüfen, „unerheblich“ als eigene Entscheidung je Gefährdung, Gefährdung-Schutzbedarf-Zuordnung.
 - TISAX: Geltungsbereich, Label und Prüfziel (AL) als Modell; KRITIS: Schwellenwerte und Nachweiszyklus. Reihenfolge der fünf Fachpakete nach Marktbedarf (Michel, 2026-12-27): NIS-2-Betroffenheit (**gebaut**, [docs/NIS2.md](docs/NIS2.md) Abschnitt 10a), KRITIS-Schwellen (zurückgestellt), BSI 200-3 (**gebaut**), TISAX-Geltungsbereich, Personenbezug der Verantwortlichen.
 - Maturity-Aggregation und Heatmap darstellen; ROI-Zähler verdrahten; Hartkodiertes Deutsch in Texten bereinigen.

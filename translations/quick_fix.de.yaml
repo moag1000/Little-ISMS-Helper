@@ -152,19 +152,19 @@ quick_fix:
         description: 'Quick-Fix ist die Reparaturseite nach Updates: Fehlt nach einem Update ein Datenbank-Schritt, erscheint sie statt einer Fehlerseite und führt durch die Reparatur. Hier steuern Sie, wann sie erreichbar ist und was nach einem Update automatisch läuft.'
         fallback_ui_enabled:
             label: 'Fallback-UI aktiv'
-            help: 'Wenn deaktiviert, zeigt das System bei Schema-Errors den Standard-500. Empfohlen für audit-kritische Produktion.'
+            help: 'Wenn ausgeschaltet, sehen Benutzer nach einem fehlerhaften Update eine einfache Fehlerseite statt der Reparaturseite. Empfohlen, wenn die Instanz öffentlich erreichbar ist und die Reparatur nur der Betreiber anstoßen soll.'
         require_installer_token:
             label: 'Installer-Token verlangen'
-            help: 'Quick-Fix nur mit Token erreichbar. Token wird beim composer install in var/setup-token geschrieben. Empfohlen für öffentlich erreichbare Composer-Deployments.'
+            help: 'Die Reparaturseite öffnet nur mit dem Einrichtungs-Token, den der Betreiber bei der Installation erhält. Empfohlen, wenn die Instanz öffentlich erreichbar ist.'
         allow_in_dev_only:
             label: 'Nur im Dev-Mode erlauben'
-            help: 'Quick-Fix nur erreichbar wenn APP_ENV=dev.'
+            help: 'Die Reparaturseite ist nur auf Entwicklungsinstanzen erreichbar, nie auf der echten Instanz.'
         auto_update:
             label: 'Update-Schritte nach Deploy automatisch ausführen'
             help: 'Ausstehende Migrationen (vorher Snapshot), Workflow-Abgleich und Upload-Schutz laufen, sobald neuer Code erkannt wird. Ausschalten, wenn vor jedem Update erst ein Backup bestätigt werden soll.'
         ip_allowlist:
             label: 'IP-Allowlist'
-            help: 'Komma-getrennte Liste erlaubter Client-IPs oder CIDR-Bereiche (z.B. 10.0.0.5, 192.168.1.0/24, ::1). Leer = deaktiviert.'
+            help: 'Nur diese Adressen dürfen die Reparaturseite öffnen. Mehrere durch Komma trennen; ganze Netze als Bereich schreiben (z. B. 10.0.0.5, 192.168.1.0/24). Leer = keine Einschränkung.'
         ip_allowlist_invalid: 'IP-Allowlist nicht gespeichert: ungültige Einträge. Nur exakte IPs (IPv4/IPv6) oder CIDR-Bereiche erlaubt, z.B. 10.0.0.5, 192.168.1.0/24.'
         csrf_invalid: 'Ungültiges CSRF-Token.'
         saved: 'Gespeichert.'

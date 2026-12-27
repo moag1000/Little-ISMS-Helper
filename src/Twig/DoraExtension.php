@@ -7,7 +7,7 @@ namespace App\Twig;
 use App\Entity\Tenant;
 use App\Service\TenantContext;
 use App\Entity\Incident;
-use App\Service\Incident\DoraMajorIncidentAssessor;
+use App\Service\Incident\DoraMajorIncidentSuggester;
 use Twig\Attribute\AsTwigFunction;
 
 /**
@@ -22,7 +22,7 @@ final class DoraExtension
 {
     public function __construct(
         private readonly TenantContext $tenantContext,
-        private readonly DoraMajorIncidentAssessor $assessor,
+        private readonly DoraMajorIncidentSuggester $suggester,
     ) {
     }
 
@@ -53,6 +53,6 @@ final class DoraExtension
     #[AsTwigFunction('dora_major_assessment')]
     public function majorAssessment(Incident $incident): ?array
     {
-        return $this->isDoraObligated() ? $this->assessor->assess($incident) : null;
+        return $this->isDoraObligated() ? $this->suggester->assess($incident) : null;
     }
 }

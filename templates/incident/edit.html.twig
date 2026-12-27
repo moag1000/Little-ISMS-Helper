@@ -253,6 +253,18 @@
                             <div class="col-md-6">{{ form_row(form.criticalServicesAffected) }}</div>
                             <div class="col-md-6">{{ form_row(form.clientsAffected) }}</div>
                             <div class="col-md-6">{{ form_row(form.clientsAffectedFinancialVolume) }}</div>
+                            {% if form.criticalFunctionsAffected is defined %}
+                            <div class="col-md-6">{{ form_row(form.criticalFunctionsAffected) }}</div>
+                            <div class="col-md-6">{{ form_row(form.clientsSharePercent) }}</div>
+                            <div class="col-md-6">{{ form_row(form.counterpartsSharePercent) }}</div>
+                            <div class="col-md-6">{{ form_row(form.transactionsCountSharePercent) }}</div>
+                            <div class="col-md-6">{{ form_row(form.transactionsValueSharePercent) }}</div>
+                            <div class="col-md-6">{{ form_row(form.serviceDowntimeMinutes) }}</div>
+                            <div class="col-md-6">{{ form_row(form.memberStatesAffected) }}</div>
+                            <div class="col-md-6">{{ form_row(form.unauthorisedAccessSucceeded) }}</div>
+                            <div class="col-md-6">{{ form_row(form.relevantClientsAffected) }}</div>
+                            <div class="col-md-6">{{ form_row(form.publicOrClientReaction) }}</div>
+                            {% endif %}
                             <div class="col-md-12">{{ form_row(form.replicationOfImpact) }}</div>
                             <div class="col-md-6">{{ form_row(form.initialReportSubmittedAt) }}</div>
                             <div class="col-md-6">{{ form_row(form.intermediateReportSubmittedAt) }}</div>

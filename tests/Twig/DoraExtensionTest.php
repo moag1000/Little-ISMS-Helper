@@ -26,7 +26,7 @@ final class DoraExtensionTest extends TestCase
         $context = $this->createMock(TenantContext::class);
         $context->method('getCurrentTenant')->willReturn(null);
 
-        $extension = new DoraExtension($context, new \App\Service\Incident\DoraMajorIncidentAssessor());
+        $extension = new DoraExtension($context, new \App\Service\Incident\DoraMajorIncidentSuggester());
 
         self::assertFalse($extension->isDoraObligated());
     }
@@ -40,7 +40,7 @@ final class DoraExtensionTest extends TestCase
         $context = $this->createMock(TenantContext::class);
         $context->method('getCurrentTenant')->willReturn($tenant);
 
-        $extension = new DoraExtension($context, new \App\Service\Incident\DoraMajorIncidentAssessor());
+        $extension = new DoraExtension($context, new \App\Service\Incident\DoraMajorIncidentSuggester());
 
         self::assertFalse($extension->isDoraObligated());
     }
@@ -54,7 +54,7 @@ final class DoraExtensionTest extends TestCase
         $context = $this->createMock(TenantContext::class);
         $context->method('getCurrentTenant')->willReturn($tenant);
 
-        $extension = new DoraExtension($context, new \App\Service\Incident\DoraMajorIncidentAssessor());
+        $extension = new DoraExtension($context, new \App\Service\Incident\DoraMajorIncidentSuggester());
 
         self::assertTrue($extension->isDoraObligated());
     }
@@ -68,7 +68,7 @@ final class DoraExtensionTest extends TestCase
         $context = $this->createMock(TenantContext::class);
         $context->method('getCurrentTenant')->willReturn($tenant);
 
-        $extension = new DoraExtension($context, new \App\Service\Incident\DoraMajorIncidentAssessor());
+        $extension = new DoraExtension($context, new \App\Service\Incident\DoraMajorIncidentSuggester());
 
         self::assertTrue($extension->isDoraObligated());
     }
@@ -79,7 +79,7 @@ final class DoraExtensionTest extends TestCase
         $context = $this->createMock(TenantContext::class);
         $context->method('getCurrentTenant')->willReturn(null);
 
-        $extension = new DoraExtension($context, new \App\Service\Incident\DoraMajorIncidentAssessor());
+        $extension = new DoraExtension($context, new \App\Service\Incident\DoraMajorIncidentSuggester());
 
         self::assertNull($extension->majorAssessment(new \App\Entity\Incident()));
     }

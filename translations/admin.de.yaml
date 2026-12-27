@@ -482,7 +482,7 @@ admin:
             description: 'Vererbungsregeln, Prüfungspflichten und Eskalationsstandards'
         tenant_compliance:
             title: 'Organisations-Compliance-Einstellungen'
-            description: 'Locale, TLP-Einstufung, DSB-Kontakt, Risiko-Methodik und JSON-Standardwerte je Organisation'
+            description: 'Sprache, Einstufung beim Teilen von Vorfällen, Datenschutzbeauftragte, Risikomethode und Standardwerte je Organisation'
         risk_approval:
             title: 'Risikokriterien'
             description: 'Risikoskala, Bedeutung der Stufen und Freigabestufen für Risikoakzeptanz (ISO 27001 6.1.2 a)'
@@ -1212,7 +1212,7 @@ admin:
 
     tenant_settings:
         title: 'Compliance-Einstellungen'
-        subtitle: 'Tier-1 Compliance Settings — Locale, Audit-Window, DPO-Kontakt, TLP, Aufsichtsbehörden, Aufbewahrungsfristen'
+        subtitle: 'Grundeinstellungen der Organisation: Sprache, Datenschutzbeauftragte, Risikomethode, Aufsichtsbehörden, Aufbewahrungsfristen und die Einstufung beim Teilen von Vorfällen'
         tab:
             defaults: Standardwerte
             frameworks: Frameworks
