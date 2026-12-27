@@ -56,7 +56,7 @@
                         <dd class="col-sm-9">{{ workflow.name|workflow_name_label }}</dd>
 
                         <dt class="col-sm-3">{{ 'workflow.field.description'|trans({}, 'workflows') }}</dt>
-                        <dd class="col-sm-9">{{ workflow.description|default('—') }}</dd>
+                        <dd class="col-sm-9">{{ workflow.description ? (workflow.description|workflow_text_label) : '—' }}</dd>
 
                         <dt class="col-sm-3">{{ 'workflow.field.entity_type'|trans({}, 'workflows') }}</dt>
                         <dd class="col-sm-9">
@@ -104,7 +104,7 @@
                                                 {{ step.name|workflow_step_label }}
                                             </h3>
                                             {% if step.description %}
-                                                <p class="mb-1 text-muted small">{{ step.description }}</p>
+                                                <p class="mb-1 text-muted small">{{ step.description|workflow_text_label }}</p>
                                             {% endif %}
                                             <small class="text-muted">
                                                 <i class="fa-icon fa-icon--ui-person" aria-hidden="true"></i> {{ step.approverRole ?: '—' }}

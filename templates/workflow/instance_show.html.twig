@@ -180,7 +180,7 @@
             {% set isCompleted = step.id in instance.completedSteps %}
             {% set _state = isCompleted ? 'completed' : (isCurrentStep ? 'current' : 'pending') %}
             {% set _translated_desc = step.name|workflow_step_description %}
-            {% set _description = _translated_desc ?: step.description %}
+            {% set _description = _translated_desc ?: (step.description|workflow_text_label) %}
             {% set _badge = isCurrentStep
                 ? 'workflow.badge.current'|trans({}, 'workflows')
                 : (isCompleted ? 'workflow.badge.completed'|trans({}, 'workflows') : null) %}

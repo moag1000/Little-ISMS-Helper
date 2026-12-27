@@ -57,6 +57,47 @@ final class WorkflowNamesInTheLanguageTest extends KernelTestCase
         self::assertSame([], $missing);
     }
 
+    /** The sentences under a workflow and its steps read German in German, and as written in English. */
+    #[Test]
+    public function everyDescriptionOfTheRegulatoryChainsHasAGermanSentence(): void
+    {
+        self::bootKernel();
+        $extension = self::getContainer()->get(WorkflowStepLabelExtension::class);
+        $texts = [];
+        $walk = static function (mixed $node) use (&$walk, &$texts): void {
+            if (!is_array($node)) {
+                return;
+            }
+            foreach ($node as $key => $child) {
+                if ($key === 'description' && is_string($child)) {
+                    $texts[$child] = true;
+                }
+                $walk($child);
+            }
+        };
+        foreach (glob(dirname(__DIR__, 2) . '/config/workflows/regulatory/*.yaml') ?: [] as $file) {
+            $walk(Yaml::parseFile($file));
+        }
+        self::assertNotSame([], $texts);
+
+        $switcher = self::getContainer()->get(LocaleSwitcher::class);
+        $missing = [];
+        $switcher->runWithLocale('de', function () use ($extension, $texts, &$missing): void {
+            foreach (array_keys($texts) as $text) {
+                if ($extension->text($text) === $text) {
+                    $missing[] = $text;
+                }
+            }
+        });
+        self::assertSame([], $missing);
+
+        $switcher->runWithLocale('en', function () use ($extension, $texts): void {
+            foreach (array_keys($texts) as $text) {
+                self::assertSame($text, $extension->text($text));
+            }
+        });
+    }
+
     #[Test]
     public function anOwnWorkflowKeepsItsName(): void
     {
@@ -65,5 +106,6 @@ final class WorkflowNamesInTheLanguageTest extends KernelTestCase
 
         self::assertSame('Mein eigener Ablauf', $extension->name('Mein eigener Ablauf'));
         self::assertSame('Prüfung vor Ort', $extension->label('Prüfung vor Ort'));
+        self::assertSame('Eigene Beschreibung', $extension->text('Eigene Beschreibung'));
     }
 }
