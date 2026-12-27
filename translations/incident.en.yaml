@@ -140,6 +140,16 @@ incident:
     critical_services_affected: Critical Services Affected (DORA Art. 19)
     recurring_incident: Recurring Incident (DORA Art. 19)
     clients_affected: Clients / Counterparties Affected (Count)
+    critical_functions_affected: 'Services for critical or important functions affected'
+    clients_share_percent: 'Share of clients affected (%)'
+    counterparts_share_percent: 'Share of financial counterparts affected (%)'
+    transactions_count_share_percent: 'Share of transactions affected against the daily average number (%)'
+    transactions_value_share_percent: 'Value of transactions affected against the daily average value (%)'
+    service_downtime_minutes: 'Service downtime (minutes)'
+    member_states_affected: 'Member States affected (number)'
+    unauthorised_access_succeeded: 'Malicious unauthorised access succeeded'
+    relevant_clients_affected: 'Clients or counterparts identified as relevant affected'
+    public_or_client_reaction: 'Media coverage, repeated complaints or loss of clients'
     clients_affected_financial_volume: Financial Volume of Affected Clients (EUR)
     replication_of_impact: Service Replica / Failover Activated
     initial_report_submitted_at: Initial Report Submitted (DORA 4h)
@@ -532,11 +542,15 @@ incident:
     affected_persons: at least 100 persons affected
     financial_loss: loss of EUR 500,000 or more
     malicious: suspected malicious act
+  dora_impact:
+    not_recorded: 'Not recorded'
+    hint: 'These facts only feed the suggestion whether an incident is major. Empty means "not recorded".'
   dora_assessment:
     title: 'Assessment as major ICT incident (suggestion)'
     intro: 'A suggestion based on what this incident records. An authorised person sets the classification. What the incident does not record shows as "not assessable", never as "no".'
     verdict:
       likely_major: 'Points to a major incident: the recorded facts meet the conditions.'
+      not_major: 'Points against a major incident: even if every open row applied, the conditions would not be met.'
       open: 'Open: the recorded facts do not decide it yet. Complete the rows marked "not assessable".'
     counts: '%met% thresholds met, %open% not assessable. Major: critical services affected and either unauthorised access or at least two thresholds.'
     state:
@@ -562,26 +576,39 @@ incident:
     reason:
       critical_met: '%count% critical or important services recorded on the incident.'
       critical_unknown: 'No service for critical or important functions is recorded on the incident.'
-      unauthorised_access_unknown: 'The incident does not record whether malicious unauthorised access succeeded.'
-      share_unknown: 'The incident does not record shares of all clients, counterparts or transactions.'
       clients_unknown: 'Number of affected clients not recorded.'
       clients_met: '%count% clients affected, threshold is more than 100,000.'
       clients_not_met: '%count% clients affected, threshold is more than 100,000.'
-      relevant_unknown: 'The incident does not record whether clients or counterparts identified as relevant are affected.'
       reputation_unknown: 'No reputational impact recorded; media coverage and repeated complaints are not recorded.'
       reputation_score: 'Reputation score %score% of 5 recorded. It does not show media coverage, complaints or loss of clients.'
       duration_unknown: 'Time of occurrence not recorded.'
       duration_running: 'Incident running for %hours% hours, threshold is more than 24 hours.'
       duration_met: 'Duration %hours% hours, threshold is more than 24 hours.'
       duration_not_met: 'Duration %hours% hours, threshold is more than 24 hours.'
-      downtime_unknown: 'The incident does not record service downtime, threshold is more than 2 hours.'
-      member_states_no_flag: 'No cross-border impact recorded; the number of Member States is missing.'
-      member_states_count_missing: 'Cross-border, but the number of Member States is missing (threshold: at least two).'
       data_met: 'Data loss or leakage recorded. Whether business objectives or regulatory duties suffer is for the authorised person to judge.'
       data_none_recorded: 'Neither data loss nor leakage recorded; "no" cannot be concluded from that.'
       costs_unknown: 'Estimated costs not recorded.'
       costs_met: 'EUR %amount% estimated, threshold is more than EUR 100,000.'
       costs_not_met: 'EUR %amount% estimated, threshold is more than EUR 100,000.'
+      critical_yes: 'Stated as affected: services for critical or important functions.'
+      critical_no: 'Stated as not affected: no services for critical or important functions.'
+      unauthorised_access_yes: 'Malicious unauthorised access stated as having worked.'
+      unauthorised_access_no: 'Malicious unauthorised access stated as not having worked.'
+      share_met: '%percent% %, threshold is more than %threshold% %.'
+      share_not_met: '%percent% %, threshold is more than %threshold% %.'
+      relevant_yes: 'Clients or counterparts identified as relevant are affected.'
+      relevant_no: 'No clients or counterparts identified as relevant are affected.'
+      reputation_yes: 'Media coverage, repeated complaints or loss of clients stated.'
+      reputation_no: 'No media coverage, repeated complaints or loss of clients stated.'
+      downtime_met: '%minutes% minutes of downtime, threshold is more than 120 minutes.'
+      downtime_not_met: '%minutes% minutes of downtime, threshold is more than 120 minutes.'
+      member_states_met: '%count% Member States affected, threshold is at least two.'
+      member_states_not_met: '%count% Member State affected, threshold is at least two.'
+      member_states_unknown: 'Number of Member States affected not recorded.'
+      share_unknown: 'Share not recorded.'
+      downtime_unknown: 'Service downtime not recorded, threshold is more than 120 minutes.'
+      relevant_unknown: 'Not recorded whether clients or counterparts identified as relevant are affected.'
+      unauthorised_access_unknown: 'Not recorded whether malicious unauthorised access succeeded.'
   reporting:
     mark_reported: Mark as reported
     reported_at: Time of report

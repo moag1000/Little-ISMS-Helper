@@ -24,6 +24,8 @@ use Symfony\Component\Serializer\Attribute\Groups;
  */
 trait IncidentDoraClassificationTrait
 {
+    use IncidentDoraImpactTrait;
+
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     #[Groups(['incident:read']), ModuleField('nis2_dora'), ApiReadOnlyEvidence('classification as major (DORA RTS 2025/301 Art. 5)')]
     private ?DateTimeImmutable $doraMajorClassifiedAt = null;

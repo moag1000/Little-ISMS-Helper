@@ -6,12 +6,12 @@ namespace App\Tests\Service\Incident;
 
 use App\Entity\BusinessProcess;
 use App\Entity\Incident;
-use App\Service\Incident\DoraMajorIncidentAssessor as A;
+use App\Service\Incident\DoraMajorIncidentSuggester as A;
 use DateTimeImmutable;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
-final class DoraMajorIncidentAssessorTest extends TestCase
+final class DoraMajorIncidentSuggesterTest extends TestCase
 {
     private const NOW = '2026-12-27 12:00:00';
 
@@ -22,7 +22,7 @@ final class DoraMajorIncidentAssessorTest extends TestCase
 
     private function state(array $r, string $key): string
     {
-        foreach ([$r['critical'], $r['data'], ...$r['thresholds']] as $row) {
+        foreach ([$r['critical'], $r['access'], ...$r['thresholds']] as $row) {
             if ($row['key'] === $key) {
                 return $row['state'];
             }
@@ -110,19 +110,59 @@ final class DoraMajorIncidentAssessorTest extends TestCase
     }
 
     #[Test]
-    public function crossBorderFlagAloneDoesNotMeetTheTwoMemberStatesThreshold(): void
+    public function memberStatesNeedAtLeastTwoAndEmptyIsNotRecorded(): void
     {
-        $r = $this->assess($this->incident()->setCrossBorderImpact(true));
-        self::assertSame(A::UNKNOWN, $this->state($r, 'member_states'));
+        self::assertSame(A::UNKNOWN, $this->state($this->assess($this->incident()->setCrossBorderImpact(true)), 'member_states'));
+        self::assertSame(A::NOT_MET, $this->state($this->assess($this->incident()->setMemberStatesAffected(1)), 'member_states'));
+        self::assertSame(A::MET, $this->state($this->assess($this->incident()->setMemberStatesAffected(2)), 'member_states'));
     }
 
     #[Test]
-    public function neverGivesANotMajorVerdictFromMissingFields(): void
+    public function sharesAndDowntimeAreStrictlyAboveTheirThresholds(): void
     {
-        $i = $this->incident()->setClientsAffected(10)->setEstimatedFinancialImpact('5')
-            ->setOccurredAt(new DateTimeImmutable('2026-12-27 09:00:00'))->setResolvedAt(new DateTimeImmutable('2026-12-27 10:00:00'));
+        $at = $this->incident()->setClientsSharePercent('10')->setCounterpartsSharePercent('30')
+            ->setTransactionsCountSharePercent('10')->setTransactionsValueSharePercent('10')->setServiceDowntimeMinutes(120);
+        $r = $this->assess($at);
+        foreach (['clients_share', 'counterparts_share', 'transactions_share', 'transactions_value', 'downtime'] as $key) {
+            self::assertSame(A::NOT_MET, $this->state($r, $key), $key);
+        }
 
-        self::assertSame(A::VERDICT_OPEN, $this->assess($i)['verdict']);
+        $above = $this->incident()->setClientsSharePercent('10.01')->setCounterpartsSharePercent('30.01')
+            ->setTransactionsCountSharePercent('10.01')->setTransactionsValueSharePercent('10.01')->setServiceDowntimeMinutes(121);
+        $r = $this->assess($above);
+        foreach (['clients_share', 'counterparts_share', 'transactions_share', 'transactions_value', 'downtime'] as $key) {
+            self::assertSame(A::MET, $this->state($r, $key), $key);
+        }
+    }
+
+    #[Test]
+    public function explicitFlagsDecideAndUnauthorisedAccessAloneMakesItMajor(): void
+    {
+        $i = $this->incident()->setCriticalFunctionsAffected(true)->setUnauthorisedAccessSucceeded(true);
+        self::assertSame(A::VERDICT_LIKELY_MAJOR, $this->assess($i)['verdict']);
+
+        $no = $this->incident()->setCriticalFunctionsAffected(true)->setUnauthorisedAccessSucceeded(false);
+        self::assertSame(A::NOT_MET, $this->state($this->assess($no), 'unauthorised_access'));
+    }
+
+    #[Test]
+    public function saysNotMajorOnlyWhenEvenTheBestCaseFails(): void
+    {
+        // Critical services explicitly not affected: no combination of the rest can make it major.
+        $noCritical = $this->incident()->setCriticalFunctionsAffected(false);
+        self::assertSame(A::VERDICT_NOT_MAJOR, $this->assess($noCritical)['verdict']);
+
+        // Critical, no unauthorised access, and all but one threshold ruled out: best case is one threshold.
+        $i = $this->incident()->setCriticalFunctionsAffected(true)->setUnauthorisedAccessSucceeded(false)
+            ->setClientsAffected(5)->setClientsSharePercent('1')->setCounterpartsSharePercent('1')
+            ->setTransactionsCountSharePercent('1')->setTransactionsValueSharePercent('1')->setRelevantClientsAffected(false)
+            ->setPublicOrClientReaction(false)->setServiceDowntimeMinutes(5)->setMemberStatesAffected(1)->setEstimatedFinancialImpact('1')
+            ->setOccurredAt(new DateTimeImmutable('2026-12-27 09:00:00'))->setResolvedAt(new DateTimeImmutable('2026-12-27 10:00:00'));
+        // data_impact stays "not assessable" (existing yes/no boxes): one open threshold, not two.
+        self::assertSame(A::VERDICT_NOT_MAJOR, $this->assess($i)['verdict']);
+
+        // Missing facts keep it open, never "not major".
+        self::assertSame(A::VERDICT_OPEN, $this->assess($this->incident())['verdict']);
     }
 
     #[Test]

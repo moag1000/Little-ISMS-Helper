@@ -522,6 +522,68 @@ final class IncidentType extends AbstractType implements SectionMapInterface
                     'attr' => ['min' => 0, 'step' => '0.01'],
                     'help' => 'incident.help.clients_affected_financial_volume',
                 ])
+                ->add('criticalFunctionsAffected', ChoiceType::class, [
+                    'label' => 'incident.field.critical_functions_affected',
+                    'choices' => ['common.yes' => true, 'common.no' => false],
+                    'required' => false,
+                    'placeholder' => 'incident.dora_impact.not_recorded',
+                    'choice_translation_domain' => 'messages',
+                ])
+                ->add('clientsSharePercent', NumberType::class, [
+                    'label' => 'incident.field.clients_share_percent',
+                    'required' => false,
+                    'scale' => 2,
+                    'attr' => ['min' => 0, 'max' => 100, 'step' => '0.01'],
+                ])
+                ->add('counterpartsSharePercent', NumberType::class, [
+                    'label' => 'incident.field.counterparts_share_percent',
+                    'required' => false,
+                    'scale' => 2,
+                    'attr' => ['min' => 0, 'max' => 100, 'step' => '0.01'],
+                ])
+                ->add('transactionsCountSharePercent', NumberType::class, [
+                    'label' => 'incident.field.transactions_count_share_percent',
+                    'required' => false,
+                    'scale' => 2,
+                    'attr' => ['min' => 0, 'max' => 100, 'step' => '0.01'],
+                ])
+                ->add('transactionsValueSharePercent', NumberType::class, [
+                    'label' => 'incident.field.transactions_value_share_percent',
+                    'required' => false,
+                    'scale' => 2,
+                    'attr' => ['min' => 0, 'max' => 100, 'step' => '0.01'],
+                ])
+                ->add('serviceDowntimeMinutes', IntegerType::class, [
+                    'label' => 'incident.field.service_downtime_minutes',
+                    'required' => false,
+                    'attr' => ['min' => 0],
+                ])
+                ->add('memberStatesAffected', IntegerType::class, [
+                    'label' => 'incident.field.member_states_affected',
+                    'required' => false,
+                    'attr' => ['min' => 0],
+                ])
+                ->add('unauthorisedAccessSucceeded', ChoiceType::class, [
+                    'label' => 'incident.field.unauthorised_access_succeeded',
+                    'choices' => ['common.yes' => true, 'common.no' => false],
+                    'required' => false,
+                    'placeholder' => 'incident.dora_impact.not_recorded',
+                    'choice_translation_domain' => 'messages',
+                ])
+                ->add('relevantClientsAffected', ChoiceType::class, [
+                    'label' => 'incident.field.relevant_clients_affected',
+                    'choices' => ['common.yes' => true, 'common.no' => false],
+                    'required' => false,
+                    'placeholder' => 'incident.dora_impact.not_recorded',
+                    'choice_translation_domain' => 'messages',
+                ])
+                ->add('publicOrClientReaction', ChoiceType::class, [
+                    'label' => 'incident.field.public_or_client_reaction',
+                    'choices' => ['common.yes' => true, 'common.no' => false],
+                    'required' => false,
+                    'placeholder' => 'incident.dora_impact.not_recorded',
+                    'choice_translation_domain' => 'messages',
+                ])
                 ->add('replicationOfImpact', CheckboxType::class, [
                     'label' => 'incident.field.replication_of_impact',
                     'required' => false,
@@ -559,6 +621,13 @@ final class IncidentType extends AbstractType implements SectionMapInterface
                     'attr' => ['rows' => 3],
                     'help' => 'incident.help.data_recovery_strategy',
                 ]);
+
+            // Facts for the major-incident suggestion: only organisations with a DORA category.
+            if ($this->tenantContext->getCurrentTenant()?->isDoraObligated() !== true) {
+                foreach (self::DORA_IMPACT_FIELDS as $field) {
+                    $builder->remove($field);
+                }
+            }
         }
     }
 
@@ -595,7 +664,7 @@ final class IncidentType extends AbstractType implements SectionMapInterface
             'responsibility'    => ['responsiblePerson', 'reportedByUser', 'reportedByPerson', 'reportedByDeputyPersons', 'visibleToHolding'],
             'affected_assets'   => ['affectedSystems', 'affectedAssets', 'criticalServicesAffected'],
             'classification'    => ['incidentClassification', 'nis2Category', 'nis2SuspectedMalicious', 'notificationRequired', 'ictIncidentClassification'],
-            'impact_assessment' => ['crossBorderImpact', 'affectedUsersCount', 'estimatedFinancialImpact', 'reputationalImpact', 'clientsAffected', 'clientsAffectedFinancialVolume', 'replicationOfImpact', 'recurringIncident'],
+            'impact_assessment' => ['crossBorderImpact', 'affectedUsersCount', 'estimatedFinancialImpact', 'reputationalImpact', 'clientsAffected', 'clientsAffectedFinancialVolume', 'criticalFunctionsAffected', 'clientsSharePercent', 'counterpartsSharePercent', 'transactionsCountSharePercent', 'transactionsValueSharePercent', 'serviceDowntimeMinutes', 'memberStatesAffected', 'unauthorisedAccessSucceeded', 'relevantClientsAffected', 'publicOrClientReaction', 'replicationOfImpact', 'recurringIncident'],
             'privacy'           => ['dataBreachOccurred', 'dataLossOccurred', 'dataLeakageOccurred'],
             'notification'      => ['reportSummary', 'nationalAuthorityNotified', 'authorityReferenceNumber', 'earlyWarningReportedAt', 'detailedNotificationReportedAt', 'finalReportSubmittedAt', 'initialReportSubmittedAt', 'intermediateReportSubmittedAt', 'doraFinalReportSubmittedAt'],
             'corrective_action' => ['containmentActions', 'correctiveActions', 'dataRecoveryStrategy'],
@@ -603,4 +672,11 @@ final class IncidentType extends AbstractType implements SectionMapInterface
             'lessons_learned'   => ['lessonsLearned'],
         ];
     }
+
+    /** Inputs of the DORA major-incident suggestion (CDR 2024/1772 Art. 6, 9). */
+    private const array DORA_IMPACT_FIELDS = [
+        'criticalFunctionsAffected', 'clientsSharePercent', 'counterpartsSharePercent', 'transactionsCountSharePercent',
+        'transactionsValueSharePercent', 'serviceDowntimeMinutes', 'memberStatesAffected', 'unauthorisedAccessSucceeded',
+        'relevantClientsAffected', 'publicOrClientReaction',
+    ];
 }

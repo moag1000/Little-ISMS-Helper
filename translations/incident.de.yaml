@@ -163,6 +163,16 @@ incident:
     critical_services_affected: Betroffene kritische Dienste (DORA Art. 19)
     recurring_incident: Wiederkehrender Incident (DORA Art. 19)
     clients_affected: Betroffene Kunden / Gegenparteien (Anzahl)
+    critical_functions_affected: 'Dienste für kritische oder wichtige Funktionen betroffen'
+    clients_share_percent: 'Anteil betroffener Kunden (%)'
+    counterparts_share_percent: 'Anteil betroffener Finanzpartner (%)'
+    transactions_count_share_percent: 'Anteil betroffener Transaktionen an der Tagesdurchschnittszahl (%)'
+    transactions_value_share_percent: 'Wert betroffener Transaktionen im Verhältnis zum Tagesdurchschnitt (%)'
+    service_downtime_minutes: 'Ausfallzeit des Dienstes (Minuten)'
+    member_states_affected: 'Betroffene Mitgliedstaaten (Anzahl)'
+    unauthorised_access_succeeded: 'Bösartiger unbefugter Zugriff gelungen'
+    relevant_clients_affected: 'Als relevant eingestufte Kunden oder Partner betroffen'
+    public_or_client_reaction: 'Medienberichte, wiederholte Beschwerden oder Kundenverlust'
     clients_affected_financial_volume: Geschäftsvolumen betroffener Kunden (EUR)
     replication_of_impact: Service-Replikat / Failover aktiviert
     initial_report_submitted_at: Erstmeldung eingereicht (DORA 4h)
@@ -542,11 +552,15 @@ incident:
     affected_persons: mindestens 100 Betroffene
     financial_loss: Schaden ab 500.000 EUR
     malicious: Verdacht auf böswillige Handlung
+  dora_impact:
+    not_recorded: 'Nicht erfasst'
+    hint: 'Diese Angaben speisen nur den Vorschlag zur Einordnung als schwerer Vorfall. Leer heißt „nicht erfasst“.'
   dora_assessment:
     title: 'Einordnung als schwerer IKT-Vorfall (Vorschlag)'
     intro: 'Ein Vorschlag aus den Angaben dieses Vorfalls. Die Einstufung setzt eine berechtigte Person selbst. Was der Vorfall nicht erfasst, steht als „nicht bewertbar“, nie als „nein“.'
     verdict:
       likely_major: 'Spricht für einen schweren Vorfall: Nach den erfassten Angaben sind die Voraussetzungen erfüllt.'
+      not_major: 'Spricht gegen einen schweren Vorfall: Selbst wenn alle offenen Zeilen zuträfen, wären die Voraussetzungen nicht erfüllt.'
       open: 'Offen: Mit den erfassten Angaben ist noch nicht entschieden. Ergänzen Sie die Zeilen „nicht bewertbar“.'
     counts: '%met% Schwellen erfüllt, %open% nicht bewertbar. Schwerer Vorfall: kritische Dienste betroffen und entweder unbefugter Zugriff oder mindestens zwei Schwellen.'
     state:
@@ -572,26 +586,39 @@ incident:
     reason:
       critical_met: '%count% kritische oder wichtige Dienste am Vorfall erfasst.'
       critical_unknown: 'Am Vorfall ist kein Dienst für kritische oder wichtige Funktionen erfasst.'
-      unauthorised_access_unknown: 'Der Vorfall hält nicht fest, ob ein bösartiger unbefugter Zugriff gelang.'
-      share_unknown: 'Der Vorfall hält keine Anteile an allen Kunden, Partnern oder Transaktionen fest.'
       clients_unknown: 'Zahl betroffener Kunden nicht erfasst.'
       clients_met: '%count% betroffene Kunden, Schwelle ist mehr als 100.000.'
       clients_not_met: '%count% betroffene Kunden, Schwelle ist mehr als 100.000.'
-      relevant_unknown: 'Der Vorfall hält nicht fest, ob als relevant eingestufte Kunden oder Partner betroffen sind.'
       reputation_unknown: 'Keine Angabe zur Reputationswirkung; Medienberichte und wiederholte Beschwerden sind nicht erfasst.'
       reputation_score: 'Reputationswert %score% von 5 erfasst. Medienberichte, Beschwerden und Kundenverlust sind damit nicht belegt.'
       duration_unknown: 'Zeitpunkt des Eintritts nicht erfasst.'
       duration_running: 'Vorfall läuft seit %hours% Stunden, Schwelle ist mehr als 24 Stunden.'
       duration_met: 'Dauer %hours% Stunden, Schwelle ist mehr als 24 Stunden.'
       duration_not_met: 'Dauer %hours% Stunden, Schwelle ist mehr als 24 Stunden.'
-      downtime_unknown: 'Der Vorfall hält keine Ausfallzeit des Dienstes fest, Schwelle ist mehr als 2 Stunden.'
-      member_states_no_flag: 'Keine grenzüberschreitende Wirkung erfasst; die Zahl betroffener Mitgliedstaaten fehlt.'
-      member_states_count_missing: 'Grenzüberschreitend, die Zahl betroffener Mitgliedstaaten fehlt (Schwelle: mindestens zwei).'
       data_met: 'Datenverlust oder Datenabfluss erfasst. Ob Geschäftsziele oder Aufsichtspflichten leiden, bewertet die berechtigte Person.'
       data_none_recorded: 'Weder Datenverlust noch Datenabfluss erfasst; „nein“ lässt sich daraus nicht ableiten.'
       costs_unknown: 'Geschätzte Kosten nicht erfasst.'
       costs_met: '%amount% EUR geschätzt, Schwelle ist mehr als 100.000 EUR.'
       costs_not_met: '%amount% EUR geschätzt, Schwelle ist mehr als 100.000 EUR.'
+      critical_yes: 'Als betroffen angegeben: Dienste für kritische oder wichtige Funktionen.'
+      critical_no: 'Als nicht betroffen angegeben: keine Dienste für kritische oder wichtige Funktionen.'
+      unauthorised_access_yes: 'Bösartiger unbefugter Zugriff als gelungen angegeben.'
+      unauthorised_access_no: 'Bösartiger unbefugter Zugriff als nicht gelungen angegeben.'
+      share_met: '%percent% %, Schwelle ist mehr als %threshold% %.'
+      share_not_met: '%percent% %, Schwelle ist mehr als %threshold% %.'
+      relevant_yes: 'Als relevant eingestufte Kunden oder Partner betroffen.'
+      relevant_no: 'Keine als relevant eingestuften Kunden oder Partner betroffen.'
+      reputation_yes: 'Medienberichte, wiederholte Beschwerden oder Kundenverlust angegeben.'
+      reputation_no: 'Keine Medienberichte, wiederholten Beschwerden oder Kundenverlust angegeben.'
+      downtime_met: '%minutes% Minuten Ausfall, Schwelle ist mehr als 120 Minuten.'
+      downtime_not_met: '%minutes% Minuten Ausfall, Schwelle ist mehr als 120 Minuten.'
+      member_states_met: '%count% Mitgliedstaaten betroffen, Schwelle ist mindestens zwei.'
+      member_states_not_met: '%count% Mitgliedstaat betroffen, Schwelle ist mindestens zwei.'
+      member_states_unknown: 'Zahl betroffener Mitgliedstaaten nicht erfasst.'
+      share_unknown: 'Anteil nicht erfasst.'
+      downtime_unknown: 'Ausfallzeit des Dienstes nicht erfasst, Schwelle ist mehr als 120 Minuten.'
+      relevant_unknown: 'Nicht erfasst, ob als relevant eingestufte Kunden oder Partner betroffen sind.'
+      unauthorised_access_unknown: 'Nicht erfasst, ob ein bösartiger unbefugter Zugriff gelang.'
   reporting:
     mark_reported: Als gemeldet markieren
     reported_at: Meldezeitpunkt

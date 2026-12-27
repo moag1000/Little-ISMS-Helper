@@ -81,7 +81,7 @@
 
 {% macro majorAssessment(incident, a) %}
     {% import '_components/_status_vocabulary.html.twig' as _status %}
-    {% set _rows = [a.critical, a.data]|merge(a.thresholds) %}
+    {% set _rows = [a.critical, a.access]|merge(a.thresholds) %}
     <div id="dora-assessment" class="detail-section fa-show-section" data-testid="dora-assessment">
         <h3 class="h5">{{ 'incident.dora_assessment.title'|trans({}, 'incident') }}</h3>
         <p class="text-muted mb-2">{{ 'incident.dora_assessment.intro'|trans({}, 'incident') }}</p>
