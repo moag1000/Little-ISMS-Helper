@@ -327,7 +327,7 @@
                 {% for instance in dashboard.lifecycle_stuck %}
                     <div class="list-group-item d-flex justify-content-between align-items-center">
                         <div>
-                            <strong>{{ instance.workflow ? instance.workflow.name : 'Workflow' }}</strong>
+                            <strong>{{ instance.workflow ? instance.workflow.name|workflow_name_label : 'Workflow' }}</strong>
                             <small class="d-block text-muted">{{ instance.entityType }} #{{ instance.entityId }}</small>
                         </div>
                         {% if instance.dueDate %}

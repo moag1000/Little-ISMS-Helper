@@ -31,12 +31,12 @@
 
             <div class="field">
                 <span class="label">{{ 'emails.workflow.workflow_field'|trans({}, 'emails') }}:</span>
-                <span class="value">{{ instance.workflow.name }}</span>
+                <span class="value">{{ instance.workflow.name|workflow_name_label }}</span>
             </div>
 
             <div class="field">
                 <span class="label">{{ 'emails.workflow.current_step'|trans({}, 'emails') }}:</span>
-                <span class="value">{{ step.name }}</span>
+                <span class="value">{{ step.name|workflow_step_label }}</span>
             </div>
 
             <div class="field">

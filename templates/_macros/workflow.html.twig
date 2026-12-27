@@ -177,7 +177,7 @@
                 <div class="flex-grow-1">
                     <div class="d-flex align-items-center gap-2 mb-1">
                         <i class="fa-icon fa-icon--nav-process" aria-hidden="true"></i>
-                        <strong>{{ workflowInstance.workflow.name }}</strong>
+                        <strong>{{ workflowInstance.workflow.name|workflow_name_label }}</strong>
 
                         {% import '_components/_status_vocabulary.html.twig' as _status %}
                         {{ _status.pill('workflow', workflowInstance.status, ('workflow.status.' ~ workflowInstance.status)|trans({}, 'workflows')) }}
@@ -194,7 +194,7 @@
                     {% if currentStep %}
                         <div class="small text-muted mb-1">
                             <i class="fa-icon fa-icon--util-arrow-right" aria-hidden="true"></i>
-                            {{ 'workflow.field.current_step'|trans({}, 'workflows') }}: {{ currentStep.name }}
+                            {{ 'workflow.field.current_step'|trans({}, 'workflows') }}: {{ currentStep.name|workflow_step_label }}
                         </div>
                     {% endif %}
 
@@ -221,7 +221,7 @@
         </div>
 
         {% if canApprove and workflowInstance.status in ['pending', 'in_progress'] %}
-            {{ _self.decision_modals(workflowInstance.id, workflowInstance.workflow.name, entity is defined and entity ? (entity.title ?? entity.name ?? entity.referenceNumber ?? null) : null) }}
+            {{ _self.decision_modals(workflowInstance.id, workflowInstance.workflow.name|workflow_name_label, entity is defined and entity ? (entity.title ?? entity.name ?? entity.referenceNumber ?? null) : null) }}
         {% endif %}
     {% endif %}
 {% endmacro %}
