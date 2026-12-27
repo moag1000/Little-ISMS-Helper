@@ -40,11 +40,11 @@ body:has(.fa-alva-dock--pos-bottom-left) .keyboard-shortcuts-trigger {
     bottom: calc(var(--alva-dock-offset-y, 24px) + 96px);
 }
 
-/* Ab Desktop-Breite steht die Seitenleiste (224 px) fest am linken Rand: Der Knopf sitzt daneben und verdeckt weder
+/* Ab Desktop-Breite steht die Seitenleiste (Breite: --app-sidebar-w) fest am linken Rand: Der Knopf sitzt daneben und verdeckt weder
    die Menüpunkte noch „Anzeigedichte“ unten links. */
 @media (min-width: 1024px) {
     .keyboard-shortcuts-trigger {
-        left: calc(224px + 16px);
+        left: calc(var(--app-sidebar-w, 224px) + 16px);
     }
 }
 

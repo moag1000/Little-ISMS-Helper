@@ -9522,7 +9522,7 @@ table.fa-coverage-matrix td:first-child { text-align: left; font-weight: 700; co
 .flyout {
     position: fixed;
     top: 52px;
-    left: 224px;
+    left: var(--app-sidebar-w, 224px);
     width: 720px;
     height: calc(100vh - 52px);
     background:

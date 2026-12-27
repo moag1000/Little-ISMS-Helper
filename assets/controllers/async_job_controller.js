@@ -60,6 +60,8 @@ export default class extends Controller {
         redirectUrl: { type: String, default: '' },
         messageRunning: { type: String, default: '' },
         messageSuccess: { type: String, default: '' },
+        // Words for the status values, in the language of the page: {pending: 'Ausstehend', …}. #1702
+        statusLabels: { type: Object, default: {} },
     };
 
     connect() {
@@ -211,7 +213,7 @@ export default class extends Controller {
             }[status] ?? 'fa-entity-badge--audit';
 
             badge.classList.add(cls);
-            badge.textContent = status;
+            badge.textContent = this.statusLabelsValue[status] ?? status;
         }
 
         // Update free-text message

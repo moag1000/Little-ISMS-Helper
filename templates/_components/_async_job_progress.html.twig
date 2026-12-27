@@ -38,6 +38,7 @@
      data-controller="async-job"
      data-async-job-status-url-value="{{ _poll_url }}"
      data-async-job-poll-interval-value="3000"
+     data-async-job-status-labels-value="{{ {pending: 'pending'|status_label, running: 'running'|status_label, succeeded: 'succeeded'|status_label, failed: 'failed'|status_label, cancelled: 'cancelled'|status_label}|json_encode|e('html_attr') }}"
      data-async-job-job-id-value="{{ job_id }}"
      data-async-job-cancel-url-value="{{ cancel_url ?? '' }}">
 
@@ -50,7 +51,7 @@
         {# Status badge row #}
         <div class="d-flex align-items-center gap-3 mb-3">
             <span class="fa-entity-badge fa-entity-badge--audit" data-async-job-target="statusBadge">
-                pending
+                {{ 'pending'|status_label }}
             </span>
             <span class="text-muted small" data-async-job-target="statusMessage">
                 {{ 'admin.job.queued'|trans({}, 'admin') }}

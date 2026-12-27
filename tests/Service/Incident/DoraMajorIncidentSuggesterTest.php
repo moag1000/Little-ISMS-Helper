@@ -170,4 +170,26 @@ final class DoraMajorIncidentSuggesterTest extends TestCase
     {
         self::assertTrue($this->assess($this->incident()->setRecurringIncident(true))['recurring']);
     }
+
+    #[Test]
+    public function numbersInTheReasonsAreWrittenInTheNotationOfTheLanguage(): void
+    {
+        $previous = \Locale::getDefault();
+        \Locale::setDefault('de');
+        try {
+            $i = $this->withCritical($this->incident());
+            $i->setClientsAffected(150000);
+            $i->setClientsSharePercent('12.5');
+            $r = $this->assess($i);
+            $params = [];
+            foreach ($r['thresholds'] as $row) {
+                $params[$row['key']] = $row['params'] ?? [];
+            }
+
+            self::assertSame('150.000', $params['clients_count']['%count%'] ?? null);
+            self::assertSame('12,5', $params['clients_share']['%percent%'] ?? null);
+        } finally {
+            \Locale::setDefault($previous);
+        }
+    }
 }

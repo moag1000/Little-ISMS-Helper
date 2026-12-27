@@ -504,9 +504,13 @@ body {
     min-height: calc(100vh - 180px);
 }
 
-/* App Sidebar - FairyAurora v3.0 (224px per Design-System-Spec) */
+/* App Sidebar - FairyAurora v3.0 (224px per Design-System-Spec). One width for everything that sits next to it. */
+:root {
+    --app-sidebar-w: 224px;
+}
+
 .app-sidebar {
-    width: 224px;
+    width: var(--app-sidebar-w);
     border-right: 1px solid var(--border);
     padding: var(--spacing-lg) 0;
     overflow-y: auto;
@@ -1986,8 +1990,8 @@ textarea.form-control {
 
 /* Large Desktop (> 1440px) - Wider Sidebar */
 @media (min-width: 1440px) {
-    .app-sidebar {
-        width: 300px;
+    :root {
+        --app-sidebar-w: 300px;
     }
 
     .app-sidebar a {

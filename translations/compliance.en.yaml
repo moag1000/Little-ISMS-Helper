@@ -1139,6 +1139,8 @@ compliance:
             title: 'Confirm Extracted Fields'
             subtitle: 'OCR pre-filled the fields below from your uploaded certificate.'
             review_notice: 'Please review & correct the auto-extracted values before continuing.'
+            nothing_found: 'Nothing was recognised. Please enter the values by hand.'
+            subtitle_nothing_found: 'Nothing could be read from the uploaded certificate.'
             confidence: 'Extraction confidence'
             confirm_and_preview: 'Confirm & Preview Coverage'
         field:
