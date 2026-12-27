@@ -150,7 +150,7 @@ class SeedNis2Iso27001MappingsCommand extends Command
     }
 
     /** @return list<array{source: string, target: string, percentage: int, type: string, rationale?: string, confidence?: string}> */
-    private function mappings(): array
+    public function mappings(): array
     {
         return [
             // Art. 20 — Management body responsibilities
@@ -178,9 +178,12 @@ class SeedNis2Iso27001MappingsCommand extends Command
             ['source' => 'NIS2-21.2.c', 'target' => 'A.5.29', 'percentage' => 100, 'type' => 'full',    'rationale' => 'Business continuity ↔ InfoSec-during-disruption'],
             ['source' => 'NIS2-21.2.c', 'target' => 'A.5.30', 'percentage' => 100, 'type' => 'full',    'rationale' => 'ICT continuity ↔ ICT-readiness-for-BC'],
 
-            // Art. 21.2.d — Vulnerability handling & disclosure
-            ['source' => 'NIS2-21.2.d', 'target' => 'A.8.8',  'percentage' => 100, 'type' => 'full',    'rationale' => 'Vulnerability handling ↔ Technical-vulnerability-management'],
-            ['source' => 'NIS2-21.2.d', 'target' => 'A.8.9',  'percentage' => 70,  'type' => 'partial', 'rationale' => 'Vulnerability management ↔ Configuration-management'],
+            // Art. 21.2.d — Supply chain security (letters follow Directive (EU) 2022/2555 and the catalogue, #1711)
+            ['source' => 'NIS2-21.2.d', 'target' => 'A.5.19', 'percentage' => 100, 'type' => 'full', 'rationale' => 'Supply chain security ↔ InfoSec-in-supplier-relationships'],
+            ['source' => 'NIS2-21.2.d', 'target' => 'A.5.20', 'percentage' => 100, 'type' => 'full', 'rationale' => 'Supplier agreements ↔ Addressing-infosec-in-supplier-agreements'],
+            ['source' => 'NIS2-21.2.d', 'target' => 'A.5.21', 'percentage' => 100, 'type' => 'full', 'rationale' => 'ICT supply chain ↔ ICT-supply-chain-security'],
+            ['source' => 'NIS2-21.2.d', 'target' => 'A.5.22', 'percentage' => 100, 'type' => 'full', 'rationale' => 'Supplier monitoring ↔ Monitoring-supplier-services'],
+            ['source' => 'NIS2-21.2.d', 'target' => 'A.5.23', 'percentage' => 80, 'type' => 'partial', 'rationale' => 'Cloud services ↔ InfoSec-for-cloud-services'],
 
             // Art. 21.2.e — Secure development & acquisition
             ['source' => 'NIS2-21.2.e', 'target' => 'A.8.25', 'percentage' => 100, 'type' => 'full',    'rationale' => 'Secure development ↔ Secure-development-life-cycle'],
@@ -189,20 +192,19 @@ class SeedNis2Iso27001MappingsCommand extends Command
             ['source' => 'NIS2-21.2.e', 'target' => 'A.8.28', 'percentage' => 100, 'type' => 'full',    'rationale' => 'Secure coding ↔ Secure-coding'],
             ['source' => 'NIS2-21.2.e', 'target' => 'A.8.29', 'percentage' => 100, 'type' => 'full',    'rationale' => 'Security testing ↔ Security-testing-in-development'],
             ['source' => 'NIS2-21.2.e', 'target' => 'A.8.30', 'percentage' => 80,  'type' => 'partial', 'rationale' => 'Outsourced development ↔ Outsourced-development'],
+            ['source' => 'NIS2-21.2.e', 'target' => 'A.8.8', 'percentage' => 100, 'type' => 'full', 'rationale' => 'Vulnerability handling ↔ Technical-vulnerability-management'],
+            ['source' => 'NIS2-21.2.e', 'target' => 'A.8.9', 'percentage' => 70, 'type' => 'partial', 'rationale' => 'Vulnerability management ↔ Configuration-management'],
 
-            // Art. 21.2.f — Cyber hygiene & training
-            ['source' => 'NIS2-21.2.f', 'target' => 'A.6.3',  'percentage' => 100, 'type' => 'full',    'rationale' => 'Cyber training ↔ Awareness-training'],
-            ['source' => 'NIS2-21.2.f', 'target' => 'A.8.7',  'percentage' => 80,  'type' => 'partial', 'rationale' => 'Cyber hygiene ↔ Protection-against-malware'],
+            // Art. 21.2.f — Policies to assess the effectiveness of cybersecurity measures
+            ['source' => 'NIS2-21.2.f', 'target' => 'A.5.35', 'percentage' => 80, 'type' => 'partial', 'rationale' => 'Effectiveness assessment ↔ Independent-review-of-information-security'],
+            ['source' => 'NIS2-21.2.f', 'target' => 'A.5.36', 'percentage' => 80, 'type' => 'partial', 'rationale' => 'Effectiveness assessment ↔ Compliance-with-policies-rules-and-standards'],
 
-            // Art. 21.2.g — Cryptography
-            ['source' => 'NIS2-21.2.g', 'target' => 'A.8.24', 'percentage' => 100, 'type' => 'full',    'rationale' => 'Cryptography ↔ Use-of-cryptography'],
+            // Art. 21.2.g — Basic cyber hygiene and cybersecurity training
+            ['source' => 'NIS2-21.2.g', 'target' => 'A.6.3', 'percentage' => 100, 'type' => 'full', 'rationale' => 'Cyber training ↔ Awareness-training'],
+            ['source' => 'NIS2-21.2.g', 'target' => 'A.8.7', 'percentage' => 80, 'type' => 'partial', 'rationale' => 'Cyber hygiene ↔ Protection-against-malware'],
 
-            // Art. 21.2.h — HR security
-            ['source' => 'NIS2-21.2.h', 'target' => 'A.6.1',  'percentage' => 100, 'type' => 'full',    'rationale' => 'HR screening ↔ Screening'],
-            ['source' => 'NIS2-21.2.h', 'target' => 'A.6.2',  'percentage' => 100, 'type' => 'full',    'rationale' => 'Terms of employment ↔ Terms-and-conditions-of-employment'],
-            ['source' => 'NIS2-21.2.h', 'target' => 'A.6.4',  'percentage' => 100, 'type' => 'full',    'rationale' => 'Disciplinary process ↔ Disciplinary-process'],
-            ['source' => 'NIS2-21.2.h', 'target' => 'A.6.5',  'percentage' => 100, 'type' => 'full',    'rationale' => 'Termination responsibilities ↔ Responsibilities-after-termination'],
-            ['source' => 'NIS2-21.2.h', 'target' => 'A.6.6',  'percentage' => 100, 'type' => 'full',    'rationale' => 'Confidentiality agreements ↔ Confidentiality-agreements'],
+            // Art. 21.2.h — Cryptography and encryption
+            ['source' => 'NIS2-21.2.h', 'target' => 'A.8.24', 'percentage' => 100, 'type' => 'full', 'rationale' => 'Cryptography ↔ Use-of-cryptography'],
 
             // Art. 21.2.i — Access control & asset management
             ['source' => 'NIS2-21.2.i', 'target' => 'A.5.9',  'percentage' => 100, 'type' => 'full',    'rationale' => 'Asset inventory ↔ Inventory-of-information-assets'],
@@ -211,6 +213,12 @@ class SeedNis2Iso27001MappingsCommand extends Command
             ['source' => 'NIS2-21.2.i', 'target' => 'A.5.17', 'percentage' => 100, 'type' => 'full',    'rationale' => 'Authentication ↔ Authentication-information'],
             ['source' => 'NIS2-21.2.i', 'target' => 'A.5.18', 'percentage' => 100, 'type' => 'full',    'rationale' => 'Access rights ↔ Access-rights'],
             ['source' => 'NIS2-21.2.i', 'target' => 'A.8.3',  'percentage' => 100, 'type' => 'full',    'rationale' => 'Access restriction ↔ Information-access-restriction'],
+            // Art. 21.2.i also covers human resources security
+            ['source' => 'NIS2-21.2.i', 'target' => 'A.6.1', 'percentage' => 100, 'type' => 'full', 'rationale' => 'HR screening ↔ Screening'],
+            ['source' => 'NIS2-21.2.i', 'target' => 'A.6.2', 'percentage' => 100, 'type' => 'full', 'rationale' => 'Terms of employment ↔ Terms-and-conditions-of-employment'],
+            ['source' => 'NIS2-21.2.i', 'target' => 'A.6.4', 'percentage' => 100, 'type' => 'full', 'rationale' => 'Disciplinary process ↔ Disciplinary-process'],
+            ['source' => 'NIS2-21.2.i', 'target' => 'A.6.5', 'percentage' => 100, 'type' => 'full', 'rationale' => 'Termination responsibilities ↔ Responsibilities-after-termination'],
+            ['source' => 'NIS2-21.2.i', 'target' => 'A.6.6', 'percentage' => 100, 'type' => 'full', 'rationale' => 'Confidentiality agreements ↔ Confidentiality-agreements'],
 
             // Art. 21.2.j — MFA & secured communications
             ['source' => 'NIS2-21.2.j', 'target' => 'A.5.14', 'percentage' => 100, 'type' => 'full',    'rationale' => 'Secured communications ↔ Information-transfer'],
