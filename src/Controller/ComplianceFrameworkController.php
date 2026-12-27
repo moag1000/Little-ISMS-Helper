@@ -127,7 +127,7 @@ class ComplianceFrameworkController extends AbstractController
             'form' => $form,
         ], new Response(status: $status));
     }
-    #[Route('/compliance/framework/{id}', name: 'app_compliance_framework_show', requirements: ['id' => '\d+'], methods: ['GET'])]
+    #[Route('/compliance/framework/{id}/details', name: 'app_compliance_framework_show', requirements: ['id' => '\d+'], methods: ['GET'])]
     #[IsGranted('ROLE_USER')]
     public function show(ComplianceFramework $complianceFramework): Response
     {
