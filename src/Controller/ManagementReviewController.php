@@ -208,7 +208,7 @@ class ManagementReviewController extends AbstractController
     public function autoCollect(Request $request): Response
     {
         if (!$this->isCsrfTokenValid('auto_collect_review', (string) $request->request->get('_token'))) {
-            $this->addFlash('error', 'Invalid CSRF token.');
+            $this->addFlash('error', 'common.csrf_invalid');
             return $this->redirectToRoute('app_management_review_index');
         }
 

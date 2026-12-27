@@ -33,7 +33,7 @@ class MappingOnboardingController extends AbstractController
         $user = $this->getUser();
         $tenant = $this->tenantContext->getCurrentTenant();
         if ($tenant === null) {
-            $this->addFlash('warning', 'Kein aktiver Mandant-Kontext.');
+            $this->addFlash('warning', 'common.error.no_tenant');
 
             return $this->redirectToRoute('app_dashboard');
         }
@@ -59,7 +59,7 @@ class MappingOnboardingController extends AbstractController
             if ($request->isXmlHttpRequest()) {
                 return $this->json(['error' => 'no_tenant'], Response::HTTP_BAD_REQUEST);
             }
-            $this->addFlash('warning', 'Kein aktiver Mandant-Kontext.');
+            $this->addFlash('warning', 'common.error.no_tenant');
 
             return $this->redirectToRoute('app_dashboard');
         }

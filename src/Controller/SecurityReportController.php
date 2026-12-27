@@ -46,7 +46,7 @@ class SecurityReportController extends AbstractController
         $reportFile = $this->securityAuditService->reportPath(SecurityAuditService::EDITION_2025);
 
         if ($reportFile === null) {
-            $this->addFlash('warning', 'OWASP 2025 Security Report not found. Please run "php scripts/generate-security-audit.php" to generate it.');
+            $this->addFlash('warning', 'flash.owasp_2025_report_missing');
             return $this->redirectToRoute('app_security_report');
         }
 
@@ -68,7 +68,7 @@ class SecurityReportController extends AbstractController
         $reportFile = $this->securityAuditService->reportPath(SecurityAuditService::EDITION_2021);
 
         if ($reportFile === null) {
-            $this->addFlash('warning', 'OWASP 2021 Security Report not found. Please run "php scripts/generate-security-audit.php" to generate it.');
+            $this->addFlash('warning', 'flash.owasp_2021_report_missing');
             return $this->redirectToRoute('app_security_report');
         }
 
