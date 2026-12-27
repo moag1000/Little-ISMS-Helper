@@ -1071,6 +1071,45 @@ class RiskControllerTest extends WebTestCase
     }
 
     #[Test]
+    public function aNewRiskStartsWithAnUnassessedResidualRiskNotLow(): void
+    {
+        $risk = new Risk();
+        self::assertNull($risk->getResidualProbability());
+        self::assertNull($risk->getResidualImpact());
+        self::assertFalse($risk->isResidualAssessed(), 'an empty section must not read as a finished one (#1660)');
+        $risk->setResidualProbability(2)->setResidualImpact(3);
+        self::assertTrue($risk->isResidualAssessed());
+        self::assertSame(6, $risk->getResidualRiskLevel());
+    }
+
+    #[Test]
+    public function theAcceptanceRequestNamesWhatIsMissingBeforeAndKeepsWhatWasTyped(): void
+    {
+        $manager = (new User())->setEmail('mgr_' . uniqid() . '@example.com')->setFirstName('M')->setLastName('U')
+            ->setRoles(['ROLE_MANAGER'])->setPassword('x')->setTenant($this->testTenant)->setIsActive(true);
+        $this->entityManager->persist($manager);
+        $this->testRisk->setTreatmentStrategy(\App\Enum\TreatmentStrategy::Accept)->setResidualProbability(null)->setResidualImpact(null);
+        $this->entityManager->flush();
+        $this->loginAsUser($manager);
+
+        $this->client->request('GET', '/en/risk/' . $this->testRisk->getId() . '/request-acceptance');
+        $page = (string) $this->client->getResponse()->getContent();
+        self::assertStringContainsString('The residual risk is not assessed yet.', $page, 'said before the form is filled in');
+        self::assertStringContainsString('Edit the risk assessment', $page, 'with the way to fix it');
+
+        $session = $this->client->getRequest()->getSession();
+        $session->set('_csrf/request-acceptance' . $this->testRisk->getId(), 'tok');
+        $session->save();
+        $this->client->request('POST', '/en/risk/' . $this->testRisk->getId() . '/request-acceptance', [
+            '_token' => 'tok',
+            'justification' => 'Weil das Risiko tragbar ist',
+            'expiry_date' => '2000-01-01',
+        ]);
+        self::assertResponseStatusCodeSame(422);
+        self::assertStringContainsString('Weil das Risiko tragbar ist', (string) $this->client->getResponse()->getContent(), 'a refused request keeps the typed reason');
+    }
+
+    #[Test]
     public function testRequestAcceptanceRedirectsForWrongStrategy(): void
     {
         $uniqueId = uniqid('manager_', true);
