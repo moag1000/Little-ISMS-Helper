@@ -72,6 +72,7 @@ bsi_check.type	1
 bulk_import_batch.status	1
 bulk_import_row.status	1
 business_process.criticality	1
+business_rule	1
 cert_bundle.preflight.blocker	1
 cert_bundle.preflight.warning	1
 cert_readiness.recommendation	1

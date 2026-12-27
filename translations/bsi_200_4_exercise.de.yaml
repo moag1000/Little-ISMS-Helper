@@ -43,6 +43,7 @@ bsi_200_4_exercise:
         improvement_actions: Verbesserungsmaßnahmen
 
     action:
+        create_button: 'Übungs-Logbuch anlegen'
         created: BSI-200-4 Übungs-Logbuch erstellt.
         saved: 'Übungs-Logbuch gespeichert.'
         submitted: Übungs-Logbuch eingereicht.

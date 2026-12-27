@@ -83,6 +83,8 @@ und stehen mit Administrator und Person im Audit-Log (`mfa_token_deleted`); den 
 
 ### Geändertes Verhalten (5.x)
 
+- **Meldungen und Startseite (#1655, #1657, #1661):** Eine abgelehnte Anfrage in einem Dialog zeigt jetzt immer eine Meldung. Die Startseite bietet die Bewertungskarten der Rahmenwerke nur Rollen an, die sie öffnen dürfen. Pflichtfelder tragen überall ein Sternchen. Keine Aktion nötig.
+
 - **Abgelehnte Werte beim Schreiben über den Assistenten (MCP) (#1488):** Ein Wert, den die Prüfung ablehnte (z. B. eine Kategorie außerhalb der festen Liste), wurde trotz Fehlermeldung beim anschließenden Protokollieren mitgespeichert. Das ist behoben. Wer den Schreibzugang des Assistenten genutzt hat, sucht in der Oberfläche nach Einträgen mit rohem Kategoriewort (Schlüssel statt Beschriftung) und korrigiert sie von Hand. Keine Migration. Außerdem trägt das Audit-Log für Vorfallseskalationen jetzt Aktion und Objekttyp richtig.
 
 - **Formulare und Texte (#1651, #1655, #1659, #1661, #1662):** Ein abgelehntes Formular zeigt oben eine Fehlerübersicht; in Assistenten öffnet sich der erste Schritt mit Fehler. Pflichtfelder tragen ein Sternchen. Eine neue Datenpanne ist mit der einzigen Datenschutzbeauftragten und der erfassenden Person vorbelegt. Die Krisenstab-Seite zeigt Leitung, Vertretung, Kontakte, Mitglieder und Pläne. Ein leeres Statusmenü nennt die zuständige Rolle; ein neuer Geschäftsprozess öffnet seine Seite. Keine Aktion nötig.

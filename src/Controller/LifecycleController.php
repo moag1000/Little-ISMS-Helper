@@ -143,7 +143,7 @@ class LifecycleController extends AbstractController
                 is_string($reason) ? $reason : null,
             );
         } catch (BusinessRuleException $e) {
-            return $this->jsonError(422, self::APPROVER_INVALID, $e->getMessage());
+            return $this->jsonError(422, self::APPROVER_INVALID, $this->ruleMessage($e));
         } catch (ReasonRequiredException $e) {
             return $this->jsonError(422, 'reason_required', $e->getMessage());
         } catch (FourEyesRequiredException $e) {
@@ -354,6 +354,21 @@ class LifecycleController extends AbstractController
                 ? $this->translator->trans('lifecycle.dropdown.withheld', ['%roles%' => implode(', ', array_map(static fn (string $r, string $label): string => str_starts_with($label, 'lifecycle.dropdown.role.') ? $r : $label, array_keys($withheldRoles), $withheldRoles))], 'lifecycle')
                 : null,
         ]);
+    }
+
+    /** A refused rule is told in the person's language where its code has a text; otherwise as thrown. */
+    private function ruleMessage(BusinessRuleException $e): string
+    {
+        $code = $e->getRuleCode();
+        if ($code !== null) {
+            $key = 'business_rule.' . $code;
+            $text = $this->translator->trans($key, $e->getMessageParams(), 'workflows');
+            if ($text !== $key) {
+                return $text;
+            }
+        }
+
+        return $e->getMessage();
     }
 
     /** The menu's words in the person's language; null (the menu spells the key out) where no text exists. */

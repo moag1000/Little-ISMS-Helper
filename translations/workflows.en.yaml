@@ -388,3 +388,6 @@ lifecycle:
         stuck_title: 'Lifecycle overdue — deadline exceeded'
         workflow_label: 'Lifecycle'
         due: 'Due by'
+
+business_rule:
+    dpo_consultation_required: 'The data protection officer must be consulted before a DPIA can be approved (GDPR Art. 35(2)).'

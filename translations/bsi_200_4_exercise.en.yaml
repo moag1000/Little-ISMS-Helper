@@ -43,6 +43,7 @@ bsi_200_4_exercise:
         improvement_actions: Improvement Actions
 
     action:
+        create_button: 'Create exercise log'
         created: BSI-200-4 exercise log created.
         saved: 'Exercise log saved.'
         submitted: Exercise log submitted.
