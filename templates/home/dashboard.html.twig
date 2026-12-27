@@ -144,6 +144,7 @@
          data-dashboard-customizer-target="widget">
         {# Assets Card #}
         <div class="col-lg-3 col-md-6">
+            {% if route_accessible('app_asset_index') %}
             <a href="{{ path('app_asset_index') }}" class="text-decoration-none">
             {{ cards.stat_card(
                 'fa-icon fa-icon--asset-server',
@@ -155,17 +156,21 @@
                 'positive'
             ) }}
             </a>
+            {% endif %}
             {% if stats.assets_total|default(0) == 0 %}
                 <div class="text-center mt-1">
+                    {% if route_accessible('app_asset_new') %}
                     <a href="{{ path('app_asset_new') }}" class="text-decoration-none small text-primary">
                         <i class="fa-icon fa-icon--ui-plus me-1" aria-hidden="true"></i>{{ 'dashboard.create_first_asset'|trans({}, 'dashboard') }}
                     </a>
+                    {% endif %}
                 </div>
             {% endif %}
         </div>
 
         {# Risks Card #}
         <div class="col-lg-3 col-md-6">
+            {% if route_accessible('app_risk_index') %}
             <a href="{{ path('app_risk_index') }}" class="text-decoration-none">
             {{ cards.stat_card(
                 'fa-icon fa-icon--status-warning',
@@ -177,17 +182,21 @@
                 'negative'
             ) }}
             </a>
+            {% endif %}
             {% if stats.risks_total|default(0) == 0 %}
                 <div class="text-center mt-1">
+                    {% if route_accessible('app_risk_new') %}
                     <a href="{{ path('app_risk_new') }}" class="text-decoration-none small text-warning">
                         <i class="fa-icon fa-icon--ui-plus me-1" aria-hidden="true"></i>{{ 'dashboard.create_first_risk'|trans({}, 'dashboard') }}
                     </a>
+                    {% endif %}
                 </div>
             {% endif %}
         </div>
 
         {# Controls Card #}
         <div class="col-lg-3 col-md-6">
+            {% if route_accessible('app_compliance_index') %}
             <a href="{{ path('app_compliance_index') }}" class="text-decoration-none">
             {{ cards.stat_card(
                 'fa-icon fa-icon--compliance-shield',
@@ -199,17 +208,21 @@
                 'positive'
             ) }}
             </a>
+            {% endif %}
             {% if stats.controls_total|default(0) == 0 %}
                 <div class="text-center mt-1">
+                    {% if route_accessible('app_compliance_index') %}
                     <a href="{{ path('app_compliance_index') }}" class="text-decoration-none small text-success">
                         <i class="fa-icon fa-icon--compliance-shield me-1" aria-hidden="true"></i>{{ 'dashboard.review_controls'|trans({}, 'dashboard') }}
                     </a>
+                    {% endif %}
                 </div>
             {% endif %}
         </div>
 
         {# Incidents Card #}
         <div class="col-lg-3 col-md-6">
+            {% if route_accessible('app_incident_index') %}
             <a href="{{ path('app_incident_index') }}" class="text-decoration-none">
             {{ cards.stat_card(
                 'fa-icon fa-icon--status-warning',
@@ -221,11 +234,14 @@
                 ''
             ) }}
             </a>
+            {% endif %}
             {% if stats.incidents_open|default(0) == 0 and stats.incidents_total|default(0) == 0 %}
                 <div class="text-center mt-1">
+                    {% if route_accessible('app_incident_new') %}
                     <a href="{{ path('app_incident_new') }}" class="text-decoration-none small text-danger">
                         <i class="fa-icon fa-icon--status-warning me-1" aria-hidden="true"></i>{{ 'dashboard.report_first_incident'|trans({}, 'dashboard') }}
                     </a>
+                    {% endif %}
                 </div>
             {% endif %}
         </div>
@@ -236,6 +252,7 @@
     {% if reuse_fte_saved is defined and reuse_fte_saved is not null %}
         <div class="row mb-4">
             <div class="col-12">
+                {% if route_accessible('app_management_reports_portfolio') %}
                 <a href="{{ path('app_management_reports_portfolio') }}" class="text-decoration-none">
                     <div class="card fa-section shadow-sm border-success fa-rag-card fa-rag-card--green">
                         <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
@@ -259,6 +276,7 @@
                         </div>
                     </div>
                 </a>
+                {% endif %}
             </div>
         </div>
     {% endif %}
@@ -284,18 +302,26 @@
                     <i class="fa-icon fa-icon--threat" aria-hidden="true"></i>
                     {{ 'dashboard.quick_actions.title'|trans({}, 'dashboard') }}:
                 </span>
+                {% if route_accessible('app_asset_new') %}
                 <a href="{{ path('app_asset_new') }}" class="fa-cyber-btn fa-cyber-btn--primary fa-cyber-btn--sm">
                     <i class="fa-icon fa-icon--ui-plus" aria-hidden="true"></i> {{ 'dashboard.quick_actions.new_asset'|trans({}, 'dashboard') }}
                 </a>
+                {% endif %}
+                {% if route_accessible('app_risk_new') %}
                 <a href="{{ path('app_risk_new') }}" class="fa-cyber-btn fa-cyber-btn--warning fa-cyber-btn--sm">
                     <i class="fa-icon fa-icon--status-warning" aria-hidden="true"></i> {{ 'dashboard.quick_actions.new_risk'|trans({}, 'dashboard') }}
                 </a>
+                {% endif %}
+                {% if route_accessible('app_compliance_index') %}
                 <a href="{{ path('app_compliance_index') }}" class="fa-cyber-btn fa-cyber-btn--success fa-cyber-btn--sm">
                     <i class="fa-icon fa-icon--compliance-shield" aria-hidden="true"></i> {{ 'dashboard.quick_actions.controls'|trans({}, 'dashboard') }}
                 </a>
+                {% endif %}
+                {% if route_accessible('app_incident_new') %}
                 <a href="{{ path('app_incident_new') }}" class="fa-cyber-btn fa-cyber-btn--danger fa-cyber-btn--sm">
                     <i class="fa-icon fa-icon--status-warning" aria-hidden="true"></i> {{ 'dashboard.quick_actions.report_incident'|trans({}, 'dashboard') }}
                 </a>
+                {% endif %}
             </div>
         </div>
     </div>
@@ -478,10 +504,12 @@
                     </ul>
                     {% if overdue_reviews|length > 5 %}
                         <div class="text-center mt-3">
+                            {% if route_accessible('app_risk_index') %}
                             <a href="{{ path('app_risk_index') }}" class="fa-cyber-btn fa-cyber-btn--warning fa-cyber-btn--sm">
                                 <i class="fa-icon fa-icon--util-arrow-right" aria-hidden="true"></i>
                                 {{ 'dashboard.overdue_reviews.view_all'|trans({ '%count%': overdue_reviews|length - 5 }, 'dashboard') }}
                             </a>
+                            {% endif %}
                         </div>
                     {% endif %}
                 </div>
@@ -568,10 +596,12 @@
                     </ul>
                     {% if overdue_treatment_plans|length > 5 %}
                         <div class="text-center mt-3">
+                            {% if route_accessible('app_risk_treatment_plan_index') %}
                             <a href="{{ path('app_risk_treatment_plan_index') }}" class="fa-cyber-btn fa-cyber-btn--danger fa-cyber-btn--sm">
                                 <i class="fa-icon fa-icon--util-arrow-right" aria-hidden="true"></i>
                                 {{ 'dashboard.overdue_treatment_plans.view_all'|trans({ '%count%': overdue_treatment_plans|length - 5 }, 'dashboard') }}
                             </a>
+                            {% endif %}
                         </div>
                     {% endif %}
                 </div>
@@ -628,9 +658,11 @@
                         {{ 'dashboard.activity_feed.title'|trans({}, 'dashboard') }}
                     </h3>
                     <div class="widget-actions">
+                        {% if route_accessible('app_audit_log_index') %}
                         <a href="{{ path('app_audit_log_index') }}" class="widget-action" title="{{ 'common.view_all'|trans({}, 'messages') }}" aria-label="{{ 'common.view_all'|trans({}, 'messages') }}">
                             <i class="fa-icon fa-icon--util-zoom-in" aria-hidden="true"></i>
                         </a>
+                        {% endif %}
                     </div>
                 </div>
                 {% include '_components/_activity_feed.html.twig' with {

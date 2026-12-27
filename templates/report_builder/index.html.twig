@@ -184,12 +184,14 @@
                                     <strong>{{ template.name }}</strong>
                                     <br><small class="text-muted">{{ template.description|default('')|slice(0, 40) }}{% if template.description|default('')|length > 40 %}...{% endif %}</small>
                                 </div>
+                                {% if not is_read_only_user() %}
                                 <form method="post" action="{{ path('report_builder_clone', {id: template.id}) }}" class="d-inline">
                                     <input type="hidden" name="_token" value="{{ csrf_token('clone' ~ template.id) }}">
                                     <button type="submit" class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm" title="{{ 'report_builder.action.use_template'|trans({},'report_builder') }}">
                                         <i class="fa-icon fa-icon--ui-copy" aria-hidden="true"></i>
                                     </button>
                                 </form>
+                                {% endif %}
                             </div>
                             <small class="text-muted"><i class="fa-icon fa-icon--nav-bar-chart" aria-hidden="true"></i> {{ template.usageCount }} {{ 'report_builder.uses'|trans({},'report_builder') }}</small>
                         </li>

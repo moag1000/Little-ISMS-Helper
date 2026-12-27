@@ -39,6 +39,7 @@
             <header class="fly-section__head">
                 <h3 class="fly-section__title">{{ 'nav.mega.section.overview'|trans({}, 'nav') }}</h3>
             </header>
+            {% if route_accessible('app_home') %}
             <a href="{{ path('app_home') }}" class="fly-item {% if current_route starts with 'app_home' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-home" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -46,6 +47,8 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.home'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
+            {% if route_accessible('app_dashboard') %}
             <a href="{{ path('app_dashboard') }}" class="fly-item {% if current_route starts with 'app_dashboard' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-dashboard" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -53,7 +56,9 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.dashboard'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
             {% if is_granted('ROLE_MANAGER') %}
+            {% if route_accessible('app_analytics_dashboard') %}
             <a href="{{ path('app_analytics_dashboard') }}" class="fly-item {% if current_route starts with 'app_analytics_' %}is-active{% endif %}" data-turbo-action="advance" data-density="standard">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-bar-chart" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -61,6 +66,7 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.analytics'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
             {% endif %}
         </div>
 
@@ -70,6 +76,7 @@
                 <span class="fly-section__norm">Cl. 9.3</span>
             </header>
             {% if is_granted('ROLE_AUDITOR') %}
+            {% if route_accessible('app_management_reports') %}
             <a href="{{ path('app_management_reports') }}" class="fly-item {% if current_route starts with 'app_management_reports' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-reports" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -78,7 +85,9 @@
                 </span>
             </a>
             {% endif %}
+            {% endif %}
             {% if is_module_active('analytics') and is_granted('ROLE_MANAGER') %}
+            {% if route_accessible('analytics_fte_index') %}
             <a href="{{ path('analytics_fte_index', {_locale: _locale}) }}" class="fly-item {% if current_route starts with 'analytics_fte_' %}is-active{% endif %}" data-turbo-action="advance" data-density="standard">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-clock-history" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -86,6 +95,7 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.fte_tracking'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
             {% endif %}
         </div>
 
@@ -109,6 +119,7 @@
                 <h3 class="fly-section__title">{{ 'nav.mega.section.foundation'|trans({}, 'nav') }}</h3>
                 <span class="fly-section__norm">Cl. 4–6</span>
             </header>
+            {% if route_accessible('app_context_index') %}
             <a href="{{ path('app_context_index') }}" class="fly-item {% if current_route starts with 'app_context_' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-process" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -116,6 +127,8 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.context'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
+            {% if route_accessible('app_interested_party_index') %}
             <a href="{{ path('app_interested_party_index') }}" class="fly-item {% if current_route starts with 'app_interested_party_' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--group" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -123,6 +136,8 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.interested_parties'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
+            {% if route_accessible('app_register_index') %}
             <a href="{{ path('app_register_index') }}" class="fly-item {% if current_route starts with 'app_register_' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-list-ordered" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -130,6 +145,7 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.registers'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
         </div>
         {% endif %}
 
@@ -140,6 +156,7 @@
                 <span class="fly-section__norm">Annex A</span>
             </header>
             {% if is_module_active('controls') %}
+            {% if route_accessible('app_soa_index') %}
             <a href="{{ path('app_soa_index') }}" class="fly-item {% if current_route starts with 'app_soa_' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-file-check" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -147,7 +164,9 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.soa'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
             {% if is_granted('ROLE_AUDITOR') %}
+            {% if route_accessible('app_effectiveness_monitor') %}
             <a href="{{ path('app_effectiveness_monitor') }}" class="fly-item {% if current_route starts with 'app_effectiveness_monitor' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-speedometer" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -156,7 +175,9 @@
                 </span>
             </a>
             {% endif %}
+            {% endif %}
             {% if is_granted('ROLE_MANAGER') %}
+            {% if route_accessible('app_import_hub') %}
             <a href="{{ path('app_import_hub') }}" class="fly-item {% if current_route == 'app_import_hub' or current_route starts with 'app_bulk_import_' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--ui-upload" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -166,7 +187,9 @@
             </a>
             {% endif %}
             {% endif %}
+            {% endif %}
             {% if is_module_active('core') %}
+            {% if route_accessible('app_objective_index') %}
             <a href="{{ path('app_objective_index') }}" class="fly-item {% if current_route starts with 'app_objective_' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-bullseye" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -174,6 +197,7 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.objectives'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
             {% endif %}
         </div>
         {% endif %}
@@ -199,6 +223,7 @@
                 <h3 class="fly-section__title">{{ 'nav.mega.section.assets'|trans({}, 'nav') }}</h3>
                 <span class="fly-section__norm">A.5.9</span>
             </header>
+            {% if route_accessible('app_asset_index') %}
             <a href="{{ path('app_asset_index') }}" class="fly-item {% if current_route starts with 'app_asset_' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-collection" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -206,6 +231,8 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.assets'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
+            {% if route_accessible('app_supplier_index') %}
             <a href="{{ path('app_supplier_index') }}" class="fly-item {% if current_route starts with 'app_supplier_' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-building" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -213,7 +240,9 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.suppliers'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
             {% if is_granted('ROLE_MANAGER') %}
+            {% if route_accessible('supplier_questionnaire_index') %}
             <a href="{{ path('supplier_questionnaire_index') }}" class="fly-item {% if current_route starts with 'supplier_questionnaire_' %}is-active{% endif %}" data-turbo-action="advance" data-density="expert">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-clipboard-check" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -222,6 +251,8 @@
                 </span>
             </a>
             {% endif %}
+            {% endif %}
+            {% if route_accessible('app_location_index') %}
             <a href="{{ path('app_location_index') }}" class="fly-item {% if current_route starts with 'app_location_' %}is-active{% endif %}" data-turbo-action="advance" data-density="standard">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-location" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -229,6 +260,8 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.locations'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
+            {% if route_accessible('app_person_index') %}
             <a href="{{ path('app_person_index') }}" class="fly-item {% if current_route starts with 'app_person_' %}is-active{% endif %}" data-turbo-action="advance" data-density="standard">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-people" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -236,6 +269,7 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.people'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
         </div>
         {% endif %}
 
@@ -245,6 +279,7 @@
                 <h3 class="fly-section__title">{{ 'nav.mega.section.risk'|trans({}, 'nav') }}</h3>
                 <span class="fly-section__norm">Cl. 6.1</span>
             </header>
+            {% if route_accessible('app_risk_index') %}
             <a href="{{ path('app_risk_index') }}" class="fly-item {% if current_route starts with 'app_risk_index' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--status-warning" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -252,6 +287,8 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.risks'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
+            {% if route_accessible('app_risk_matrix') %}
             <a href="{{ path('app_risk_matrix') }}" class="fly-item {% if current_route == 'app_risk_matrix' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-grid" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -259,6 +296,8 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.risk_matrix'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
+            {% if route_accessible('app_risk_appetite_index') %}
             <a href="{{ path('app_risk_appetite_index') }}" class="fly-item {% if current_route starts with 'app_risk_appetite_' %}is-active{% endif %}" data-turbo-action="advance" data-density="standard">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-sliders" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -266,6 +305,8 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.risk_appetite'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
+            {% if route_accessible('app_risk_treatment_plan_index') %}
             <a href="{{ path('app_risk_treatment_plan_index') }}" class="fly-item {% if current_route starts with 'app_risk_treatment_plan_' %}is-active{% endif %}" data-turbo-action="advance" data-density="standard">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--sop" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -273,6 +314,7 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.treatment_plans'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
         </div>
         {% endif %}
 
@@ -296,6 +338,7 @@
                 <h3 class="fly-section__title">{{ 'nav.mega.section.continuity'|trans({}, 'nav') }}</h3>
                 <span class="fly-section__norm">ISO 22301</span>
             </header>
+            {% if route_accessible('app_business_process_index') %}
             <a href="{{ path('app_business_process_index') }}" class="fly-item {% if current_route starts with 'app_business_process_' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-workflow" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -303,6 +346,8 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.business_processes'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
+            {% if route_accessible('app_bc_plan_index') %}
             <a href="{{ path('app_bc_plan_index') }}" class="fly-item {% if current_route starts with 'app_bc_plan_' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--policy" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -310,12 +355,14 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.bc_plans'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
         </div>
 
         <div class="fly-section">
             <header class="fly-section__head">
                 <h3 class="fly-section__title">{{ 'nav.mega.section.testing'|trans({}, 'nav') }}</h3>
             </header>
+            {% if route_accessible('app_bc_exercise_index') %}
             <a href="{{ path('app_bc_exercise_index') }}" class="fly-item {% if current_route starts with 'app_bc_exercise_' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-calendar-check" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -323,6 +370,8 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.bc_exercises'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
+            {% if route_accessible('app_crisis_team_index') %}
             <a href="{{ path('app_crisis_team_index') }}" class="fly-item {% if current_route starts with 'app_crisis_team_' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-team" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -330,7 +379,9 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.crisis_team'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
             {% if is_granted('ROLE_MANAGER') %}
+            {% if route_accessible('bcm_exercise_log_index') %}
             <a href="{{ path('bcm_exercise_log_index') }}" class="fly-item {% if current_route starts with 'bcm_exercise_log_' %}is-active{% endif %}" data-turbo-action="advance" data-density="standard">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-clipboard-check" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -338,6 +389,8 @@
                     <span class="fly-item__sub">{{ 'bsi_200_4_exercise.nav.exercise_log_desc'|trans({}, 'bsi_200_4_exercise') }}</span>
                 </span>
             </a>
+            {% endif %}
+            {% if route_accessible('bcm_exercise_log_calendar') %}
             <a href="{{ path('bcm_exercise_log_calendar') }}" class="fly-item {% if current_route == 'bcm_exercise_log_calendar' %}is-active{% endif %}" data-turbo-action="advance" data-density="standard">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-calendar-check" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -345,6 +398,7 @@
                     <span class="fly-item__sub">{{ 'bsi_200_4_exercise.nav.calendar_desc'|trans({}, 'bsi_200_4_exercise') }}</span>
                 </span>
             </a>
+            {% endif %}
             {% endif %}
         </div>
 
@@ -368,6 +422,7 @@
                 <h3 class="fly-section__title">{{ 'nav.mega.section.data_protection'|trans({}, 'nav') }}</h3>
                 <span class="fly-section__norm">DSGVO Art. 30</span>
             </header>
+            {% if route_accessible('app_processing_activity_index') %}
             <a href="{{ path('app_processing_activity_index') }}" class="fly-item {% if current_route starts with 'app_processing_activity_' or (current_route starts with 'app_tia_' and current_route != 'app_tia_overview') %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-list-check" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -375,6 +430,8 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.processing_activities'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
+            {% if route_accessible('app_dpia_index') %}
             <a href="{{ path('app_dpia_index') }}" class="fly-item {% if current_route starts with 'app_dpia_' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--compliance-shield" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -382,6 +439,8 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.dpia'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
+            {% if route_accessible('app_tia_overview') %}
             <a href="{{ path('app_tia_overview') }}" class="fly-item {% if current_route == 'app_tia_overview' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--compliance-shield" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -389,6 +448,8 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.tia'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
+            {% if route_accessible('app_data_breach_index') %}
             <a href="{{ path('app_data_breach_index') }}" class="fly-item {% if current_route starts with 'app_data_breach_' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-breach-octagon" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -396,6 +457,7 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.data_breaches'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
         </div>
 
         <div class="fly-section">
@@ -403,6 +465,7 @@
                 <h3 class="fly-section__title">{{ 'nav.mega.section.data_subjects_authorities'|trans({}, 'nav') }}</h3>
                 <span class="fly-section__norm">Art. 7 / 15-22</span>
             </header>
+            {% if route_accessible('app_consent_index') %}
             <a href="{{ path('app_consent_index') }}" class="fly-item {% if current_route starts with 'app_consent_' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-list-check" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -410,6 +473,8 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.consent'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
+            {% if route_accessible('app_data_subject_request_index') %}
             <a href="{{ path('app_data_subject_request_index') }}" class="fly-item {% if current_route starts with 'app_data_subject_request_' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--group" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -417,7 +482,9 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.data_subject_request'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
             {% if is_granted('ROLE_MANAGER') %}
+            {% if route_accessible('app_privacy_import_hub') %}
             <a href="{{ path('app_privacy_import_hub') }}" class="fly-item {% if current_route starts with 'app_privacy_import_' or (current_route starts with 'app_bulk_import_' and app.request.attributes.get('entityType') in ['processing_activity', 'data_subject_request', 'consent']) %}is-active{% endif %}" data-turbo-action="advance" data-density="expert">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-upload" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -426,8 +493,10 @@
                 </span>
             </a>
             {% endif %}
+            {% endif %}
             {# Same gate as VvtExportController (DPO or manager + privacy); the compliance manager's DPO preview alone is not enough. #}
             {% if (is_granted('ROLE_DPO') or is_granted('ROLE_MANAGER')) and is_module_active('privacy') %}
+            {% if route_accessible('app_vvt_export_xlsx') %}
             <a href="{{ path('app_vvt_export_xlsx') }}" class="fly-item {% if current_route starts with 'app_vvt_export_' %}is-active{% endif %}" data-turbo="false" data-turbo-prefetch="false" data-density="standard">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-upload" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -436,7 +505,9 @@
                 </span>
             </a>
             {% endif %}
+            {% endif %}
             {% if is_granted('ROLE_MANAGER') and is_module_active('eu_authority_reporting') %}
+            {% if route_accessible('app_authority_notification_index') %}
             <a href="{{ path('app_authority_notification_index') }}" class="fly-item {% if current_route starts with 'app_authority_notification_' %}is-active{% endif %}" data-turbo-action="advance" data-density="standard">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-shield" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -445,7 +516,9 @@
                 </span>
             </a>
             {% endif %}
+            {% endif %}
             {% if is_module_active('nis2_dora') and is_granted('ROLE_MANAGER') %}
+            {% if route_accessible('nis2_registration_index') %}
             <a href="{{ path('nis2_registration_index') }}" class="fly-item {% if current_route starts with 'nis2_registration_' %}is-active{% endif %}" data-turbo-action="advance" data-density="standard">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-shield-lock" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -454,7 +527,9 @@
                 </span>
             </a>
             {% endif %}
+            {% endif %}
             {% if is_module_active('eu_authority_reporting') and is_granted('ROLE_MANAGER') %}
+            {% if route_accessible('authority_hub_index') %}
             <a href="{{ path('authority_hub_index') }}" class="fly-item {% if current_route starts with 'authority_hub_' %}is-active{% endif %}" data-turbo-action="advance" data-density="expert">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-building-shield" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -463,7 +538,9 @@
                 </span>
             </a>
             {% endif %}
+            {% endif %}
             {% if is_module_active('nis2_dora') and is_granted('ROLE_MANAGER') and is_dora_obligated() %}
+            {% if route_accessible('dora_roi_index') %}
             <a href="{{ path('dora_roi_index') }}" class="fly-item {% if current_route starts with 'dora_roi_' %}is-active{% endif %}" data-turbo-action="advance" data-density="expert">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-file-earmark-spreadsheet" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -471,6 +548,7 @@
                     <span class="fly-item__sub">{{ 'eu_authorities.dora_roi.page.subtitle'|trans({}, 'eu_authorities') }}</span>
                 </span>
             </a>
+            {% endif %}
             {% endif %}
         </div>
 
@@ -542,11 +620,21 @@
                 <h3 class="fly-section__title">{{ 'nav.mega.section.quick_actions'|trans({}, 'nav') }}</h3>
             </header>
             <div class="fa-quick-actions">
+                {% if route_accessible('app_asset_new') %}
                 {{ fa_quick_action_button({verb: 'nav.mega.quick.asset'|trans({}, 'nav'), href: path('app_asset_new', {_locale: _locale}), shortcut: 'Alt+A', module: 'assets'}) }}
+                {% endif %}
+                {% if route_accessible('app_incident_new') %}
                 {{ fa_quick_action_button({verb: 'nav.mega.quick.incident'|trans({}, 'nav'), href: path('app_incident_new', {_locale: _locale}), shortcut: 'Alt+V', module: 'incidents'}) }}
+                {% endif %}
+                {% if route_accessible('app_risk_new') %}
                 {{ fa_quick_action_button({verb: 'nav.mega.quick.risk'|trans({}, 'nav'), href: path('app_risk_new', {_locale: _locale}), shortcut: 'Alt+R', module: 'risks'}) }}
+                {% endif %}
+                {% if route_accessible('app_data_breach_new') %}
                 {{ fa_quick_action_button({verb: 'nav.mega.quick.data_breach'|trans({}, 'nav'), href: path('app_data_breach_new', {_locale: _locale}), module: 'privacy', persona: 'PERSONA_DPO'}) }}
+                {% endif %}
+                {% if route_accessible('app_audit_new') %}
                 {{ fa_quick_action_button({verb: 'nav.mega.quick.audit'|trans({}, 'nav'), href: path('app_audit_new', {_locale: _locale}), module: 'audits'}) }}
+                {% endif %}
             </div>
         </div>
 
@@ -555,6 +643,7 @@
             <header class="fly-section__head">
                 <h3 class="fly-section__title">{{ 'nav.mega.section.documents'|trans({}, 'nav') }}</h3>
             </header>
+            {% if route_accessible('app_document_index') %}
             <a href="{{ path('app_document_index') }}" class="fly-item {% if current_route starts with 'app_document_' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-document" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -562,7 +651,9 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.documents'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
             {% if is_module_active('answer_library') %}
+            {% if route_accessible('app_answer_library_index') %}
             <a href="{{ path('app_answer_library_index') }}" class="fly-item {% if current_route starts with 'app_answer_library_' %}is-active{% endif %}" data-turbo-action="advance" data-density="standard">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-document" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -571,6 +662,8 @@
                 </span>
             </a>
             {% endif %}
+            {% endif %}
+            {% if route_accessible('app_change_request_index') %}
             <a href="{{ path('app_change_request_index') }}" class="fly-item {% if current_route starts with 'app_change_request_' %}is-active{% endif %}" data-turbo-action="advance" data-density="standard">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-change" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -578,6 +671,8 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.change_requests'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
+            {% if route_accessible('app_workflow_index') %}
             <a href="{{ path('app_workflow_index') }}" class="fly-item {% if current_route == 'app_workflow_index' %}is-active{% endif %}" data-turbo-action="advance" data-density="standard">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-workflow" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -585,7 +680,9 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.workflows'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
             {% if is_granted('ROLE_ADMIN') %}
+            {% if route_accessible('admin_workflow_overlay_index') %}
             <a href="{{ path('admin_workflow_overlay_index') }}" class="fly-item {% if current_route starts with 'admin_workflow_overlay' %}is-active{% endif %}" data-turbo-action="advance" data-density="expert">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-workflow" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -593,6 +690,7 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.workflow_overlay'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
             {% endif %}
         </div>
         {% endif %}
@@ -604,6 +702,7 @@
                 <span class="fly-section__norm">A.5.24</span>
             </header>
             {% if is_module_active('incidents') %}
+            {% if route_accessible('app_incident_index') %}
             <a href="{{ path('app_incident_index') }}" class="fly-item {% if current_route starts with 'app_incident_' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-incident-circle" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -612,7 +711,9 @@
                 </span>
             </a>
             {% endif %}
+            {% endif %}
             {% if is_module_active('vulnerability_intel') %}
+            {% if route_accessible('app_vulnerability_index') %}
             <a href="{{ path('app_vulnerability_index') }}" class="fly-item {% if current_route starts with 'app_vulnerability_' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--vulnerability" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -620,6 +721,8 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.vulnerabilities'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
+            {% if route_accessible('app_patch_index') %}
             <a href="{{ path('app_patch_index') }}" class="fly-item {% if current_route starts with 'app_patch_' %}is-active{% endif %}" data-turbo-action="advance" data-density="standard">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-patch" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -628,7 +731,9 @@
                 </span>
             </a>
             {% endif %}
+            {% endif %}
             {% if is_module_active('incidents') or is_module_active('vulnerability_intel') or is_module_active('risks') %}
+            {% if route_accessible('app_threat_intelligence_index') %}
             <a href="{{ path('app_threat_intelligence_index') }}" class="fly-item {% if current_route starts with 'app_threat_intelligence_' %}is-active{% endif %}" data-turbo-action="advance" data-density="standard">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--vulnerability" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -636,6 +741,7 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.threat_intelligence'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
             {% endif %}
         </div>
         {% endif %}
@@ -648,6 +754,7 @@
             <header class="fly-section__head">
                 <h3 class="fly-section__title">{{ 'nav.mega.section.my_inbox'|trans({}, 'nav') }}</h3>
             </header>
+            {% if route_accessible('app_recurring_duty_index') %}
             <a href="{{ path('app_recurring_duty_index') }}" class="fly-item {% if current_route starts with 'app_recurring_duty_' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--ui-calendar" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -655,6 +762,8 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.recurring_duties'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
+            {% if route_accessible('app_suggestion_index') %}
             <a href="{{ path('app_suggestion_index') }}" class="fly-item {% if current_route starts with 'app_suggestion_' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-magic" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -662,6 +771,8 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.suggestions'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
+            {% if route_accessible('app_policy_ack_inbox') %}
             <a href="{{ path('app_policy_ack_inbox') }}" class="fly-item {% if current_route starts with 'app_policy_ack_' %}is-active{% endif %}" data-turbo-action="advance" data-density="expert">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--policy" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -669,6 +780,8 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.policy_ack_inbox'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
+            {% if route_accessible('app_four_eyes_inbox') %}
             <a href="{{ path('app_four_eyes_inbox') }}" class="fly-item {% if current_route starts with 'app_four_eyes_' %}is-active{% endif %}" data-turbo-action="advance" data-density="expert">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--compliance-shield" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -676,9 +789,11 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.four_eyes_inbox'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
             {# Gap A (2026-05-27): Audit-Log — Senior-ISB P0. ISO 27001 Cl. 7.5.3.
                Same gate as AuditLogController (/admin, ROLE_ADMIN); auditors read a record's history on its detail page. #}
             {% if is_granted('ROLE_ADMIN') %}
+            {% if route_accessible('app_audit_log_index') %}
             <a href="{{ path('app_audit_log_index') }}" class="fly-item {% if current_route starts with 'app_audit_log_' %}is-active{% endif %}" data-turbo-action="advance" data-density="standard">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--audit-log" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -687,6 +802,8 @@
                 </span>
             </a>
             {% endif %}
+            {% endif %}
+            {% if route_accessible('app_alva_hint_inbox') %}
             <a href="{{ path('app_alva_hint_inbox') }}" class="fly-item {% if current_route starts with 'app_alva_hint_inbox' %}is-active{% endif %}" data-turbo-action="advance" data-density="standard">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--ui-stars" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -694,7 +811,9 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.alva_inbox'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
             {% if is_module_active('notifications') %}
+            {% if route_accessible('app_notification_center') %}
             <a href="{{ path('app_notification_center') }}" class="fly-item {% if current_route starts with 'app_notification_' %}is-active{% endif %}" data-turbo-action="advance" data-density="standard">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--ui-bell" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -702,6 +821,7 @@
                     <span class="fly-item__sub">{{ 'notification.center.subtitle'|trans({}, 'notification') }}</span>
                 </span>
             </a>
+            {% endif %}
             {% endif %}
         </div>
         {% endif %}
@@ -712,18 +832,24 @@
             <header class="fly-section__head">
                 <h3 class="fly-section__title">{{ 'notification.rule.index.title'|trans({}, 'notification') }}</h3>
             </header>
+            {% if route_accessible('admin_notification_rule_index') %}
             <a href="{{ path('admin_notification_rule_index') }}" class="fly-item {% if current_route starts with 'admin_notification_rule_' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--ui-bell" aria-hidden="true"></i></span>
                 <span class="fly-item__body"><span class="fly-item__title">{{ 'notification.rule.index.title'|trans({}, 'notification') }}</span></span>
             </a>
+            {% endif %}
+            {% if route_accessible('admin_notification_channel_index') %}
             <a href="{{ path('admin_notification_channel_index') }}" class="fly-item {% if current_route starts with 'admin_notification_channel_' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--ui-send" aria-hidden="true"></i></span>
                 <span class="fly-item__body"><span class="fly-item__title">{{ 'notification.channel.index.title'|trans({}, 'notification') }}</span></span>
             </a>
+            {% endif %}
+            {% if route_accessible('admin_notification_template_index') %}
             <a href="{{ path('admin_notification_template_index') }}" class="fly-item {% if current_route starts with 'admin_notification_template_' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-grid" aria-hidden="true"></i></span>
                 <span class="fly-item__body"><span class="fly-item__title">{{ 'notification.template.index.title'|trans({}, 'notification') }}</span></span>
             </a>
+            {% endif %}
         </div>
         {% endif %}
 
@@ -749,6 +875,7 @@
                 <span class="fly-section__norm">Cl. 6.1.3</span>
             </header>
             {% if is_module_active('compliance') %}
+            {% if route_accessible('app_compliance_index') %}
             <a href="{{ path('app_compliance_index') }}" class="fly-item {% if current_route starts with 'app_compliance_index' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--compliance-shield" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -756,6 +883,8 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.compliance_frameworks'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
+            {% if route_accessible('app_compliance_mapping_hub') %}
             <a href="{{ path('app_compliance_mapping_hub') }}" class="fly-item {% if current_route starts with 'app_compliance_mapping_' or current_route starts with 'app_mapping_' or current_route in ['app_compliance_compare', 'app_compliance_cross_framework', 'app_compliance_transitive', 'app_compliance_wizard_compare', 'app_data_reuse_heatmap'] %}is-active{% endif %}" data-turbo-action="advance" data-density="standard">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--coverage-matrix" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -763,6 +892,8 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.mapping_hub'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
+            {% if route_accessible('app_data_reuse_hub') %}
             <a href="{{ path('app_data_reuse_hub') }}" class="fly-item {% if current_route starts with 'app_data_reuse_' and current_route != 'app_data_reuse_heatmap' %}is-active{% endif %}" data-turbo-action="advance" data-density="standard">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--reuse-roi" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -770,6 +901,8 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.data_reuse'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
+            {% if route_accessible('app_industry_baseline_index') %}
             <a href="{{ path('app_industry_baseline_index') }}" class="fly-item {% if current_route starts with 'app_industry_baseline_' %}is-active{% endif %}" data-turbo-action="advance" data-density="standard">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--industry-baseline" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -777,7 +910,9 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.industry_baselines'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
             {% if is_granted('ROLE_MANAGER') %}
+            {% if route_accessible('app_compliance_certificate_index') %}
             <a href="{{ path('app_compliance_certificate_index') }}" class="fly-item {% if current_route starts with 'app_compliance_certificate_' %}is-active{% endif %}" data-turbo-action="advance" data-density="standard">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--checklist-stamped" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -786,7 +921,9 @@
                 </span>
             </a>
             {% endif %}
+            {% endif %}
             {% if is_granted('ROLE_AUDITOR') %}
+            {% if route_accessible('app_compliance_fulfillment_overrides') %}
             <a href="{{ path('app_compliance_fulfillment_overrides') }}" class="fly-item {% if current_route starts with 'app_compliance_fulfillment_' %}is-active{% endif %}" data-turbo-action="advance" data-density="standard">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--compliance-shield" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -794,6 +931,7 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.fulfillment_overrides'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
             {% endif %}
             {# Mapping-Tour starten — geführte Themen-Tour für beginners #}
             <button type="button" class="fly-item w-100 text-start border-0 bg-transparent"
@@ -807,6 +945,7 @@
                 </span>
             </button>
             {% endif %}
+            {% if route_accessible('app_evidence_index') %}
             <a href="{{ path('app_evidence_index') }}" class="fly-item {% if current_route starts with 'app_evidence_' and not (current_route starts with 'app_evidence_reverification_') %}is-active{% endif %}" data-turbo-action="advance" data-density="standard">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-file-check" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -814,6 +953,8 @@
                     <span class="fly-item__sub">{{ 'evidence.subtitle'|trans({}, 'evidence') }}</span>
                 </span>
             </a>
+            {% endif %}
+            {% if route_accessible('app_evidence_reverification_index') %}
             <a href="{{ path('app_evidence_reverification_index') }}" class="fly-item {% if current_route starts with 'app_evidence_reverification_' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--shield-check" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -826,6 +967,7 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.evidence_reviewer_queue'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
         </div>
 
         {# Planung & Ressourcen #}
@@ -835,6 +977,7 @@
                 <h3 class="fly-section__title">{{ 'nav.planning'|trans({}, 'nav') }}</h3>
                 <span class="fly-section__norm">Cl. 6.2</span>
             </header>
+            {% if route_accessible('app_planning_action_item_index') %}
             <a href="{{ path('app_planning_action_item_index') }}" class="fly-item {% if current_route starts with 'app_planning_action_item_' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-clipboard-check" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -842,6 +985,8 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.planning_measures'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
+            {% if route_accessible('app_planning_roadmap') %}
             <a href="{{ path('app_planning_roadmap') }}" class="fly-item {% if current_route == 'app_planning_roadmap' or current_route == 'app_planning_roadmap_save' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-clipboard-data" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -849,7 +994,9 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.planning_roadmap'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
             {% if is_granted('ROLE_MANAGER') %}
+            {% if route_accessible('app_planning_roadmap_report') %}
             <a href="{{ path('app_planning_roadmap_report') }}" class="fly-item {% if current_route == 'app_planning_roadmap_report' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-bar-chart" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -858,6 +1005,8 @@
                 </span>
             </a>
             {% endif %}
+            {% endif %}
+            {% if route_accessible('app_planning_admin') %}
             <a href="{{ path('app_planning_admin') }}" class="fly-item {% if current_route starts with 'app_planning_' and not (current_route starts with 'app_planning_action_item_') and current_route != 'app_planning_roadmap' and current_route != 'app_planning_roadmap_save' and current_route != 'app_planning_roadmap_report' and not (current_route starts with 'app_planning_team_') %}is-active{% endif %}" data-turbo-action="advance" data-density="standard">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-clipboard-check" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -865,7 +1014,9 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.planning_admin'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
             {% if is_granted('ROLE_MANAGER') %}
+            {% if route_accessible('app_planning_team_index') %}
             <a href="{{ path('app_planning_team_index') }}" class="fly-item {% if current_route starts with 'app_planning_team_' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-team" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -873,6 +1024,7 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.planning_teams'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
             {% endif %}
         </div>
         {% endif %}
@@ -884,6 +1036,7 @@
                 <span class="fly-section__norm">Cl. 9.2</span>
             </header>
             {% if is_module_active('audits') %}
+            {% if route_accessible('app_audit_program_index') %}
             <a href="{{ path('app_audit_program_index', {_locale: _locale}) }}" class="fly-item {% if current_route starts with 'app_audit_program_' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-clipboard-check" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -891,6 +1044,8 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.audit_programs'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
+            {% if route_accessible('app_audit_index') %}
             <a href="{{ path('app_audit_index') }}" class="fly-item {% if current_route starts with 'app_audit_' and not (current_route starts with 'app_audit_program_') %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-clipboard-data" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -898,6 +1053,8 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.audits'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
+            {% if route_accessible('app_audit_finding_index') %}
             <a href="{{ path('app_audit_finding_index') }}" class="fly-item {% if current_route starts with 'app_audit_finding_' %}is-active{% endif %}" data-turbo-action="advance" data-density="standard">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-clipboard-data" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -905,6 +1062,8 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.audit_findings'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
+            {% if route_accessible('app_audit_freeze_index') %}
             <a href="{{ path('app_audit_freeze_index') }}" class="fly-item {% if current_route starts with 'app_audit_freeze_' %}is-active{% endif %}" data-turbo-action="advance" data-density="standard">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-file-check" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -913,7 +1072,9 @@
                 </span>
             </a>
             {% endif %}
+            {% endif %}
             {% if is_module_active('access_review') and is_granted('ROLE_MANAGER') %}
+            {% if route_accessible('app_access_review_index') %}
             <a href="{{ path('app_access_review_index') }}" class="fly-item {% if current_route starts with 'app_access_review_' %}is-active{% endif %}" data-turbo-action="advance" data-density="standard">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-people" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -922,7 +1083,9 @@
                 </span>
             </a>
             {% endif %}
+            {% endif %}
             {% if is_module_active('training') %}
+            {% if route_accessible('app_training_index') %}
             <a href="{{ path('app_training_index') }}" class="fly-item {% if current_route starts with 'app_training_' %}is-active{% endif %}" data-turbo-action="advance" data-density="standard">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-book" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -931,7 +1094,9 @@
                 </span>
             </a>
             {% endif %}
+            {% endif %}
             {% if is_granted('ROLE_AUDITOR') %}
+            {% if route_accessible('app_management_decision_index') %}
             <a href="{{ path('app_management_decision_index') }}" class="fly-item {% if current_route starts with 'app_management_decision_' %}is-active{% endif %}" data-turbo-action="advance" data-density="standard">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--regulator" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -940,7 +1105,9 @@
                 </span>
             </a>
             {% endif %}
+            {% endif %}
             {% if is_module_active('reviews') %}
+            {% if route_accessible('app_management_review_index') %}
             <a href="{{ path('app_management_review_index') }}" class="fly-item {% if current_route starts with 'app_management_review_' %}is-active{% endif %}" data-turbo-action="advance" data-density="standard">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--sop" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -949,7 +1116,9 @@
                 </span>
             </a>
             {% endif %}
+            {% endif %}
             {% if is_module_active('audits') or is_module_active('core') %}
+            {% if route_accessible('app_corrective_action_index') %}
             <a href="{{ path('app_corrective_action_index') }}" class="fly-item {% if current_route starts with 'app_corrective_action_' %}is-active{% endif %}" data-turbo-action="advance" data-density="standard">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--ui-refresh" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -957,6 +1126,7 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.corrective_actions'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
             {% endif %}
         </div>
 
@@ -966,6 +1136,7 @@
             <header class="fly-section__head">
                 <h3 class="fly-section__title">{{ 'nav.mega.section.wizards'|trans({}, 'nav') }}</h3>
             </header>
+            {% if route_accessible('app_compliance_wizard_index') %}
             <a href="{{ path('app_compliance_wizard_index') }}" class="fly-item {% if current_route starts with 'app_compliance_wizard_' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-magic" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -973,6 +1144,8 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.compliance_wizard'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
+            {% if route_accessible('app_policy_wizard_index') %}
             <a href="{{ path('app_policy_wizard_index') }}" class="fly-item {% if current_route starts with 'app_policy_wizard_' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--policy" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -980,7 +1153,9 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.policy_wizard'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
             {% if is_granted('ROLE_GROUP_CISO') or is_granted('ROLE_GROUP_BCM_OFFICER') %}
+            {% if route_accessible('app_policy_wizard_konzern_defaults') %}
             <a href="{{ path('app_policy_wizard_konzern_defaults') }}" class="fly-item {% if current_route starts with 'app_policy_wizard_konzern_defaults' %}is-active{% endif %}" data-turbo-action="advance" data-density="expert">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--policy" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -989,6 +1164,8 @@
                 </span>
             </a>
             {% endif %}
+            {% endif %}
+            {% if route_accessible('app_bsi_grundschutz_check') %}
             <a href="{{ path('app_bsi_grundschutz_check') }}" class="fly-item {% if current_route starts with 'app_bsi_grundschutz_' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--compliance-shield" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -996,7 +1173,9 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.bsi_check'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
             {% if is_module_active('bsi_grundschutz') %}
+            {% if route_accessible('app_compliance_cross_gap') %}
             <a href="{{ path('app_compliance_cross_gap', {_locale: _locale}) }}" class="fly-item {% if current_route == 'app_compliance_cross_gap' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--compliance-shield" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -1005,7 +1184,9 @@
                 </span>
             </a>
             {% endif %}
+            {% endif %}
             {% if is_module_active('controls') %}
+            {% if route_accessible('app_prototype_protection_index') %}
             <a href="{{ path('app_prototype_protection_index') }}" class="fly-item {% if current_route starts with 'app_prototype_protection_' %}is-active{% endif %}" data-turbo-action="advance" data-density="expert">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--control" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -1014,7 +1195,9 @@
                 </span>
             </a>
             {% endif %}
+            {% endif %}
             {% if is_module_active('tisax') and is_granted('ROLE_MANAGER') %}
+            {% if route_accessible('app_tisax_import_disclaimer') %}
             <a href="{{ path('app_tisax_import_disclaimer', {_locale: _locale}) }}" class="fly-item {% if current_route starts with 'app_tisax_import_' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--compliance-shield" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -1022,6 +1205,7 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.tisax_import'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
             {% endif %}
         </div>
         {% endif %}
@@ -1032,6 +1216,7 @@
                 <h3 class="fly-section__title">{{ 'nav.mega.section.specialized_tools'|trans({}, 'nav') }}</h3>
             </header>
             {% if (is_module_active('nis2_dora') or is_module_active('compliance')) and is_dora_obligated() %}
+            {% if route_accessible('app_dora_compliance_dashboard') %}
             <a href="{{ path('app_dora_compliance_dashboard') }}" class="fly-item {% if current_route starts with 'app_dora_' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-building-check" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -1040,7 +1225,9 @@
                 </span>
             </a>
             {% endif %}
+            {% endif %}
             {% if is_module_active('nis2_dora') and is_dora_obligated() %}
+            {% if route_accessible('app_tlpt_index') %}
             <a href="{{ path('app_tlpt_index') }}" class="fly-item {% if current_route starts with 'app_tlpt_' %}is-active{% endif %}" data-turbo-action="advance" data-density="standard">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-shield" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -1049,7 +1236,9 @@
                 </span>
             </a>
             {% endif %}
+            {% endif %}
             {% if is_module_active('nis2_dora') %}
+            {% if route_accessible('app_nis2_compliance_dashboard') %}
             <a href="{{ path('app_nis2_compliance_dashboard') }}" class="fly-item {% if current_route == 'app_nis2_compliance_dashboard' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-building-check" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -1057,6 +1246,8 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.nis2'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
+            {% if route_accessible('app_nis2_art21_requirements') %}
             <a href="{{ path('app_nis2_art21_requirements') }}" class="fly-item {% if current_route == 'app_nis2_art21_requirements' %}is-active{% endif %}" data-turbo-action="advance" data-density="standard">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--compliance-shield" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -1065,7 +1256,9 @@
                 </span>
             </a>
             {% endif %}
+            {% endif %}
             {% if is_module_active('mris') %}
+            {% if route_accessible('app_mris_kpis') %}
             <a href="{{ path('app_mris_kpis') }}" class="fly-item {% if current_route == 'app_mris_kpis' or current_route == 'app_mris_kpis_manual_save' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-dashboard" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -1073,6 +1266,8 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.mris_kpis'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
+            {% if route_accessible('app_mris_baselines_index') %}
             <a href="{{ path('app_mris_baselines_index') }}" class="fly-item {% if current_route starts with 'app_mris_baselines' %}is-active{% endif %}" data-turbo-action="advance" data-density="expert">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-collection" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -1080,6 +1275,8 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.mris_baselines'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
+            {% if route_accessible('app_mris_glossar') %}
             <a href="{{ path('app_mris_glossar') }}" class="fly-item {% if current_route starts with 'app_mris_glossar' %}is-active{% endif %}" data-turbo-action="advance" data-density="expert">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--glossary" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -1087,6 +1284,8 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.mris_glossar'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
+            {% if route_accessible('app_mris_wizard_pure_friction') %}
             <a href="{{ path('app_mris_wizard_pure_friction') }}" class="fly-item {% if current_route == 'app_mris_wizard_pure_friction' %}is-active{% endif %}" data-turbo-action="advance" data-density="expert">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-sliders" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -1094,6 +1293,8 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.mris_wizard_pure_friction'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
+            {% if route_accessible('app_mris_wizard_maturity_evidence') %}
             <a href="{{ path('app_mris_wizard_maturity_evidence') }}" class="fly-item {% if current_route == 'app_mris_wizard_maturity_evidence' %}is-active{% endif %}" data-turbo-action="advance" data-density="expert">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-list-check" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -1101,6 +1302,8 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.mris_wizard_maturity_evidence'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
+            {% if route_accessible('app_mris_wizard_ai_risk_class') %}
             <a href="{{ path('app_mris_wizard_ai_risk_class') }}" class="fly-item {% if current_route == 'app_mris_wizard_ai_risk_class' %}is-active{% endif %}" data-turbo-action="advance" data-density="expert">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-robot" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -1108,7 +1311,9 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.mris_wizard_ai_risk_class'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
             {% if is_granted('ROLE_AUDITOR') %}
+            {% if route_accessible('app_mris_audit_report') %}
             <a href="{{ path('app_mris_audit_report') }}" class="fly-item {% if current_route == 'app_mris_audit_report' %}is-active{% endif %}" data-turbo="false" data-turbo-prefetch="false" data-density="expert">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-file-pdf" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -1118,7 +1323,9 @@
             </a>
             {% endif %}
             {% endif %}
+            {% endif %}
             {% if is_module_active('ai_governance') %}
+            {% if route_accessible('app_ai_agents_index') %}
             <a href="{{ path('app_ai_agents_index') }}" class="fly-item {% if current_route starts with 'app_ai_agents_' %}is-active{% endif %}" data-turbo-action="advance" data-density="expert">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-robot" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -1126,6 +1333,7 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.ai_agents'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
             {% endif %}
         </div>
 
@@ -1135,6 +1343,7 @@
                 <h3 class="fly-section__title">{{ 'nav.mega.section.reports'|trans({}, 'nav') }}</h3>
             </header>
             {% if (is_module_active('audits') or is_module_active('compliance')) and is_granted('REPORT_CERTIFICATION_BUNDLE') %}
+            {% if route_accessible('app_certification_bundle_index') %}
             <a href="{{ path('app_certification_bundle_index') }}" class="fly-item {% if current_route starts with 'app_certification_bundle_' or current_route starts with 'app_audit_package_' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-download" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -1142,6 +1351,8 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.audit_package'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
+            {% if route_accessible('report_builder_index') %}
             <a href="{{ path('report_builder_index') }}" class="fly-item {% if current_route starts with 'report_builder_' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-edit" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -1149,6 +1360,8 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.report_builder'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
+            {% if route_accessible('app_scheduled_report_index') %}
             <a href="{{ path('app_scheduled_report_index') }}" class="fly-item {% if current_route starts with 'app_scheduled_report_' %}is-active{% endif %}" data-turbo-action="advance" data-density="expert">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-calendar-check" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -1157,7 +1370,9 @@
                 </span>
             </a>
             {% endif %}
+            {% endif %}
             {% if is_granted('ROLE_AUDITOR') %}
+            {% if route_accessible('app_audit_workbook_index') %}
             <a href="{{ path('app_audit_workbook_index') }}" class="fly-item {% if current_route starts with 'app_audit_workbook_' %}is-active{% endif %}" data-turbo-action="advance" data-density="expert">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-download" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -1165,6 +1380,7 @@
                     <span class="fly-item__sub">{{ 'audit_workbook.nav.subtitle'|trans({}, 'audit_workbook') }}</span>
                 </span>
             </a>
+            {% endif %}
             {% endif %}
         </div>
 
@@ -1188,6 +1404,7 @@
             <header class="fly-section__head">
                 <h3 class="fly-section__title">{{ 'admin.section.overview'|trans({}, 'admin') }}</h3>
             </header>
+            {% if route_accessible('admin_hub_index') %}
             <a href="{{ path('admin_hub_index') }}" class="fly-item {% if current_route == 'admin_hub_index' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-grid" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -1195,12 +1412,15 @@
                     <span class="fly-item__sub">{{ 'admin.hub.subtitle'|trans({'%count%': admin_hub_total_modules()}, 'admin') }}</span>
                 </span>
             </a>
+            {% endif %}
+            {% if route_accessible('admin_dashboard') %}
             <a href="{{ path('admin_dashboard') }}" class="fly-item {% if current_route == 'admin_dashboard' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-dashboard" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
                     <span class="fly-item__title">{{ 'admin.nav.dashboard'|trans({}, 'admin') }}</span>
                 </span>
             </a>
+            {% endif %}
         </div>
     </div>
 </div>
@@ -1232,9 +1452,11 @@
                            data-turbo="false">
                             {{ 'nav.mega.onboarding.cta_tour'|trans({}, 'nav') }}
                         </a>
+                        {% if route_accessible('app_my_day') %}
                         <a href="{{ path('app_my_day', {_locale: _locale}) }}" class="fa-cyber-btn fa-cyber-btn--secondary fa-cyber-btn--sm">
                             {{ 'nav.mega.onboarding.cta_checklist'|trans({}, 'nav') }}
                         </a>
+                        {% endif %}
                     </div>
                 </div>
             </div>
@@ -1244,6 +1466,7 @@
             <header class="fly-section__head">
                 <h3 class="fly-section__title">{{ 'nav.mega.section.help_resources'|trans({}, 'nav') }}</h3>
             </header>
+            {% if route_accessible('app_help_iso9001_bridge') %}
             <a href="{{ path('app_help_iso9001_bridge') }}" class="fly-item {% if current_route == 'app_help_iso9001_bridge' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-change" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -1251,6 +1474,8 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.iso9001_bridge'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
+            {% if route_accessible('app_help_glossary') %}
             <a href="{{ path('app_help_glossary') }}" class="fly-item {% if current_route == 'app_help_glossary' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--glossary" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
@@ -1258,12 +1483,15 @@
                     <span class="fly-item__sub">{{ 'nav.mega.desc.glossary'|trans({}, 'nav') }}</span>
                 </span>
             </a>
+            {% endif %}
+            {% if route_accessible('app_help_tour_index') %}
             <a href="{{ path('app_help_tour_index') }}" class="fly-item {% if current_route starts with 'app_help_tour_' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--nav-stars" aria-hidden="true"></i></span>
                 <span class="fly-item__body">
                     <span class="fly-item__title">{{ 'help.tour.index.title'|trans({}, 'help') }}</span>
                 </span>
             </a>
+            {% endif %}
             <a href="#"
                data-action="click->guided-tour#start"
                data-guided-tour-role-param="mris"

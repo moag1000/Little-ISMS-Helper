@@ -602,6 +602,7 @@
                         </div>
 
                         {% if is_granted('ROLE_USER') %}
+                            {% if not is_read_only_user() %}
                             <form method="post" action="{{ path('app_audit_clone', {id: audit.id}) }}" class="d-grid">
                                 <input type="hidden" name="_token" value="{{ csrf_token('clone_audit_' ~ audit.id) }}">
                                 <button type="submit" class="fa-cyber-btn fa-cyber-btn--success">
@@ -609,6 +610,7 @@
                                     {{ 'audit.action.clone'|trans({}, 'audits') }}
                                 </button>
                             </form>
+                            {% endif %}
                         {% endif %}
 
                         <a href="{{ path('app_audit_index') }}"

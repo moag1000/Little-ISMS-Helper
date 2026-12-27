@@ -103,9 +103,11 @@
                         <div class="card-header d-flex align-items-center">
                             <i class="fa-icon fa-icon--audit-internal text-info me-2" aria-hidden="true"></i>
                             <h2 class="h5 mb-0">{{ 'welcome.wizards.title'|trans({}, 'welcome') }}</h2>
+                            {% if route_accessible('app_compliance_wizard_index') %}
                             <a href="{{ path('app_compliance_wizard_index') }}" class="fa-cyber-btn fa-cyber-btn--primary fa-cyber-btn--sm ms-auto">
                                 {{ 'welcome.wizards.view_all'|trans({}, 'welcome') }}
                             </a>
+                            {% endif %}
                         </div>
                     {% endblock %}
                     {% block card_body %}
