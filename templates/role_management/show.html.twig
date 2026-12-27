@@ -57,7 +57,7 @@
                 <h2 class="fa-section__title">{{ 'role_management.field.description'|trans({}, 'role_management') }}</h2>
             </div>
             <div class="fa-section__body">
-                <p class="pre-wrap mb-0">{{ role.description }}</p>
+                {% set _sk = 'role_management.description.system.' ~ role.name %}{% set _st = role.isSystemRole ? _sk|trans({}, 'role_management') : _sk %}<p class="pre-wrap mb-0">{{ (_st != _sk) ? _st : role.description }}</p>
             </div>
         </section>
     {% endif %}

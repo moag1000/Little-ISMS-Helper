@@ -5,6 +5,18 @@ role_management:
         edit: 'Rolle bearbeiten'
         show: Rollendetails
     description:
+        system:
+            ROLE_USER: 'Basisrolle – nur lesender Zugriff'
+            ROLE_AUDITOR: 'Interner Auditor – kann Audits anlegen und verwalten'
+            ROLE_MANAGER: 'ISMS-Manager – verwaltet Risiken, Vorfälle und Maßnahmen'
+            ROLE_CISO: 'Informationssicherheitsverantwortliche – Sicherheitsstrategie, ISMS-Aufsicht, Risikofreigaben'
+            ROLE_RISK_MANAGER: 'Risikomanagement – Risikoregister, Behandlungspläne, Restrisikoübersicht'
+            ROLE_DPO: 'Datenschutzbeauftragte (Art. 37 DSGVO) – DSFA, Datenpannen, Verarbeitungstätigkeiten'
+            ROLE_COMPLIANCE_MANAGER: 'Compliance-Management – Regelwerke, Lückenanalyse, Audit-Aufsicht'
+            ROLE_GROUP_CISO: 'Konzern-ISB – lesende Sicht über alle Gesellschaften'
+            ROLE_KONZERN_AUDITOR: 'Konzern-Auditor – lesende Prüfsicht über alle Gesellschaften'
+            ROLE_TOP_MGMT: 'Leitung (ISO 27001 5.1, NIS-2 Art. 20) – Leitungsübersicht und Berichte, nur lesend'
+            ROLE_ADMIN: 'Administration – voller Systemzugriff'
         overview: Benutzerrollen und ihre Berechtigungen für die Zugriffskontrolle festlegen
     action:
         create: 'Neue Rolle erstellen'

@@ -5,6 +5,18 @@ role_management:
         edit: 'Edit Role'
         show: 'Role Details'
     description:
+        system:
+            ROLE_USER: 'Basic role – read-only access'
+            ROLE_AUDITOR: 'Internal auditor – can create and manage audits'
+            ROLE_MANAGER: 'ISMS manager – manages risks, incidents and measures'
+            ROLE_CISO: 'Chief Information Security Officer – security strategy, ISMS oversight, risk approvals'
+            ROLE_RISK_MANAGER: 'Risk management – risk register, treatment plans, residual-risk overview'
+            ROLE_DPO: 'Data protection officer (Art. 37 GDPR) – DPIA, breaches, processing activities'
+            ROLE_COMPLIANCE_MANAGER: 'Compliance management – frameworks, gap analysis, audit oversight'
+            ROLE_GROUP_CISO: 'Group CISO – read-only view across all entities'
+            ROLE_KONZERN_AUDITOR: 'Group auditor – read-only audit view across all entities'
+            ROLE_TOP_MGMT: 'Top management (ISO 27001 5.1, NIS-2 Art. 20) – board overview and reports, read-only'
+            ROLE_ADMIN: 'Administrator – full system access'
         overview: Define user roles and their permissions for access control
     action:
         create: 'Create New Role'
