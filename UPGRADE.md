@@ -91,6 +91,8 @@ und stehen mit Administrator und Person im Audit-Log (`mfa_token_deleted`); den 
 
 ### Geändertes Verhalten (5.x)
 
+- **Englische Zahlen, Release-Zeit (#1706, #1707, #1708):** Die KRITIS-Schwellenprüfung liest in der englischen Oberfläche „900,000“ als neunhunderttausend (Komma Tausender, Punkt Dezimal). Der Montags-Lauf für das Release ist auf 07:23 UTC eingetragen; GitHub garantiert die Uhrzeit nicht, ein gescheiterter Lauf kommentiert den Release-PR. Nichts zu tun.
+
 - **Betragsfelder, Pflichtsterne, Hintergrundaufgaben (#1700, #1701, #1702):** Alle Betragsfelder in deutscher Oberfläche lesen „1.234,5“, „500.000“ und „20.5“ gleich. Felder, ohne die der Datensatz nicht gespeichert wird, tragen den Stern, auch wenn das Formular sie nicht als Pflicht führt. Ein TISAX-Label ohne Prüfziel, Scope-ID und Abschlussgespräch gilt als „unvollständig“ statt „aktuell“. Die Schrittexte der Exporte und der Zertifikatserkennung erscheinen in der Sprache der startenden Person. Nichts zu tun.
 
 - Eingaben und Anzeige (Refs #1697, #1698, #1700, #1701, #1702): Die KRITIS-Schwellenprüfung liest „20,5“, „20.5“, „1.234,5“ und „500.000“ eindeutig und meldet ungültige Eingaben am Feld; Jahresumsatz und Bilanzsumme im NIS2-Registrierungsprofil nehmen Tausenderpunkte an. „Ablehnen“ bei Betroffenenanfragen erscheint nur, wo der Ablauf es erlaubt. Die Fehlerübersicht im Formular nennt das Feld. Der Datenpannen-Assistent in der Seite ist nicht mehr in der Höhe begrenzt. Keine Aktion nötig.

@@ -86,4 +86,27 @@ final class KritisThresholdPageTest extends WebTestCase
             self::assertStringNotContainsString('Noch offen', (string) $client->getResponse()->getContent(), $bad);
         }
     }
+
+    #[Test]
+    public function anEnglishThousandsCommaIsNotReadAsADecimal(): void
+    {
+        $client = static::createClient();
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        $uid = str_replace('.', '', uniqid('ke', true));
+        $tenant = (new Tenant())->setName('K ' . $uid)->setCode('k_' . $uid);
+        $tenant->setActiveModules([...static::getContainer()->get(ModuleConfigurationService::class)->getInstanceDefaultModules(), 'nis2_dora']);
+        $em->persist($tenant);
+        $user = (new User())->setEmail('ke_' . $uid . '@example.com')->setFirstName('K')->setLastName('E')
+            ->setRoles(['ROLE_MANAGER'])->setPassword('x')->setTenant($tenant)->setIsActive(true);
+        $em->persist($user);
+        $em->flush();
+        $client->loginUser($user);
+
+        // 104 MW is the threshold: "1,000" is a thousand (reached), not 1 (not reached).
+        $client->request('GET', '/en/kritis-schwellenpruefung?category=a1_1_1_1&v[0]=1%2C000');
+        self::assertStringContainsString('Threshold reached', (string) $client->getResponse()->getContent());
+
+        $crawler = $client->request('GET', '/en/kritis-schwellenpruefung?category=a1_1_1_1&v[0]=20%2C5');
+        self::assertCount(1, $crawler->filter('.invalid-feedback'));
+    }
 }

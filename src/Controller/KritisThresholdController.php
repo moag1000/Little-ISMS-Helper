@@ -37,12 +37,12 @@ class KritisThresholdController extends AbstractController
             $raw = $request->query->all('v');
             foreach (array_keys($category['criteria']) as $index) {
                 $text = is_string($raw[$index] ?? null) ? trim($raw[$index]) : '';
-                $values[$index] = $text === '' ? null : LocalizedNumber::parse($text);
+                $values[$index] = $text === '' ? null : LocalizedNumber::parse($text, $request->getLocale());
                 if ($text !== '' && $values[$index] === null) {
                     $invalid[$index] = true;
                 }
                 // A valid value is shown in the form that is read back unchanged; a refused input stays as typed.
-                $inputs[$index] = $values[$index] !== null ? LocalizedNumber::format($values[$index]) : $text;
+                $inputs[$index] = $values[$index] !== null ? LocalizedNumber::format($values[$index], $request->getLocale()) : $text;
             }
             if ($invalid === [] && array_filter($values, static fn (?float $v): bool => $v !== null) !== []) {
                 $result = $this->assessor->assess($category['id'], $values);

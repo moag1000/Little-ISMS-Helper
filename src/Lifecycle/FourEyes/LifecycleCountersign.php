@@ -50,6 +50,7 @@ final class LifecycleCountersign implements CountersignDecisions
         private readonly TenantContext $tenantContext,
         private readonly \App\Lifecycle\TransitionAccess $access,
         private readonly \Symfony\Component\Routing\Generator\UrlGeneratorInterface $urls,
+        private readonly \Symfony\Contracts\Translation\TranslatorInterface $translator,
     ) {
     }
 
@@ -139,7 +140,7 @@ final class LifecycleCountersign implements CountersignDecisions
             [
                 'entity_type' => $entitySlug,
                 'entity_id' => $entityId,
-                'record' => self::label($entity),
+                'record' => $this->label($entity, $entitySlug),
                 'workflow' => $workflowName,
                 'transition' => $transitionName,
                 'from_status' => $current,
@@ -299,7 +300,7 @@ final class LifecycleCountersign implements CountersignDecisions
         return $this->tenantContext->getCurrentTenant();
     }
 
-    private static function label(object $entity): string
+    private function label(object $entity, string $entitySlug): string
     {
         foreach (['getTitle', 'getName', 'getReferenceNumber'] as $getter) {
             if (method_exists($entity, $getter)) {
@@ -310,6 +311,10 @@ final class LifecycleCountersign implements CountersignDecisions
             }
         }
 
-        return sprintf('%s #%d', (new \ReflectionClass($entity))->getShortName(), method_exists($entity, 'getId') ? (int) $entity->getId() : 0);
+        // No title of its own: the record type in the words of the person, never the class name (#1706).
+        $key = 'lifecycle.record_type.' . $entitySlug;
+        $word = $this->translator->trans($key, [], 'lifecycle');
+
+        return sprintf('%s #%d', $word !== $key ? $word : (new \ReflectionClass($entity))->getShortName(), method_exists($entity, 'getId') ? (int) $entity->getId() : 0);
     }
 }

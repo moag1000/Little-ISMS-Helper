@@ -223,7 +223,7 @@ This project uses **release-please** for automated releases. The flow:
    branch (`composer update --lock`, no package changes) — the hash covers
    the `version` field, so without it every release PR would ship a lock file
    Composer reports as out of date.
-3. **Auto-merge runs every Monday at 09:00 UTC** via `.github/workflows/release-please-auto-merge.yml`.
+3. **Auto-merge runs every Monday** (scheduled 07:23 UTC; GitHub does not guarantee the time and started earlier runs up to 21 hours late — start it by hand for a fixed time; a failed run comments on the release PR) via `.github/workflows/release-please-auto-merge.yml`.
    The job starts the CI pipeline on the release branch (workflow_dispatch —
    the PR's own bot-triggered runs stay "action required") and squash-merges
    only when that run is green; red, missing or still-running CI stops it.

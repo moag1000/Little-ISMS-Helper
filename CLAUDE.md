@@ -119,7 +119,7 @@ ueber drei definierte Kanaele — wenn der User "Release machen" / "publish" /
 
 | Form | Trigger | Docker-Tags | composer.json bumped? |
 |---|---|---|---|
-| **Stable** | release-please-PR wird **Mo 09:00 UTC automatisch gemerged** (`release-please-auto-merge.yml`, startet CI per workflow_dispatch auf dem Release-Branch und merged nur bei grünem Lauf) — Skip via Label `release-blocked`/`do-not-merge`, Force via workflow_dispatch | `:vX.Y.Z`, `:X.Y`, `:latest` | ja, automatisch via release-please |
+| **Stable** | release-please-PR wird **Montags automatisch gemerged** (geplant 07:23 UTC, Uhrzeit nicht garantiert — GitHub startet oft Stunden später; ein gescheiterter Lauf kommentiert den PR) (`release-please-auto-merge.yml`, startet CI per workflow_dispatch auf dem Release-Branch und merged nur bei grünem Lauf) — Skip via Label `release-blocked`/`do-not-merge`, Force via workflow_dispatch | `:vX.Y.Z`, `:X.Y`, `:latest` | ja, automatisch via release-please |
 | **Dev** | GitHub Actions → *"Dev Release (manual)"* → bump-Input (patch/minor/major) | `:vX.Y.Z-dev.N`, `:dev` (rolling) | nein |
 | **RC** | manuell `git tag vX.Y.Z-rc.1 && git push --tags` | `:vX.Y.Z-rc.N`, `:rc` | nein |
 

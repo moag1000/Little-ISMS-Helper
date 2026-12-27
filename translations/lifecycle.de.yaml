@@ -1,4 +1,12 @@
 lifecycle:
+    record_type:
+        document: Dokument
+        policy-template: Richtlinienvorlage
+        consent: Einwilligung
+        data-subject-request: Betroffenenanfrage
+        workflow-instance: Workflow-Instanz
+        notification-delivery: Benachrichtigung
+        transfer-impact-assessment: Transfer-Folgenabschätzung
     analyzing: 'In Analyse'
     conducted: 'Durchgeführt'
     delivered: 'Zugestellt'
@@ -134,7 +142,7 @@ lifecycle:
     closed: Geschlossen
     resolved: Behoben
     reported: Gemeldet
-    received: Empfangen
+    received: Eingegangen
     identified: Identifiziert
     assessed: Bewertet
     monitored: Überwacht

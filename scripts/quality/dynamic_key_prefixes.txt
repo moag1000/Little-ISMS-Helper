@@ -72,7 +72,7 @@ bsi_check.type	1
 bulk_import_batch.status	1
 bulk_import_row.status	1
 business_process.criticality	1
-business_rule	1
+business_rule	2
 cert_bundle.preflight.blocker	1
 cert_bundle.preflight.warning	1
 cert_readiness.recommendation	1
@@ -179,7 +179,7 @@ incident.nis2_category	1
 incident.nis2_compliance	1
 incident.nis2_reason	1
 incident.reporting.duty	2
-incident.severity	7
+incident.severity	10
 incident.status	3
 incident.workflow.escalation	1
 incident_sla.severity	2
@@ -195,7 +195,7 @@ kritis.result	1
 kritis.sector	1
 level	1
 lifecycle	9
-lifecycle.dropdown.role	1
+lifecycle.record_type	1
 lifecycle.tenant_lifecycle	1
 lifecycle.transition	1
 location.geo.source	1
