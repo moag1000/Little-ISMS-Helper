@@ -200,11 +200,11 @@ final class WorkflowAutoProgressionBridgeTest extends TestCase
 
         $lifecycle = $this->createStub(LifecycleTransitionInterface::class);
         $lifecycle->method('transition')->willThrowException(new \RuntimeException('Lifecycle error'));
+        $this->expectNotToPerformAssertions();
 
         $bridge = $this->makeBridge($lifecycle);
         $bridge->postUpdate(new PostUpdateEventArgs($instance, $this->em($this->parentOf($this->tenant()), ['status' => []], $approver)));
         $bridge->postFlush($this->flushEvent());
-        self::assertTrue(true);
     }
 
     /** A bridge keyed by a class name or an unknown type could never fire: it fails when built. */
@@ -219,7 +219,7 @@ final class WorkflowAutoProgressionBridgeTest extends TestCase
                 );
                 self::fail(sprintf('key "%s" must be refused', $key));
             } catch (\InvalidArgumentException) {
-                self::assertTrue(true);
+                self::assertTrue(true); // refused as required
             }
         }
     }

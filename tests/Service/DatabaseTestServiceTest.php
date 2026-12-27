@@ -380,13 +380,6 @@ class DatabaseTestServiceTest extends TestCase
         $this->assertStringNotContainsString('MySecretPassword123', $result['message']);
     }
 
-    #[Test]
-    public function testSanitizeErrorMessageTruncatesLongMessages(): void
-    {
-        // This is tested indirectly in testTestConnectionSanitizesErrorMessages
-        // as we verify the message length is limited
-        $this->assertTrue(true);
-    }
 
     // Edge Cases and Additional Coverage
 

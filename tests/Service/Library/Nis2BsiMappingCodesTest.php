@@ -234,6 +234,7 @@ final class Nis2BsiMappingCodesTest extends TestCase
         // NIS2 Art. 21(2)(a)-(j) — 10 mandatory risk-management measures
         $expectedMeasures = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j'];
 
+        $missing = [];
         foreach ($expectedMeasures as $letter) {
             $found = false;
             foreach ($nis2Ids as $id) {
@@ -242,26 +243,27 @@ final class Nis2BsiMappingCodesTest extends TestCase
                     break;
                 }
             }
-
-            // Soft check: not all files encode sub-letter IDs explicitly — they may use
-            // aggregate NIS2 requirement IDs. Only fail if the mapping is completely empty.
             if (!$found) {
-                // Verify the mapping has substantial content as a proxy
-                self::assertGreaterThanOrEqual(
-                    10,
-                    count($mappings),
-                    sprintf(
-                        '%s: must have at least 10 pairs to plausibly cover all 10 NIS2 Art. 21(2) measures',
-                        basename($file),
-                    ),
-                );
-
-                return; // Non-letter-encoded IDs: pass on pair-count check
+                $missing[] = $letter;
             }
         }
 
-        // If letter-encoded IDs were found, we passed all 10 checks
-        self::assertTrue(true);
+        if ($missing === []) {
+            self::assertSame([], $missing);
+
+            return;
+        }
+
+        // Soft check: not all files encode sub-letter IDs explicitly — they may use
+        // aggregate NIS2 requirement IDs. Then the pair count is the proxy.
+        self::assertGreaterThanOrEqual(
+            10,
+            count($mappings),
+            sprintf(
+                '%s: must have at least 10 pairs to plausibly cover all 10 NIS2 Art. 21(2) measures',
+                basename($file),
+            ),
+        );
     }
 
     /**

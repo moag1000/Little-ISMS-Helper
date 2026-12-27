@@ -407,7 +407,7 @@ final class Iso27701GdprMappingCodesAlignmentTest extends TestCase
         ?string $expectedProvenance,
     ): void {
         if ($expectedProvenance === null) {
-            self::assertTrue(true); // Not applicable for non-official files
+            $this->expectNotToPerformAssertions(); // not applicable for non-official files
             return;
         }
 

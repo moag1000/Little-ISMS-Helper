@@ -138,12 +138,14 @@ final class ApiResourceContractTest extends TestCase
         }
 
         $ref = new ReflectionClass($class);
+        $checked = 0;
         foreach (['status', 'statusValue'] as $property) {
             if (!$ref->hasProperty($property)) {
                 continue;
             }
             foreach ($ref->getProperty($property)->getAttributes(Groups::class) as $attribute) {
                 foreach ($attribute->newInstance()->groups as $group) {
+                    ++$checked;
                     self::assertStringEndsNotWith(
                         ':write',
                         $group,
@@ -152,7 +154,9 @@ final class ApiResourceContractTest extends TestCase
                 }
             }
         }
-        self::assertTrue(true);
+        if ($checked === 0) {
+            $this->expectNotToPerformAssertions(); // no write group on a status field: nothing to forbid
+        }
     }
 
     #[Test]
@@ -269,7 +273,6 @@ final class ApiResourceContractTest extends TestCase
                 sprintf('%s %s must store through TenantAwareStateProcessor.', $class, $operation::class),
             );
         }
-        self::assertTrue(true);
     }
 
     /**

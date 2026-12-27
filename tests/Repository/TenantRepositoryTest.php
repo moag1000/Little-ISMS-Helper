@@ -301,27 +301,6 @@ class TenantRepositoryTest extends TestCase
     }
 
     /**
-     * Test null result handling concept
-     *
-     * Both findByAzureTenantId and findByCode return null when no match is found
-     * Integration test required: Verify null is returned for non-existent lookups
-     */
-    #[Test]
-    public function testNullResultHandlingConcept(): void
-    {
-        // When no tenant matches the criteria, methods should return null
-        $notFoundResult = null;
-
-        $this->assertNull($notFoundResult);
-
-        // Client code should handle null results gracefully
-        if ($notFoundResult === null) {
-            // Expected behavior when tenant is not found
-            $this->assertTrue(true);
-        }
-    }
-
-    /**
      * Test Azure SSO integration concept
      *
      * findByAzureTenantId is used for Azure AD Single Sign-On integration
