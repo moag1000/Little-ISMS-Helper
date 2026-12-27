@@ -91,6 +91,8 @@ und stehen mit Administrator und Person im Audit-Log (`mfa_token_deleted`); den 
 
 ### Geändertes Verhalten (5.x)
 
+- Eingaben und Anzeige (Refs #1697, #1698, #1700, #1701, #1702): Die KRITIS-Schwellenprüfung liest „20,5“, „20.5“, „1.234,5“ und „500.000“ eindeutig und meldet ungültige Eingaben am Feld; Jahresumsatz und Bilanzsumme im NIS2-Registrierungsprofil nehmen Tausenderpunkte an. „Ablehnen“ bei Betroffenenanfragen erscheint nur, wo der Ablauf es erlaubt. Die Fehlerübersicht im Formular nennt das Feld. Der Datenpannen-Assistent in der Seite ist nicht mehr in der Höhe begrenzt. Keine Aktion nötig.
+
 - Oberfläche (Refs #1661, #1662): Der runde Kürzel-Knopf unten links sitzt ab 1024 px Breite neben der Seitenleiste. Die leere Auswahl „None“ bei Ja/Nein-Feldern heißt im deutschen Interface „Keine“. Die Beschreibungen der Systemrollen erscheinen in der Sprache der Oberfläche; die gespeicherte englische Beschreibung bleibt unverändert. In der Historie steht das Aktionswort wie im Audit-Log. Keine Aktion nötig.
 
 - **Meldungen und Startseite (#1655, #1657, #1661):** Eine abgelehnte Anfrage in einem Dialog zeigt jetzt immer eine Meldung. Die Startseite bietet die Bewertungskarten der Rahmenwerke nur Rollen an, die sie öffnen dürfen. Pflichtfelder tragen überall ein Sternchen. Keine Aktion nötig.
