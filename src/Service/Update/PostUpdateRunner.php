@@ -40,6 +40,8 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
  *  8. ISO 22301 requirement catalogue, only where the framework is loaded ({@see Iso22301RequirementCatalogueRefresh}).
  *  9. derived mapping libraries re-read, so the central review reaches existing rows ({@see DerivedMappingLibraryRefresh}).
  * 10. elementary threats of BSI 200-3 (G 0.1 to G 0.47) loaded or aligned ({@see ElementaryThreatCatalogueRefresh}).
+ * 11. BSI Grundschutz++ catalogue and official mappings, only where the framework is loaded; runs before step 9
+ *     ({@see GsppRequirementCatalogueRefresh}), so the derived mappings find the current numbering.
  *
  * Triggers (no request parameter chooses anything): the scheduler command `app:update:run` and
  * {@see \App\EventSubscriber\PostUpdateSubscriber} (after the response, for hosts without a worker).
@@ -224,6 +226,7 @@ class PostUpdateRunner
                 $this->step($state, 'policy_templates', $this->policyTemplates(...));
                 $this->step($state, 'kritis_catalogue', $this->kritisCatalogue(...));
                 $this->step($state, 'iso22301_catalogue', $this->iso22301Catalogue(...));
+                $this->step($state, 'gspp_catalogue', $this->gsppCatalogue(...));
                 $this->step($state, 'derived_mappings', $this->derivedMappings(...));
                 $this->step($state, 'elementary_threats', $this->elementaryThreats(...));
             }
@@ -363,6 +366,16 @@ class PostUpdateRunner
         return $this->catalogues->iso22301->refresh()
             ? ['ok', 'ISO 22301 requirement catalogue refreshed']
             : ['skipped', 'ISO 22301 framework not loaded'];
+    }
+
+    /** @return array{0: 'ok'|'skipped', 1: string} */
+    protected function gsppCatalogue(): array
+    {
+        $read = $this->catalogues->gspp->refresh();
+
+        return $read >= 0
+            ? ['ok', 'BSI Grundschutz++ catalogue refreshed, ' . $read . ' official mapping libraries re-read']
+            : ['skipped', 'BSI Grundschutz++ framework not loaded'];
     }
 
     /** @return array{0: 'ok'|'skipped', 1: string} */

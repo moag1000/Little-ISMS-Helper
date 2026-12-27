@@ -28,7 +28,7 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
  * Stand-der-Technik-Bibliothek (CC BY-SA 4.0) by
  * scripts/library/build_bsi_grundschutz_plusplus.py.
  *
- * All 1000 requirements are top-level rows (no parentRequirement): Grundschutz++
+ * All 1014 requirements are top-level rows (no parentRequirement): Grundschutz++
  * counts every nested control as a requirement of its own with its own modal
  * verb, so each one belongs in the coverage denominator. The OSCAL parent is kept
  * in dataSourceMapping.gspp.parent for display.
@@ -38,12 +38,14 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
  */
 #[AsCommand(
     name: 'app:load-bsi-grundschutz-plusplus',
-    description: 'Load the BSI Grundschutz++ Anwenderkatalog (BSI-Standard 300-1, 1000 requirements) from fixtures/library/catalogues/bsi-grundschutz-plusplus/catalogue.json.'
+    description: 'Load the BSI Grundschutz++ Anwenderkatalog (BSI-Standard 300-1, 1014 requirements) from fixtures/library/catalogues/bsi-grundschutz-plusplus/catalogue.json.'
 )]
 final class LoadBsiGrundschutzPlusPlusCommand extends Command implements FrameworkLoaderInterface
 {
     private const CODE = 'BSI-GSPP';
     private const CATALOGUE = 'fixtures/library/catalogues/bsi-grundschutz-plusplus/catalogue.json';
+    /** Numbering of the first published build (ID → UUID), see writeCatalogue(). */
+    private const LEGACY_IDS = 'fixtures/library/catalogues/bsi-grundschutz-plusplus/ids_2026-10.json';
 
     public function __construct(
         private readonly ComplianceFrameworkRepository $frameworkRepository,
@@ -91,12 +93,36 @@ final class LoadBsiGrundschutzPlusPlusCommand extends Command implements Framewo
     private function writeCatalogue(array $catalogue, bool $update, ?SymfonyStyle $io): int
     {
         $batch = new CatalogueBatch($this->em);
-        $framework = $this->resolveFramework($catalogue['source'] ?? []);
+        $framework = $this->resolveFramework($catalogue['source'] ?? [], $catalogue['requirements']);
         $topicTitles = $this->topicTitles($catalogue['groups'] ?? []);
         $repo = $this->em->getRepository(ComplianceRequirement::class);
+        // The BSI renumbers requirements between publications; the alt-identifier UUID stays. A row is therefore
+        // recognised by its UUID (stamped on every load) and, for rows loaded before that, by the frozen first numbering.
+        $legacy = $this->legacyIds();
         $existing = [];
+        $byUuid = [];
         foreach ($repo->findBy(['framework' => $framework]) as $req) {
             $existing[(string) $req->getRequirementId()] = $req;
+            $stamped = $req->getDataSourceMapping()['gspp']['uuid'] ?? $legacy[(string) $req->getRequirementId()] ?? null;
+            if (is_string($stamped) && $stamped !== '' && !isset($byUuid[$stamped])) {
+                $byUuid[$stamped] = $req;
+            }
+        }
+        if ($update) {
+            // Two phases: IDs swap places, so move every renumbered row out of the way before the final IDs are set.
+            $moved = false;
+            foreach ($catalogue['requirements'] as $row) {
+                $uuid = (string) ($row['uuid'] ?? '');
+                $req = $byUuid[$uuid] ?? null;
+                if ($uuid !== '' && $req !== null && $req->getRequirementId() !== (string) ($row['id'] ?? '')) {
+                    unset($existing[(string) $req->getRequirementId()]);
+                    $req->setRequirementId('~' . $uuid);
+                    $moved = true;
+                }
+            }
+            if ($moved) {
+                $this->em->flush();
+            }
         }
 
         $created = 0;
@@ -107,7 +133,8 @@ final class LoadBsiGrundschutzPlusPlusCommand extends Command implements Framewo
             if ($id === '') {
                 continue;
             }
-            $req = $existing[$id] ?? null;
+            $uuid = (string) ($row['uuid'] ?? '');
+            $req = ($uuid !== '' ? ($byUuid[$uuid] ?? null) : null) ?? $existing[$id] ?? null;
             if ($req !== null && !$update) {
                 $skipped++;
                 continue;
@@ -120,6 +147,7 @@ final class LoadBsiGrundschutzPlusPlusCommand extends Command implements Framewo
                 $batch->add($req);
                 $created++;
             } else {
+                $req->setRequirementId($id);
                 $this->apply($req, $row, $topicTitles);
                 $updated++;
             }
@@ -135,6 +163,18 @@ final class LoadBsiGrundschutzPlusPlusCommand extends Command implements Framewo
         ));
 
         return Command::SUCCESS;
+    }
+
+    /** @return array<string, string> readable ID of the first build → UUID */
+    private function legacyIds(): array
+    {
+        $path = $this->projectDir . '/' . self::LEGACY_IDS;
+        if (!is_readable($path)) {
+            return [];
+        }
+        $data = json_decode((string) file_get_contents($path), true, 512, JSON_THROW_ON_ERROR);
+
+        return is_array($data) && is_array($data['ids'] ?? null) ? $data['ids'] : [];
     }
 
     /**
@@ -160,6 +200,7 @@ final class LoadBsiGrundschutzPlusPlusCommand extends Command implements Framewo
 
         $dataSourceMapping = [
             'gspp' => [
+                'uuid' => $row['uuid'] ?? null,
                 'practice' => $row['practice'] ?? null,
                 'topic' => $topic,
                 'parent' => $row['parent'] ?? null,
@@ -221,9 +262,10 @@ final class LoadBsiGrundschutzPlusPlusCommand extends Command implements Framewo
     }
 
     /**
-     * @param array<string, mixed> $source
+     * @param array<string, mixed>             $source
+     * @param list<array<string, mixed>>       $requirements
      */
-    private function resolveFramework(array $source): ComplianceFramework
+    private function resolveFramework(array $source, array $requirements): ComplianceFramework
     {
         $framework = $this->frameworkRepository->findOneBy(['code' => self::CODE]);
         if (!$framework instanceof ComplianceFramework) {
@@ -239,9 +281,15 @@ final class LoadBsiGrundschutzPlusPlusCommand extends Command implements Framewo
         $framework
             ->setName('BSI Grundschutz++ (BSI-Standard 300-1)')
             ->setDescription(
-                'Anwenderkatalog Grundschutz++ des BSI zum BSI-Standard 300-1 (Methodik Grundschutz++): '
-                . '95 Methodik-Anforderungen, 4 Anforderungen zum Risikomanagement und 901 Anforderungen des '
-                . 'Stand-der-Technik-Kernels. Zertifizierbar ab 2027, kompatibel zu ISO/IEC 27001.'
+                sprintf(
+                    'Anwenderkatalog Grundschutz++ des BSI zum BSI-Standard 300-1 (Methodik Grundschutz++): '
+                    . '%d Methodik-Anforderungen, %d Anforderungen zum Risikomanagement und %d Anforderungen des '
+                    . 'Stand-der-Technik-Kernels. Zertifizierbar ab 2027, kompatibel zu ISO/IEC 27001.',
+                    ...array_map(
+                        static fn (string $kind): int => count(array_filter($requirements, static fn (array $r): bool => ($r['kind'] ?? '') === $kind)),
+                        ['methodik', 'risikomanagement', 'kernel'],
+                    ),
+                )
             )
             ->setVersion((string) ($source['version'] ?? '2026'))
             ->setScopeDescription(

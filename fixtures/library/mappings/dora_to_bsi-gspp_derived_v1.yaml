@@ -31,33 +31,33 @@ mappings:
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.16): DORA DORA-10.1 → ISO → Grundschutz++ DET.4.1.'
 - source: DORA-10.1
-  target: DET.4.11
+  target: DET.4.12
   relationship: partial_overlap
   confidence: medium
   rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen, Anomalien im
     Netz zu erkennen; B deckt nur Netzverkehr ab. Beleg DORA: „anomale Aktivitäten“ Beleg Grundschutz++: „Netzwerkverkehr
     auf Anomalien überwachen“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.8.16): DORA DORA-10.1 → ISO → Grundschutz++
-    DET.4.11.)'
-  review_status: approved
-- source: DORA-10.1
-  target: DET.4.12
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen, Netzprobleme
-    zu erkennen; B nur Verfügbarkeit per Schwellwert. Beleg DORA: „Probleme bei der Leistung von IKT-Netzwerken“
-    Beleg Grundschutz++: „Verfügbarkeit des Netzes anhand von [Schwellwerten] überwachen“ (Herkunft: Abgeleitet
-    über ISO/IEC 27001:2022 (A.8.16): DORA DORA-10.1 → ISO → Grundschutz++ DET.4.12.)'
+    DET.4.12.)'
   review_status: approved
 - source: DORA-10.1
   target: DET.4.13
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.16): DORA DORA-10.1 → ISO → Grundschutz++ DET.4.13.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen, Netzprobleme
+    zu erkennen; B nur Verfügbarkeit per Schwellwert. Beleg DORA: „Probleme bei der Leistung von IKT-Netzwerken“
+    Beleg Grundschutz++: „Verfügbarkeit des Netzes anhand von [Schwellwerten] überwachen“ (Herkunft: Abgeleitet
+    über ISO/IEC 27001:2022 (A.8.16): DORA DORA-10.1 → ISO → Grundschutz++ DET.4.13.)'
+  review_status: approved
 - source: DORA-10.1
   target: DET.4.14
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.16): DORA DORA-10.1 → ISO → Grundschutz++ DET.4.14.'
+- source: DORA-10.1
+  target: DET.4.15
+  relationship: partial_overlap
+  confidence: medium
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.16): DORA DORA-10.1 → ISO → Grundschutz++ DET.4.15.'
 - source: DORA-10.1
   target: DET.4.2
   relationship: partial_overlap
@@ -73,13 +73,13 @@ mappings:
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.16): DORA DORA-10.1 → ISO → Grundschutz++ DET.4.3.'
 - source: DORA-10.1
-  target: DET.4.6
+  target: DET.4.7
   relationship: partial_overlap
   confidence: medium
   rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen, anomale Aktivitäten
     zu erkennen; B nur für die Anwendungsnutzung. Beleg DORA: „Nutzeraktivitäten, das Auftreten von IKT-Anomalien“
     Beleg Grundschutz++: „Nutzung der Anwendung auf Anomalien überwachen“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022
-    (A.8.16): DORA DORA-10.1 → ISO → Grundschutz++ DET.4.6.)'
+    (A.8.16): DORA DORA-10.1 → ISO → Grundschutz++ DET.4.7.)'
   review_status: approved
 - source: DORA-11.1
   target: NOT.1.1.4
@@ -87,20 +87,20 @@ mappings:
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30): DORA DORA-11.1 → ISO → Grundschutz++ NOT.1.1.4.'
 - source: DORA-11.1
-  target: NOT.3.1
+  target: NOT.3.5
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30): DORA DORA-11.1 → ISO → Grundschutz++ NOT.3.1.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30): DORA DORA-11.1 → ISO → Grundschutz++ NOT.3.5.'
+- source: DORA-11.1
+  target: NOT.4.14
+  relationship: partial_overlap
+  confidence: medium
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30): DORA DORA-11.1 → ISO → Grundschutz++ NOT.4.14.'
 - source: DORA-11.1
   target: NOT.4.15
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30): DORA DORA-11.1 → ISO → Grundschutz++ NOT.4.15.'
-- source: DORA-11.1
-  target: NOT.4.16
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30): DORA DORA-11.1 → ISO → Grundschutz++ NOT.4.16.'
 - source: DORA-11.1
   target: NOT.4.2
   relationship: partial_overlap
@@ -150,42 +150,37 @@ mappings:
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30): DORA DORA-12 → ISO → Grundschutz++ NOT.1.1.4.'
 - source: DORA-12
-  target: NOT.3.1
+  target: NOT.3.5
   relationship: partial_overlap
   confidence: medium
   rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen dokumentierte
     Verfahren, ausgefallene Systeme wieder verfügbar zu machen; B ohne Datensicherung. Beleg DORA: „Wiedergewinnungs-
     und Wiederherstellungsverfahren und -methoden“ Beleg Grundschutz++: „Wiederanlaufplan für zeitkritische Systeme
     und Anwendungen dokumentieren“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.5.30): DORA DORA-12 → ISO →
-    Grundschutz++ NOT.3.1.)'
+    Grundschutz++ NOT.3.5.)'
   review_status: approved
 - source: DORA-12
-  target: NOT.4.10
+  target: NOT.4.13
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.13): DORA DORA-12 → ISO → Grundschutz++ NOT.4.10.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.13): DORA DORA-12 → ISO → Grundschutz++ NOT.4.13.'
 - source: DORA-12
   target: NOT.4.14
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.13): DORA DORA-12 → ISO → Grundschutz++ NOT.4.14.'
-- source: DORA-12
-  target: NOT.4.15
   relationship: partial_overlap
   confidence: medium
   rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen, Wiederherstellungsverfahren
     für Systeme und Daten zu dokumentieren. Beleg DORA: „entwickeln und dokumentieren Finanzunternehmen“ Beleg Grundschutz++:
     „Vorgehensweise zur Wiederherstellung dokumentieren“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.5.30,
-    A.8.13): DORA DORA-12 → ISO → Grundschutz++ NOT.4.15.)'
+    A.8.13): DORA DORA-12 → ISO → Grundschutz++ NOT.4.14.)'
   review_status: approved
 - source: DORA-12
-  target: NOT.4.16
+  target: NOT.4.15
   relationship: partial_overlap
   confidence: medium
   rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen regelmäßige Prüfung
     der Datensicherung; B ohne ausdrücklichen Wiederherstellungstest. Beleg DORA: „sind regelmäßig zu testen“ Beleg
     Grundschutz++: „den Erfolg der Datensicherung [regelmäßig] überprüfen“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022
-    (A.5.30, A.8.13): DORA DORA-12 → ISO → Grundschutz++ NOT.4.16.)'
+    (A.5.30, A.8.13): DORA DORA-12 → ISO → Grundschutz++ NOT.4.15.)'
   review_status: approved
 - source: DORA-12
   target: NOT.4.2
@@ -219,6 +214,11 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.13): DORA DORA-12 → ISO → Grundschutz++ NOT.4.6.'
+- source: DORA-12
+  target: NOT.4.6.1
+  relationship: partial_overlap
+  confidence: medium
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.13): DORA DORA-12 → ISO → Grundschutz++ NOT.4.6.1.'
 - source: DORA-12
   target: NOT.4.7
   relationship: partial_overlap
@@ -365,20 +365,20 @@ mappings:
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.29): DORA DORA-24.1 → ISO → Grundschutz++ TEST.3.1.1.'
 - source: DORA-24.1
-  target: TEST.3.1.10
+  target: TEST.3.1.11
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.29): DORA DORA-24.1 → ISO → Grundschutz++ TEST.3.1.10.'
-- source: DORA-24.1
-  target: TEST.3.1.4
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.29): DORA DORA-24.1 → ISO → Grundschutz++ TEST.3.1.4.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.29): DORA DORA-24.1 → ISO → Grundschutz++ TEST.3.1.11.'
 - source: DORA-24.1
   target: TEST.3.1.5
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.29): DORA DORA-24.1 → ISO → Grundschutz++ TEST.3.1.5.'
+- source: DORA-24.1
+  target: TEST.3.1.6
+  relationship: partial_overlap
+  confidence: medium
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.29): DORA DORA-24.1 → ISO → Grundschutz++ TEST.3.1.6.'
 - source: DORA-24.2
   target: DEV.4.11
   relationship: partial_overlap
@@ -400,20 +400,20 @@ mappings:
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.29): DORA DORA-24.2 → ISO → Grundschutz++ TEST.3.1.1.'
 - source: DORA-24.2
-  target: TEST.3.1.10
+  target: TEST.3.1.11
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.29): DORA DORA-24.2 → ISO → Grundschutz++ TEST.3.1.10.'
-- source: DORA-24.2
-  target: TEST.3.1.4
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.29): DORA DORA-24.2 → ISO → Grundschutz++ TEST.3.1.4.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.29): DORA DORA-24.2 → ISO → Grundschutz++ TEST.3.1.11.'
 - source: DORA-24.2
   target: TEST.3.1.5
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.29): DORA DORA-24.2 → ISO → Grundschutz++ TEST.3.1.5.'
+- source: DORA-24.2
+  target: TEST.3.1.6
+  relationship: partial_overlap
+  confidence: medium
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.29): DORA DORA-24.2 → ISO → Grundschutz++ TEST.3.1.6.'
 - source: DORA-28.1
   target: BES.1.3
   relationship: partial_overlap
@@ -554,6 +554,11 @@ mappings:
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.20): DORA DORA-30.1 → ISO → Grundschutz++ BES.5.4.'
 - source: DORA-5.1
+  target: GC.10.1
+  relationship: partial_overlap
+  confidence: medium
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.1): DORA DORA-5.1 → ISO → Grundschutz++ GC.10.1.'
+- source: DORA-5.1
   target: GC.5.1.2
   relationship: partial_overlap
   confidence: medium
@@ -569,15 +574,6 @@ mappings:
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.1): DORA DORA-5.1 → ISO → Grundschutz++ GC.5.1.4.'
 - source: DORA-5.1
-  target: GC.9.1
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen einen internen
-    Organisationsrahmen zur Steuerung; B nur Rollen, Zuständigkeiten und Gremien, kein Kontrollrahmen. Beleg DORA:
-    „legt klare Aufgaben und Verantwortlichkeiten“ Beleg Grundschutz++: „Rollen, Zuständigkeiten sowie Gremien“
-    (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.5.1): DORA DORA-5.1 → ISO → Grundschutz++ GC.9.1.)'
-  review_status: approved
-- source: DORA-5.1
   target: GC.9.1.1.1
   relationship: partial_overlap
   confidence: medium
@@ -592,6 +588,11 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.4): DORA DORA-5.1 → ISO → Grundschutz++ SENS.11.2.'
+- source: DORA-5.2
+  target: GC.10.1
+  relationship: partial_overlap
+  confidence: medium
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.1): DORA DORA-5.2 → ISO → Grundschutz++ GC.10.1.'
 - source: DORA-5.2
   target: GC.5.1.3
   relationship: partial_overlap
@@ -611,19 +612,15 @@ mappings:
     → ISO → Grundschutz++ GC.5.1.4.)'
   review_status: approved
 - source: DORA-5.2
-  target: GC.9.1
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Gemeinsame Pflicht: Rollen, Zuständigkeiten
-    und Governance für IKT-/Informationssicherheit festlegen (Buchst. c); übrige Leitungspflichten deckt B nicht,
-    daher Teilüberdeckung. Beleg DORA: „klare Aufgaben und Verantwortlichkeiten“ Beleg Grundschutz++: „Rollen, Zuständigkeiten“
-    (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.5.1): DORA DORA-5.2 → ISO → Grundschutz++ GC.9.1.)'
-  review_status: approved
-- source: DORA-5.2
   target: GC.9.1.1.3
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.3): DORA DORA-5.2 → ISO → Grundschutz++ GC.9.1.1.3.'
+- source: DORA-6.1
+  target: GC.10.1
+  relationship: partial_overlap
+  confidence: medium
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.1): DORA DORA-6.1 → ISO → Grundschutz++ GC.10.1.'
 - source: DORA-6.1
   target: GC.5.1.3
   relationship: partial_overlap
@@ -635,15 +632,15 @@ mappings:
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.1): DORA DORA-6.1 → ISO → Grundschutz++ GC.5.1.4.'
 - source: DORA-6.1
-  target: GC.9.1
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.1): DORA DORA-6.1 → ISO → Grundschutz++ GC.9.1.'
-- source: DORA-6.1
   target: PERF.1.3
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.1): DORA DORA-6.1 → ISO → Grundschutz++ PERF.1.3.'
+- source: DORA-6.2
+  target: GC.10.1
+  relationship: partial_overlap
+  confidence: medium
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.1): DORA DORA-6.2 → ISO → Grundschutz++ GC.10.1.'
 - source: DORA-6.2
   target: GC.5.1.3
   relationship: partial_overlap
@@ -659,62 +656,15 @@ mappings:
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.1): DORA DORA-6.2 → ISO → Grundschutz++ GC.5.1.4.'
 - source: DORA-6.2
-  target: GC.9.1
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.1): DORA DORA-6.2 → ISO → Grundschutz++ GC.9.1.'
-- source: DORA-6.2
   target: PERF.1.3
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.1): DORA DORA-6.2 → ISO → Grundschutz++ PERF.1.3.'
 - source: DORA-7
-  target: ARCH.9.1
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Gemeinsame Pflicht: ausreichend
-    dimensionierte Kapazität für den Geschäftsbetrieb; B deckt nur die Netzanbindung, daher Teilüberdeckung. Beleg
-    DORA: „ausreichenden Kapazitäten“ Beleg Grundschutz++: „Engpässe erkennen“ (Herkunft: Abgeleitet über ISO/IEC
-    27001:2022 (A.8.6): DORA DORA-7 → ISO → Grundschutz++ ARCH.9.1.)'
-  review_status: approved
-- source: DORA-7
-  target: ARCH.9.2
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Gemeinsame Pflicht: Systeme sollen
-    Lastspitzen ohne Ausfall bewältigen; B ist eine einzelne optionale Technik für Anwendungen. Beleg DORA: „Auftragsspitzen“
-    Beleg Grundschutz++: „plötzlicher Anstieg von Benutzeranfragen“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022
-    (A.8.6): DORA DORA-7 → ISO → Grundschutz++ ARCH.9.2.)'
-  review_status: approved
-- source: DORA-7
-  target: ARCH.9.3
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Gemeinsame Pflicht: zusätzlichen
-    Verarbeitungsbedarf durch mehr Kapazität auffangen; B nur für Anwendungsinstanzen und optional. Beleg DORA:
-    „Auftragsspitzen“ Beleg Grundschutz++: „Anzahl der Serverinstanzen dynamisch“ (Herkunft: Abgeleitet über ISO/IEC
-    27001:2022 (A.8.6): DORA DORA-7 → ISO → Grundschutz++ ARCH.9.3.)'
-  review_status: approved
-- source: DORA-7
   target: ASST.2.3
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.9): DORA DORA-7 → ISO → Grundschutz++ ASST.2.3.'
-- source: DORA-7
-  target: DET.4.15
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.6): DORA DORA-7 → ISO → Grundschutz++ DET.4.15.'
-- source: DORA-7
-  target: DET.4.16
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.6): DORA DORA-7 → ISO → Grundschutz++ DET.4.16.'
-- source: DORA-7
-  target: DET.4.17
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.6): DORA DORA-7 → ISO → Grundschutz++ DET.4.17.'
 - source: DORA-8.1
   target: ARCH.2.4
   relationship: partial_overlap
@@ -763,10 +713,10 @@ mappings:
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.8): DORA DORA-8.1 → ISO → Grundschutz++ DET.5.2.'
 - source: DORA-8.2
-  target: ASST.2.4
+  target: ASST.2.5
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.12): DORA DORA-8.2 → ISO → Grundschutz++ ASST.2.4.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.12): DORA DORA-8.2 → ISO → Grundschutz++ ASST.2.5.'
 - source: DORA-8.2
   target: DET.5.1
   relationship: partial_overlap

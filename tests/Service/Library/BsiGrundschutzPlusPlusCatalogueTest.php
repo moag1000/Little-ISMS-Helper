@@ -37,12 +37,12 @@ final class BsiGrundschutzPlusPlusCatalogueTest extends TestCase
     }
 
     #[Test]
-    public function catalogue_holds_all_1000_requirements_with_unique_ids(): void
+    public function catalogue_holds_all_1014_requirements_with_unique_ids(): void
     {
-        self::assertCount(1000, self::$requirements);
+        self::assertCount(1014, self::$requirements);
         $kinds = array_count_values(array_column(self::$requirements, 'kind'));
         ksort($kinds);
-        self::assertSame(['kernel' => 901, 'methodik' => 95, 'risikomanagement' => 4], $kinds);
+        self::assertSame(['kernel' => 915, 'methodik' => 95, 'risikomanagement' => 4], $kinds);
     }
 
     #[Test]

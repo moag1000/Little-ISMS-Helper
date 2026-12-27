@@ -98,7 +98,7 @@ class ComplianceFrameworkLoaderService
             [
                 'code' => 'BSI-GSPP',
                 'name' => 'BSI Grundschutz++ (BSI-Standard 300-1)',
-                'description' => 'Successor methodology to IT-Grundschutz (BSI-Standard 300-1, Oct 2026): 1000 requirements of the official Grundschutz++ user catalogue — methodology, risk management and state-of-the-art kernel. Certifiable from 2027, compatible with ISO/IEC 27001.',
+                'description' => 'Successor methodology to IT-Grundschutz (BSI-Standard 300-1, Oct 2026): 1014 requirements of the official Grundschutz++ user catalogue — methodology, risk management and state-of-the-art kernel. Certifiable from 2027, compatible with ISO/IEC 27001.',
                 'industry' => 'all_sectors',
                 'regulatory_body' => 'BSI (Bundesamt für Sicherheit in der Informationstechnik)',
                 'mandatory' => false,

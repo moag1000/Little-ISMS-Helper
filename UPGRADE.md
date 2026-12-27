@@ -81,6 +81,12 @@ und stehen mit Administrator und Person im Audit-Log (`mfa_token_deleted`); den 
   Das Geheimnis wird mit dem Anwendungsschlüssel verschlüsselt (`APP_SECRET` nie ändern, sonst neu eintragen). Der Server braucht
   ausgehend HTTPS zu `login.microsoftonline.com` und `graph.microsoft.com`.
 
+- **BSI Grundschutz++ (neuer Stand, nichts zu tun).** Wer den Katalog geladen hat: Der automatische Schritt nach dem Update
+  liest den Stand vom 18.12.2026 (1014 statt 1000 Anforderungen) und die amtlichen Zuordnungen neu ein. Das BSI hat 72
+  Anforderungen umnummeriert; jede Zeile bleibt bei ihrer Anforderung und trägt nur die neue Kennung, Erfüllungsstände
+  bleiben. Zuordnungen, die das BSI ersetzt hat, werden stillgelegt. Zehn bisher bestätigte abgeleitete Zuordnungen
+  (NIS-2, C5:2026, DORA) zählen nicht mehr, bis sie neu geprüft sind; die Hinweise zu ihnen bleiben sichtbar.
+
 ### Geändertes Verhalten (5.x)
 
 - Oberfläche (Refs #1661, #1662): Der runde Kürzel-Knopf unten links sitzt ab 1024 px Breite neben der Seitenleiste. Die leere Auswahl „None“ bei Ja/Nein-Feldern heißt im deutschen Interface „Keine“. Die Beschreibungen der Systemrollen erscheinen in der Sprache der Oberfläche; die gespeicherte englische Beschreibung bleibt unverändert. In der Historie steht das Aktionswort wie im Audit-Log. Keine Aktion nötig.

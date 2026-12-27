@@ -81,7 +81,7 @@ mappings:
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide fordern die Verschlüsselung
     der Kommunikation über Netze mit einem sicheren Protokoll; hier für Verzeichnisdienstzugriffe.'
 - source: APP.2.1.A16
-  target: NOT.3.1
+  target: NOT.3.5
   relationship: partial_overlap
   confidence: low
   rationale: 'Ergänzung zum BSI-Mapping (Obergutachten nach zwei uneinigen Reviews): Notfallpläne für den Ausfall
@@ -94,7 +94,7 @@ mappings:
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide fordern Verschlüsselung
     der Übertragung über Netze (Transport-/Netzebene); hier für die Replikation vertraulicher Verzeichnisdaten.'
 - source: APP.2.2.A5
-  target: BER.3.23
+  target: BER.3.19
   relationship: partial_overlap
   confidence: low
   rationale: 'Ergänzung zum BSI-Mapping (Obergutachten nach zwei uneinigen Reviews): Der geplante Notfallzugriff
@@ -124,7 +124,7 @@ mappings:
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide verlangen die geschützte
     Aufbewahrung von Datensicherungen; hier mit Zugriff wie auf den Domänencontroller selbst.'
 - source: APP.2.2.A16
-  target: BER.3.23
+  target: BER.3.19
   relationship: partial_overlap
   confidence: low
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Built-in-Konten dürfen nur
@@ -193,7 +193,7 @@ mappings:
   rationale: 'Ergänzung zum BSI-Mapping (Obergutachten nach zwei uneinigen Reviews): Die Auswahl eines Webhosters
     anhand geeigneter Punkte ist ein Spezialfall der Lieferantenauswahl nach Verlässlichkeitskriterien.'
 - source: APP.3.2.A14
-  target: DET.4.9
+  target: DET.4.10
   relationship: partial_overlap
   confidence: low
   rationale: 'Ergänzung zum BSI-Mapping (Obergutachten nach zwei uneinigen Reviews): Die Prüfung der bereitgestellten
@@ -253,7 +253,7 @@ mappings:
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide legen fest, dass interne
     Systeme ausschließlich autorisierte (hier interne Resolving-)DNS-Server verwenden.'
 - source: APP.3.6.A9
-  target: NOT.3.1
+  target: NOT.3.5
   relationship: partial_overlap
   confidence: low
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide fordern einen dokumentierten
@@ -277,7 +277,7 @@ mappings:
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide dienen der Absicherung
     von Zonentransfers; TSIG authentisiert die Transferpartner zusätzlich zur Einschränkung.'
 - source: APP.3.6.A20
-  target: NOT.3.4
+  target: NOT.3.8
   relationship: partial_overlap
   confidence: low
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide fordern die regelmäßige
@@ -355,7 +355,7 @@ mappings:
   rationale: 'Ergänzung zum BSI-Mapping (Obergutachten nach zwei uneinigen Reviews): Regelmäßige Audits der SAP-ERP-Systeme
     sind eine konkrete Ausprägung der Pflicht, Audits in angemessenem Umfang auszuführen.'
 - source: APP.4.2.A29
-  target: BER.3.22
+  target: BER.3.18
   relationship: partial_overlap
   confidence: low
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide verlangen Notfallkonten;
@@ -385,7 +385,7 @@ mappings:
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide fordern die Verschlüsselung
     der Kommunikation über Netze; hier Datenbankverbindungen.'
 - source: APP.4.3.A18
-  target: DET.3.1.11
+  target: DET.3.1.5
   relationship: partial_overlap
   confidence: low
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide legen anwendungsspezifische
@@ -445,7 +445,7 @@ mappings:
   rationale: 'Ergänzung zum BSI-Mapping (Obergutachten nach zwei uneinigen Reviews): Prozesse der Automatisierungssoftware
     mit nur unbedingt notwendigen Rechten betreiben ist ein Spezialfall minimal erforderlicher Anwendungsberechtigungen.'
 - source: APP.4.4.A11
-  target: DET.4.14
+  target: DET.4.15
   relationship: partial_overlap
   confidence: low
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide fordern die Überwachung
@@ -626,7 +626,7 @@ mappings:
   rationale: 'Ergänzung zum BSI-Mapping (Obergutachten nach zwei uneinigen Reviews): Die Verschlüsselung gespeicherter
     UCC-Daten entspricht der Verschlüsselung schützenswerter Daten at-rest.'
 - source: APP.5.4.A12
-  target: NOT.3.1
+  target: NOT.3.5
   relationship: partial_overlap
   confidence: low
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide fordern, zeitkritische
@@ -752,7 +752,7 @@ mappings:
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide fordern regelmäßige Datensicherung
     von IT-Systemen.'
 - source: CON.3.A12
-  target: NOT.4.10
+  target: NOT.4.6.1
   relationship: partial_overlap
   confidence: low
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide fordern, Datensicherungen
@@ -770,7 +770,7 @@ mappings:
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide fordern den Schutz der
     Datensicherungen durch geschützte Aufbewahrung.'
 - source: CON.3.A15
-  target: NOT.4.16
+  target: NOT.4.15
   relationship: equivalent
   confidence: medium
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide fordern die regelmäßige
@@ -1112,7 +1112,7 @@ mappings:
   rationale: 'Ergänzung zum BSI-Mapping (Obergutachten nach zwei uneinigen Reviews): Der Abruf und die Auswertung
     per Tool entsprechen einer automatisierten Feststellung kritischer Vorfälle.'
 - source: DER.1.A16
-  target: DET.4.6
+  target: DET.4.7
   relationship: partial_overlap
   confidence: low
   rationale: 'Ergänzung zum BSI-Mapping (Obergutachten nach zwei uneinigen Reviews): Zusätzliche Detektion für Anwendungen
@@ -1250,7 +1250,7 @@ mappings:
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide fordern die Koordinierung
     der Vorfallsbehandlung, hier durch ein Leitungsgremium bei APT-Vorfällen.'
 - source: DER.2.3.A4
-  target: BER.5.14
+  target: BER.5.3.1
   relationship: partial_overlap
   confidence: low
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide fordern die Sperrung
@@ -1262,7 +1262,7 @@ mappings:
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide fordern die Behandlung
     erkannter Schwachstellen; hier das Schließen der für den Einbruch genutzten Schwachstelle.'
 - source: DER.2.3.A8
-  target: NOT.3.5
+  target: NOT.3.2
   relationship: partial_overlap
   confidence: low
   rationale: 'Ergänzung zum BSI-Mapping (Obergutachten nach zwei uneinigen Reviews): Unabhängige Kommunikationskanäle
@@ -1416,22 +1416,22 @@ mappings:
   target: NOT.3.1
   relationship: partial_overlap
   confidence: low
-  rationale: 'Ergänzung zum BSI-Mapping (Obergutachten nach zwei uneinigen Reviews): Das Notfallkonzept mit Kontinuitätsstrategien
-    für Wiederanlauf und Wiederherstellung enthält den geforderten Wiederanlaufplan für zeitkritische Systeme.'
-- source: DER.4.A7
-  target: NOT.3.2
-  relationship: partial_overlap
-  confidence: low
   rationale: 'Ergänzung zum BSI-Mapping (Obergutachten nach zwei uneinigen Reviews): Das Notfallkonzept umfasst
     Strategien zur Fortführung kritischer Geschäftsprozesse und damit Inhalte eines Geschäftsfortführungsplans.'
+- source: DER.4.A7
+  target: NOT.3.5
+  relationship: partial_overlap
+  confidence: low
+  rationale: 'Ergänzung zum BSI-Mapping (Obergutachten nach zwei uneinigen Reviews): Das Notfallkonzept mit Kontinuitätsstrategien
+    für Wiederanlauf und Wiederherstellung enthält den geforderten Wiederanlaufplan für zeitkritische Systeme.'
 - source: DER.4.A8
-  target: NOT.3.3
+  target: NOT.3.7
   relationship: partial_overlap
   confidence: low
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide fordern, Mitarbeitende
     regelmäßig zum Vorgehen in Notfällen und Krisen zu sensibilisieren.'
 - source: DER.4.A10
-  target: NOT.3.4
+  target: NOT.3.8
   relationship: equivalent
   confidence: medium
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide fordern, Notfallpläne
@@ -1563,7 +1563,7 @@ mappings:
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide fordern Schutz übertragener
     Daten vor unberechtigtem Zugriff und Veränderung; das Kompendium betrifft nur Mess- und Steuerdaten.'
 - source: IND.2.1.A18
-  target: NOT.3.5
+  target: NOT.3.2
   relationship: partial_overlap
   confidence: low
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide fordern alternative Kommunikationswege
@@ -2905,7 +2905,7 @@ mappings:
   relationship: partial_overlap
   confidence: low
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide fordern die Einschränkung
-    des Verkehrs zwischen Netzsegmenten, hier der Übergang WLAN/LAN per Paketfilter.'
+    von Verbindungen zwischen Netzsegmenten; hier Paketfilter am Übergang WLAN zu LAN.'
 - source: NET.2.1.A15
   target: ARCH.3.4
   relationship: partial_overlap
@@ -2937,7 +2937,7 @@ mappings:
   rationale: 'Ergänzung zum BSI-Mapping (Obergutachten nach zwei uneinigen Reviews): Die WLAN-Schulung umfasst die
     Risiken unverschlüsselter WLANs.'
 - source: NET.3.1.A6
-  target: BER.3.22
+  target: BER.3.18
   relationship: partial_overlap
   confidence: low
   rationale: 'Ergänzung zum BSI-Mapping (Obergutachten nach zwei uneinigen Reviews): Beide sichern den administrativen
@@ -2958,8 +2958,8 @@ mappings:
   target: KONF.2.1
   relationship: partial_overlap
   confidence: low
-  rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide fordern eine dokumentierte
-    sichere Grundkonfiguration als Soll-Vorgabe; hier als Checkliste für Router/Switches.'
+  rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide betreffen eine dokumentierte
+    Referenz-Grundkonfiguration, hier als Prüfliste sicherheitsrelevanter Einstellungen.'
 - source: NET.3.1.A14
   target: ARCH.5.1.2
   relationship: subset
@@ -2967,7 +2967,7 @@ mappings:
   rationale: 'Ergänzung zum BSI-Mapping (Obergutachten nach zwei uneinigen Reviews): Die restriktive Filterung von
     ICMP ist ein Spezialfall des Blockierens bekannter netzbasierter Angriffsmethoden.'
 - source: NET.3.1.A22
-  target: NOT.3.1
+  target: NOT.3.5
   relationship: partial_overlap
   confidence: low
   rationale: 'Ergänzung zum BSI-Mapping (Obergutachten nach zwei uneinigen Reviews): Die vorbereiteten Handlungsanweisungen
@@ -2982,8 +2982,8 @@ mappings:
   target: DET.5.4
   relationship: partial_overlap
   confidence: low
-  rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide fordern regelmäßige
-    Penetrationstests zur Prüfung der Abwehrfähigkeit.'
+  rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide sehen regelmäßige Penetrationstests
+    zur Prüfung der Abwehrfähigkeit vor.'
 - source: NET.3.1.A24
   target: ARCH.4.1
   relationship: subset
@@ -3003,7 +3003,7 @@ mappings:
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide verlangen eine dokumentierte
     sichere Grundkonfiguration vor Inbetriebnahme; hier für die Firewall.'
 - source: NET.3.2.A7
-  target: BER.3.22
+  target: BER.3.18
   relationship: partial_overlap
   confidence: low
   rationale: 'Ergänzung zum BSI-Mapping (Obergutachten nach zwei uneinigen Reviews): Beide sichern den administrativen
@@ -3033,7 +3033,7 @@ mappings:
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide verlangen Sicherheitszertifizierung
     beschaffter Produkte; hier Common Criteria EAL4 für Firewalls.'
 - source: NET.3.2.A32
-  target: NOT.3.1
+  target: NOT.3.5
   relationship: partial_overlap
   confidence: low
   rationale: 'Ergänzung zum BSI-Mapping (Obergutachten nach zwei uneinigen Reviews): Die vorbereiteten Handlungsanweisungen
@@ -3172,13 +3172,13 @@ mappings:
   rationale: 'Ergänzung zum BSI-Mapping (Obergutachten nach zwei uneinigen Reviews): Die Berücksichtigung von Anforderungsanalyse
     und Planung bei der TK-Anlagen-Beschaffung entspricht der Beschaffung anhand festgelegter Kriterien.'
 - source: NET.4.1.A14
-  target: NOT.3.1
+  target: NOT.3.5
   relationship: partial_overlap
   confidence: low
   rationale: 'Ergänzung zum BSI-Mapping (Obergutachten nach zwei uneinigen Reviews): Der Notfallplan für die TK-Anlage
     ist ein Wiederanlaufplan für ein zeitkritisches System.'
 - source: NET.4.1.A14
-  target: NOT.3.4
+  target: NOT.3.8
   relationship: partial_overlap
   confidence: low
   rationale: 'Ergänzung zum BSI-Mapping (Obergutachten nach zwei uneinigen Reviews): Regelmäßige Notfallübungen
@@ -3212,7 +3212,7 @@ mappings:
   relationship: subset
   confidence: low
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide fordern, nicht benötigte
-    Funktionen zu deaktivieren; hier an VoIP-Endgeräten.'
+    Funktionen zu deaktivieren; hier auf VoIP-Endgeräten.'
 - source: NET.4.2.A5
   target: KONF.10.3
   relationship: partial_overlap
@@ -3440,8 +3440,8 @@ mappings:
   target: NOT.4.2
   relationship: subset
   confidence: low
-  rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide fordern regelmäßige
-    Sicherung der Systemdaten; hier Konfigurationen auf Systemebene.'
+  rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide fordern regelmäßige Sicherung
+    der Systemdaten; hier Konfigurationen auf Systemebene.'
 - source: OPS.1.1.2.A26
   target: NOT.4.3
   relationship: subset
@@ -3488,8 +3488,8 @@ mappings:
   target: KONF.7.2
   relationship: partial_overlap
   confidence: low
-  rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide fordern regelmäßige
-    Scans nach Schadcode im Rahmen der Konfiguration.'
+  rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide fordern regelmäßige Scans
+    nach Schadcode im Rahmen der Konfiguration.'
 - source: OPS.1.1.4.A6
   target: KONF.7.6
   relationship: equivalent
@@ -3527,7 +3527,7 @@ mappings:
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide verlangen, Protokolldaten
     über eine festgelegte Frist vorzuhalten (Aufbewahrung bzw. Archivierung).'
 - source: OPS.1.1.5.A12
-  target: DET.3.5
+  target: DET.3.7
   relationship: partial_overlap
   confidence: low
   rationale: 'Ergänzung zum BSI-Mapping (Obergutachten nach zwei uneinigen Reviews): Digitale Signatur der Protokolle
@@ -3673,7 +3673,7 @@ mappings:
   rationale: 'Ergänzung zum BSI-Mapping (Obergutachten nach zwei uneinigen Reviews): Archivmedien müssen für den
     Aufbewahrungszeitraum geeignet sein (Lebensdauer, Revisionssicherheit).'
 - source: OPS.1.2.2.A19
-  target: NOT.4.16.1
+  target: NOT.4.15.1
   relationship: partial_overlap
   confidence: low
   rationale: 'Ergänzung zum BSI-Mapping (Obergutachten nach zwei uneinigen Reviews): Regelmäßige Recoverytests der
@@ -3848,7 +3848,7 @@ mappings:
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide betreffen die Portabilität
     ausgelagerter Dienste, um Anbieter wechseln zu können.'
 - source: OPS.2.2.A16
-  target: NOT.4.13
+  target: NOT.4.12
   relationship: equivalent
   confidence: medium
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide fordern eine eigene Datensicherung
@@ -4196,7 +4196,7 @@ mappings:
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide fordern ein definiertes
     Verfahren zum Zurücksetzen von Authentisierungsmitteln wie Passwörtern.'
 - source: ORP.4.A11
-  target: BER.5.13
+  target: BER.5.2.1
   relationship: partial_overlap
   confidence: low
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Ein sicheres Reset-Verfahren
@@ -4220,7 +4220,7 @@ mappings:
   rationale: 'Ergänzung zum BSI-Mapping (Obergutachten nach zwei uneinigen Reviews): Der Schutz der Authentisierungsdaten
     vor Ausspähung und Veränderung entspricht der Zugriffsbeschränkung auf Authentifizierungsmittel.'
 - source: ORP.4.A14
-  target: BER.3.16
+  target: BER.3.5.1
   relationship: partial_overlap
   confidence: low
   rationale: 'Ergänzung zum BSI-Mapping (Obergutachten nach zwei uneinigen Reviews): Die Kontrolle, dass nicht mehrere
@@ -4280,7 +4280,7 @@ mappings:
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide fordern, Passwörter nur
     anlassbezogen und nicht rein zeitgesteuert zu wechseln.'
 - source: ORP.4.A24
-  target: BER.5.12
+  target: BER.5.1.3
   relationship: equivalent
   confidence: medium
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide fordern die Aufteilung
@@ -4358,7 +4358,7 @@ mappings:
   rationale: 'Ergänzung zum BSI-Mapping (Obergutachten nach zwei uneinigen Reviews): Die Dokumentation betrieblicher
     Aufgaben am Server mit Wer, Wann und Was entspricht der Dokumentation von Wartungen.'
 - source: SYS.1.1.A22
-  target: NOT.3.1
+  target: NOT.3.5
   relationship: partial_overlap
   confidence: low
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide fordern Wiederanlaufpläne
@@ -4550,7 +4550,7 @@ mappings:
   rationale: 'Ergänzung zum BSI-Mapping (Obergutachten nach zwei uneinigen Reviews): Die Beschränkung des Gastzugriffs
     auf Geräte und Schnittstellen des Hosts schränkt den Datenaustausch in der Virtualisierung ein.'
 - source: SYS.1.5.A6
-  target: DET.4.15
+  target: DET.4.16
   relationship: partial_overlap
   confidence: low
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide verlangen die laufende
@@ -4799,7 +4799,7 @@ mappings:
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide fordern die Datensicherung
     des Systems, hier als Backup-System und RACF-Datenbank-Sicherung.'
 - source: SYS.1.7.A31
-  target: NOT.4.15
+  target: NOT.4.14
   relationship: partial_overlap
   confidence: low
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Das Verfahren zur Wiederherstellung
@@ -4836,7 +4836,7 @@ mappings:
   rationale: 'Ergänzung zum BSI-Mapping (Obergutachten nach zwei uneinigen Reviews): Die Einschränkung aller Administrations-
     und Management-Zugänge ist eine Einschränkung aktivierter Schnittstellen.'
 - source: SYS.1.8.A11
-  target: DET.4.15
+  target: DET.4.16
   relationship: partial_overlap
   confidence: low
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Die Überwachung der Systemauslastung
@@ -4920,7 +4920,7 @@ mappings:
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Hard-Zoning ist eine Umsetzung
     der regelbasierten Beschränkung von Verbindungen zwischen Segmenten.'
 - source: SYS.1.9.A3
-  target: BER.3.16
+  target: BER.3.5.1
   relationship: partial_overlap
   confidence: low
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide untersagen Sammelkonten
@@ -5094,13 +5094,13 @@ mappings:
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Mehr-Faktor-Authentisierung
     für die Client-Anmeldung deckt die MFA für weitreichende Berechtigungen teilweise ab.'
 - source: SYS.2.1.A38
-  target: NOT.3.1
+  target: NOT.3.5
   relationship: partial_overlap
   confidence: low
   rationale: 'Ergänzung zum BSI-Mapping (Obergutachten nach zwei uneinigen Reviews): Die geforderten Wiederanlaufpläne
     und die Priorisierung der Clients entsprechen dem Wiederanlaufplan für zeitkritische Systeme.'
 - source: SYS.2.1.A38
-  target: NOT.4.15
+  target: NOT.4.14
   relationship: partial_overlap
   confidence: low
   rationale: 'Ergänzung zum BSI-Mapping (Obergutachten nach zwei uneinigen Reviews): Bootmedien und gesicherte Schlüssel
@@ -5198,7 +5198,7 @@ mappings:
   rationale: 'Ergänzung zum BSI-Mapping (Obergutachten nach zwei uneinigen Reviews): Das Deaktivieren der Microsoft-Store-Anbindung
     bei fehlendem Bedarf entspricht dem Deaktivieren nicht benötigter Cloud-Anbindungen.'
 - source: SYS.2.2.3.A17
-  target: BER.3.20
+  target: BER.3.16
   relationship: equivalent
   confidence: medium
   rationale: 'Ergänzung zum BSI-Mapping (Obergutachten nach zwei uneinigen Reviews): Beide verlangen, die Speicherung
@@ -5420,7 +5420,7 @@ mappings:
   rationale: 'Ergänzung zum BSI-Mapping (Obergutachten nach zwei uneinigen Reviews): Zentrale Provisionierung und
     regelmäßige Aktualisierung der Templates sind Teil eines zeitnahen Patchmanagements.'
 - source: SYS.2.5.A9
-  target: DET.5.10.5
+  target: DET.5.10.3
   relationship: partial_overlap
   confidence: low
   rationale: 'Ergänzung zum BSI-Mapping (Obergutachten nach zwei uneinigen Reviews): Das regelmäßige Testen der
@@ -5716,7 +5716,7 @@ mappings:
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide fordern die zentrale
     Verwaltung mobiler Geräte per MDM; hier Installation und Aktualisierung von Apps.'
 - source: SYS.3.2.2.A17
-  target: DET.4.9
+  target: DET.4.10
   relationship: partial_overlap
   confidence: low
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide betreffen die Erkennung
@@ -5734,7 +5734,7 @@ mappings:
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Beide fordern die Möglichkeit,
     Geräte aus der Ferne zu löschen oder zu sperren (Remote Wipe).'
 - source: SYS.3.2.2.A23
-  target: DET.4.9
+  target: DET.4.10
   relationship: partial_overlap
   confidence: low
   rationale: 'Ergänzung zum BSI-Mapping (Expertenprüfung, zwei unabhängige Reviews): Erkennung von Betriebssystem-Manipulationen
@@ -6059,7 +6059,7 @@ mappings:
   rationale: 'Ergänzung zum BSI-Mapping (Obergutachten nach zwei uneinigen Reviews): Der Schutz von IoT-Geräten
     in der Einsatzumgebung vor Diebstahl und Manipulation fordert geschützte Aufstellung vor Zugriff Unbefugter.'
 - source: SYS.4.4.A22
-  target: DET.4.14
+  target: DET.4.15
   relationship: partial_overlap
   confidence: low
   rationale: 'Ergänzung zum BSI-Mapping (Obergutachten nach zwei uneinigen Reviews): Die laufende Überwachung von
