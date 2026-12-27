@@ -382,21 +382,6 @@ final class McpControllerTest extends WebTestCase
         $row = $em->find(\App\Entity\ComplianceRequirementFulfillment::class, $fulfillmentId);
         self::assertCount(1, $row->getEvidenceDocuments());
         self::assertSame(40, (int) $row->getFulfillmentPercentage(), 'evidence never sets the fulfilment');
-        self::assertFalse($row->isEvidenceOutdated(), 'a statement that says "ok" flags nothing');
-
-        $deviation = $this->rpc('tools/call', ['name' => 'propose_draft', 'arguments' => [
-            'kind' => 'evidence.offer', 'resource' => 'ComplianceRequirementFulfillment', 'id' => $fulfillmentId,
-            'data' => ['source' => 'Scanner', 'summary' => 'Zwei Konten ohne Ablaufdatum.', 'observed_at' => (new \DateTimeImmutable('-1 day'))->format('Y-m-d'), 'result' => 'deviation'],
-        ]], $token)['result'] ?? [];
-        $em = $this->freshEm();
-        static::getContainer()->get(\App\Service\Suggestion\SuggestionQueue::class)->accept(
-            $em->find(\App\Entity\Suggestion::class, (int) ($deviation['structuredContent']['suggestion_id'] ?? 0)),
-            $em->find(User::class, $this->user->getId()),
-        );
-        $row = $this->freshEm()->find(\App\Entity\ComplianceRequirementFulfillment::class, $fulfillmentId);
-        self::assertTrue($row->isEvidenceOutdated(), 'an accepted deviation asks for a re-review, like a changed document does');
-        self::assertSame(40, (int) $row->getFulfillmentPercentage(), 'but the derived value stays as it is');
-        $em = $this->freshEm();
         self::assertCount(0, $em->find(\App\Entity\ComplianceRequirement::class, $requirement->getId())->getEvidenceDocuments(), 'the global requirement carries no organisation\'s evidence');
         self::assertSame(0, (int) $em->getConnection()->fetchOne('SELECT COUNT(*) FROM compliance_fulfillment_evidence_documents WHERE compliance_requirement_fulfillment_id = ?', [$foreignId]), 'the other organisation\'s row stays empty');
         $file = static::getContainer()->get(\App\Service\Upload\ProtectedUploads::class)->resolve($document->getFilePath());

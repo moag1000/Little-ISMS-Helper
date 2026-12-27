@@ -187,29 +187,6 @@ class EvidenceCascadeInvalidationService
     }
 
     /**
-     * A delivered statement that reports a deviation (accepted by a person) means the evidence on the record no longer
-     * tells the whole truth: the record is flagged for re-review, exactly like after a new document version, but
-     * without a task (there is no document version) — the flag is the signal the UI and the Alva hint read. Nothing
-     * else changes: status, effectiveness and the derived fulfilment stay with the people responsible. A statement
-     * that reports "ok" or "info" does not clear the flag; only a person's re-verification does.
-     */
-    public function flagDeliveredDeviation(Control|ComplianceRequirementFulfillment $record): void
-    {
-        if ($record->isEvidenceOutdated()) {
-            return; // already flagged — idempotent
-        }
-        $record->setEvidenceOutdated(true);
-        $this->auditLogger->logCustom(
-            action: 'update',
-            entityType: $record instanceof Control ? 'Control' : 'ComplianceRequirementFulfillment',
-            entityId: $record->getId(),
-            oldValues: ['evidence_outdated' => false],
-            newValues: ['evidence_outdated' => true],
-            description: 'Delivered evidence reports a deviation: re-review needed',
-        );
-    }
-
-    /**
      * Date-based expiry re-review: flag every ComplianceRequirementFulfillment
      * whose review is overdue (nextReviewDate < now) and not yet flagged as
      * outdated, setting evidenceOutdated=true.
