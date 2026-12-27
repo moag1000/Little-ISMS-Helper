@@ -18,6 +18,15 @@ final class Version20261227040000_RiskResidualNullable extends AbstractMigration
         return 'risk: residual probability and impact may be empty (not assessed)';
     }
 
+    /**
+     * The Schema API below becomes ALTER TABLE; MariaDB commits that implicitly, so Doctrine's savepoint must not
+     * be opened (#1694: later writes in the same process failed with "SAVEPOINT DOCTRINE_2 does not exist").
+     */
+    public function isTransactional(): bool
+    {
+        return false;
+    }
+
     public function up(Schema $schema): void
     {
         $table = $schema->getTable('risk');
