@@ -29,6 +29,14 @@ final class GsppRequirementCatalogueRefresh
         'bsi-it-grundschutz_to_bsi-gspp_official_v1.yaml',
     ];
 
+    /** Mappings of the BSI risk management catalogue (build_bsi_rrm_mappings.py), re-read where BSI-RRM is loaded. */
+    private const RRM_LIBRARIES = [
+        'bsi-rrm_to_iso27001-2022_v1.yaml',
+        'iso27001-2022_to_bsi-rrm_v1.yaml',
+        'bsi-rrm_to_bsi-gspp_v1.yaml',
+        'bsi-gspp_to_bsi-rrm_v1.yaml',
+    ];
+
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
         private readonly LoadBsiGrundschutzPlusPlusCommand $loader,
@@ -45,6 +53,9 @@ final class GsppRequirementCatalogueRefresh
         $repository = $this->entityManager->getRepository(ComplianceFramework::class);
         if ($repository->findOneBy(['code' => 'BSI-RRM']) instanceof ComplianceFramework) {
             $this->riskLoader->loadRequirements(true);
+            foreach (self::RRM_LIBRARIES as $file) {
+                $this->mappings->load($this->projectDir . '/fixtures/library/mappings/' . $file);
+            }
         }
         if (!$repository->findOneBy(['code' => 'BSI-GSPP']) instanceof ComplianceFramework) {
             return -1;
