@@ -80,7 +80,7 @@ class JobStatusController extends AbstractController
         $data = $this->jobStatusService->read($id);
         // A failed job carries the raw exception: class name, server paths, stack trace. Only the
         // administration reads that (#1654); everybody else gets a plain sentence, the log has the rest.
-        if (($data['status'] ?? '') === 'failed' && !$this->isGranted('ROLE_ADMIN')) {
+        if ($data['status'] === 'failed' && !$this->isGranted('ROLE_ADMIN')) {
             $data['message'] = $this->translator->trans('admin.job.failed_generic', [], 'admin');
             $data['error_trace'] = null;
         }
