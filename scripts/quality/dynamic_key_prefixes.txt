@@ -189,6 +189,8 @@ inverse_coverage	1
 journey.phase	1
 journey.status	1
 kpi_threshold.key	1
+kritis.result	1
+kritis.sector	1
 level	1
 lifecycle	9
 lifecycle.tenant_lifecycle	1

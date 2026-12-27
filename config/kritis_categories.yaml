@@ -1,0 +1,502 @@
+# Anlagenkategorien und Schwellenwerte der BSI-KritisV, Anhänge 1 bis 5 (Teil 3, Spalten B bis D).
+# Quelle: BSI-KritisV, Stand: zuletzt geändert durch Art. 3 Abs. 1 G v. 15.5.2026 I Nr. 148 (gesetze-im-internet.de).
+# Aus dem Verordnungstext gelesen und von Hand gegen die Anhänge geprüft: Anhang 1 (Energie), 2 (Wasser), 3 (Ernährung),
+# 4 (Informationstechnik und Telekommunikation), 5 (Gesundheit). Anhänge 6 bis 9 (Finanz- und Versicherungswesen, Transport und
+# Verkehr, Siedlungsabfallentsorgung, Sozialversicherung) sind NICHT übernommen und gelten als offen.
+# Schwellenwert: Versorgungsgrad erreicht oder überschreitet ihn (>=); mehrere Kriterien einer Kategorie: eines genügt.
+# Schwellenwert 0: das Kriterium gilt, sobald sein Merkmal zutrifft (zum Beispiel Schwarzstartanlage).
+sectors:
+  energy: 1
+  water: 2
+  food: 3
+  ict: 4
+  health: 5
+categories:
+  - id: 'a1_1_1_1'
+    annex: 1
+    code: '1.1.1'
+    name: 'Erzeugungsanlage'
+    group: 'Stromerzeugung'
+    criteria:
+      - { text: 'Installierte Nettonennleistung (elektrisch oder direkt mit Wärmeauskopplung verbundene elektrische Wirkleistung bei Wärmenennleistung ohne Kondensationsanteil) in MW', threshold: 104 }
+      - { text: 'Installierte Nettonennleistung in MW, wenn die Anlage als Schwarzstartanlage nach § 3 Absatz 2 des Beschlusses der Bundesnetzagentur vom 20. Mai 2020, Aktenzeichen BK6-18-249 kontrahiert ist', threshold: 0 }
+      - { text: 'Installierte Nettonennleistung in MW, wenn die Anlage zur Erbringung von Primärregelleistung nach § 2 Nummer 8 StromNZV präqualifiziert ist', threshold: 36 }
+  - id: 'a1_1_1_2'
+    annex: 1
+    code: '1.1.2'
+    name: 'Digitaler Energiedienst'
+    group: 'Stromerzeugung'
+    criteria:
+      - { text: 'Installierte Nettonennleistung (elektrisch) in MW', threshold: 104 }
+      - { text: 'Installierte Nettonennleistung in MW, wenn die Anlage als Schwarzstartanlage nach § 3 Absatz 2 des Beschlusses BK6-18-249 kontrahiert ist', threshold: 0 }
+      - { text: 'Installierte Nettonennleistung in MW, wenn die Anlage zur Erbringung von Primärregelleistung nach § 2 Nummer 8 StromNZV präqualifiziert ist', threshold: 36 }
+  - id: 'a1_1_2_1'
+    annex: 1
+    code: '1.2.1'
+    name: 'Übertragungsnetz'
+    group: 'Stromübertragung'
+    criteria:
+      - { text: 'Durch Letztverbraucher und Weiterverteiler entnommene Jahresarbeit in GWh/Jahr', threshold: 3700 }
+  - id: 'a1_1_3_1'
+    annex: 1
+    code: '1.3.1'
+    name: 'Stromverteilernetz'
+    group: 'Stromverteilung'
+    criteria:
+      - { text: 'Durch Letztverbraucher und Weiterverteiler entnommene Jahresarbeit in GWh/Jahr', threshold: 3700 }
+  - id: 'a1_1_4_1'
+    annex: 1
+    code: '1.4.1'
+    name: 'Zentrale Anlage oder System für den Stromhandel'
+    group: 'Stromhandel'
+    criteria:
+      - { text: 'Abgewickeltes Handelsvolumen in TWh/Jahr', threshold: 3.7 }
+  - id: 'a1_2_1_1'
+    annex: 1
+    code: '2.1.1'
+    name: 'Gasförderanlage'
+    group: 'Gasförderung'
+    criteria:
+      - { text: 'Energie des geförderten Gases in GWh/Jahr', threshold: 5190 }
+  - id: 'a1_2_1_2'
+    annex: 1
+    code: '2.1.2'
+    name: 'Anlage zur zentralen standortübergreifenden Steuerung'
+    group: 'Gasförderung'
+    criteria:
+      - { text: 'Energie des geförderten Gases in GWh/Jahr', threshold: 5190 }
+  - id: 'a1_2_2_1'
+    annex: 1
+    code: '2.2.1'
+    name: 'Fernleitungsnetz'
+    group: 'Gastransport und -speicherung'
+    criteria:
+      - { text: 'Durch Letztverbraucher und Weiterverteiler entnommene Jahresarbeit in GWh/Jahr', threshold: 5190 }
+  - id: 'a1_2_2_2'
+    annex: 1
+    code: '2.2.2'
+    name: 'Gasgrenzübergabestelle'
+    group: 'Gastransport und -speicherung'
+    criteria:
+      - { text: 'Durchgeleitete Arbeit in GWh/ Jahr', threshold: 5190 }
+  - id: 'a1_2_2_3'
+    annex: 1
+    code: '2.2.3'
+    name: 'Gasspeicher'
+    group: 'Gastransport und -speicherung'
+    criteria:
+      - { text: 'Entnommene Arbeit in GWh/ Jahr', threshold: 5190 }
+  - id: 'a1_2_2_4'
+    annex: 1
+    code: '2.2.4'
+    name: 'LNG-Anlage'
+    group: 'Gastransport und -speicherung'
+    criteria:
+      - { text: 'Technische Regasifizierungskapazität in GWh/Jahr', threshold: 5190 }
+  - id: 'a1_2_3'
+    annex: 1
+    code: '2.3'
+    name: 'Gasverteilernetz'
+    group: 'Gasverteilung'
+    criteria:
+      - { text: 'Entnommene Arbeit in GWh/Jahr', threshold: 5190 }
+  - id: 'a1_2_4_1'
+    annex: 1
+    code: '2.4.1'
+    name: 'Gas- oder Kapazitätshandelssystem'
+    group: 'Gashandel'
+    criteria:
+      - { text: 'Energie der gehandelten Gasmengen in GWh/Jahr', threshold: 5190 }
+      - { text: 'Menge der gehandelten Gastransportkapazitäten in GWh/h/Jahr', threshold: 5190 }
+  - id: 'a1_3_1_1'
+    annex: 1
+    code: '3.1.1'
+    name: 'Ölförderanlage'
+    group: 'Erdölförderung und Produktenherstellung'
+    criteria:
+      - { text: 'Gefördertes Erdöl in Tonnen/ Jahr', threshold: 4400000 }
+  - id: 'a1_3_1_2'
+    annex: 1
+    code: '3.1.2'
+    name: 'Raffinerie'
+    group: 'Erdölförderung und Produktion'
+    criteria:
+      - { text: 'Erzeugter Kraftstoff in Tonnen/Jahr', threshold: 420000 }
+      - { text: 'Erzeugter Flugkraftstoff in Tonnen/Jahr', threshold: 63750 }
+      - { text: 'Erzeugtes Heizöl in Tonnen/Jahr', threshold: 620000 }
+  - id: 'a1_3_1_3'
+    annex: 1
+    code: '3.1.3'
+    name: 'Anlage zur zentralen standortübergreifenden Steuerung'
+    group: 'Erdölförderung und Produktenherstellung'
+    criteria:
+      - { text: 'Gefördertes Rohöl in Tonnen/ Jahr', threshold: 4400000 }
+      - { text: 'Erzeugter Kraftstoff in Tonnen/ Jahr', threshold: 420000 }
+      - { text: 'Erzeugter Flugkraftstoff in Tonnen/Jahr', threshold: 63750 }
+      - { text: 'Erzeugtes Heizöl in Tonnen/Jahr', threshold: 620000 }
+  - id: 'a1_3_2_1'
+    annex: 1
+    code: '3.2.1'
+    name: 'Mineralölfernleitung'
+    group: 'Erdöltransport und -lagerung'
+    criteria:
+      - { text: 'Transportierte entnommene Rohölmenge in Tonnen/Jahr', threshold: 4400000 }
+      - { text: 'Transportierte Kraftstoffmenge in Tonnen/Jahr', threshold: 420000 }
+      - { text: 'Transportierte Flugkraftstoffmenge in Tonnen/ Jahr', threshold: 63750 }
+      - { text: 'Transportierte Heizölmenge in Tonnen/Jahr', threshold: 620000 }
+  - id: 'a1_3_2_2'
+    annex: 1
+    code: '3.2.2'
+    name: 'Erdöl- und Erdölproduktenlager'
+    group: 'Erdöltransport und -lagerung'
+    criteria:
+      - { text: 'Umgeschlagenes Rohöl in Tonnen/Jahr', threshold: 4400000 }
+      - { text: 'Umgeschlagener Kraftstoff in Tonnen/Jahr', threshold: 420000 }
+      - { text: 'Umgeschlagener Flugkraftstoff in Tonnen/Jahr', threshold: 63750 }
+      - { text: 'Umgeschlagenes Heizöl in Tonnen/Jahr', threshold: 620000 }
+  - id: 'a1_3_2_3'
+    annex: 1
+    code: '3.2.3'
+    name: 'Anlage zur zentralen standortübergreifenden Steuerung'
+    group: 'Erdöltransport und -lagerung'
+    criteria:
+      - { text: 'Gesamtmenge des transportierten Rohöls und der transportierten Ölprodukte in Tonnen/Jahr', threshold: 4400000 }
+      - { text: 'Umgeschlagenes Rohöl in Tonnen/Jahr', threshold: 4400000 }
+      - { text: 'Umgeschlagener Kraftstoff in Tonnen/Jahr', threshold: 420000 }
+      - { text: 'Umgeschlagener Flugkraftstoff in Tonnen/Jahr', threshold: 63750 }
+      - { text: 'Umgeschlagenes Heizöl in Tonnen/Jahr', threshold: 620000 }
+  - id: 'a1_3_3_1'
+    annex: 1
+    code: '3.3.1'
+    name: 'Anlage oder System von Aggregatoren zum Vertrieb von Kraftstoff und Heizöl'
+    group: 'Kraftstoff- und Heizölverteilung'
+    criteria:
+      - { text: 'Verteilter Kraftstoff in Tonnen/ Jahr', threshold: 420000 }
+      - { text: 'Verteilter Flugkraftstoff in Tonnen/Jahr', threshold: 63750 }
+      - { text: 'Verteiltes Heizöl in Tonnen/Jahr', threshold: 620000 }
+  - id: 'a1_3_3_2'
+    annex: 1
+    code: '3.3.2'
+    name: 'Tankstellennetz'
+    group: 'Kraftstoff- und Heizölverteilung'
+    criteria:
+      - { text: 'Verteilter Kraftstoff in Tonnen/ Jahr', threshold: 420000 }
+      - { text: 'Verteilter Flugkraftstoff in Tonnen/Jahr', threshold: 63750 }
+  - id: 'a1_3_3_3'
+    annex: 1
+    code: '3.3.3'
+    name: 'Anlage zur zentralen standortübergreifenden Steuerung'
+    group: 'Kraftstoff- und Heizölverteilung'
+    criteria:
+      - { text: 'Verteilter Kraftstoff in Tonnen/ Jahr', threshold: 420000 }
+      - { text: 'Verteilter Flugkraftstoff in Tonnen/Jahr', threshold: 63750 }
+      - { text: 'Verteiltes Heizöl in Tonnen/Jahr', threshold: 620000 }
+  - id: 'a1_3_4_1'
+    annex: 1
+    code: '3.4.1'
+    name: 'Anlagen oder Systeme zur zentralen kommerziellen Steuerung'
+    group: 'Mineralölhandel'
+    criteria:
+      - { text: 'Abgewickeltes Erdöl in Tonnen/ Jahr', threshold: 4400000 }
+      - { text: 'Abgewickelter Kraftstoff in Tonnen/Jahr', threshold: 420000 }
+      - { text: 'Abgewickelter Flugkraftstoff in Tonnen/Jahr', threshold: 63750 }
+      - { text: 'Abgewickeltes Heizöl in Tonnen/Jahr', threshold: 620000 }
+  - id: 'a1_4_1_1'
+    annex: 1
+    code: '4.1.1'
+    name: 'Heizwerk'
+    group: 'Erzeugung von Fernwärme'
+    criteria:
+      - { text: 'Ausgeleitete Wärmeenergie in GWh/Jahr', threshold: 2300 }
+  - id: 'a1_4_1_2'
+    annex: 1
+    code: '4.1.2'
+    name: 'Heizkraftwerk'
+    group: 'Erzeugung von Fernwärme'
+    criteria:
+      - { text: 'Ausgeleitete Wärmeenergie in GWh/Jahr', threshold: 2300 }
+  - id: 'a1_4_2_1'
+    annex: 1
+    code: '4.2.1'
+    name: 'Fernwärmenetz'
+    group: 'Verteilung von Fernwärme'
+    criteria:
+      - { text: 'Angeschlossene Haushalte', threshold: 250000 }
+  - id: 'a1_4_3_1'
+    annex: 1
+    code: '4.3.1'
+    name: 'Anlage zur zentralen standortübergreifenden Steuerung'
+    group: 'Steuerung und Überwachung'
+    criteria:
+      - { text: 'Angeschlossene Haushalte', threshold: 250000 }
+      - { text: 'Ausgeleitete Wärmeenergie in GWh/Jahr', threshold: 2300 }
+  - id: 'a2_1_1_1'
+    annex: 2
+    code: '1.1.1'
+    name: 'Gewinnungsanlage'
+    group: 'Gewinnung'
+    criteria:
+      - { text: 'Gewonnene Wassermenge in 3 Millionen m /Jahr', threshold: 22 }
+  - id: 'a2_1_2_1'
+    annex: 2
+    code: '1.2.1'
+    name: 'Aufbereitungsanlage (Wasserwerk)'
+    group: 'Aufbereitung'
+    criteria:
+      - { text: 'Aufbereitete Trinkwassermenge 3 in Millionen m /Jahr', threshold: 22 }
+  - id: 'a2_1_3_1'
+    annex: 2
+    code: '1.3.1'
+    name: 'Wasserverteilungssystem'
+    group: 'Verteilung'
+    criteria:
+      - { text: 'Verteilte Wassermenge in 3 Millionen m /Jahr', threshold: 22 }
+  - id: 'a2_1_4_1'
+    annex: 2
+    code: '1.4.1'
+    name: 'Leitzentrale'
+    group: 'Steuerung und Überwachung'
+    criteria:
+      - { text: 'Von den gesteuerten/ überwachten Anlagen gewonnene, transportierte oder aufbereitete Wassermenge in 3 Millionen m /Jahr', threshold: 22 }
+  - id: 'a2_2_1_1'
+    annex: 2
+    code: '2.1.1'
+    name: 'Kanalisation'
+    group: 'Siedlungsentwässerung'
+    criteria:
+      - { text: 'Angeschlossene Einwohner', threshold: 500000 }
+  - id: 'a2_2_2_1'
+    annex: 2
+    code: '2.2.1'
+    name: 'Kläranlage'
+    group: 'Abwasserbehandlung und Gewässereinleitung'
+    criteria:
+      - { text: 'Ausbaugröße in Einwohnerwerten', threshold: 500000 }
+  - id: 'a2_2_3_1'
+    annex: 2
+    code: '2.3.1'
+    name: 'Leitzentrale'
+    group: 'Steuerung und Überwachung'
+    criteria:
+      - { text: 'Ausbaugrößen der Anlagen in Einwohnerwerten oder angeschlossene Einwohner der gesteuerten oder überwachten Anlagen', threshold: 500000 }
+  - id: 'a3_1_1_1'
+    annex: 3
+    code: '1.1.1'
+    name: 'Anlage oder System zur Herstellung von Lebensmitteln'
+    group: 'Lebensmittelherstellung und -behandlung'
+    criteria:
+      - { text: 'Hergestellte Lebensmittel außer Getränke in Tonnen/ Jahr', threshold: 434500 }
+      - { text: 'Hergestellte Getränke außer Getränke mit einem Alkoholgehalt von mehr als 1,2 Volumenprozent in Liter/Jahr', threshold: 350000000 }
+  - id: 'a3_1_1_2'
+    annex: 3
+    code: '1.1.2'
+    name: 'Anlage oder System zur Behandlung von Lebensmitteln'
+    group: 'Lebensmittelherstellung und -behandlung'
+    criteria:
+      - { text: 'Behandelte Lebensmittel außer Getränke in Tonnen/ Jahr', threshold: 434500 }
+      - { text: 'Behandelte Getränke außer Getränke mit einem Alkoholgehalt von mehr als 1,2 Volumenprozent in Liter/Jahr', threshold: 350000000 }
+  - id: 'a3_1_1_3'
+    annex: 3
+    code: '1.1.3'
+    name: 'Anlage oder System zur Distribution von Lebensmitteln'
+    group: 'Lebensmittelherstellung und -behandlung'
+    criteria:
+      - { text: 'Umgeschlagene Lebensmittel außer Getränke in Tonnen/Jahr', threshold: 434500 }
+      - { text: 'Umgeschlagene Getränke außer Getränke mit einem Alkoholgehalt von mehr als 1,2 Volumenprozent in Liter/Jahr', threshold: 350000000 }
+  - id: 'a3_1_1_4'
+    annex: 3
+    code: '1.1.4'
+    name: 'Anlage oder System zur zentralen Steuerung oder Überwachung'
+    group: 'Lebensmittelherstellung und -behandlung'
+    criteria:
+      - { text: 'Hergestellte, behandelte, umgeschlagene, bestellte oder in Verkehr gebrachte Lebensmittel außer Getränke aller durch die Anlage oder das System gesteuerten oder überwachten Anlagen in Tonnen/Jahr', threshold: 434500 }
+      - { text: 'Hergestellte, behandelte, umgeschlagene, bestellte oder in Verkehr gebrachte Getränke außer Getränke mit einem Alkoholgehalt von mehr als 1,2 Volumenprozent aller durch die Anlage oder das System gesteuerten oder überwachten Anlagen in Liter/Jahr', threshold: 350000000 }
+  - id: 'a3_1_2_1'
+    annex: 3
+    code: '1.2.1'
+    name: 'Anlage oder System zur Behandlung von Lebensmitteln'
+    group: 'Lebensmittelhandel'
+    criteria:
+      - { text: 'Behandelte Lebensmittel außer Getränke in Tonnen/ Jahr', threshold: 434500 }
+      - { text: 'Behandelte Getränke außer Getränke mit einem Alkoholgehalt von mehr', threshold: 350000000 }
+  - id: 'a3_1_2_2'
+    annex: 3
+    code: '1.2.2'
+    name: 'Anlage oder System zur Distribution von Lebensmitteln'
+    group: 'Lebensmittelhandel'
+    criteria:
+      - { text: 'Umgeschlagene Lebensmittel außer Getränke in Tonnen/Jahr', threshold: 434500 }
+      - { text: 'Umgeschlagene Getränke außer Getränke mit einem Alkoholgehalt von mehr als 1,2 Volumenprozent in Liter/Jahr', threshold: 350000000 }
+  - id: 'a3_1_2_3'
+    annex: 3
+    code: '1.2.3'
+    name: 'Anlage oder System zur Bestellung von Lebensmitteln'
+    group: 'Lebensmittelhandel'
+    criteria:
+      - { text: 'Bestellte Lebensmittel außer Getränke in Tonnen/ Jahr', threshold: 434500 }
+      - { text: 'Bestellte Getränke außer Getränke mit einem Alkoholgehalt von mehr als 1,2 Volumenprozent in Liter/Jahr', threshold: 350000000 }
+  - id: 'a3_1_2_4'
+    annex: 3
+    code: '1.2.4'
+    name: 'Anlage oder System zum Inverkehrbringen von Lebensmitteln'
+    group: 'Lebensmittelhandel'
+    criteria:
+      - { text: 'In Verkehr gebrachte Lebensmittel außer Getränke in Tonnen/Jahr', threshold: 434500 }
+      - { text: 'In Verkehr gebrachte Getränke außer Getränke mit einem Alkoholgehalt von mehr als 1,2 Volumenprozent in Liter/ Jahr', threshold: 350000000 }
+  - id: 'a3_1_2_5'
+    annex: 3
+    code: '1.2.5'
+    name: 'Anlage oder System zur zentralen Steuerung oder Überwachung'
+    group: 'Lebensmittelhandel'
+    criteria:
+      - { text: 'Behandelte, umgeschlagene, bestellte oder in Verkehr gebrachte Lebensmittel außer Getränke aller durch die Anlage oder das System gesteuerten oder überwachten Anlagen in Tonnen/Jahr', threshold: 434500 }
+      - { text: 'Behandelte, umgeschlagene, bestellte oder in Verkehr gebrachte Getränke außer Getränke mit einem Alkoholgehalt von mehr als 1,2 Volumenprozent aller durch die Anlage oder das System gesteuerten oder überwachten Anlagen in Liter/Jahr', threshold: 350000000 }
+  - id: 'a4_1_1_1'
+    annex: 4
+    code: '1.1.1'
+    name: 'Zugangsnetz'
+    group: 'Zugang'
+    criteria:
+      - { text: 'Teilnehmeranschlüsse des Zugangsnetzes nach § 3 Nummer 58 TKG', threshold: 100000 }
+  - id: 'a4_1_2_1'
+    annex: 4
+    code: '1.2.1'
+    name: 'Übertragungsnetz'
+    group: 'Übertragung'
+    criteria:
+      - { text: 'Vertragspartner des jeweiligen Dienstes', threshold: 100000 }
+  - id: 'a4_1_2_2'
+    annex: 4
+    code: '1.2.2'
+    name: 'Seekabelanlandestation'
+    group: 'Übertragung'
+    criteria:
+      - { text: 'Anzahl der angebundenen Seekabel', threshold: 1 }
+  - id: 'a4_1_3_1'
+    annex: 4
+    code: '1.3.1'
+    name: 'IXP'
+    group: 'Vermittlung'
+    criteria:
+      - { text: 'Anzahl angeschlossener autonomer Systeme (Jahresdurchschnitt)', threshold: 100 }
+  - id: 'a4_1_4_1'
+    annex: 4
+    code: '1.4.1'
+    name: 'DNS-Resolver'
+    group: 'Steuerung'
+    criteria:
+      - { text: 'Anzahl der Vertragspartner des Zugangsnetzes, in dem der DNS-Resolver betrieben wird', threshold: 100000 }
+  - id: 'a4_1_4_2'
+    annex: 4
+    code: '1.4.2'
+    name: 'Autoritativer DNS-Server'
+    group: 'Steuerung'
+    criteria:
+      - { text: 'Anzahl der Domains, für die der Server autoritativ ist oder die aus der Zone delegiert werden', threshold: 250000 }
+  - id: 'a4_1_4_3'
+    annex: 4
+    code: '1.4.3'
+    name: 'Top-Level-Domain-Name-Registry'
+    group: 'Steuerung'
+    criteria:
+      - { text: 'Anzahl der Domains, die verwaltet oder betrieben werden', threshold: 250000 }
+  - id: 'a4_2_1_1'
+    annex: 4
+    code: '2.1.1'
+    name: 'Rechenzentrum (Housing)'
+    group: 'Housing'
+    criteria:
+      - { text: 'Vertraglich vereinbarte Leistung in MW', threshold: 3.5 }
+  - id: 'a4_2_2_1'
+    annex: 4
+    code: '2.2.1'
+    name: 'Serverfarm (Hosting)'
+    group: 'IT-Hosting'
+    criteria:
+      - { text: 'Anzahl der für Nutzer betriebenen physischen Instanzen (Jahresdurchschnitt)', threshold: 10000 }
+      - { text: 'Anzahl der für Nutzer betriebenen virtuellen Instanzen (Jahresdurchschnitt)', threshold: 15000 }
+  - id: 'a4_2_2_2'
+    annex: 4
+    code: '2.2.2'
+    name: 'Content Delivery Network'
+    group: 'IT-Hosting'
+    criteria:
+      - { text: 'Ausgeliefertes Datenvolumen (in TByte/ Jahr)', threshold: 75000 }
+  - id: 'a4_2_3_1'
+    annex: 4
+    code: '2.3.1'
+    name: 'Anlage zur Erbringung von Vertrauensdiensten'
+    group: 'Vertrauensdienste'
+    criteria:
+      - { text: 'Anzahl der ausgegebenen qualifizierten Zertifikate', threshold: 500000 }
+      - { text: 'Anzahl der Zertifikate zur Authentifizierung öffentlich zugänglicher Server (Serverzertifikate, z. B. für Webserver, E- Mailserver, Cloudserver (z. B. TLS/SSL-Zertifikate))', threshold: 10000 }
+  - id: 'a5_1_1'
+    annex: 5
+    code: '1.1'
+    name: 'Krankenhaus'
+    group: 'Stationäre medizinische Versorgung'
+    criteria:
+      - { text: 'Vollstationäre Fallzahl/Jahr', threshold: 30000 }
+  - id: 'a5_2_1_1'
+    annex: 5
+    code: '2.1.1'
+    name: 'Produktionsstätte'
+    group: 'Herstellung'
+    criteria:
+      - { text: 'Umsatz in Euro/Jahr', threshold: 90680000 }
+  - id: 'a5_2_2_1'
+    annex: 5
+    code: '2.2.1'
+    name: 'Abgabestelle'
+    group: 'Abgabe'
+    criteria:
+      - { text: 'Umsatz in Euro/Jahr', threshold: 90680000 }
+  - id: 'a5_3_1_1'
+    annex: 5
+    code: '3.1.1'
+    name: 'Produktionsstätte'
+    group: 'Herstellung'
+    criteria:
+      - { text: 'In Verkehr gebrachte Packungen/Jahr', threshold: 4650000 }
+  - id: 'a5_3_1_2'
+    annex: 5
+    code: '3.1.2'
+    name: 'Blut- oder Plasmaspendensteuerungssystem'
+    group: 'Herstellung'
+    criteria:
+      - { text: 'Hergestellte oder in Verkehr gebrachte Produkte/Jahr', threshold: 34000 }
+  - id: 'a5_3_2_1'
+    annex: 5
+    code: '3.2.1'
+    name: 'Betriebs- und Lagerraum'
+    group: 'Vertrieb'
+    criteria:
+      - { text: 'Umgeschlagene Packungen/Jahr', threshold: 4650000 }
+  - id: 'a5_3_2_2'
+    annex: 5
+    code: '3.2.2'
+    name: 'Anlage oder System zum Vertrieb verschreibungspflichtiger Arzneimittel'
+    group: 'Vertrieb'
+    criteria:
+      - { text: 'Transportierte Packungen/ Jahr', threshold: 4650000 }
+  - id: 'a5_3_3_1'
+    annex: 5
+    code: '3.3.1'
+    name: 'Apotheke'
+    group: 'Abgabe'
+    criteria:
+      - { text: 'Abgegebene Packungen/ Jahr', threshold: 4650000 }
+  - id: 'a5_4_1'
+    annex: 5
+    code: '4.1'
+    name: 'Labor'
+    group: 'Laboratoriumsdiagnostik'
+    criteria:
+      - { text: 'Anzahl der Aufträge/Jahr', threshold: 1500000 }
+  - id: 'a5_4_2'
+    annex: 5
+    code: '4.2'
+    name: 'Laborinformationsverbund'
+    group: 'Laboratoriumsdiagnostik'
+    criteria:
+      - { text: 'Kumulierte Anzahl der Aufträge im Verbund/Jahr', threshold: 1500000 }
