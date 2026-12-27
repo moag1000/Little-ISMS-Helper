@@ -344,8 +344,10 @@ register:
         active: Aktiv
         archived: Archiviert
     badge:
+        incomplete: Unvollständig
         overdue: Überfällig
     state:
+        incomplete: Unvollständig
         archived: Archiviert
         review_overdue: Prüfung überfällig
         active: Aktuell

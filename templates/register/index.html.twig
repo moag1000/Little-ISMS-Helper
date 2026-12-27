@@ -92,6 +92,7 @@
                             <td>{{ entry.effectiveOwner ?? '—' }}</td>
                             <td>
                                 {{ entry.nextReviewDate|fa_date }}
+                                {% if entry.incomplete %}{{ _pill.render('register.badge.incomplete'|trans({}, 'register'), 'warning', { size: 'sm' }) }}{% endif %}
                                 {% if entry.reviewOverdue %}{{ _pill.render('register.badge.overdue'|trans({}, 'register'), 'danger', { size: 'sm' }) }}{% endif %}
                             </td>
                             {% if type.value == 'role' %}
