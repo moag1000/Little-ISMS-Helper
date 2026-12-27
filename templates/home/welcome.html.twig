@@ -95,7 +95,7 @@
     </div>
 
     {# Compliance Wizards Section (only if incomplete) #}
-    {% if compliance_wizards|length > 0 %}
+    {% if compliance_wizards|length > 0 and route_accessible('app_compliance_wizard_index') %}
         <div class="row justify-content-center mb-5" id="compliance-wizards">
             <div class="col-lg-10 col-xl-8">
                 {% embed '_components/_card.html.twig' with {borderColor: 'info', class: 'shadow-sm', compliance_wizards: compliance_wizards} only %}
