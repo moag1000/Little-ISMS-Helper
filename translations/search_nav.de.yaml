@@ -151,7 +151,7 @@ search_nav:
         label: 'Leitungs-Dashboard'
         description: 'Lage, Risiken und Compliance für die Geschäftsleitung'
     app_certification_bundle_index:
-        label: 'Audit-Paket und Zertifizierungsbündel'
+        label: 'Audit-Paket und Zertifizierungspaket'
         description: 'Nachweise je Framework als ZIP mit Prüfsumme laden'
     app_compliance_mapping_hub:
         label: 'Mapping-Hub'

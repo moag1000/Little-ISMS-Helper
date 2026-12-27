@@ -36,7 +36,7 @@ access_review:
     privileged: Nur privilegierte Rollen
 
   scope_help: >
-    "Alle Nutzer" erfasst jeden aktiven Nutzer im Mandanten.
+    "Alle Nutzer" erfasst jeden aktiven Nutzer in der Organisation.
     "Nur privilegierte Rollen" beschränkt die Prüfung auf erhöhte Rollen
     (ROLE_ADMIN, ROLE_MANAGER, ROLE_SUPER_ADMIN und Persona-Rollen).
 

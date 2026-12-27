@@ -149,7 +149,7 @@ admin:
             users: { label: 'Benutzer', desc: 'Konten, Status, Sperrungen' }
             roles: { label: 'Rollen', desc: 'Organisations-Rollen und Vorlagen' }
             permissions: { label: 'Berechtigungen', desc: 'Wer darf was: alle Rechte je Rolle auf einen Blick' }
-            sso: { label: 'SSO', desc: 'Anmeldung über das Firmenkonto (OIDC), Freigaben, Domains' }
+            sso: { label: 'SSO', desc: 'Anmeldung über das Firmenkonto (OIDC oder SAML), Freigaben, Domains' }
             sessions: { label: 'Sitzungen', desc: 'Wer gerade angemeldet ist, Benutzer abmelden' }
             mfa: { label: 'Zwei-Faktor-Anmeldung (MFA)', desc: 'Zweiten Faktor einrichten, Backup-Codes verwalten' }
             frameworks: { label: 'Compliance-Frameworks', desc: 'ISO, BSI, NIS2, DORA aktivieren / laden' }
@@ -1073,7 +1073,7 @@ admin:
                 description: 'Automatisierte Report-Auslieferung per E-Mail-Digest zu konfigurierbaren Zeitplänen'
                 name: 'Geplante Berichte'
             portfolio_reports:
-                description: 'Mandanten-übergreifende Rollup-Reports für Holding-CISO und Konzern-Auditor'
+                description: 'Rollup-Reports über alle Organisationen für Holding-CISO und Konzern-Auditor'
                 name: 'Portfolio- & Konzern-Reports'
             mris:
                 description: 'Tenant-scoped Custom-Framework nach Peddi 2026, MRIS v1.5: Standfest/Degradiert/Reibung-Klassifikation für SoA-Controls. Off-by-default — Nische.'

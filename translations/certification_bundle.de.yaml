@@ -2,7 +2,7 @@ certification_bundle:
     audit_package:
         title: 'Audit-Paket je Framework'
         intro: 'Alle Nachweise eines Frameworks als ZIP mit Prüfsumme (SHA-256). Nur lesend.'
-    title: 'Zertifizierungs-Dokumentenpaket'
+    title: 'Zertifizierungspaket'
     subtitle: 'Alle ISMS-Dokumente in einem ZIP-Archiv für den Auditor'
     breadcrumb: 'Zertifizierungs-Paket'
     generate: 'Paket generieren'
@@ -39,7 +39,7 @@ certification_bundle:
         desc_metadata: 'Export-Metadaten mit SHA-256-Integritätsprüfung'
         note_generation: 'Die Generierung kann je nach Datenmenge einige Sekunden dauern.'
     warning_gaps: 'Es gibt noch %count% offene Gaps — das Paket wird trotzdem generiert.'
-    success: Zertifizierungs-Dokumentenpaket generiert.
+    success: Zertifizierungspaket erstellt.
 
     konzern_export:
         title: 'Konzern-Bundle (Holding)'

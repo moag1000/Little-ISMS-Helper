@@ -133,7 +133,7 @@ admin:
             users: { label: 'Users', desc: 'Accounts, status, lockouts' }
             roles: { label: 'Roles', desc: 'Organization roles and templates' }
             permissions: { label: 'Permissions', desc: 'Who may do what: all permissions per role at a glance' }
-            sso: { label: 'SSO', desc: 'Sign-in with the company account (OIDC), approvals, domains' }
+            sso: { label: 'SSO', desc: 'Sign-in with the company account (OIDC or SAML), approvals, domains' }
             sessions: { label: 'Sessions', desc: 'Who is signed in right now, sign users out' }
             mfa: { label: 'Two-factor sign-in (MFA)', desc: 'Set up second factors, manage backup codes' }
             frameworks: { label: 'Compliance frameworks', desc: 'Activate / load ISO, BSI, NIS2, DORA' }

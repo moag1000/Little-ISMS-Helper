@@ -284,7 +284,7 @@ user:
         top_mgmt: 'Top management (ISO 27001 5.1, 9.3, NIS-2 Art. 20): approves management decisions, high risk acceptances and the management review, reads everything, changes nothing operational. Admins do not get this role automatically.'
     top_management_hint:
         title: 'Who is your top management?'
-        body: 'Top-management approvals (decisions, high risk acceptances, closing the management review) now need the Top management role. Admins no longer inherit it, and nobody in your organisation holds it yet. Assign it to your management, including yourself if you belong to it.'
+        body: 'Top-management approvals (decisions, high risk acceptances, closing the management review) now need the Top management role. Admins no longer inherit it, and nobody in your organisation holds it yet. Assign it to your management. If you belong to it yourself, you cannot give it to yourself: another person with administration rights assigns it to you. If you are the only administrator, first create a second account with administration rights for that.'
         body_ask_admin: 'Top-management approvals (decisions, high risk acceptances, closing the management review) need the Top management role, and nobody in your organisation holds it yet. Ask an admin to assign it to your management.'
         cta: 'Assign the Top management role'
     role_hierarchy:
