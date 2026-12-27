@@ -50,7 +50,7 @@
 
             <div class="field">
                 <span class="label">{{ 'emails.workflow.workflow_status'|trans({}, 'emails') }}:</span>
-                <span class="value">{{ instance.status|upper }}</span>
+                <span class="value">{{ instance.status|status_label }}</span>
             </div>
 
             {% if instance.initiatedBy %}

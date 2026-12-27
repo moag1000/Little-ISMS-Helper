@@ -19,7 +19,7 @@
 
             <div style="background: white; padding: 12px; border-left: 4px solid #f59e0b; margin: 16px 0;">
                 <p style="margin: 0;"><strong>Finding:</strong> {{ finding.title|default('—') }}</p>
-                {% if finding.severity is defined %}<p style="margin: 4px 0 0 0;"><strong>Severity:</strong> {{ finding.severity|upper }}</p>{% endif %}
+                {% if finding.severity is defined %}<p style="margin: 4px 0 0 0;"><strong>{{ 'emails.incident.severity'|trans({}, 'emails') }}:</strong> {{ finding.severity|status_label }}</p>{% endif %}
                 <p style="margin: 4px 0 0 0;"><strong>Corrective Action:</strong> {{ ca.title|default('—') }}</p>
                 {% if plannedCompletionDate %}
                     <p style="margin: 4px 0 0 0;"><strong>{{ 'emails.ui_text.planned_completion'|trans({}, 'emails') }}</strong> {{ plannedCompletionDate|fa_date }} ({{ 'emails.auto_reaction.ca.target_30d'|trans({}, 'emails')|default('30-day target') }})</p>
