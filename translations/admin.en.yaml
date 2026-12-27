@@ -56,7 +56,9 @@ admin:
         error:
             no_file_uploaded: 'No file uploaded.'
             invalid_file_format: 'Invalid file format. Only .json, .gz or .zip files are allowed.'
-            upload_failed: 'File upload failed: %message%'
+            upload_failed: 'The file could not be uploaded. Please try again; if it fails again, the reason is in the system log.'
+            unreadable: 'The file is not a readable backup of this system (damaged or packed wrongly). It was not saved.'
+            csrf: 'The page was open too long. Please reload it and try again.'
     sso_provider:
         success:
             deleted: 'SSO provider deleted.'
@@ -1651,6 +1653,20 @@ admin:
             lifecycle_redirect: 'Roles, four eyes and reason of the status transitions are set under transition overrides.'
             lifecycle_has_transitions: 'This is a lifecycle configuration. Adjust its transitions under lifecycle overrides.'
     queue:
+        job_name:
+            backup_create: 'Create backup'
+            backup_restore: 'Restore backup'
+            data_export_dispatch: 'Data export'
+            data_repair_assign_orphans: 'Assign orphaned records'
+            data_repair_execute_migrations: 'Run database update'
+            data_repair_fix_all_orphans: 'Assign all orphaned records'
+            data_repair_fix_tenant_mismatches: 'Fix wrong organisation assignments'
+            data_repair_reconcile_schema: 'Align database structure'
+            data_repair_run_integrity_check: 'Data integrity check'
+            data_repair_scan_broken_refs: 'Scan for broken references'
+            data_repair_scan_duplicates: 'Scan for duplicates'
+            data_repair_scan_health: 'Check data health'
+            data_repair_scan_orphans: 'Scan for orphaned records'
         title: 'Queue Status'
         badge: 'Async Worker'
         subtitle: 'Heartbeat, queue depth, recently processed jobs, and manual emergency-trigger for shared-hosting deployments.'

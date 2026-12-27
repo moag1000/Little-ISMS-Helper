@@ -119,11 +119,11 @@
     </div>
 
     {% if unplaced|length > 0 %}
-        {% set _names = unplaced|map(s => '<a href="' ~ path('app_location_edit', { id: s.id }) ~ '">' ~ s.name|e ~ '</a>')|join(', ') %}
+        {% set _unplaced_body %}{{ 'location.map.unplaced.body'|trans({}, 'locations') }} {% for _s in unplaced %}<a href="{{ path('app_location_edit', { id: _s.id }) }}">{{ _s.name }}</a>{{ not loop.last ? ', ' }}{% endfor %}{% endset %}
         {{ _fa_alert.render({
             variant: 'info',
             title: 'location.map.unplaced.title'|trans({ '%count%': unplaced|length }, 'locations'),
-            body: 'location.map.unplaced.body'|trans({}, 'locations') ~ ' ' ~ _names
+            body: _unplaced_body
         }) }}
     {% endif %}
     {% set _can_refine = is_granted('ROLE_MANAGER') and (unsaved > 0 or (online_enabled and coarse|length > 0)) %}

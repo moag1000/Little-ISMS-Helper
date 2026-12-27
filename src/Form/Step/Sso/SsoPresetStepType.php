@@ -23,7 +23,7 @@ final class SsoPresetStepType extends AbstractType
         }
 
         $builder->add('presetType', ChoiceType::class, [
-            'label' => 'sso.wizard.step1.preset_label',
+            'label' => false,
             'choices' => $presetChoices,
             'expanded' => true,
             'required' => true,

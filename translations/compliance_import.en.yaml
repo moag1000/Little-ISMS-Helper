@@ -133,6 +133,7 @@ compliance_import:
             search_active: "Search active: %type% #%id% (all matching events across sessions)"
     flash:
         no_file: "No file was uploaded."
+        file_rejected: "The file was rejected: only the listed file types within the size limit are accepted, and the content must match the file type."
         unsupported_format: "The selected format is not supported."
         upload_dir_failed: "The upload directory could not be created."
         upload_failed: "The file could not be stored."

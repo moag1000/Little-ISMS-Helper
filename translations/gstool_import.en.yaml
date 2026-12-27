@@ -38,6 +38,7 @@ gstool_import:
     error:
         no_tenant: No organization active. Please select an organization first.
         upload_failed: Upload failed.
+        file_rejected: 'The file was rejected: only XML files within the size limit are accepted, and the content must match the file type.'
     tab:
         assets: Zielobjekte → Assets
         bausteine: Bausteine

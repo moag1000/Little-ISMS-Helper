@@ -61,7 +61,9 @@
     {% if tokens_by_user|length == 0 %}
         {{ _fa_empty_state.render({
             mood: 'sleeping',
-            title: 'mfa_token.empty'|trans({}, 'mfa')
+            title: 'mfa_token.empty'|trans({}, 'mfa'),
+            text: 'mfa_token.empty_text'|trans({}, 'mfa'),
+            actions: [{ label: 'mfa_token.empty_action'|trans({}, 'mfa'), variant: 'primary', href: path('admin_settings_security') }]
         }) }}
     {% else %}
         {% for user_id, user_data in tokens_by_user %}

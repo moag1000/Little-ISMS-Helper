@@ -834,6 +834,24 @@ class BackupService
     }
 
     /**
+     * Moves an uploaded backup into place and makes sure it can be read as a backup. A file that passes
+     * the type check but is damaged or packed wrongly is deleted again and refused now, not only when
+     * someone later tries to restore it.
+     *
+     * @throws \UnexpectedValueException when the file is not a readable backup
+     */
+    public function storeUploadedBackup(\Symfony\Component\HttpFoundation\File\UploadedFile $file, string $directory, string $filename): void
+    {
+        $file->move($directory, $filename);
+        try {
+            $this->loadBackupFromFile($directory . '/' . $filename);
+        } catch (\Throwable $unreadable) {
+            @unlink($directory . '/' . $filename);
+            throw new \UnexpectedValueException('Backup upload unreadable: ' . $unreadable->getMessage(), 0, $unreadable);
+        }
+    }
+
+    /**
      * An uploaded file belongs to the organisation of the admin who uploaded it,
      * whatever its metadata claims: the sidecar records the uploader's scope, so
      * a crafted file naming another organisation never shows up in that

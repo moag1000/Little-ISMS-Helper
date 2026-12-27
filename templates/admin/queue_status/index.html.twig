@@ -243,7 +243,9 @@
                                 {% set statusTone = status_tone('async_job', jobStatus) %}
                                 <tr class="fa-table__row">
                                     <td class="fa-table__cell">
-                                        <code class="small">{{ job.name|default('—') }}</code>
+                                        {% set _jobKey = 'admin.queue.job_name.' ~ (job.name|default('')|replace({'admin.': '', '.': '_'})) %}
+                                        {% set _jobLabel = _jobKey|trans({}, 'admin') %}
+                                        {{ _jobLabel != _jobKey ? _jobLabel : (job.name|default('—')|split('.')|last|replace({'_': ' '})|capitalize) }}
                                         {% if job.message %}
                                             <div class="small text-muted">{{ job.message }}</div>
                                         {% endif %}

@@ -540,6 +540,8 @@ permission:
     title: Berechtigungen
     list: Berechtigungsliste
     show: Berechtigungsdetails
+    role_name: Rolle
+    users: Benutzer
     category: Kategorie
     action: Aktion
     description: Beschreibung

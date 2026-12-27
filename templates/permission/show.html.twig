@@ -106,10 +106,10 @@
                 } %}
                     {% block table_head %}
                         <tr>
-                            <th scope="col">Rollenname</th>
-                            <th scope="col">Beschreibung</th>
-                            <th scope="col">Benutzer</th>
-                            <th scope="col" class="text-end">Aktion</th>
+                            <th scope="col">{{ 'permission.role_name'|trans({}, 'messages') }}</th>
+                            <th scope="col">{{ 'permission.description'|trans({}, 'messages') }}</th>
+                            <th scope="col">{{ 'permission.users'|trans({}, 'messages') }}</th>
+                            <th scope="col" class="text-end">{{ 'permission.action'|trans({}, 'messages') }}</th>
                         </tr>
                     {% endblock %}
                     {% block table_body %}

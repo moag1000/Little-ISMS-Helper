@@ -201,6 +201,8 @@ mfa_token:
         active: Aktiv
         users: Benutzer
     empty: 'Keine MFA-Token vorhanden'
+    empty_text: 'Jede Person richtet ihr Token selbst in ihrem Profil ein. Wer es nicht tun soll, muss es nicht: Verpflichtend wird es erst, wenn Sie unter Systemeinstellungen > Sicherheit eine Rolle dafür ankreuzen.'
+    empty_action: 'Zur Sicherheitseinstellung'
     setup_new: 'Neues Token einrichten'
     type:
         totp: 'TOTP (Authenticator App)'

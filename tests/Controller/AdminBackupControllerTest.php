@@ -384,12 +384,13 @@ class AdminBackupControllerTest extends WebTestCase
         mkdir($tmp);
         file_put_contents($tmp . '/evil.json', "<?php echo 'php, not json'; ?>\n");
         file_put_contents($tmp . '/fake.gz', 'not gzip at all');
+        file_put_contents($tmp . '/truncated.json', '{"metadata": {"version": "1.0"}, "data": [');
         file_put_contents($tmp . '/real.json', (string) json_encode(['metadata' => ['version' => '1.0'], 'data' => []]));
         $backupDir = static::getContainer()->getParameter('kernel.project_dir') . '/var/backups';
         $before = glob($backupDir . '/uploaded_*') ?: [];
 
         try {
-            foreach (['evil.json', 'fake.gz'] as $name) {
+            foreach (['evil.json', 'fake.gz', 'truncated.json'] as $name) {
                 $this->sameOriginRequest('POST', '/en/admin/data/backup/upload', [], [
                     'backup_file' => new UploadedFile($tmp . '/' . $name, $name, null, null, true),
                 ]);

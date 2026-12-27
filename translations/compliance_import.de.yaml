@@ -133,6 +133,7 @@ compliance_import:
             search_active: "Suche aktiv: %type% #%id% (alle passenden Ereignisse über Sessions hinweg)"
     flash:
         no_file: "Es wurde keine Datei hochgeladen."
+        file_rejected: "Die Datei wurde abgelehnt: erlaubt sind nur die angegebenen Dateitypen, innerhalb der Größengrenze, und der Inhalt muss zum Dateityp passen."
         unsupported_format: "Das ausgewählte Format wird nicht unterstützt."
         upload_dir_failed: "Das Upload-Verzeichnis konnte nicht angelegt werden."
         upload_failed: "Die Datei konnte nicht gespeichert werden."
