@@ -33,12 +33,14 @@ gültige Billigung besteht. Die Vorlage ist vorbefüllt:
 | Sicherheitsziele | offene Ziele mit Sollwert und Termin | 12 Monate |
 | Ressourcen | Ressourcenbedarf der letzten Managementbewertung | — |
 | NIS-2-Risikomanagementmaßnahmen (Modul NIS-2/DORA) | umgesetzte von anwendbaren Maßnahmen | 12 Monate |
-| DORA: IKT-Risikomanagementrahmen, Resilienzstrategie, Drittparteienstrategie (Modul NIS-2/DORA) | Vorlage mit Normbezug | 12 Monate |
+| DORA: IKT-Risikomanagementrahmen, Resilienzstrategie, Drittparteienstrategie (Modul NIS-2/DORA, nur für DORA-pflichtige Organisationen) | Vorlage mit Normbezug | 12 Monate |
 
 Eine neue Billigung ersetzt die ältere derselben Art (Status „Ersetzt“).
 
 Ohne Vorlage festgehalten werden: Risikoakzeptanzen auf Leitungsebene, der
-Abschluss einer Managementbewertung und jede automatische Risikoakzeptanz.
+Abschluss einer Managementbewertung und jede automatische Risikoakzeptanz. Die
+Risikoakzeptanz einer Auslagerung legt die Lieferantenseite vor (Modul Lieferanten);
+erst die Billigung setzt dort die Akzeptanz auf Leitungsebene.
 
 ## Automatische Risikoakzeptanz
 
@@ -89,7 +91,7 @@ Risikoakzeptanzen oberhalb der Manager-Stufe entscheidet die Leitung
 - **Leitungs-Dashboard**, oben: „Zu entscheiden“ (offene Vorlagen mit
   Billigen/Ablehnen, fehlende oder bald endende Billigungen) und „Letzte
   Entscheidungen“.
-- **Mein Tag**: Kategorie „Leitungsentscheidungen“ (aus der Fristenquelle), mit denselben Knöpfen.
+- **Mein Tag**: Kategorie „Leitungsentscheidungen offen“ (aus der Fristenquelle), mit denselben Knöpfen.
 - **Fristenquellen**: offene Vorschläge (`management_decision`, an `ROLE_TOP_MGMT`) und offene Aufgaben aus der Managementbewertung (`management_review_action`, an die verantwortliche Person, sonst ISB/CISO) melden sich als Fristenquelle; Mein Tag und die Sammelmail lesen sie von dort.
 - **Vorbereiten**: Billigungen, die fehlen oder in 60 Tagen enden (Leitlinie, Risikokriterien, SoA, Ziele, Ressourcen, mit NIS-2 auch die Maßnahmen nach Art. 20), stehen beim ISB/CISO in Mein Tag („Leitungsentscheidungen vorbereiten“, Quelle `standing_approval`), bis eine Vorlage eingereicht ist. Das Leitungs-Dashboard zeigt dieselbe Liste unter „fehlt“.
 - **Management-Review anstehend**: die Leitung wird mitinformiert, vorbereitet wird es vom eingetragenen Prüfer, sonst vom ISB/CISO.

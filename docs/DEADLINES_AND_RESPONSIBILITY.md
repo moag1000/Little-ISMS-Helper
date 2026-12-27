@@ -175,7 +175,11 @@ informed. The compliance check for Art. 20 (2) counts the same people
 **Statutory reports on an incident** (`ReportingDutySource`, `ReportingPlanner`):
 besides the NIS-2 24 h / 72 h / one-month and DORA reports, an intermediate report
 the authority requests (Art. 23 (4) (c)) becomes a duty once the request is
-recorded on the incident ("Zwischenbericht angefordert", due date given or 72 h).
+recorded on the incident (button "Anforderung erfassen", due date given or 72 h).
+Manufacturers of products with digital elements (organisation flag) also owe the CRA
+reports of Art. 14 (24 h, 72 h, final report after 14 days or one month, depending on
+the kind) once a manager has classified the incident; the times and what the tool does
+not cover are in [NIS2.md](NIS2.md) section 10.
 The NIS-2 significance thresholds (financial loss, affected persons) are set per
 organisation under Admin > Incident-SLAs. DORA reports export as JSON per phase
 (`DoraIncidentReportExport`, Art. 19 / RTS 2025/302).
@@ -202,10 +206,11 @@ A DE + EN label `my_day.section.<bucket>` / `my_day.kpi.<bucket>` is required;
 
 Duties the norms repeat but no record carries a date for live in
 `RecurringDutyCatalog` (key, module, NIS-2/DORA scope, norm reference, default
-interval, fallback roles): risk acceptance criteria (6.1.2), SoA review
-(6.1.3 d), key rotation (A.8.24), access
-recertification (A.5.18), BIA (ISO 22301 8.2.2), BC exercise (8.5), TOM review
-(DSGVO Art. 32), NIS-2 measures review (Art. 21), DORA register of information and exit plans (Art. 28).
+interval, fallback roles; 14 entries, yearly unless named): risk acceptance criteria (6.1.2), SoA review
+(6.1.3 d), key rotation and crypto-agility review (A.8.24), backup restore test (A.8.13), ICT continuity test (A.5.30),
+access review campaign (A.5.18, every 6 months), privileged access review (A.8.2, every 3 months), BIA (ISO 22301 8.2.2),
+BC exercise (8.5), TOM review (DSGVO Art. 32), NIS-2 measures review (Art. 21), DORA register of information
+and exit plans (Art. 28).
 
 `RecurringDutyService::applicable()` seeds one `RecurringDuty` row per
 organisation the first time a duty applies (module active, organisation in
@@ -366,6 +371,9 @@ is asked for. Reminders and approvals still go through the resolver.
 
 One path sends every reminder: `app:send-reminders`, run by the scheduler every
 15 minutes. There is no reminder command per duty.
+
+The mail and its link are in the recipient's language: the language of the account, else the organisation's, else German
+(`ObligationReminderService::localeOf()`).
 
 - **Daily digest**: one mail per person with everything in their My Day list
   that is due within the source's lead days or overdue. It goes out at the

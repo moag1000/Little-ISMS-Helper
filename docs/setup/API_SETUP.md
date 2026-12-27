@@ -141,7 +141,9 @@ Two ways:
 
 - **Browser session** (logged in via `/login`): read and write with the rights of the form.
 - **API token** (read only): create one under *Profile → API tokens* (`/de/profile/api-tokens`); the
-  plain token is shown once, only its SHA-256 hash is stored. Tokens can expire and be revoked.
+  plain token is shown once, only its SHA-256 hash is stored. Creating one needs the current password or a code
+  of the second factor (form fields `current_password` / `mfa_code`; scripts that post the form need the field).
+  Tokens can expire and be revoked.
 
 ```bash
 curl -H "Authorization: Bearer <token>" http://localhost:8000/api/risks
@@ -153,7 +155,7 @@ Token rules (`api_token` firewall, `App\Security\ApiTokenAuthenticator`):
 - accepted only on `/api` and `/mcp`; on every other path the answer is 401;
 - write verbs answer 405 everywhere except `POST /mcp` (`ReadOnlyApiSubscriber`);
 - the token acts with its user's roles and organisation; a deactivated user (or a user of a deactivated
-  organisation) is refused (`UserChecker`), and deactivating a user revokes their tokens;
+  organisation) is refused (`UserChecker`), deactivating a user revokes their tokens, and so does every new password of the account (profile, administrator, "Passwort vergessen?", invitation, import);
 - 20 failed token attempts per client IP in 10 minutes → 429 (`api_auth_failure` limiter).
 
 ### Create a Risk (session)

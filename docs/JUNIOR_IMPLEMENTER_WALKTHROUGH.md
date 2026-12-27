@@ -15,7 +15,7 @@ Wohin Sie nach dem Login kommen, hängt von Ihrer Rolle ab:
 | Administrator, Manager | **Dashboard** |
 | CISO, ISB, Risk Manager, Compliance Manager, DSB, BCM-Beauftragter, Leitung | das eigene Persona-Dashboard, siehe [Persona-Dashboards](user-guide/PERSONA_DASHBOARDS.md) |
 
-Rufen Sie `/` direkt auf, erscheint zunächst die **Willkommensseite** mit dringenden Aufgaben, offenen Compliance-Wizards und den aktiven Modulen. Mit dem Haken „Begrüßungsseite nicht mehr anzeigen“ überspringen Sie sie künftig.
+Rufen Sie `/` direkt auf, erscheint zunächst die **Willkommensseite** mit dringenden Aufgaben, offenen Compliance-Wizards und den aktiven Modulen. Mit dem Haken „Beim nächsten Login direkt zum Dashboard“ überspringen Sie sie künftig.
 
 ![Welcome-Screen](sichtwechsel/img/guides/startseite.png)
 
@@ -41,6 +41,8 @@ Die Brücke zwischen beiden Normen steht unter Hilfe & Ressourcen > **ISO 9001 �
 
 | Eintrag | Inhalt |
 |---|---|
+| Mein Tag, Aktivität | oben in der Seitenleiste, ohne Untermenü |
+| Mein Cockpit | die Persona-Dashboards, nur mit einer Persona-Rolle |
 | Dashboard | Startseite, Dashboard, Analytics (ab Manager) |
 | ISMS Kern | Kontext, Interessierte Parteien, Register, SoA, Wirksamkeits-Monitor, Import, Ziele |
 | Assets & Risiken | Assets, Lieferanten, Standorte, Personen, Risiken, Risikomatrix, Risikobereitschaft, Behandlungspläne |
@@ -51,7 +53,7 @@ Die Brücke zwischen beiden Normen steht unter Hilfe & Ressourcen > **ISO 9001 �
 | Administration | Admin-Hub (ab ROLE_ADMIN) |
 | Hilfe & Ressourcen | ISO 9001 → 27001 Brücke, Glossar, Tastenkürzel |
 
-Menüpunkte erscheinen nur, wenn das Modul aktiv ist und Ihre Rolle es erlaubt (Administration > Module). Strg/Cmd+K öffnet die Suche mit Befehlen.
+Menüpunkte erscheinen nur, wenn das Modul aktiv ist und Ihre Rolle es erlaubt (Administration > System > Module). Die **Anzeigedichte** unten in der Seitenleiste (Einfach, Standard, Experte) blendet seltene Einträge aus; die Vier-Augen-Inbox, die Richtlinien-Bestätigungen und die Lieferanten-Fragebögen stehen zum Beispiel erst auf „Experte“. Strg/Cmd+K öffnet die Suche mit Befehlen.
 
 ## 3. Modul für Modul
 
@@ -76,7 +78,7 @@ Assets > **Neu**. Wichtige Felder:
 
 ### Lieferanten
 
-Lieferanten bewertet das Tool wie die Lieferantenbewertung in ISO 9001 Kapitel 8.4. Der Fragebogen läuft über Assets & Risiken > **Lieferanten-Fragebögen**. Der AVV ist das Feld „hasDPA“ samt Unterzeichnungsdatum am Lieferanten (DSGVO Art. 28). Weitere Unterauftragnehmer erfassen Sie als DORA-Unterauftragnehmer, nicht im Freitext.
+Lieferanten bewertet das Tool wie die Lieferantenbewertung in ISO 9001 Kapitel 8.4. Der Fragebogen läuft über Assets & Risiken > **Lieferanten-Fragebögen**. Den AVV tragen Sie am Lieferanten ein: „AVV vorhanden“ mit dem Datum „AVV unterschrieben am“ (DSGVO Art. 28). Weitere Unterauftragnehmer erfassen Sie als DORA-Unterauftragnehmer, nicht im Freitext.
 
 ### Risiken
 
@@ -84,6 +86,7 @@ Risiken > **Neu**. Das Formular führt durch Risikogegenstand, Beschreibung, Bew
 
 - **Betroffenes Asset**: Legen Sie Assets vorher an, sonst bleibt die Auswahl leer.
 - **Gefährdung** (Bedrohung, z. B. Feuer) und **Schwachstelle** (z. B. keine Brandmelder) sind zwei Felder; das Risiko entsteht aus beiden.
+- **Elementare Gefährdung (BSI 200-3)**: nur mit dem Modul BSI IT-Grundschutz; die Seite Compliance > **Elementare Gefährdungen** zeigt je Asset die 47 Gefährdungen und legt daraus Risiken an, siehe [BSI](BSI.md).
 - **Inhärentes Risiko** (Brutto): Eintrittswahrscheinlichkeit und Schadensauswirkung, je 1 bis 5, **vor** Maßnahmen. Eine Mini-Heatmap zeigt das Band live. Die Bandgrenzen legt Ihre Organisation unter Administration > Audit & Compliance > **Risikokriterien** fest.
 - **Restrisiko** (Netto): dieselben Skalen **nach** umgesetzten Maßnahmen. Solange nichts umgesetzt ist, lassen Sie die Felder leer.
 - **Behandlungsstrategie** und **Behandlungspläne**: Maßnahmen eines Risikos hängen am Risiko (eine Liste); der Plan übernimmt sie.
@@ -126,7 +129,7 @@ Compliance > **Compliance Frameworks** zeigt je geladenem Framework Erfüllungsg
 
 1. **Standort prüfen**: Assets & Risiken > Standorte. Fehlt „HQ Frankfurt“, legen Sie ihn an.
 2. **Asset anlegen**: Assets > Neu. Name „Laptop CFO“, Typ **Hardware**, Eigentümer der CFO oder die IT-Leitung, Standort wählen. Schutzbedarf: Finanzdaten, also Vertraulichkeit 4, Integrität 4, Verfügbarkeit 3. Speichern.
-3. **Risiko anlegen**: Risiken > Neu. Betroffenes Asset „Laptop CFO“, Gefährdung „Diebstahl“, Schwachstelle „Nutzung im öffentlichen Nahverkehr“. Bruttowerte setzen, Restrisiko leer lassen, Strategie „Vermindern“.
+3. **Risiko anlegen**: Risiken > Neu. Betroffenes Asset „Laptop CFO“, Gefährdung „Diebstahl“, Schwachstelle „Nutzung im öffentlichen Nahverkehr“. Bruttowerte setzen, Restrisiko leer lassen, Strategie „Reduzieren“.
 4. **Controls zuordnen**: SoA, Filter Kategorie „Technologische“ (z. B. A.8.1 Endgeräte). Control als anwendbar markieren und Nachweis (Gerätesteckbrief, Richtlinie) anhängen.
 5. **Schulung prüfen**: Compliance > Schulungen. Ist die Schulung zur mobilen Nutzung Pflicht, steht sie dort mit Frist.
 
@@ -134,7 +137,7 @@ Fertig ist das Asset erst, wenn Risiko, Control und Nachweis dranhängen. Die An
 
 ## 5. Wo Sie Hilfe bekommen
 
-- **Touren**: Benutzermenü oben rechts, Eintrag zur Tour (bei mehreren passenden Touren „Tour nach Rolle“).
+- **Touren**: Benutzermenü oben rechts, Eintrag „Tour neu starten“ (bei mehreren passenden Touren „Tour nach Rolle wählen“). Jede Rollentour führt in drei bis sechs Schritten durch eine Aufgabe an echten Datensätzen Ihrer Organisation; wer sie verlässt, setzt sie über „Tour fortsetzen“ fort.
 - **Vorschläge** (Tägliche Arbeit > Meine Inbox): das Tool schlägt aus Ihren Daten Zuordnungen und Entwürfe vor; Sie übernehmen oder lehnen ab. Siehe [Vorschläge](user-guide/VORSCHLAEGE.md).
 - **Alva-Hinweise**: kurze Tipps auf Detailseiten, gesammelt in der **Alva-Inbox**.
 - **Mein Tag**: Pflichten und Fristen mit Verantwortlichen, siehe [Mein Tag](user-guide/MEIN_TAG.md).

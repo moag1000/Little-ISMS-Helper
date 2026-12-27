@@ -88,17 +88,17 @@ Optionale Bereiche sind Module, die jede Organisation selbst einschaltet. Wer ke
 | Bereich | Was das Tool tut |
 |---|---|
 | **ISMS-Kern** | Assets mit Schutzbedarf, Risiken mit 5×5-Matrix und Behandlungsplänen, SoA mit den 93 Annex-A-Controls, Vorfälle, interne Audits, Managementbewertung, Ziele, [Register der Norm](docs/user-guide/REGISTER.md) (ISO 27001, Kapitel 4 bis 7) |
-| **Normen** | ISO 27001, 27701, 22301, 42001, NIS2 samt deutscher und österreichischer Umsetzung, DORA, BSI IT-Grundschutz und Grundschutz++, BSI C5, TISAX, DSGVO, BDSG, revDSG, KRITIS, EU AI Act, Cyber Resilience Act, NIST CSF, SOC 2, PCI DSS und weitere ([Liste und Laden](docs/COMPLIANCE_FRAMEWORKS_GUIDE.md)) |
+| **Normen** | ISO 27001, 27701, 22301, 42001, NIS2 samt deutscher und österreichischer Umsetzung, DORA, BSI IT-Grundschutz und Grundschutz++, BSI C5, TISAX, DSGVO, BDSG, revDSG, KRITIS, EU AI Act, Cyber Resilience Act, NIST CSF, SOC 2, PCI DSS und weitere ([Liste und Laden](docs/COMPLIANCE_FRAMEWORKS_GUIDE.md)); dazu die Betroffenheitsprüfung nach BSIG § 28 und die KRITIS-Schwellenprüfung als begründete Vorschläge ([NIS2](docs/NIS2.md)) |
 | **Erfüllung aus Daten** | Der Erfüllungsgrad einer Anforderung wird aus Controls, Datensätzen, Reifegraden und freigegebenen Mappings berechnet; Abweichungen nur mit Begründung und Prüfdatum ([Regel](docs/user-guide/ERFUELLUNG_AUS_DATEN.md)) |
 | **Geführte Bewertung** | [Compliance-Wizards](docs/user-guide/COMPLIANCE_WIZARD.md) je Norm mit Gap-Report, Richtlinien-Assistent, IT-Grundschutz-Check, Branchen-Baselines |
 | **Fristen** | [Mein Tag](docs/user-guide/MEIN_TAG.md) zeigt jeder Person ihre Freigaben, Reviews und Meldefristen (NIS2, DORA, DSGVO Art. 33); dazu Pflichtenkalender und tägliche Sammelmail ([Zuständigkeit](docs/DEADLINES_AND_RESPONSIBILITY.md)) |
 | **Leitung** | [Leitungsentscheidungen](docs/user-guide/LEITUNGSENTSCHEIDUNGEN.md) mit Vorlage, Billigung und Nachweis; Leitungs-Dashboard und One-Pager als PDF |
 | **Datenschutz** | Verarbeitungsverzeichnis, DSFA, Drittlandübermittlungen, Datenpannen mit 72-Stunden-Frist, Betroffenenanfragen, Einwilligungen |
 | **BCM** | Business-Impact-Analyse, Notfallpläne, Übungen, Krisenstab |
-| **Lieferanten und Standorte** | Lieferantenbewertung per Fragebogen, Unterauftragnehmer, DORA-Informationsregister (Export), [Standortkarte](docs/user-guide/STANDORTKARTE.md) |
+| **Lieferanten und Standorte** | Lieferantenbewertung per Fragebogen, Unterauftragnehmer, DORA-Informationsregister als xBRL-CSV-Paket ([DORA](docs/DORA.md)), [Standortkarte](docs/user-guide/STANDORTKARTE.md) |
 | **Konzern** | Organisationen mit getrennten Daten, Mutter-/Tochter-Struktur, lesende Konzernberichte ([Konzernstruktur](docs/CORPORATE_STRUCTURE.md)) |
-| **Audit** | Audit-Log mit HMAC-Kette, Audit-Freeze zum Stichtag, Audit-Paket als ZIP, nur lesende Auditor-Rolle, Konto auf ein Datum befristbar |
-| **Anbindung** | Import aus Excel/CSV, [GSTOOL](docs/features/GSTOOL_IMPORT.md) und TISAX-Workbook; [REST-API](docs/setup/API_SETUP.md) zum Lesen; [KI-Assistenten über MCP](docs/user-guide/KI_ASSISTENT_MCP.md) (standardmäßig aus); Anmeldung lokal, per OIDC, Azure oder SAML, TOTP als zweiter Faktor |
+| **Audit** | Audit-Log mit HMAC-Kette, Audit-Freeze zum Stichtag, Audit-Paket als ZIP, nur lesende Auditor-Rolle, Konto auf ein Datum befristbar, Vier-Augen-Freigabe mit eigenem Eingang |
+| **Anbindung** | Import aus Excel/CSV, [GSTOOL](docs/features/GSTOOL_IMPORT.md) und TISAX-Workbook; [REST-API](docs/setup/API_SETUP.md) (mit API-Token nur lesend); [KI-Assistenten über MCP](docs/user-guide/KI_ASSISTENT_MCP.md) (standardmäßig aus); Anmeldung lokal, per OIDC, Azure oder SAML (OIDC und SAML werden in der Oberfläche eingerichtet, SAML nur vom Super-Admin; Azure über Umgebungsvariablen), TOTP als zweiter Faktor, Einladung und Passwort-Rücksetzung per Einmal-Link |
 
 Jede Rolle (CISO, ISB, Risikomanagement, Datenschutz, Compliance, BCM, Auditor, Leitung) hat ein
 [eigenes Dashboard](docs/user-guide/PERSONA_DASHBOARDS.md). Was das Tool ableitet oder eine KI entwirft, landet als

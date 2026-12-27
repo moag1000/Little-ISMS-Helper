@@ -197,7 +197,7 @@ $response->headers->set('Content-Disposition', 'attachment; filename="report.pdf
    - Auto-sized Columns
 
 3. **Kritische & Hohe Risiken**
-   - Gefilterte Ansicht für Management
+   - Gefilterte Ansicht für Management; der Tab fehlt, wenn die Liste kein Risiko ab der Schwelle „Hoch“ der Organisation enthält
    - Gleiche Formatierung wie Tab 2
 
 **Features:**

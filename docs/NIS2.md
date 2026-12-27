@@ -20,10 +20,10 @@ da beide Rechtsakte fuer Finanzunternehmen in einem Lex-specialis-Verhaeltnis st
 ## 2. Catalogue-Laden (Commands)
 
 ```bash
-# NIS2 Basisanforderungen (70 Katalogeintraege)
+# NIS2 Basisanforderungen (laedt zusaetzlich den vollstaendigen Katalog)
 php bin/console app:load-nis2-requirements
 
-# NIS2 vollstaendiger Katalog
+# NIS2 vollstaendiger Katalog (Art. 1-46)
 php bin/console app:load-nis2-full
 
 # NIS2-UmsuCG Basisanforderungen (deutsche Umsetzung)
@@ -38,14 +38,14 @@ php bin/console app:seed-nis2-iso27001-mappings
 
 ---
 
-## 3. NIS2-Katalog — 70 Katalogeintraege
+## 3. NIS2-Katalog
 
-Der NIS2-Katalog umfasst 70 Anforderungseintraege auf Basis der Richtlinie (EU) 2022/2555,
-der ENISA Implementation Guidance und des BSI NIS2-UmsuCG.
+Der NIS2-Katalog hat zwei Teile, die nebeneinander liegen: 46 thematische Basisanforderungen
+(`app:load-nis2-requirements`, Identifier `NIS2-21.2.a`, `NIS2-21.3.a` usw.) und 68 Artikelzeilen der
+Richtlinie (EU) 2022/2555 (`app:load-nis2-full`, Identifier `Art.21`, `Art.21.2.a`, `Art.23.4` usw.). Der
+Basisbefehl ruft den vollstaendigen Katalog selbst mit auf; beide Befehle sind wiederholbar.
 
-Identifier-Schema: `NIS2-Art.X-AbsY` (nach Artikel- und Absatznummer).
-
-Datei: `src/Command/LoadNis2FullCommand.php`
+Dateien: `src/Command/LoadNis2RequirementsCommand.php`, `src/Command/LoadNis2FullCommand.php`
 
 ---
 
@@ -58,17 +58,19 @@ Datei: `src/Command/LoadNis2UmsuCGFullCommand.php`
 
 ---
 
-## 5. NIS2-Reifegradmodell (Opt C — Baseline / Enhanced)
+## 5. Reifestufen im NIS2-Wizard (Baseline / Enhanced)
 
-Das Tool implementiert ein zweistufiges Reifegradmodell fuer NIS2-Konformitaet:
+Jede Kategorie des NIS2-Compliance-Wizards beschreibt zwei Reifestufen:
 
-| Stufe | Beschreibung | Zielgruppe |
-|---|---|---|
-| **Baseline** | Mindestanforderungen Art. 21 NIS2 — grundlegende Massnahmen | Wichtige Einrichtungen (Kategorie 2) |
-| **Enhanced** | Erweiterter Reifegrad — fortgeschrittene Umsetzung | Wesentliche Einrichtungen (Kategorie 1), KRITIS |
+| Stufe | Beschreibung |
+|---|---|
+| **Baseline** | KMU-Reife, pragmatische Umsetzung |
+| **Enhanced** | audit-faehig, kontinuierliche Verbesserung |
 
-Der Reifegrad steuert, welche Anforderungen im Compliance-Wizard als obligatorisch markiert
-werden. Wesentliche Einrichtungen (Art. 3 Abs. 1 NIS2) erhalten einen strengeren Pruefpfad.
+Welche Stufe als Soll gilt, stellt ein Administrator je Organisation ein (Feld „Default Wizard-Reife-Ziel“ in den
+Compliance-Einstellungen der Organisation, Vorgabe Baseline). Die Einstellung hebt in den Kategorie-Ansichten die
+gewaehlte Stufe hervor; sie markiert keine Anforderung als Pflicht und haengt nicht an der Einstufung als
+besonders wichtige oder wichtige Einrichtung (dazu Abschnitt 10a).
 
 Compliance-Wizard-Route: `/{locale}/compliance-wizard/nis2`
 
@@ -79,7 +81,7 @@ Compliance-Wizard-Route: `/{locale}/compliance-wizard/nis2`
 Art. 23 NIS2 verpflichtet wesentliche und wichtige Einrichtungen zur Meldung erheblicher
 Sicherheitsvorfaelle an die national zustaendige Behoerde (in DE: BSI).
 
-Das Tool implementiert den BSI-MUS-Export (Meldeformat Unified Standard):
+Das Tool erzeugt den BSI-MUS-Export (MUS = Meldeumgebung des BSI) als JSON-Datei zum Hochladen, auf der Vorfallseite unter „BSI-MUS-Export“ (Rolle Manager, Modul `nis2_dora`):
 
 ```
 src/Controller/Nis2MusExportController.php
@@ -92,14 +94,14 @@ src/Service/Nis2MusExportService.php
 |---|---|---|
 | Fruehwarnung | 24 Stunden | Art. 23 Abs. 4 lit. a |
 | Erstmeldung | 72 Stunden | Art. 23 Abs. 4 lit. b |
-| Schlussbericht | 1 Monat | Art. 23 Abs. 4 lit. c |
+| Schlussbericht | 1 Monat | Art. 23 Abs. 4 lit. d |
 
 SLA-Verwaltung: `src/Entity/IncidentSlaConfig.php`
 
 ### 6.2 Cross-Reporting GDPR / NIS2
 
-Datenpannen (DataBreach) mit NIS2-Relevanz koennen direkt als NIS2-MUS-Meldung exportiert
-werden. Pfad: `DataBreach` → `Incident` → `Nis2MusExportService`.
+Eine Datenpanne (`DataBreach`) kann mit einem Vorfall (`Incident`) verknuepft sein (optional). Den
+MUS-Export liefert `Nis2MusExportService` fuer den Vorfall; eine Datenpanne ohne Vorfall hat keinen eigenen Export.
 
 ---
 
@@ -123,9 +125,9 @@ soweit die DORA-Anforderungen mindestens gleichwertig sind.
 | NIS2 Art. | EU AI Act | Thema |
 |---|---|---|
 | Art. 21 Abs. 2 lit. a | Art. 9 (Risk-Management-System) | KI-Risikorahmen |
-| Art. 21 Abs. 2 lit. b | Art. 17 (Technische Dokumentation) | Incident-Prozess fuer KI |
+| Art. 21 Abs. 2 lit. b, Art. 23 | Art. 73 (Meldung schwerwiegender Vorfaelle) | Incident-Prozess fuer KI |
 | Art. 21 Abs. 2 lit. e | Art. 13 (Transparenz) | Transparenzpflichten Hochrisiko-KI |
-| Art. 21 Abs. 2 lit. j | Art. 9 Abs. 7 (Datenverwaltung) | Datensicherheit KI-Training |
+| Art. 21 Abs. 2 (allgemein) | Art. 15 (Genauigkeit, Robustheit, Cybersicherheit) | Absicherung des KI-Systems |
 
 Implementierung: `src/Entity/WizardSession::WIZARD_EU_AI_ACT`, `src/Entity/Asset::$aiActClassification`
 
@@ -133,8 +135,8 @@ Implementierung: `src/Entity/WizardSession::WIZARD_EU_AI_ACT`, `src/Entity/Asset
 
 | NIS2 Art. | CRA Art. | Thema |
 |---|---|---|
-| Art. 21 Abs. 2 lit. e (Security in Acquisition) | Art. 13 (Hersteller) | Sicherheit in Beschaffung |
-| Art. 21 Abs. 2 lit. f (Schwachstellen) | Art. 13 Abs. 6/8 + Art. 14 | SBOM + Schwachstellenoffenlegung |
+| Art. 21 Abs. 2 lit. e (Beschaffung, Entwicklung, Wartung) | Art. 13 (Hersteller) | Sicherheit in Beschaffung |
+| Art. 21 Abs. 2 lit. e (inkl. Schwachstellenbehandlung) | Art. 13 Abs. 6/8 + Art. 14 | SBOM + Schwachstellenoffenlegung |
 | Art. 21 Abs. 2 lit. b (Incident Handling) | Art. 14 Abs. 3 (24h Meldung) | Koordinierte Schwachstellenmeldung |
 | Art. 21 Abs. 2 lit. d (Supply Chain) | Art. 13 Abs. 5 (Lieferkette) | Software-Lieferkettensicherheit |
 
@@ -142,58 +144,66 @@ Implementierung: `src/Entity/WizardSession::WIZARD_CRA`
 
 ### 7.4 NIS2 ↔ BSI C5:2026
 
-| NIS2 Art. 21 | BSI C5:2026 Domane | Bemerkung |
+| NIS2 Art. 21 | BSI C5:2026 Domaenen (Schwerpunkt) | Bemerkung |
 |---|---|---|
-| Abs. 2 lit. a (Policies) | OPS-01 | Betriebspolitik und Verantwortung |
-| Abs. 2 lit. b (Incident Handling) | OPS-09 | Sicherheitsvorfaelle |
-| Abs. 2 lit. c (BCM) | OPS-18 | Geschaeftskontinuitaet |
-| Abs. 2 lit. d (Supply Chain) | PSS-01..08 | Product- und Servicequalitaet |
-| Abs. 2 lit. e (Security in Acquisition) | DEV-01..10 | Entwicklung und Beschaffung |
-| Abs. 2 lit. f (Schwachstellen) | OPS-14 | Schwachstellenmanagement |
-| Abs. 2 lit. h (Krypto) | COS-01..09 | Kryptographie |
-| Abs. 2 lit. j (HR/Schulung) | OPS-01 | Personalsicherheit |
+| Abs. 2 lit. a (Policies) | OIS, SP | ISMS, Richtlinien |
+| Abs. 2 lit. b (Incident Handling) | SIM, OPS | Sicherheitsvorfaelle |
+| Abs. 2 lit. c (BCM) | BCM, OPS | Notfallmanagement, Datensicherung |
+| Abs. 2 lit. d (Supply Chain) | SSO, DEV | Dienstleister |
+| Abs. 2 lit. e (Beschaffung, Entwicklung, Wartung) | DEV, OPS | Entwicklung, Schwachstellen |
+| Abs. 2 lit. f (Wirksamkeitsbewertung) | OPS, IAM, SIM, COM, SP | Ueberpruefung, Protokollierung |
+| Abs. 2 lit. g (Hygiene, Schulung) | OPS, HR, SIM, DEV | Schulungs- und Sensibilisierungsprogramm |
+| Abs. 2 lit. h (Krypto) | CRY | Kryptografie |
+| Abs. 2 lit. i (HR, Zugriff, Assets) | HR, IAM, AM, PS, OIS | Personal, Berechtigungen, Werte |
+| Abs. 2 lit. j (MFA, Kommunikation) | IAM, COS | Authentisierung, Netzsicherheit |
 
-Seed-Befehl: `src/Command/SeedC52026Iso27001MappingsCommand.php`
-(C5:2026 ↔ ISO 27001:2022 als Pivot — NIS2-Aequivalenz ableitbar).
+Die Zuordnung steht als Mapping-Datei in `fixtures/library/mappings/bsi-c5-2026_to_nis2-art21_v1.0.yaml` (88 Paare) mit
+Gegenrichtung `nis2-art21_to_bsi-c5-2026_v1.0.yaml`; Import mit `app:mapping:library:import`. Die Tabelle fasst sie auf
+Domaenenebene zusammen.
+
+Zusaetzlich liefert `src/Command/SeedC52026Iso27001MappingsCommand.php` C5:2026 ↔ ISO 27001:2022 (ISO als Pivot).
 
 ### 7.5 NIS2 ↔ ISO 27001:2022
 
 | NIS2 Art. 21 | ISO 27001:2022 | Hinweis |
 |---|---|---|
-| Abs. 2 lit. a (Policies) | Kl. 5.2, Annex A 5.1 | ISMS-Policy |
-| Abs. 2 lit. b (Incident Handling) | Kl. 6.1, Annex A 5.24–5.28 | Incident-Management |
-| Abs. 2 lit. c (BCM) | Annex A 5.29–5.30 | BCM fuer IS |
-| Abs. 2 lit. d (Supply Chain) | Annex A 5.19–5.22 | ICT-Supply-Chain |
-| Abs. 2 lit. e (Security Acquisition) | Annex A 5.23 | IS Cloud-Dienste |
-| Abs. 2 lit. f (Schwachstellen) | Annex A 8.8 | Schwachstellenmanagement |
-| Abs. 2 lit. g (Assessment-Effektivitaet) | Kl. 9.1 | Performance-Evaluation |
-| Abs. 2 lit. h (Krypto) | Annex A 8.24 | Kryptographie |
-| Abs. 2 lit. i (HR-Sicherheit) | Annex A 6.1–6.5 | HR-Sicherheit |
-| Abs. 2 lit. j (Schulung) | Annex A 6.3 | IS-Awareness |
+| Abs. 2 lit. a (Policies) | Annex A 5.1 | Informationssicherheitsrichtlinien |
+| Abs. 2 lit. b (Incident Handling) | Annex A 5.24–5.28, 6.8, 8.15, 8.16 | Incident-Management, Protokollierung |
+| Abs. 2 lit. c (BCM) | Annex A 5.29, 5.30, 8.13, 8.14 | BCM, Datensicherung, Redundanz |
+| Abs. 2 lit. d (Supply Chain) | Annex A 5.19–5.23 | Lieferanten, ICT-Lieferkette, Cloud-Dienste |
+| Abs. 2 lit. e (Beschaffung, Entwicklung, Schwachstellen) | Annex A 8.25–8.29, 8.31, 8.32, 8.8 | sichere Entwicklung, Aenderungen, Schwachstellen |
+| Abs. 2 lit. f (Wirksamkeitsbewertung) | Kl. 9.1, 9.2, 9.3; Annex A 5.35, 5.36, 8.16 | Leistungsbewertung, Audit, Managementbewertung |
+| Abs. 2 lit. g (Hygiene, Schulung) | Annex A 6.3, 8.7, 8.1, 5.17, 8.5 | Awareness, Schadsoftware, Endgeraete |
+| Abs. 2 lit. h (Krypto) | Annex A 8.24 | Kryptografie |
+| Abs. 2 lit. i (HR, Zugriff, Assets) | Annex A 6.1–6.6, 5.9–5.11, 5.15–5.18 | Personal, Zugriffskontrolle, Asset-Inventar |
+| Abs. 2 lit. j (MFA, Kommunikation) | Annex A 8.5, 5.14, 5.17, 8.24, 8.21 | Authentisierung, Informationsuebermittlung |
 
-Seed-Befehl: `src/Command/SeedNis2Iso27001MappingsCommand.php`
+Quelle: `fixtures/library/mappings/nis2-art21_to_iso27001-2022_v1.0.yaml` (59 Paare, Kennungen `Art.21.2.a` usw.), Import mit
+`app:mapping:library:import`. Der Seed-Befehl `src/Command/SeedNis2Iso27001MappingsCommand.php` legt zusaetzlich Zuordnungen
+an den thematischen Basiszeilen (`NIS2-21.x`) an; vier seiner Buchstaben (d, f, g, h) sind falsch zugeordnet, bis
+#1711 behoben ist, gilt die Mapping-Datei.
 
 ---
 
 ## 8. Policy-Templates (NIS2)
 
-12 Pflicht-Richtlinien nach Art. 21 (Massnahmen) und Art. 23 (Meldepflicht).
+12 Richtlinien-Vorlagen nach Art. 20/21 (Massnahmen) und Art. 23 (Meldepflicht), Texte in `translations/policy_nis2.de.yaml`.
 
 Die Vorlagen entstehen im Richtlinien-Generator (`src/Service/PolicyWizard/`); der frühere Seed-Befehl ist entfallen.
 
 | Nr. | Policy-Thema | NIS2-Referenz |
 |---|---|---|
-| 1 | IS-Policy / Leitlinie | Art. 21 Abs. 2 lit. a |
-| 2 | Risikomanagement | Art. 21 Abs. 2 lit. a |
-| 3 | Incident-Response | Art. 21 Abs. 2 lit. b |
-| 4 | Business Continuity | Art. 21 Abs. 2 lit. c |
-| 5 | Supply-Chain-Sicherheit | Art. 21 Abs. 2 lit. d |
-| 6 | Sicherheit in Beschaffung | Art. 21 Abs. 2 lit. e |
-| 7 | Schwachstellenmanagement | Art. 21 Abs. 2 lit. f |
-| 8 | Effektivitaetsmessung | Art. 21 Abs. 2 lit. g |
-| 9 | Kryptographie | Art. 21 Abs. 2 lit. h |
-| 10 | HR-Sicherheit + Schulung | Art. 21 Abs. 2 lit. i/j |
-| 11 | Zugangskontrolle | Art. 21 Abs. 2 lit. i |
+| 1 | Cybersecurity-Governance-Rahmenwerk | Art. 20 und Art. 21 Abs. 1 |
+| 2 | Risikomanagement-Konzept | Art. 21 Abs. 2 lit. a |
+| 3 | Vorfallsbearbeitung | Art. 21 Abs. 2 lit. b + Art. 23 |
+| 4 | Business Continuity und Krisenmanagement | Art. 21 Abs. 2 lit. c |
+| 5 | Lieferkettensicherheit | Art. 21 Abs. 2 lit. d |
+| 6 | Sicherheit bei Beschaffung, Entwicklung und Wartung | Art. 21 Abs. 2 lit. e |
+| 7 | Wirksamkeitsbewertung der Massnahmen | Art. 21 Abs. 2 lit. f |
+| 8 | Cyber-Hygiene und Sicherheitsschulung | Art. 21 Abs. 2 lit. g |
+| 9 | Kryptografie und Schluesselmanagement | Art. 21 Abs. 2 lit. h |
+| 10 | Zugriffskontrolle und Asset-Management | Art. 21 Abs. 2 lit. i |
+| 11 | MFA und sichere Kommunikation | Art. 21 Abs. 2 lit. j |
 | 12 | Meldeverfahren BSI/Aufsicht | Art. 23 NIS2 + NIS2UmsuCG |
 
 ---
@@ -342,7 +352,7 @@ Compliance-Wizard: `/{locale}/compliance-wizard/nis2`
 
 | Norm | Artikel | Implementierung |
 |---|---|---|
-| NIS2 (EU) 2022/2555 | Art. 3 (Einrichtungskategorien) | Reifegrad Baseline/Enhanced |
+| NIS2 (EU) 2022/2555 | Art. 3 (Einrichtungskategorien) | `Nis2ApplicabilityAssessor` (Abschnitt 10a) |
 | NIS2 | Art. 4 Abs. 1 (Lex specialis) | DORA-Vorrang fuer Finanzsektor |
 | NIS2 | Art. 21 Abs. 2 (Massnahmen) | 12 Policy-Templates |
 | NIS2 | Art. 23 Abs. 4 (Meldepflicht) | BSI-MUS-Export, `IncidentSlaConfig` |

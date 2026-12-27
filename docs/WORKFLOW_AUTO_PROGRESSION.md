@@ -70,9 +70,9 @@ days, conditions) are made under **Admin > Workflows** (`/admin/workflows`).
 | `change_request` | ISO 27001 A.8.32 / 6.3 | — | CISO, Manager, Manager, CISO |
 | `management_review` | ISO 27001 9.3 | — | CISO, Top management, CISO, CISO |
 | `control_verification` | ISO 27001 8 / Annex A | — | owner, CISO, Auditor |
-| `supplier_assessment` | ISO 27001 A.5.19–22, GDPR Art. 28, DORA Art. 28–30 | — | Manager, DPO, CISO, CISO, Manager |
+| `supplier_assessment` | ISO 27001 A.5.19–22, GDPR Art. 28, DORA Art. 28–30 | — | Manager, DPO, CISO, CISO, CISO |
 | `training_verification` | ISO 27001 A.6.3 | — | Manager, Manager |
-| `bc_plan_activation` | ISO 22301 | — | Manager, BCM officer, Manager, Manager, CISO |
+| `bc_plan_activation` | ISO 22301 | — | BCM officer, BCM officer (notification), Manager, Manager, CISO |
 | `document_review` | ISO 27001 7.5.3 | — | Manager, Manager, CISO |
 
 `owner` is not a role: the step goes to whoever is responsible for the record (`Responsibility::ofRecord()`,
@@ -130,7 +130,7 @@ line from [HOSTING_WORKER.md](user-guide/HOSTING_WORKER.md) is enough.
 
 ## Auto-reactions
 
-Independent of workflows, five listeners create follow-up records; each can be switched off per
+Independent of workflows, listeners create follow-up records; each can be switched off per
 organisation under Admin > Einstellungen (category `auto_reactions`, `AutoReactionService`):
 
 | Trigger | Result |
@@ -138,7 +138,7 @@ organisation under Admin > Einstellungen (category `auto_reactions`, `AutoReacti
 | Processing activity with high-risk indicators and no DPIA | draft DPIA (`AutoReactionDpiaSuggestListener`) |
 | New user | assignment of mandatory trainings for the user's roles (`AutoReactionTrainingAssignListener`) |
 | Vulnerability with CVSS ≥ 7.0 | risk suggestion in the suggestion queue (`RiskFromVulnerabilityKind`) |
-| Audit finding major/critical/high; incident high/critical with root cause | corrective action, due in 30 days (`AutoReactionCorrectiveActionListener`, `AutoReactionCorrectiveActionListenerForIncident`) |
+| Audit finding major/critical/high; incident high/critical with root cause | corrective action, planned completion by severity: critical 14 days, high and major 30, medium 60, minor and low 90; adjustable per organisation in the setting `auto_reactions.auto_ca_due_days` (`AutoReactionCorrectiveActionListener`, `AutoReactionCorrectiveActionListenerForIncident`) |
 | Document approved with "requires acknowledgement" | pending policy acknowledgement for every active user of the organisation (`AutoReactionAcknowledgementCampaignListener`) |
 
 A corrective action confirmed as ineffective creates a follow-up action

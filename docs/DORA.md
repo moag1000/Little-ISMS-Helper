@@ -105,6 +105,40 @@ Die frühere zweite Feldreihe (`doraClassification`, `doraClientsImpacted`, …,
 `economicImpact`) war nie in einem Formular; sie ist entfernt, vorhandene Werte
 sind in die Felder oben übernommen (Migration `Version20261107160000`).
 
+Für die Einordnung nach der Delegierten Verordnung (EU) 2024/1772 kommen zehn optionale Felder hinzu
+(`src/Entity/Trait/IncidentDoraImpactTrait.php`): vier Anteile in Prozent (Kunden, Gegenparteien, Anzahl und Wert der
+Transaktionen), vier Ja/Nein-Angaben (kritische Funktionen betroffen, unbefugter Zugriff erfolgreich, relevante Kunden
+betroffen, Reaktion der Öffentlichkeit oder von Kunden), die Ausfallzeit in Minuten und die Zahl der betroffenen
+Mitgliedstaaten. Ein leeres Feld heißt „nicht erfasst“, nicht „nein“.
+
+### 4.1a „Einordnung als schwerer IKT-Vorfall (Vorschlag)“
+
+Die Vorfallseite zeigt für Organisationen mit DORA-Kategorie, ob die erfassten Angaben die Schwelle zum schweren
+Vorfall erreichen. Sichtbar ist der Abschnitt für Manager und für die Verantwortlichen des Vorfalls. **Es ist nur ein
+Vorschlag:** Die Einstufung selbst setzt ein Mensch im Feld „ICT-Incident-Klassifizierung (DORA Art. 18)“,
+und erst sie löst bei Finanzunternehmen die Meldefristen aus Abschnitt 4.2 aus.
+
+Die Regel steht in `DoraMajorIncidentSuggester` (Art. 8 Abs. 1): Kritische Dienste sind betroffen **und** entweder gab es
+einen erfolgreichen unbefugten Zugriff oder mindestens zwei weitere Schwellen sind überschritten.
+
+| Kriterium | Schwelle | Artikel |
+|---|---|---|
+| Anteil betroffener Kunden | über 10 % | 9 Abs. 1 a |
+| Zahl betroffener Kunden | über 100.000 | 9 Abs. 1 b |
+| Anteil betroffener Gegenparteien | über 30 % | 9 Abs. 1 c |
+| Anteil an Zahl oder Wert der Transaktionen | jeweils über 10 % | 9 Abs. 1 d, e |
+| Relevante Kunden oder Gegenparteien | ja | 9 Abs. 1 f |
+| Reaktion der Öffentlichkeit oder von Kunden | ja | 9 Abs. 2 |
+| Dauer | über 24 Stunden | 9 Abs. 3 a |
+| Ausfallzeit | über 2 Stunden | 9 Abs. 3 b |
+| Betroffene Mitgliedstaaten | mindestens 2 | 9 Abs. 4 |
+| Datenverlust oder Datenabfluss | erfasst | 9 Abs. 5 a |
+| Kosten und Verluste | über 100.000 EUR | 9 Abs. 6 |
+
+Jedes Kriterium ist erfüllt, nicht erfüllt oder „nicht bewertbar“. „Spricht für einen schweren Vorfall“ erscheint nur, wenn
+die erfassten Angaben allein reichen; „Spricht gegen einen schweren Vorfall“ nur, wenn auch die offenen Angaben die Regel
+nicht mehr erfüllen könnten. Sonst bleibt das Ergebnis offen. Wiederkehrende Vorfälle (Art. 8 Abs. 2) werden als Hinweis genannt, nicht berechnet; das prüft die berechtigte Person.
+
 ### 4.2 Melde-Fristen (Art. 19 DORA)
 
 | Meldung | Frist | „gemeldet“-Feld |

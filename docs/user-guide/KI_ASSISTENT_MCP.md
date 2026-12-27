@@ -12,14 +12,17 @@ Assistent nur als Entwurf in die [Vorschlags-Queue](VORSCHLAEGE.md); eine verant
 
 ## In drei Schritten verbinden
 
-1. **Admin schaltet frei** (einmal je Organisation): Admin-Hub, Gruppe System > **KI-Vorschläge** (`/admin/settings/ai`), Abschnitt
-   „KI-Assistent anbinden (MCP)“, Schalter an, Speichern. Ausgeschaltet antwortet der Server jedem Token mit 403.
-   Der zweite Schalter „Assistent darf Datensätze anlegen und ändern“ ist dabei vorausgewählt; aus = nur lesen und
-   Entwürfe.
-2. **Token anlegen**: *Profil > API-Tokens* (Knopf auf der Profilseite, `/profile/api-tokens`; Suche: „MCP“), Bezeichnung z. B. „Laptop“, bei Bedarf **„Assistent darf
-   schreiben“** anhaken, Erstellen. Ohne Haken bleibt das Token lesend. Das Token steht nur jetzt im Klartext da; die
+1. **Freischalten** (einmal je Organisation): Admin-Hub, Gruppe System > **KI-Vorschläge** (`/admin/settings/ai`), Abschnitt
+   „KI-Assistent anbinden (MCP)“, Schalter „Assistenten-Zugang für diese Organisation erlauben“ an, Speichern. Ausgeschaltet antwortet der
+   Server jedem Token mit 403. Einschalten (auch Schreiben und OAuth) dürfen nur die zugewiesene Datenschutzbeauftragte bzw. der zugewiesene
+   Datenschutzbeauftragte und der Super-Admin, weil Daten der Organisation an den Assistenten gehen; Ausschalten darf jeder Admin.
+   Der zweite Schalter „Assistent darf Datensätze anlegen und ändern“ ist von Haus aus aus; ohne ihn nur lesen und Entwürfe.
+2. **Token anlegen**: *Profil > API-Tokens* (Knopf auf der Profilseite, `/profile/api-tokens`; Suche: „MCP“), Bezeichnung z. B. „Laptop“, aktuelles Passwort (oder Code
+   des zweiten Faktors) eingeben, bei Bedarf **„Assistent darf schreiben“** anhaken (nur sichtbar, wenn die Organisation Schreiben
+   erlaubt, und nicht für Prüferrollen), Erstellen. Ohne Haken bleibt das Token lesend. Das Token steht nur jetzt im Klartext da; die
    Konfigurationsbeispiele darunter enthalten es bereits. Jedes Token läuft nach höchstens 365 Tagen ab
-   (Feld „Gültig (Tage)“ leer = 365); ändern sich deine Rollen, wird es widerrufen und du legst ein neues an.
+   (Feld „Gültig (Tage)“ leer = 365); ändern sich deine Rollen oder setzt du ein neues Passwort (auch durch einen Administrator, „Passwort vergessen?“ oder
+   Einladung), werden alle deine Tokens widerrufen und du legst neue an.
    Nach einer Anmeldung über „Angemeldet bleiben“ fragt die Seite zuerst nach dem Passwort. Die Spalte „Zugriff“ zeigt je Token „Lesen“ oder
    „Lesen + Schreiben (Assistent)“.
 3. **Beispiel kopieren und einfügen** (Knopf „Kopieren“):
@@ -36,7 +39,7 @@ Danach im Assistenten z. B. „Nutze isms: was ist bei mir überfällig?“ oder
 
 Ohne Token, per Anmeldung an dieser Instanz (OAuth):
 
-1. **Admin schaltet frei**: im selben Abschnitt zusätzlich „Verbindung über claude.ai und andere Apps erlauben (OAuth)“
+1. **Freischalten** (wie oben, durch DSB oder Super-Admin): im selben Abschnitt zusätzlich „Verbindung über claude.ai und andere Apps erlauben (OAuth)“
    (standardmäßig aus; setzt die MCP-Freigabe voraus).
 2. **In claude.ai**: *Einstellungen > Connectors > Eigenen Connector hinzufügen*, die Adresse `https://<dein-host>/mcp`
    eintragen. Claude meldet sich selbst an (Registrierung), du landest auf einer Seite dieser Instanz, siehst Name der
@@ -167,6 +170,8 @@ Quoten. Die Antwort nennt die Vorschlags-Nummer. Wer die Maßnahme verantwortet 
 „Vorschläge“ und in „Mein Tag“ und nimmt ihn an (einzeln oder mehrere zugleich) oder lehnt ihn ab; erst die Annahme legt die Aussage
 als Nachweis an der Maßnahme ab. Umsetzungsstand, Wirksamkeit und Erfüllung ändern sich dadurch nie. Dieselbe Aussage zweimal
 senden ist unschädlich; eine neuere Aussage derselben Quelle ersetzt deren noch offenen Vorschlag, Aussagen anderer Quellen bleiben. Eine angenommene Aussage gilt 13 Monate: danach erscheint sie in „Mein Tag“ bei den Verantwortlichen (30 Tage vorher), bis eine neuere Aussage derselben Quelle angenommen ist oder der Nachweis archiviert wird (System außer Betrieb). Bleibt die monatliche Lieferung aus, fällt das so auf.
+
+Ein Abruf direkt aus Microsoft Entra ID (Admin-Hub, System > **Microsoft Entra ID**, `/admin/settings/entra`, bis zur Einrichtung aus) legt dieselben Nachweis-Vorschläge an, ohne dass ein Skript liefert; Einzelheiten in [SUGGESTION_QUEUE.md](../features/SUGGESTION_QUEUE.md).
 
 ## Betreiber-Hinweis
 

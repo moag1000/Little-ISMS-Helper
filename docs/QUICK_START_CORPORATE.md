@@ -40,8 +40,8 @@ dann automatisch als Holding-Organisation (Konzern-Wurzel).
 ### Schritt 4: Granulare Governance konfigurieren
 
 1. Öffne unter **Administration → Organisationen** die Detail-Seite von "Subsidiary A" (Auge-Symbol in der Konzernstruktur)
-2. Scrolle im Abschnitt zur Konzernstruktur zu den granularen Governance-Regeln (nur bei Organisationen mit Muttergesellschaft)
-3. Klicke **"Add Rule"** (in der deutschen Oberfläche noch englisch beschriftet)
+2. Scrolle zum Abschnitt „Regeln für einzelne Bereiche“ (nur bei Organisationen mit Muttergesellschaft)
+3. Klicke **„Regel hinzufügen“**
 4. Konfiguriere:
    - **Geltungsbereich:** Maßnahme
    - **Geltungsbereich ID:** A.5.1 (leer = gilt für den ganzen Bereich)

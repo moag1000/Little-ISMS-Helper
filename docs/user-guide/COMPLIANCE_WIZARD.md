@@ -19,7 +19,7 @@ Wizards den Grund.
 ## Ablauf
 
 1. **Start** (`/compliance-wizard/{wizard}`): Überblick, Hinweis auf passende Mapping-Bibliotheken
-   („Datenübernahme“; Import ab `ROLE_MANAGER`).
+   („Datenübernahme“; Import ab `ROLE_MANAGER`; der Hinweis erscheint nur, wenn die Instanz genau eine Organisation hat oder die Person `ROLE_SUPER_ADMIN` ist, weil Mappings global gelten).
 2. **Bewertung** (`/{wizard}/assess`) und je Kategorie (`/{wizard}/category/{category}`): Ergebnis jeder
    Prüfung mit Link auf die fehlenden Daten.
 3. **Manuelle Prüfungen** (Klauseln ohne Datensatz, z. B. ISO 27001 5.1): `ROLE_MANAGER` bestätigt sie;

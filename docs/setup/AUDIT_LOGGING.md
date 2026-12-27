@@ -19,35 +19,11 @@ Das System protokolliert automatisch folgende Aktivitäten:
 
 ### Protokollierte Entitäten
 
-Das System protokolliert Änderungen an folgenden Entitäten:
-
-- Asset
-- Risk
-- Control
-- Incident
-- InternalAudit
-- ManagementReview
-- ISMSContext
-- ISMSObjective
-- Training
-- BusinessProcess
-- AuditChecklist
-- ComplianceRequirement
-- ComplianceFramework
-- ComplianceMapping
-- Supplier
-- InterestedParty
-- BusinessContinuityPlan
-- BCExercise
-- RecurringDuty
-- ChangeRequest
-- IdentityProvider
-- Vulnerability
-- IsmsRegisterEntry
-
-Maßgeblich ist die Liste in `AuditLogSubscriber::shouldAudit()`. Weitere Einträge schreiben Services
+Maßgeblich ist die Liste `AuditLogSubscriber::AUDITED_ENTITIES` (Kernobjekte wie Asset, Risk, Control, Incident,
+InternalAudit, ComplianceRequirement, Supplier, BusinessContinuityPlan, dazu Benutzer, Einstellungen,
+Benachrichtigungsregeln, Datenschutz-, Dokument- und Rollenobjekte). Weitere Einträge schreiben Services
 direkt über den `AuditLogger` (Lifecycle-Übergänge, Bulk-Aktionen, Quick-Fix, Backups, Downloads,
-Datentransfers, MCP-Aufrufe).
+Datentransfers, MCP-Aufrufe, Passwort-Links, Anmeldungen).
 
 ### Erfasste Informationen
 
@@ -58,8 +34,8 @@ Für jeden Protokolleintrag werden folgende Informationen erfasst:
 - **Entitätstyp**: Welcher Typ von Entität betroffen war
 - **Entitäts-ID**: ID der betroffenen Entität
 - **Benutzer**: E-Mail des angemeldeten Benutzers, sonst `system` (CLI, Scheduler)
-- **IP-Adresse**: Von welcher IP-Adresse die Aktion kam
-- **User Agent**: Welcher Browser/Client verwendet wurde
+- **IP-Adresse**: Von welcher IP-Adresse die Aktion kam (je Organisation kürzbar, siehe unten)
+- **User Agent**: Welcher Browser/Client verwendet wurde (je Organisation weglassbar)
 - **Alte Werte**: Werte vor der Änderung (bei Updates und Deletes)
 - **Neue Werte**: Werte nach der Änderung (bei Creates und Updates)
 - **Beschreibung**: Beschreibende Notiz zur Aktion
@@ -240,24 +216,30 @@ $recentActivity = $auditLogRepository->getRecentActivity(24); // Letzte 24 Stund
 
 Der AuditLogger sanitiert automatisch sensible Daten:
 
-- Felder, deren Name `password` oder `token` enthält, werden als `***` gespeichert
+- Felder, deren Name nach einem Geheimnis aussieht (`password`, `secret`, `token`, `api_key`, `private_key`, `credential`,
+  `authorization`, `signature`, `dsn`, `cookie`, `encrypted`, `webhook`; `AuditLogger::SECRET_KEY_PATTERN`), werden auf jeder
+  Tiefe als `***` gespeichert
 - Bei Datenschutz-Entitäten (`DataBreach`, `ProcessingActivity`, `DataSubjectRequest`, `Consent`,
   `Person`, `DataProtectionImpactAssessment`) werden Werte personenbezogener Felder geschwärzt;
   der Feldname bleibt erhalten
 - Sehr lange Strings werden abgeschnitten (max. 1000 Byte)
+- Wer weniger speichern will, setzt je Organisation den Haken „IP-Adresse im Audit-Log kürzen, Browserkennung weglassen“
+  (Compliance-Einstellungen der Organisation); er gilt nur für neue Einträge
 
 ### Unveränderlichkeit
 
 - Es gibt keine UI oder API zum Bearbeiten von Logs
-- **HMAC-Kette:** Mit `APP_AUDIT_HMAC_KEY` (≥ 32 Byte Zufall, in `.env.local` bzw. Container-Umgebung)
-  wird jeder Eintrag signiert und mit dem vorherigen Eintrag **derselben Organisation** verkettet
-  (`AuditLogIntegrityService`; Einträge ohne Organisation bilden die Instanzkette). Die Signatur deckt den
-  Zeitpunkt in ganzen Sekunden ab, so wie die Datenbank ihn speichert. Einträge vor diesem Stand (bis
-  `system_settings` `audit_log.hmac_legacy_until_id`) deckten Sekundenbruchteile ab, die nie gespeichert wurden:
-  bei ihnen prüft die Kontrolle nur die Verkettung (Löschung erkennbar), nicht den Inhalt. Der älteste
-  verbliebene Eintrag einer Kette ist ihr Anker, weil die Aufbewahrung alte Einträge löscht. Ohne den
-  Schlüssel wird nicht signiert und die Prüfung meldet "deaktiviert". Den Schlüssel nicht wechseln und
-  bei einem Serverumzug mitnehmen ([DISASTER_RECOVERY.md](../operations/DISASTER_RECOVERY.md)).
+- **HMAC-Kette:** Jeder Eintrag wird signiert und mit dem vorherigen Eintrag **derselben Organisation** verkettet
+  (`AuditLogIntegrityService`; Einträge ohne Organisation bilden die Instanzkette). Ohne `APP_AUDIT_HMAC_KEY` leitet die
+  Anwendung den Schlüssel aus `APP_SECRET` ab, das Log ist also auf jeder Instanz signiert. Ein eigener Schlüssel
+  (≥ 32 Byte Zufall, in `.env.local` bzw. Container-Umgebung) ist besser, weil eine Rotation von `APP_SECRET` sonst alle
+  Signaturen ungültig macht; ein Schlüsselwechsel braucht `app:audit-log:resign --accept-breaks`. Neue Einträge sind strenge
+  Kettenglieder (Sperre je Kette, der Vorgänger ist genau der Eintrag davor); ältere bleiben „nur Verkettung prüfbar“. Die
+  Signatur deckt den Zeitpunkt in ganzen Sekunden ab, so wie die Datenbank ihn speichert. Der älteste verbliebene Eintrag
+  einer Kette ist ihr Anker, weil die Aufbewahrung alte Einträge löscht. Die Kettenprüfung läuft jede Nacht um 03:20
+  (`app:audit-log:verify`); ein Bruch erscheint als Hinweis oben für die Administratoren. Den Schlüssel bei einem
+  Serverumzug mitnehmen ([DISASTER_RECOVERY.md](../operations/DISASTER_RECOVERY.md)). Die automatischen Einträge einer
+  Änderung werden erst nach dem Speichern gebündelt in einer Transaktion geschrieben.
 - **Aufbewahrung:** Standard 730 Tage, Minimum 365 (NIS-2), einstellbar unter
   `/admin/audit-log/retention`. Gelöscht wird nachts um 02:45 durch `app:audit-log:cleanup`
   (Scheduler, [SYMFONY_SCHEDULER.md](../SYMFONY_SCHEDULER.md)).
@@ -294,23 +276,8 @@ Das Audit Logging System erfüllt folgende Compliance-Anforderungen:
 
 ### Neue Entitäten hinzufügen
 
-Weitere Entitäten in `shouldAudit()` in `src/EventSubscriber/AuditLogSubscriber.php` ergänzen:
-
-```php
-private function shouldAudit(object $entity): bool
-{
-    $className = $this->auditLogger->getEntityTypeName($entity);
-
-    $auditedEntities = [
-        'Asset',
-        'Risk',
-        // ... bestehende Entitäten
-        'YourNewEntity', // Fügen Sie hier neue Entitäten hinzu
-    ];
-
-    return in_array($className, $auditedEntities);
-}
-```
+Den Kurznamen der Klasse in `AuditLogSubscriber::AUDITED_ENTITIES` (`src/EventSubscriber/AuditLogSubscriber.php`)
+ergänzen.
 
 ## Performance-Überlegungen
 
@@ -333,7 +300,7 @@ private function shouldAudit(object $entity): bool
 
 Überprüfen Sie:
 
-1. Ist die Entität in `shouldAudit()` aufgeführt?
+1. Ist die Entität in `AuditLogSubscriber::AUDITED_ENTITIES` aufgeführt?
 2. Gibt es Datenbankfehler im Log?
 3. Fehlt bei CLI-Einträgen die Organisation: `withTenant()` verwenden (siehe oben)
 

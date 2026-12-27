@@ -7,7 +7,7 @@ Du hast ISO 27001 umgesetzt und möchtest jetzt auch NIS2 erfüllen. Ziel: mögl
 
 ![Compliance-Wizard für Framework-Onboarding](sichtwechsel/img/guides/compliance-wizard.png)
 
-Die Anforderungs-IDs und Prozentwerte unten sind Beispiele. Die echten Werte siehst du in deiner Organisation.
+Die Anforderungs-IDs (Schema `NIS2-21.2.b` für die thematischen Basisanforderungen, `Art.21.2.b` für die Artikelzeilen) und Prozentwerte unten sind Beispiele. Die echten Werte siehst du in deiner Organisation.
 
 ## Schritt-für-Schritt Anleitung
 
@@ -37,14 +37,14 @@ Der Katalog gilt für alle Organisationen der Instanz. Auf Instanzen mit mehrere
 
 **Beispiel-Ansicht:**
 ```
-┌─────────────┬──────────────────────────┬────────────┬──────────────┐
-│ ID          │ Title                    │ Fulfillment│ Applicable   │
-├─────────────┼──────────────────────────┼────────────┼──────────────┤
-│ NIS2-4.1    │ Incident Reporting       │ 95%        │ Yes          │
-│ NIS2-5.1    │ Security Measures        │ 45%        │ Yes          │
-│ NIS2-6.1    │ Supply Chain Security    │ 20%        │ Yes          │
-│ NIS2-7.1    │ Network Segmentation     │ 0%         │ Yes          │
-└─────────────┴──────────────────────────┴────────────┴──────────────┘
+┌──────────────┬──────────────────────────┬────────────┬──────────────┐
+│ ID           │ Title                    │ Fulfillment│ Applicable   │
+├──────────────┼──────────────────────────┼────────────┼──────────────┤
+│ NIS2-21.2.b  │ Incident Handling        │ 95%        │ Yes          │
+│ NIS2-21.1    │ Risk Analysis and Info...│ 45%        │ Yes          │
+│ NIS2-21.2.d  │ Supply Chain Security    │ 20%        │ Yes          │
+│ NIS2-21.4.a  │ Network Segmentation     │ 0%         │ Yes          │
+└──────────────┴──────────────────────────┴────────────┴──────────────┘
 ```
 
 Für den Vergleich ISO 27001 → NIS2 als Bericht: **Compliance Frameworks** > Schaltfläche **Framework-Vergleich** oder Mapping-Hub > Tab **Vergleich**.
@@ -65,11 +65,11 @@ Für den Vergleich ISO 27001 → NIS2 als Bericht: **Compliance Frameworks** > S
 ```
 ISO 27001 A.5.24 (Incident Management Planning)
     ↓ 80% Full Mapping
-NIS2-4.1 (Incident Reporting)
+NIS2-21.2.b (Incident Handling)
 
 ISO 27001 A.8.22 (Segregation of networks)
     ↓ 60% Partial Mapping
-NIS2-7.1 (Network Segmentation)
+NIS2-21.4.a (Network Segmentation)
     → Zusätzliche Maßnahmen erforderlich
 ```
 
@@ -83,7 +83,7 @@ Für jede NIS2-Anforderung mit niedriger Erfüllung:
 
 **Navigation:** Anforderung öffnen (Detailseite), Abschnitt **Erfüllung** bzw. die Control-Liste der Anforderung.
 
-1. Anforderung öffnen (z.B. NIS2-7.1).
+1. Anforderung öffnen (z.B. NIS2-21.4.a).
 2. Zugeordnete Controls ansehen. Die Karte **Erfüllung** zeigt unter *Warum?*, aus welchen Controls und Mappings der Wert kommt.
 3. Control öffnen, Umsetzungsstand prüfen und um NIS2-spezifische Aspekte ergänzen.
 
@@ -126,11 +126,11 @@ Der Erfüllungsgrad einer Anforderung wird aus deinen Daten berechnet (Controls,
 
 ---
 
-## Beispiel: NIS2-7.1 Network Segmentation
+## Beispiel: NIS2-21.4.a Network Segmentation
 
 ### Schritt 1: Anforderung prüfen
 ```
-NIS2-7.1: Network Segmentation
+NIS2-21.4.a: Network Segmentation
 Erfüllung: 0%
 Zugeordnet: ISO 27001 A.8.22 (Partial, 60%)
 ```
@@ -150,7 +150,7 @@ Umsetzung: 75%
 Control A.8.22 um OT/IT-Segmentierung, DMZ und Netzwerkzugriffskontrolle ergänzen und den Umsetzungsstand auf 95 % anheben.
 
 ### Schritt 4: Ergebnis
-Die Erfüllung von NIS2-7.1 folgt dem Control und dem Mapping. Ein Mapping von 60 % begrenzt den Wert; passt das Mapping nicht, im Mapping-Hub korrigieren oder im Review anpassen.
+Die Erfüllung von NIS2-21.4.a folgt dem Control und dem Mapping. Ein Mapping von 60 % begrenzt den Wert; passt das Mapping nicht, im Mapping-Hub korrigieren oder im Review anpassen.
 
 ---
 

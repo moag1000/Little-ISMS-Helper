@@ -31,9 +31,11 @@ docker compose -f docker-compose.prod.yml up -d
       Wechsel macht verschlüsselte Backup-Felder und MFA-Geheimnisse unlesbar
 - [ ] Optional `APP_AUDIT_HMAC_KEY` (≥ 32 Byte) für signierte Audit-Log-Zeilen und
       `MFA_ENCRYPTION_KEY` für einen eigenen MFA-Schlüssel
-- [ ] `DEFAULT_URI` = öffentliche URL
-- [ ] HTTPS über einen Reverse Proxy; `SYMFONY_TRUSTED_PROXIES` nur ergänzen, wenn der Proxy eine
-      öffentliche IP hat
+- [ ] `DEFAULT_URI` = öffentliche URL, `SYMFONY_TRUSTED_HOSTS` mit den eigenen Hostnamen (sonst aus `DEFAULT_URI` abgeleitet)
+- [ ] HTTPS über einen Reverse Proxy; ohne `SYMFONY_TRUSTED_PROXIES` vertraut die Anwendung nur dem eigenen
+      Container (Loopback). Steht der Proxy in einem anderen Container oder Netz (Traefik, nginx, Load Balancer),
+      seine Adresse oder sein Netz eintragen, sonst sehen Anmelde-Drosselung und Audit-Log die Proxy-Adresse
+      ([DOCKER_PRODUCTION.md](../deployment/DOCKER_PRODUCTION.md#vertrauenswürdige-proxys-client-ip))
 - [ ] Echter SMTP-Server in `MAILER_DSN`
 - [ ] Nur Port 80/443 (bzw. der Proxy-Port) erreichbar; die eingebettete MariaDB hat keinen Port nach außen
 - [ ] `/quick-fix` per IP-Allowlist einschränken (Admin → Quick-Fix-Einstellungen,
@@ -58,7 +60,7 @@ sudo ufw enable
 
 ```bash
 # Schwachstellen (Trivy läuft auch in der CI nach jedem Release-Build)
-trivy image moag2000/little-isms-helper:4.2.1
+trivy image moag2000/little-isms-helper:5.0.0
 
 # Offene Ports
 docker ps --format "table {{.Names}}\t{{.Ports}}"

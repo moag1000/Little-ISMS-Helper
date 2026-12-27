@@ -382,8 +382,8 @@ web UI for this.
     (the upload folders are shared); skipped files are listed as warnings.
     `backup.json` above 1 GB is refused (zip/gzip bomb).
   - Organisation backups with sessions only carry the sessions of their own
-    users. Backup create, upload, download, delete, restore and the raw data
-    export/import write an audit-log entry (`backup.*`, `data.*`; only whether an
+    users. Backup create, upload, download, delete, restore and the data
+    export write an audit-log entry (`backup.*`, `data.export`; only whether an
     admin password was set, never the password).
 - **Impersonation** (`?_switch_user=`) is decided by `SwitchUserVoter`: the
   caller needs `ROLE_ALLOWED_TO_SWITCH`, a super admin is never a target, and a
@@ -418,7 +418,7 @@ web UI for this.
   permissions in `PermissionVoter::instancePermissions()` reach neither
   ROLE_ADMIN through the fallback nor a custom role. The setup wizard makes the
   first account super admin, so a single-organisation operator keeps them.
-- **Seeded workflow definitions** (`app:seed:incident-workflows` and other
+- **Seeded workflow definitions** (`app:generate-regulatory-workflows` and other
   definitions without an organisation) are shared rows
   (`SharedTenantRowsInterface`): every organisation's records start them and
   see their steps. With more than one organisation only `ROLE_SUPER_ADMIN`

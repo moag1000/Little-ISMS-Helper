@@ -23,6 +23,7 @@ Einstieg: **ISMS Kern → Grundlagen → Register** (`/register`), über ⌘K �
 | Verbesserungen | ISO 27001 10.1 · 9.3.2 g | ISB | Verbesserungsmöglichkeiten der letzten Managementbewertung, Audit-Feststellungen „Verbesserungspotenzial“, Erkenntnisse (Lessons Learned) aus Vorfällen und Notfallübungen der letzten 12 Monate |
 | Überwachte Quellen | ISO 27001 A.8.16 · NIS-2 Art. 21 (2) b | ISB | genutzte Cloud-Dienste (Lieferanten mit Kennzeichen „Cloud-Dienst“) |
 | Kryptoinventar | ISO 27001 A.8.24 · NIS-2 Art. 21 (2) h · DORA Art. 9 (4) d | ISB | Verfahren aus dem Protokoll der Schlüsseloperationen, genutzte Cloud-Dienste (Herstellerauskunft zur Kryptografie einholen) |
+| TISAX-Labels (nur mit Modul TISAX) | TISAX · ENX Participant Handbook 4.3.3, 5.4.14 | ISB | — (von Hand; siehe [TISAX_ONBOARDING.md](TISAX_ONBOARDING.md)) |
 
 Register mit eigenem Fachmodul (interessierte Parteien, Risiken, SoA, Ziele, Schulungen, Dokumente,
 Assets, Standorte, Prozesse, Lieferanten, VVT) stehen in derselben Übersicht mit Norm, pflegender
@@ -54,7 +55,7 @@ Jede Rolle mit offener Lücke steht außerdem in „Mein Tag“ und der Sammelma
 
 ## Geltungsbereich (4.3)
 
-Assets, Standorte, Prozesse und Lieferanten haben das Merkmal **„Im Geltungsbereich des ISMS“**
+Assets, Standorte, Prozesse und Lieferanten haben das Merkmal **„Im ISMS-Geltungsbereich“**
 (Standard: ja). Die Listen filtern danach, die Detailseite zeigt es, die Register-Übersicht und die
 Kontextseite zählen, was drin und was draußen ist. Die Leitlinie (5.2) wird im Kontext als Dokument
 verknüpft statt als Freitext gepflegt.
@@ -70,7 +71,8 @@ angenommenen Status und keinen erfundenen Versionsverlauf.
 ## Prüfung
 
 Jeder Eintrag hat einen Verantwortlichen (Benutzer oder Person, dazu Vertretungen) und ein nächstes
-Prüfdatum: zwölf Monate, beim Kommunikationsplan und bei Verbesserungen drei. Die Prüfung ist eine Fristenquelle
+Prüfdatum: zwölf Monate, beim Kommunikationsplan und bei Verbesserungen drei, bei TISAX-Labels 24
+(die Erneuerung beginnt ein Jahr vor Ablauf des dreijährigen Labels). Die Prüfung ist eine Fristenquelle
 (`RegisterReviewSource`, 30 Tage Vorlauf) für „Mein Tag“ und die Sammelmail: zuständig ist der
 Verantwortliche, dann die Vertretung, sonst die pflegende Persona. „Geprüft“ setzt das Datum weiter, nicht mehr
 gültige Einträge werden archiviert statt gelöscht (Löschen nur `ROLE_ADMIN`). Änderungen landen im
@@ -100,8 +102,8 @@ ohne neue Modul-Insel ab:
   den allgemeinen Register-Termin (Mein Tag, Erinnerungsmail).
 - **Vorschläge** aus vorhandenen Daten: Verfahren und Schlüssellängen aus dem Protokoll der Schlüsseloperationen
   (verknüpft mit dem Asset), und je Cloud-Dienst ein Eintrag zum Einholen der Herstellerauskunft (CBOM).
-- **Kryptostrategie, zulässige Verfahren, Ablösungsrichtlinie**: Abschnitt 11 der Kryptografie-Richtlinie
-  im Richtlinien-Assistenten.
+- **Kryptostrategie, zulässige Verfahren, Ablösung**: Abschnitte 4 (Zugelassene Verfahren) und 8 (Aktualisierung und
+  Quantencomputer) der Kryptografie-Richtlinie im Policy-Wizard.
 - **Pflicht „Kryptostrategie und Kryptoinventar prüfen“** im Pflichtenkalender (jährlich, neben der Schlüsselrotation).
 - **Nachweis**: Der Compliance-Wizard prüft das Register für ISO 27001 A.8.24, NIS-2 Art. 21 (2) h und DORA Art. 9 (4) d;
   die Erfüllung leitet sich daraus ab.

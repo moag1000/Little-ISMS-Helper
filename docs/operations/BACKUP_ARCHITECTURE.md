@@ -32,9 +32,9 @@ Backups are produced by `BackupService::createBackup()` and serialized by `Backu
 {
   "metadata": {
     "version":          "2.0",
-    "app_version":      "4.2.1",
+    "app_version":      "5.0.0",
     "schema_version":   "20260420140000",
-    "php_version":      "8.4.x",
+    "php_version":      "8.6.x",
     "symfony_version":  "7.4.x",
     "doctrine_version": "3.x.x",
     "files_included":   true,
@@ -156,7 +156,7 @@ When you add a new entity in `src/Entity/`, the CI gate will fail until you have
 
 ### Entity list
 
-The list itself (128 entries as of 4.2.1) lives only in `BackupService::PRODUCTIVE_ENTITIES`, grouped
+The list itself (about 130 entries) lives only in `BackupService::PRODUCTIVE_ENTITIES`, grouped
 by comment (core, config, ISMS core, BCM, compliance, privacy, documents/training, audits, DORA, context,
 operations, workflows, reports, user prefs). Restore writes only names from that list
 (`BackupService::restorableEntityNames()`); anything else in a file is dropped with a warning.
@@ -284,6 +284,8 @@ private const array EXCLUDED_FIELDS = [
     'mfaSecret',
     'resetToken',
     'resetTokenExpiresAt',
+    'passwordLinkHash',        // one-time link of an invitation / "Passwort vergessen?"
+    'passwordLinkExpiresAt',
 ];
 ```
 

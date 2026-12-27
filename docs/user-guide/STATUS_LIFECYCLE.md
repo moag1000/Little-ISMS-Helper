@@ -38,7 +38,7 @@ Next to the status chip you will find an **Aktionen** button. It lists every tra
 
 If a transition is shown but greyed out, one of these prerequisites is not yet met:
 
-- **4-eyes requirement:** A second authorized user must confirm the transition before it executes. Choosing it in the dropdown files a counter-sign request ("Gegenzeichnung angefragt") and the status stays as it is; the second person confirms it signed in, in "Mein Tag" / the four-eyes inbox, and only then the step runs — with both names in the evidence. Nobody can name a confirmer on someone else's behalf (S27). In an organisation where nobody else holds the role, the step runs at once with the offline counter-signature documented in the reason.
+- **4-eyes requirement:** A second authorized user must confirm the transition before it executes. Choosing it in the dropdown files a counter-sign request ("Gegenzeichnung angefragt") and the status stays as it is; the second person confirms it signed in, in "Mein Tag" / the four-eyes inbox, and only then the step runs — with both names in the evidence. Nobody can name a confirmer on someone else's behalf (S27). The requester sees the request in "Mein Tag" and in the inbox as "Wartet auf Gegenzeichnung durch eine andere Person" without a button. The buttons **Freigeben** and **Ablehnen** (a rejection needs a reason of at least 20 characters) are shown only to a person who may really confirm: not the requester, the named person if one is named, holding the role the step asks for, and manager or responsible for the record. Everybody else neither sees the request nor counts it in the counter. The inbox names the process, the record (with a link), the change of status and the reason. In an organisation where nobody else holds the role, the step runs at once with the offline counter-signature documented in the reason.
 - **Module not activated:** The transition requires an optional module (e.g. `privacy` for GDPR-related ProcessingActivity transitions) that is not enabled for your organisation. Contact your admin.
 - **Reason required, not yet provided:** Some transitions open a reason-prompt before executing (see below).
 
@@ -66,7 +66,7 @@ On every lifecycle-managed entity show-page, the section **Historie** (anchor ba
 - The transition name (e.g. "Approve", "Request changes")
 - Previous status → New status
 - Who performed the transition (user display name)
-- When (date + time, in the timezone set under Administration → Einstellungen → Anwendung)
+- When (date + time, in the timezone set under Administration → System → Systemeinstellungen)
 - Reason (if one was recorded)
 
 The history is append-only. No entry can be modified or deleted. The newest change appears at the top.
