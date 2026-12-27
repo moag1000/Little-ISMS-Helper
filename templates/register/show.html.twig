@@ -38,7 +38,7 @@
         {% if _canManage or is_granted('RECORD_RESPONSIBLE', entry) %}
             <div class="d-flex gap-2 flex-wrap">
                 {# The person the review reminder goes to confirms the review here (T3) #}
-                {% if not entry.archived %}
+                {% if not entry.archived and not entry.incomplete %}
                     <form method="post" action="{{ path('app_register_entry_reviewed', {id: entry.id}) }}">
                         <input type="hidden" name="_token" value="{{ csrf_token('register_reviewed_' ~ entry.id) }}">
                         <button type="submit" class="fa-cyber-btn fa-cyber-btn--secondary fa-cyber-btn--sm">{{ 'register.action.reviewed'|trans({}, 'register') }}</button>

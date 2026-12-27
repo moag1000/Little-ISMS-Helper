@@ -187,6 +187,12 @@ final class RegisterController extends AbstractController
     public function reviewed(IsmsRegisterEntry $entry): Response
     {
         $this->assertOwnTenant($entry);
+        if ($entry->isIncomplete()) {
+            // "Checked, current" for an entry that lacks its required fields would say the opposite of its state.
+            $this->addFlash('warning', 'register.flash.incomplete_not_reviewed');
+
+            return $this->redirectToRoute('app_register_entry_show', ['id' => $entry->getId()]);
+        }
         $this->writer->markReviewed($entry);
         $this->addFlash('success', 'register.flash.reviewed');
 

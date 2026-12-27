@@ -344,7 +344,7 @@ final class DoraMajorIncidentSuggester
             'Art. 9(6)',
             $exceeded ? self::MET : self::NOT_MET,
             $exceeded ? 'costs_met' : 'costs_not_met',
-            ['%amount%' => number_format((float) $raw, 0, ',', '.')],
+            ['%amount%' => self::num((float) $raw)],
         );
     }
 

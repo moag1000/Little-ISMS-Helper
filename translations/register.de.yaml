@@ -359,6 +359,7 @@ register:
         created: Angelegt.
         saved: Gespeichert.
         reviewed: Als geprüft markiert.
+        incomplete_not_reviewed: 'Der Eintrag ist unvollständig und kann erst als geprüft gelten, wenn die Pflichtangaben stehen.'
         restored: Wieder aktiv.
         archived: Archiviert.
         deleted: Gelöscht.

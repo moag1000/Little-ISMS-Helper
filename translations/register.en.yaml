@@ -359,6 +359,7 @@ register:
         created: Created.
         saved: Saved.
         reviewed: Marked as reviewed.
+        incomplete_not_reviewed: 'The entry is incomplete and can only count as reviewed once the required details are filled in.'
         restored: Active again.
         archived: Archived.
         deleted: Deleted.
