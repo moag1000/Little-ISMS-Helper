@@ -22,6 +22,8 @@
     <div class="card fa-section shadow-sm">
         <div class="card-body">
             {{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
+                {% include '_components/_form_error_summary.html.twig' with { form: form } only %}
+                {% include '_components/_form_required_legend.html.twig' with { form: form } only %}
                 <div class="row g-3">
                     <div class="col-md-8">
                         {{ form_row(form.freezeName) }}
