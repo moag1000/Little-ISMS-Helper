@@ -178,6 +178,33 @@ final class RegisterControllerTest extends WebTestCase
         self::assertStringContainsString('Data (AL 2)', $content, 'special data brings the label Data');
     }
 
+    /** #1702: an entry without its required fields is shown as incomplete and cannot be confirmed as "checked, current". */
+    #[Test]
+    public function incompleteEntryCannotBeConfirmedAsReviewed(): void
+    {
+        $modules = static::getContainer()->get(\App\Service\ModuleConfigurationService::class);
+        $tenant = $this->tenant();
+        $tenant->setActiveModules([...$modules->getInstanceDefaultModules(), 'tisax']);
+        $manager = $this->user($tenant, ['ROLE_MANAGER']);
+        $entry = $this->entry($tenant, RegisterType::TISAX_LABEL, 'Ohne Scope-ID');
+        $this->em->flush();
+        self::assertTrue($entry->isIncomplete());
+
+        $this->client->loginUser($manager);
+        $this->client->request('GET', '/de/register/entry/' . $entry->getId());
+        self::assertResponseIsSuccessful();
+        self::assertSelectorNotExists('form[action$="/reviewed"]');
+
+        $token = 'review-token-' . $entry->getId();
+        $session = $this->client->getRequest()->getSession();
+        $session->set('_csrf/register_reviewed_' . $entry->getId(), $token);
+        $session->save();
+        $this->client->request('POST', '/de/register/entry/' . $entry->getId() . '/reviewed', ['_token' => $token]);
+        $this->em->clear();
+        $fresh = $this->em->find(IsmsRegisterEntry::class, $entry->getId());
+        self::assertNull($fresh->getLastReviewedAt(), 'the confirmation is refused');
+    }
+
     #[Test]
     public function entryOfAnotherOrganisationIsNotFound(): void
     {
