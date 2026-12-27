@@ -13,7 +13,7 @@ use Doctrine\Migrations\AbstractMigration;
  *
  * This removes only the wrong pairs the old seed created itself (verified_by = the command). A pair someone
  * changed by hand carries another verified_by and stays. The right pairs come back with the next run of the seed
- * ("Zuordnungen anlegen" in the compliance area, or app:seed-nis2-iso27001-mappings); see UPGRADE.md.
+ * (`/compliance/mappings/seeds` or app:seed-nis2-iso27001-mappings); see UPGRADE.md.
  */
 final class Version20261227050000_NisTwoLettersWrongMappings extends AbstractMigration
 {

@@ -88,7 +88,7 @@ class ComplianceMappingSeedController extends AbstractController
                 'target_code' => 'ISO27001',
                 'source_label' => 'NIS2 Directive (EU 2022/2555)',
                 'target_label' => 'ISO/IEC 27001:2022 Annex A',
-                'mapping_count' => 79,
+                'mapping_count' => 86,
                 'rationale_source' => 'ENISA Technical Guidance + BSI „NIS2 mit ISO 27001" + Impl. Reg. (EU) 2024/2690',
                 'icon' => 'nav-shield-alert',
             ],
