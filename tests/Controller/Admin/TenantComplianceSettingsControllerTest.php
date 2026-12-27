@@ -64,7 +64,6 @@ final class TenantComplianceSettingsControllerTest extends KernelTestCase
         $this->tenant
             ->setLocale('de_DE')
             ->setTimezone('Europe/Berlin')
-            ->setFinancialYearStartMonth(1)
             ->setTlpDefault('amber')
             ->setDpoContactName('Jane DPO')
             ->setDpoContactEmail('dpo@example.test')
@@ -77,7 +76,6 @@ final class TenantComplianceSettingsControllerTest extends KernelTestCase
         self::assertNotNull($reload);
         self::assertSame('de_DE', $reload->getLocale());
         self::assertSame('Europe/Berlin', $reload->getTimezone());
-        self::assertSame(1, $reload->getFinancialYearStartMonth());
         self::assertSame('amber', $reload->getTlpDefault());
         self::assertSame('Jane DPO', $reload->getDpoContactName());
         self::assertSame('dpo@example.test', $reload->getDpoContactEmail());
@@ -104,18 +102,6 @@ final class TenantComplianceSettingsControllerTest extends KernelTestCase
         self::assertSame(['incident_high' => 'email,sms'], $reload->getNotificationPreferences());
         self::assertSame(['bsi' => 'reports@bsi.bund.de'], $reload->getCsirtEndpoints());
         self::assertSame([['name' => 'Alice', 'phone' => '+49-1234']], $reload->getCrisisTeamOnCall());
-    }
-
-    #[Test]
-    public function tier3ApiRateLimitPersists(): void
-    {
-        $this->tenant->setApiRateLimitPerMinute(2400);
-        $this->em->flush();
-        $this->em->clear();
-
-        $reload = $this->em->find(Tenant::class, $this->tenant->getId());
-        self::assertNotNull($reload);
-        self::assertSame(2400, $reload->getApiRateLimitPerMinute());
     }
 
     #[Test]

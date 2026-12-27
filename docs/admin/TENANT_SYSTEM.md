@@ -365,9 +365,8 @@ web UI for this.
     The setup password goes only to users the restore creates; an existing
     admin's password is never reset by an organisation restore.
   - **The organisation's place in the instance stays:** `parent`,
-    `isCorporateParent`, `isActive`, `status`, `azureTenantId`,
-    `apiRateLimitPerMinute` and `ssoEnforced` of the organisation are not taken
-    from the file.
+    `isCorporateParent`, `isActive`, `status`, `azureTenantId`
+    and `ssoEnforced` of the organisation are not taken from the file.
   - **The audit trail is evidence:** an organisation restore neither adds,
     rewrites nor clears audit-log rows ("clear before restore" keeps them). The
     restore itself is logged (`backup.restore`).

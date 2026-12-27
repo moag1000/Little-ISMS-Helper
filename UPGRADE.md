@@ -327,6 +327,12 @@ und stehen mit Administrator und Person im Audit-Log (`mfa_token_deleted`); den 
   (`MAILER_DSN`); ohne ihn zeigt die Benutzerverwaltung „Einladung konnte nicht gesendet werden“. Jeder Link und jede Benutzung steht im
   Audit-Log (`user.password_link_issued`, `user.password_link_used`), nie der Link selbst. CSV-Import mit leerer Passwortspalte legt
   weiter ein unbekanntes Zufallspasswort an; die Person nutzt „Passwort vergessen?“.
+- **Passwort per Link gesetzt beendet alle API-Token des Kontos; zwei unbenutzte Spalten entfallen (Migration, nichts zu tun):**
+  Wer sein Passwort über „Passwort vergessen?“ oder eine Einladung setzt, verliert damit alle API-Token, Assistenten-Token und
+  verbundenen Apps (`api_token.revoked_all` im Audit-Log); sie müssen neu angelegt oder neu verbunden werden. Die Anfrage selbst wird
+  erst nach der Antwort bearbeitet, damit die Antwortzeit nicht verrät, ob die Adresse ein Konto hat. Die Spalten
+  `tenant.financial_year_start_month` und `tenant.api_rate_limit_per_minute` (nie gelesen, nie editierbar) werden entfernt; eine
+  Sicherungsdatei, die sie noch enthält, lässt sich weiter einspielen.
 
 ## Upgrade auf 4.x (von 3.16.1)
 

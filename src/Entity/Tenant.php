@@ -252,9 +252,6 @@ class Tenant
     #[Assert\Timezone]
     private ?string $timezone = 'Europe/Berlin';
 
-    #[ORM\Column(type: Types::SMALLINT, nullable: true, options: ['default' => 1, 'comment' => 'Financial year start month 1-12'])]
-    private ?int $financialYearStartMonth = 1;
-
     #[ORM\Column(length: 16, nullable: true, options: ['default' => 'amber', 'comment' => 'TLP default for incident sharing: clear|green|amber|red'])]
     #[Assert\Choice(choices: ['clear', 'green', 'amber', 'amber+strict', 'red'])]
     private ?string $tlpDefault = 'amber';
@@ -335,9 +332,6 @@ class Tenant
     /** @var array<int, array{date: string, primary?: string, deputy?: string}>|null */
     #[ORM\Column(type: Types::JSON, nullable: true, options: ['comment' => 'Crisis team on-call rotation entries (each: date, primary, deputy)'])]
     private ?array $crisisTeamOnCall = null;
-
-    #[ORM\Column(type: Types::INTEGER, nullable: true, options: ['default' => 600, 'comment' => 'API requests/minute per tenant (default 600 = 10/sec)'])]
-    private ?int $apiRateLimitPerMinute = 600;
 
     /** When true, all users in this tenant are required to login via SSO (local passwords locked). */
     #[ORM\Column(type: Types::BOOLEAN, options: ['default' => false])]
@@ -1016,15 +1010,6 @@ class Tenant
         return $this;
     }
 
-    public function getFinancialYearStartMonth(): ?int
-    {
-        return $this->financialYearStartMonth;
-    }
-    public function setFinancialYearStartMonth(?int $month): static
-    {
-        $this->financialYearStartMonth = $month;
-        return $this;
-    }
 
     public function getTlpDefault(): ?string
     {
@@ -1261,15 +1246,6 @@ class Tenant
         return $this;
     }
 
-    public function getApiRateLimitPerMinute(): ?int
-    {
-        return $this->apiRateLimitPerMinute;
-    }
-    public function setApiRateLimitPerMinute(?int $limit): static
-    {
-        $this->apiRateLimitPerMinute = $limit;
-        return $this;
-    }
 
     /**
      * @return list<string>|null NULL = inherit the instance default
