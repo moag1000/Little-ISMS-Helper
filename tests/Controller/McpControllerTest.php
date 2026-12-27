@@ -338,6 +338,72 @@ final class McpControllerTest extends WebTestCase
         @unlink($file);
     }
 
+    /** A statement for one requirement goes through the same queue, lands on the organisation's own fulfilment row and changes no value. */
+    #[Test]
+    public function evidenceForARequirementIsASuggestionAndLandsOnTheFulfillmentRowOnly(): void
+    {
+        $this->enable();
+        $uid = substr(md5(uniqid('', true)), 0, 8);
+        $framework = (new \App\Entity\ComplianceFramework())->setCode('EVF_' . strtoupper($uid))->setName('Evidence FW')
+            ->setVersion('1.0')->setApplicableIndustry('all')->setRegulatoryBody('test');
+        $this->em->persist($framework);
+        $requirement = (new \App\Entity\ComplianceRequirement())->setFramework($framework)->setRequirementId('R-' . $uid)
+            ->setTitle('Zugriffe')->setCategory('test')->setDescription('test')->setPriority('medium')->setRequirementType('control');
+        $this->em->persist($requirement);
+        $fulfillment = (new \App\Entity\ComplianceRequirementFulfillment())->setTenant($this->tenant)->setRequirement($requirement)->setFulfillmentPercentage(40);
+        $this->em->persist($fulfillment);
+        $other = (new Tenant())->setName('Fremde Org')->setCode('fo_' . $uid);
+        $this->em->persist($other);
+        $foreign = (new \App\Entity\ComplianceRequirementFulfillment())->setTenant($other)->setRequirement($requirement)->setFulfillmentPercentage(0);
+        $this->em->persist($foreign);
+        $this->em->flush();
+        $fulfillmentId = (int) $fulfillment->getId();
+        $foreignId = (int) $foreign->getId();
+        $token = static::getContainer()->get(ApiTokenManager::class)->mint($this->user, 'Skript', canWrite: true);
+        $statement = ['source' => 'Skript', 'summary' => 'Alle Konten haben ein Ablaufdatum.', 'observed_at' => (new \DateTimeImmutable('-1 day'))->format('Y-m-d'), 'result' => 'ok'];
+        $deliver = fn (int $id): array => $this->rpc('tools/call', ['name' => 'propose_draft', 'arguments' => [
+            'kind' => 'evidence.offer', 'resource' => 'ComplianceRequirementFulfillment', 'id' => $id, 'data' => $statement,
+        ]], $token)['result'] ?? [];
+
+        self::assertTrue($deliver($foreignId)['isError'] ?? false, 'the fulfilment row of another organisation is unknown');
+
+        $proposed = $deliver($fulfillmentId);
+        self::assertFalse($proposed['isError'] ?? true, (string) ($proposed['content'][0]['text'] ?? ''));
+        $suggestionId = (int) ($proposed['structuredContent']['suggestion_id'] ?? 0);
+        self::assertGreaterThan(0, $suggestionId);
+        $em = $this->freshEm();
+        self::assertCount(0, $em->find(\App\Entity\ComplianceRequirementFulfillment::class, $fulfillmentId)->getEvidenceDocuments(), 'nothing is stored before a person decides');
+
+        $suggestion = $em->find(\App\Entity\Suggestion::class, $suggestionId);
+        $document = static::getContainer()->get(\App\Service\Suggestion\SuggestionQueue::class)->accept($suggestion, $em->find(User::class, $this->user->getId()));
+        self::assertInstanceOf(\App\Entity\Document::class, $document);
+
+        $em = $this->freshEm();
+        $row = $em->find(\App\Entity\ComplianceRequirementFulfillment::class, $fulfillmentId);
+        self::assertCount(1, $row->getEvidenceDocuments());
+        self::assertSame(40, (int) $row->getFulfillmentPercentage(), 'evidence never sets the fulfilment');
+        self::assertFalse($row->isEvidenceOutdated(), 'a statement that says "ok" flags nothing');
+
+        $deviation = $this->rpc('tools/call', ['name' => 'propose_draft', 'arguments' => [
+            'kind' => 'evidence.offer', 'resource' => 'ComplianceRequirementFulfillment', 'id' => $fulfillmentId,
+            'data' => ['source' => 'Scanner', 'summary' => 'Zwei Konten ohne Ablaufdatum.', 'observed_at' => (new \DateTimeImmutable('-1 day'))->format('Y-m-d'), 'result' => 'deviation'],
+        ]], $token)['result'] ?? [];
+        $em = $this->freshEm();
+        static::getContainer()->get(\App\Service\Suggestion\SuggestionQueue::class)->accept(
+            $em->find(\App\Entity\Suggestion::class, (int) ($deviation['structuredContent']['suggestion_id'] ?? 0)),
+            $em->find(User::class, $this->user->getId()),
+        );
+        $row = $this->freshEm()->find(\App\Entity\ComplianceRequirementFulfillment::class, $fulfillmentId);
+        self::assertTrue($row->isEvidenceOutdated(), 'an accepted deviation asks for a re-review, like a changed document does');
+        self::assertSame(40, (int) $row->getFulfillmentPercentage(), 'but the derived value stays as it is');
+        $em = $this->freshEm();
+        self::assertCount(0, $em->find(\App\Entity\ComplianceRequirement::class, $requirement->getId())->getEvidenceDocuments(), 'the global requirement carries no organisation\'s evidence');
+        self::assertSame(0, (int) $em->getConnection()->fetchOne('SELECT COUNT(*) FROM compliance_fulfillment_evidence_documents WHERE compliance_requirement_fulfillment_id = ?', [$foreignId]), 'the other organisation\'s row stays empty');
+        $file = static::getContainer()->get(\App\Service\Upload\ProtectedUploads::class)->resolve($document->getFilePath());
+        self::assertStringContainsString('"requirement": "EVF_' . strtoupper($uid) . ' R-' . $uid . '"', (string) file_get_contents($file));
+        @unlink((string) $file);
+    }
+
     /** Deliveries from several systems stand side by side; a newer one of the same system replaces its pending predecessor. */
     #[Test]
     public function evidenceFromDifferentSystemsStandsSideBySideAndOnlyTheSameSystemIsReplaced(): void

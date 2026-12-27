@@ -34,7 +34,7 @@
                         <select name="roles[]" id="role-select" class="form-select fa-cyber-input__field" multiple size="8" required>
                             {% for role in all_roles %}
                                 <option value="{{ role.id }}" {{ role.id in selected_role_ids ? 'selected' : '' }}>
-                                    {{ role.name }}
+                                    {{ role_label(role.name) }}
                                     {% if role.isSystemRole %}({{ 'role.compare.system_badge'|trans }}){% endif %}
                                 </option>
                             {% endfor %}
@@ -69,7 +69,7 @@
                             <th scope="col" class="fa-table__th" style="width: 30%">{{ 'role.compare.permission_column'|trans }}</th>
                             {% for role in roles %}
                                 <th scope="col" class="fa-table__th fa-table__th--center" style="width: {{ 70 / roles|length }}%">
-                                    <div>{{ role.name }}</div>
+                                    <div>{{ role_label(role.name) }}</div>
                                     {% if role.isSystemRole %}
                                         <span class="fa-status-pill fa-status-pill--warning">{{ 'role.compare.system_badge'|trans }}</span>
                                     {% endif %}

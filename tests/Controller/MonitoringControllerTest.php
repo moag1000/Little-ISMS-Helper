@@ -280,27 +280,19 @@ class MonitoringControllerTest extends WebTestCase
     }
 
     #[Test]
-    public function testAuditLogDisplaysForAdmin(): void
+    public function testOldAuditLogAddressLeadsToTheOneAuditLog(): void
     {
         $this->loginAsUser($this->adminUser);
+
         $this->client->request('GET', '/en/admin/monitoring/audit-log');
-        $this->assertResponseIsSuccessful();
-    }
-
-    #[Test]
-    public function testAuditLogAcceptsFilterParameter(): void
-    {
-        $this->loginAsUser($this->adminUser);
-
-        // Test different filters
-        $this->client->request('GET', '/en/admin/monitoring/audit-log?filter=today');
-        $this->assertResponseIsSuccessful();
+        $this->assertResponseRedirects('/en/admin/audit-log', Response::HTTP_MOVED_PERMANENTLY);
 
         $this->client->request('GET', '/en/admin/monitoring/audit-log?filter=week');
-        $this->assertResponseIsSuccessful();
+        $this->assertResponseStatusCodeSame(Response::HTTP_MOVED_PERMANENTLY);
+        self::assertStringContainsString('dateFrom=', (string) $this->client->getResponse()->headers->get('Location'));
 
-        // Note: filter=critical has a known SQL syntax issue in the repository
-        // Skip testing it until the bug is fixed
+        $this->client->request('GET', '/en/admin/monitoring/audit-log?filter=critical');
+        $this->assertResponseRedirects('/en/admin/audit-log?action=delete', Response::HTTP_MOVED_PERMANENTLY);
     }
 
     // ========== FIX ENDPOINTS TESTS ==========

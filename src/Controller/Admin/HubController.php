@@ -7,6 +7,7 @@ namespace App\Controller\Admin;
 use App\Service\Admin\AdminHubCatalog;
 use App\Service\Admin\AdminSetupChecklist;
 use App\Service\ModuleConfigurationService;
+use App\Service\TenantContext;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Response;
@@ -38,6 +39,7 @@ class HubController extends AbstractController
         private readonly Security $security,
         private readonly ModuleConfigurationService $moduleConfiguration,
         private readonly AdminSetupChecklist $setupChecklist,
+        private readonly TenantContext $tenantContext,
     ) {
     }
 
@@ -73,6 +75,9 @@ class HubController extends AbstractController
                         return false;
                     }
                     if (!empty($m['requiredModule']) && !$this->moduleConfiguration->isModuleActive($m['requiredModule'])) {
+                        return false;
+                    }
+                    if (!empty($m['requiresDoraObligation']) && $this->tenantContext->getCurrentTenant()?->isDoraObligated() !== true) {
                         return false;
                     }
                     return true;

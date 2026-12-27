@@ -46,7 +46,8 @@ final class ComplianceFulfillmentTool extends AbstractMcpTool
             . 'Without arguments: one line per framework. With framework: every requirement with percentage, status, '
             . 'how the value came about (rule kind, override) and applicability. With framework and requirement: '
             . '"why this value" — each control, record check, mapping, maturity level or audit verdict that contributed, '
-            . 'the override reason if any, and the evidence documents.';
+            . 'the override reason if any, and the evidence documents. Each requirement carries a fulfillment_id: evidence for it is '
+            . 'delivered with propose_draft (resource ComplianceRequirementFulfillment, kind evidence.offer).';
     }
 
     public function isAvailable(McpSession $session): bool
@@ -125,6 +126,7 @@ final class ComplianceFulfillmentTool extends AbstractMcpTool
         $requirement = $f->getRequirement();
 
         return [
+            'fulfillment_id' => $f->getId(), // the record propose_draft takes to deliver evidence for this requirement
             'requirement' => $requirement?->getRequirementId(),
             'title' => $requirement?->getTitle(),
             'applicable' => $f->isApplicable(),

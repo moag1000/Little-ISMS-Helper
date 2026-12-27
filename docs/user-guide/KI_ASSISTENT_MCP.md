@@ -147,7 +147,7 @@ dieselbe Entscheidung, dasselbe Audit-Log wie bei den Entwürfen des eigenen KI-
 
 ## Nachweise von Systemen und Skripten anliefern
 
-Ein Skript oder ein angebundenes System kann Nachweise zu einer Maßnahme anliefern, ohne dass jemand sie tippt. Voraussetzung:
+Ein Skript oder ein angebundenes System kann Nachweise zu einer Maßnahme anliefern, ohne dass jemand sie tippt. Je Anforderung statt je Maßnahme: `"resource": "ComplianceRequirementFulfillment"` und als `id` die `fulfillment_id`, die `compliance_fulfillment` je Anforderung nennt (nur mit dem Modul Compliance). Der Nachweis liegt dann an der Erfüllungszeile; eine angenommene Abweichung markiert sie zur erneuten Prüfung, ändert aber nie den Erfüllungsgrad. Voraussetzung:
 MCP mit Schreiben ist für die Organisation eingeschaltet, das Zugriffstoken gehört einem Konto mit Schreibrecht und einer
 Entscheidungsrolle (ISB, CISO) oder der verantwortlichen Person der Maßnahme. Die Anlieferung ist nur ein Vorschlag:
 

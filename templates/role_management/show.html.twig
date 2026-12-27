@@ -6,17 +6,17 @@
 {% import '_components/_fa_status_band.html.twig' as _fa_status_band %}
 {% import '_components/_fa_anchor_bar.html.twig' as _fa_anchor_bar %}
 
-{% block title %}{{ role.name }} - {{ 'role_management.title.show'|trans({}, 'role_management') }}{% endblock %}
+{% block title %}{{ role_label(role.name) }} - {{ 'role_management.title.show'|trans({}, 'role_management') }}{% endblock %}
 
 {% block breadcrumb_items %}
     <li class="breadcrumb-item"><a href="{{ path('role_management_index') }}">{{ 'nav.roles'|trans({}, 'nav') }}</a></li>
-    <li class="breadcrumb-item active">{{ role.name }}</li>
+    <li class="breadcrumb-item active">{{ role_label(role.name) }}</li>
 {% endblock %}
 
 {% block admin_content %}
     {{ _fa_page_header.render({
         badge: { icon: 'nav-shield-lock', label: role.systemRole ? 'role_management.badge.system'|trans({}, 'role_management') : 'role_management.badge.custom'|trans({}, 'role_management') },
-        title: role.name,
+        title: role_label(role.name),
         actions: (is_granted('role.edit', role) ? [
             { label: 'common.edit'|trans({}, 'messages'), variant: 'primary', icon: 'ui-edit', href: path('role_management_edit', {id: role.id}) }
         ] : [])|merge([
