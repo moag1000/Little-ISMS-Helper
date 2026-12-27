@@ -1,0 +1,1520 @@
+{
+ "description": "Zwei unabhängige Gutachten (A, B) zu BSI-RRM → ISO 27001:2022 und BSI-RRM → Grundschutz++, jeweils ohne Kenntnis des anderen. build_bsi_rrm_mappings.py übernimmt nur Paare, die beide nennen; bei abweichender Beziehung zählt die schwächere. Paare mit gleicher UUID in beiden Katalogen sind amtlich identisch (equivalent). ISO-Seite nur Klauseltitel, kein Normtext.",
+ "reviewers": {
+  "a": {
+   "pairs": [
+    {
+     "rrm": "RRM.1",
+     "framework": "ISO27001",
+     "target": "ISO27001-5.2",
+     "relationship": "partial_overlap",
+     "basis": "Die Risikomanagementstrategie kann Teil der Informationssicherheitsleitlinie sein und legt Ziele und Grundsätze fest; die Policy-Klausel verlangt mehr (Ziele, Verpflichtungen, Kommunikation).",
+     "quote_source": "Sie kann Teil der Institutionsstrategie oder der Informationssicherheitsleitlinie sein.",
+     "quote_target": "Policy"
+    },
+    {
+     "rrm": "RRM.1",
+     "framework": "BSI-GSPP",
+     "target": "GC.5.1.1",
+     "relationship": "partial_overlap",
+     "basis": "Beide verlangen eine Strategie zur Erreichung der Informationssicherheitsziele; RRM.1 beschränkt sich auf den Umgang mit Risiken, GC.5.1.1 auf die Gesamtstrategie mit der Institutionsleitung.",
+     "quote_source": "Risikomanagement MUSS eine Strategie zum Umgang mit Informations- und Cybersicherheitsrisiken",
+     "quote_target": "MUSS eine grundlegende Strategie zur Erreichung der Ziele für die Informationssicherheit gemeinsam mit der Institutionsleitung festlegen"
+    },
+    {
+     "rrm": "RRM.2",
+     "framework": "ISO27001",
+     "target": "ISO27001-5.1",
+     "relationship": "subset",
+     "basis": "Die gesonderte Autorisierung der Strategie durch die Leitung ist ein Teil der Führungsverantwortung, die Klausel 5.1 insgesamt fordert.",
+     "quote_source": "SOLLTE die Risikomanagementstrategie durch die Institutionsleitung gesondert autorisieren",
+     "quote_target": "Leadership and commitment"
+    },
+    {
+     "rrm": "RRM.2",
+     "framework": "BSI-GSPP",
+     "target": "RISK.1.5",
+     "relationship": "subset",
+     "basis": "Die Autorisierung der Strategie ist eine Teilmenge dessen, was RISK.1.5 (Strategie, Verfahren, Rollen, Kriterien, Appetit) zur Freigabe verlangt.",
+     "quote_source": "SOLLTE die Risikomanagementstrategie durch die Institutionsleitung gesondert autorisieren",
+     "quote_target": "MUSS die Risikomanagementstrategie, Verfahren, Rollendefinitionen, Zuständigkeiten und Befugnisse, Risikokriterien sowie den Risikoappetit und die Risikotoleranz durch die Institutionsleitung autorisieren"
+    },
+    {
+     "rrm": "RRM.3",
+     "framework": "ISO27001",
+     "target": "ISO27001-7.4",
+     "relationship": "partial_overlap",
+     "basis": "Information der interessierten Parteien über die Strategie ist ein konkreter Kommunikationsanlass; 7.4 verlangt zusätzlich Festlegung von Wann, Wer, Wie.",
+     "quote_source": "MUSS die relevanten interessierten Parteien über die Ziele und Festlegungen der Risikomanagementstrategie informieren",
+     "quote_target": "Communication"
+    },
+    {
+     "rrm": "RRM.3",
+     "framework": "BSI-GSPP",
+     "target": "GC.10.1",
+     "relationship": "partial_overlap",
+     "basis": "Das Kommunikationsverfahren muss die Bekanntmachung der Strategie tragen; GC.10.1 ist allgemeiner, RRM.3 nennt einen speziellen Inhalt.",
+     "quote_source": "MUSS die relevanten interessierten Parteien über die Ziele und Festlegungen der Risikomanagementstrategie informieren",
+     "quote_target": "MUSS ein Verfahren zum Kommunikationsmanagement hinsichtlich der internen und externen Kommunikation verankern"
+    },
+    {
+     "rrm": "RRM.4",
+     "framework": "BSI-GSPP",
+     "target": "RISK.1.3",
+     "relationship": "equivalent",
+     "basis": "Wortlaut der Aussage ist identisch.",
+     "quote_source": "MUSS die Rolle des Risikoeigentümers mit den notwendigen Aufgaben, Zuständigkeiten und Entscheidungsbefugnissen",
+     "quote_target": "MUSS die Rolle des Risikoeigentümers mit den notwendigen Aufgaben, Zuständigkeiten und Entscheidungsbefugnissen"
+    },
+    {
+     "rrm": "RRM.4",
+     "framework": "ISO27001",
+     "target": "ISO27001-6.1.2",
+     "relationship": "partial_overlap",
+     "basis": "Die Norm verlangt die Identifikation der Risikoeigentümer im Risikobeurteilungsprozess; RRM.4 geht darüber hinaus (Befugnisse, Behandlungsentscheidungen).",
+     "quote_source": "Die Zuordnung wird im individuellen Risikoregister dokumentiert und aktuell gehalten.",
+     "quote_target": "Information security risk assessment"
+    },
+    {
+     "rrm": "RRM.4",
+     "framework": "ISO27001",
+     "target": "ISO27001-5.3",
+     "relationship": "partial_overlap",
+     "basis": "Verankerung einer Rolle mit Aufgaben und Befugnissen entspricht der Zuweisung von Verantwortlichkeiten und Befugnissen; 5.3 umfasst alle ISMS-Rollen.",
+     "quote_source": "MUSS die Rolle des Risikoeigentümers mit den notwendigen Aufgaben",
+     "quote_target": "Organizational roles, responsibilities and authorities"
+    },
+    {
+     "rrm": "RRM.5",
+     "framework": "BSI-GSPP",
+     "target": "RISK.1.5",
+     "relationship": "equivalent",
+     "basis": "Wortlaut der Aussage ist identisch.",
+     "quote_source": "MUSS die Risikomanagementstrategie, Verfahren, Rollendefinitionen, Zuständigkeiten und Befugnisse, Risikokriterien sowie den Risikoappetit und die Risikotoleranz durch die Institutionsleitung autorisieren",
+     "quote_target": "MUSS die Risikomanagementstrategie, Verfahren, Rollendefinitionen, Zuständigkeiten und Befugnisse, Risikokriterien sowie den Risikoappetit und die Risikotoleranz durch die Institutionsleitung autorisieren"
+    },
+    {
+     "rrm": "RRM.5",
+     "framework": "BSI-GSPP",
+     "target": "GC.1.2",
+     "relationship": "subset",
+     "basis": "RRM.5 betrifft nur die Risikomanagementverfahren; GC.1.2 verlangt die Freigabe aller ISMS-Verfahren durch die Leitung.",
+     "quote_source": "Die Autorisierung umfasst die Verfahren zur Risikoidentifikation, Risikoanalyse, Risikobewertung, Risikobehandlung und zum Reporting",
+     "quote_target": "MUSS alle festgelegten Verfahren für das ISMS durch die Institutionsleitung autorisieren"
+    },
+    {
+     "rrm": "RRM.5",
+     "framework": "ISO27001",
+     "target": "ISO27001-5.3",
+     "relationship": "partial_overlap",
+     "basis": "Autorisierung von Rollen, Zuständigkeiten und Befugnissen durch die Leitung entspricht deren Zuweisung durch die oberste Leitung; RRM.5 bezieht Strategie und Kriterien ein.",
+     "quote_source": "Rollendefinitionen, Zuständigkeiten und Befugnisse",
+     "quote_target": "Organizational roles, responsibilities and authorities"
+    },
+    {
+     "rrm": "RRM.5",
+     "framework": "ISO27001",
+     "target": "ISO27001-6.1.2",
+     "relationship": "partial_overlap",
+     "basis": "Die Freigabe der Risikokriterien und Verfahren betrifft die in 6.1.2 festzulegenden Kriterien und den Prozess; die Norm verlangt keine Freigabe durch die Leitung an dieser Stelle.",
+     "quote_source": "Risikokriterien sowie den Risikoappetit und die Risikotoleranz",
+     "quote_target": "Information security risk assessment"
+    },
+    {
+     "rrm": "RRM.6",
+     "framework": "ISO27001",
+     "target": "ISO27001-6.1.2",
+     "relationship": "subset",
+     "basis": "Risikoakzeptanzkriterien sind Teil von 6.1.2; Appetit und Toleranz konkretisieren sie, die Klausel verlangt zusätzlich Bewertungskriterien und den Prozess.",
+     "quote_source": "Die Risikotoleranz konkretisiert die Grenzen für den Umgang mit Risiken.",
+     "quote_target": "Information security risk assessment"
+    },
+    {
+     "rrm": "RRM.6",
+     "framework": "BSI-GSPP",
+     "target": "RISK.1.5",
+     "relationship": "subset",
+     "basis": "Die Festlegung von Appetit und Toleranz durch die Leitung ist ein Teilaspekt der in RISK.1.5 verlangten Autorisierung.",
+     "quote_source": "MUSS den Risikoappetit und die Risikotoleranz durch die Institutionsleitung festlegen",
+     "quote_target": "sowie den Risikoappetit und die Risikotoleranz durch die Institutionsleitung autorisieren"
+    },
+    {
+     "rrm": "RRM.7",
+     "framework": "ISO27001",
+     "target": "A.5.12",
+     "relationship": "partial_overlap",
+     "basis": "Kritikalität nach Vertraulichkeit, Integrität, Verfügbarkeit entspricht der Klassifizierung von Informationen; RRM.7 gilt zusätzlich für Geschäftsprozesse.",
+     "quote_source": "Die Kritikalität wird anhand der möglichen Schäden bei einer Beeinträchtigung von Vertraulichkeit, Integrität oder Verfügbarkeit beurteilt.",
+     "quote_target": "Classification of information"
+    },
+    {
+     "rrm": "RRM.7",
+     "framework": "BSI-GSPP",
+     "target": "GC.7.1.2",
+     "relationship": "partial_overlap",
+     "basis": "Beide legen Stufen für den Schutzbedarf bzw. die Kritikalität von Geschäftsprozessen fest; RRM.7 fordert einheitliche Kriterien, GC.7.1.2 die konkrete Einstufung.",
+     "quote_source": "einheitliche Kriterien für die Kritikalität von Geschäftsprozessen",
+     "quote_target": "MUSS eine Einstufung des Schutzbedarfs der identifizierten Geschäftsprozesse unter Berücksichtigung der Geschäftsziele"
+    },
+    {
+     "rrm": "RRM.8",
+     "framework": "ISO27001",
+     "target": "ISO27001-6.1.2",
+     "relationship": "subset",
+     "basis": "Die Klausel verlangt die Festlegung von Risikokriterien für die Beurteilung, verlangt aber zusätzlich den ganzen Beurteilungsprozess.",
+     "quote_source": "MUSS einheitliche Risikokriterien für die Risikoidentifikation und Risikobewertung verankern",
+     "quote_target": "Information security risk assessment"
+    },
+    {
+     "rrm": "RRM.9",
+     "framework": "ISO27001",
+     "target": "ISO27001-6.1.2",
+     "relationship": "subset",
+     "basis": "Risikoakzeptanzkriterien sind ein ausdrücklicher Bestandteil von 6.1.2.",
+     "quote_source": "MUSS einheitliche Kriterien für die Risikoakzeptanz unter Berücksichtigung des festgelegten Risikoappetits und der Risikotoleranz verankern",
+     "quote_target": "Information security risk assessment"
+    },
+    {
+     "rrm": "RRM.10",
+     "framework": "BSI-GSPP",
+     "target": "RISK.1.1",
+     "relationship": "equivalent",
+     "basis": "Wortlaut der Aussage ist identisch.",
+     "quote_source": "MUSS einheitliche Methoden nach [einem anerkannten Standard] verankern",
+     "quote_target": "MUSS einheitliche Methoden nach [einem anerkannten Standard] verankern"
+    },
+    {
+     "rrm": "RRM.10",
+     "framework": "BSI-GSPP",
+     "target": "GC.12.1",
+     "relationship": "partial_overlap",
+     "basis": "Beide verlangen eine einheitliche Methodik unter Berücksichtigung des Kontexts; GC.12.1 nennt zusätzlich Geschäftsprozessanalyse, RRM.10 den anerkannten Standard.",
+     "quote_source": "Die Methoden berücksichtigen den institutionellen Kontext, die Anforderungen interessierter Parteien",
+     "quote_target": "MUSS [eine einheitliche Methodik] für das Informationssicherheitsrisikomanagement unter Berücksichtigungen von Kontext"
+    },
+    {
+     "rrm": "RRM.10",
+     "framework": "ISO27001",
+     "target": "ISO27001-6.1.2",
+     "relationship": "partial_overlap",
+     "basis": "Die Norm fordert einen definierten Prozess mit konsistenten, gültigen, vergleichbaren Ergebnissen; RRM.10 fordert einheitliche Methoden nach anerkanntem Standard.",
+     "quote_source": "Die Verfahren zur Risikoidentifikation, Risikoanalyse, Risikobewertung und Risikobehandlung werden nachvollziehbar dokumentiert.",
+     "quote_target": "Information security risk assessment"
+    },
+    {
+     "rrm": "RRM.11",
+     "framework": "ISO27001",
+     "target": "ISO27001-6.1.1",
+     "relationship": "partial_overlap",
+     "basis": "Der kontinuierliche Steuerungsprozess entspricht den in 6.1.1 geforderten Maßnahmen zum Umgang mit Risiken und deren Integration; die Norm ist weiter gefasst (Chancen).",
+     "quote_source": "Die aktive Risikosteuerung verbindet die Risikobeurteilung (RBU), die Risikobehandlung (RBT) sowie die Überwachung, Dokumentation und Kommunikation (RUDK).",
+     "quote_target": "Actions to address risks and opportunities - General"
+    },
+    {
+     "rrm": "RRM.11",
+     "framework": "ISO27001",
+     "target": "ISO27001-8.1",
+     "relationship": "partial_overlap",
+     "basis": "Betrieb, Steuerung und Planung der Risikoprozesse über den Zyklus entspricht der operativen Planung und Steuerung.",
+     "quote_source": "MUSS einen kontinuierlichen Steuerungsprozess für Informations- und Cybersicherheitsrisiken",
+     "quote_target": "Operational planning and control"
+    },
+    {
+     "rrm": "RRM.11.1",
+     "framework": "ISO27001",
+     "target": "ISO27001-5.1",
+     "relationship": "partial_overlap",
+     "basis": "Die Norm fordert die Integration der ISMS-Anforderungen in die Geschäftsprozesse und die Ressourcensicherstellung; die Berücksichtigung der Risikoergebnisse bei Managemententscheidungen deckt einen Teil davon.",
+     "quote_source": "Die Ergebnisse unterstützen beispielsweise Investitions-, Beschaffungs- und Ressourcenentscheidungen",
+     "quote_target": "Leadership and commitment"
+    },
+    {
+     "rrm": "RBU.1",
+     "framework": "ISO27001",
+     "target": "ISO27001-6.1.2",
+     "relationship": "subset",
+     "basis": "Risikoidentifikation ist ein Teilschritt von 6.1.2, die Klausel verlangt auch Analyse und Bewertung.",
+     "quote_source": "MUSS die Risikoidentifikation für die relevanten Untersuchungsobjekte unter Berücksichtigung von Bedrohungen, Schwachstellen",
+     "quote_target": "Information security risk assessment"
+    },
+    {
+     "rrm": "RBU.1",
+     "framework": "BSI-GSPP",
+     "target": "GC.7.2",
+     "relationship": "partial_overlap",
+     "basis": "Die Risikobetrachtung für Geschäftsprozesse (RBU.1 bevorzugt Prozessebene) ist in GC.7.2 für Prozesse mit hohem Schutzbedarf verlangt; GC.7.2 ist eingeschränkter im Zielobjekt, aber umfasst die gesamte Betrachtung.",
+     "quote_source": "Die Risikoidentifikation erfolgt vorzugsweise auf Ebene der Geschäftsprozesse",
+     "quote_target": "MUSS für Geschäftsprozesse mit hohem Schutzbedarf eine Risikobetrachtung ausführen"
+    },
+    {
+     "rrm": "RBU.1",
+     "framework": "BSI-GSPP",
+     "target": "STM.4.1",
+     "relationship": "partial_overlap",
+     "basis": "Beide beschreiben das Ausführen der Risikobetrachtung; STM.4.1 knüpft sie an die durch die Methodik festgelegte Notwendigkeit, RBU.1 beschreibt den Identifikationsschritt.",
+     "quote_source": "MUSS die Risikoidentifikation für die relevanten Untersuchungsobjekte",
+     "quote_target": "MUSS eine Risikobetrachtung bei durch die Methodik festgelegter Notwendigkeit ausführen"
+    },
+    {
+     "rrm": "RBU.2",
+     "framework": "ISO27001",
+     "target": "A.5.7",
+     "relationship": "partial_overlap",
+     "basis": "Lageinformationen und CERT-Meldungen als Quellen der Bedrohungsanalyse entsprechen dem Sammeln und Analysieren von Bedrohungsinformationen; RBU.2 bewertet die Relevanz für die Institution.",
+     "quote_source": "Gefährdungsregister, Lageinformationen, Sicherheitsvorfälle, CERT-/CSIRT-Meldungen und Bedrohungsanalysen",
+     "quote_target": "Threat intelligence"
+    },
+    {
+     "rrm": "RBU.2",
+     "framework": "ISO27001",
+     "target": "ISO27001-6.1.2",
+     "relationship": "partial_overlap",
+     "basis": "Bedrohungsanalyse ist Teil von Risikoidentifikation und -analyse nach 6.1.2.",
+     "quote_source": "MUSS die Bedrohungen für alle relevanten Untersuchungsobjekte hinsichtlich ihrer Relevanz für die Institution analysieren",
+     "quote_target": "Information security risk assessment"
+    },
+    {
+     "rrm": "RBU.3",
+     "framework": "ISO27001",
+     "target": "ISO27001-6.1.2",
+     "relationship": "subset",
+     "basis": "Die strukturierte Risikobeschreibung konkretisiert die Identifikation und Dokumentation der Risiken und Risikoeigentümer.",
+     "quote_source": "MUSS die identifizierten Risiken einschließlich ihrer Ursachen, Risikoereignisse und möglichen Auswirkungen in einer einheitlichen Struktur dokumentieren",
+     "quote_target": "Information security risk assessment"
+    },
+    {
+     "rrm": "RBU.3",
+     "framework": "ISO27001",
+     "target": "ISO27001-8.2",
+     "relationship": "partial_overlap",
+     "basis": "8.2 verlangt die Aufbewahrung dokumentierter Ergebnisse der Risikobeurteilung; RBU.3 fordert eine bestimmte Struktur der Risikobeschreibung.",
+     "quote_source": "Die Beschreibung erfolgt im individuellen Risikoregister oder über eindeutige Referenzen.",
+     "quote_target": "Information security risk assessment (operation)"
+    },
+    {
+     "rrm": "RBU.4",
+     "framework": "ISO27001",
+     "target": "ISO27001-6.1.2",
+     "relationship": "subset",
+     "basis": "Analyse der Folgen, Wahrscheinlichkeit und Risikohöhe ist ein Kernbestandteil von 6.1.2; RBU.4 deckt nicht Identifikation und Bewertung ab.",
+     "quote_source": "MUSS die identifizierten Risiken hinsichtlich Ereignishäufigkeit, Schadensauswirkungen und Risikohöhe unter Berücksichtigung vorhandener Sicherheitsmaßnahmen analysieren",
+     "quote_target": "Information security risk assessment"
+    },
+    {
+     "rrm": "RBU.5",
+     "framework": "ISO27001",
+     "target": "ISO27001-6.1.2",
+     "relationship": "partial_overlap",
+     "basis": "Dokumentation von Quellen, Annahmen und Unsicherheiten stützt die geforderten konsistenten, vergleichbaren Ergebnisse, wird in 6.1.2 aber nicht ausdrücklich verlangt.",
+     "quote_source": "MUSS die Datenquellen, Annahmen, Eingangsparameter, Datenqualität und wesentlichen Unsicherheiten der Risikoanalyse dokumentieren",
+     "quote_target": "Information security risk assessment"
+    },
+    {
+     "rrm": "RBU.5",
+     "framework": "ISO27001",
+     "target": "ISO27001-8.2",
+     "relationship": "partial_overlap",
+     "basis": "Dokumentierte Information über die Ergebnisse der Risikobeurteilung umfasst hier die Analysegrundlagen.",
+     "quote_source": "Als Quellen kommen insbesondere Vorfall- und Betriebsdaten, Lageinformationen",
+     "quote_target": "Information security risk assessment (operation)"
+    },
+    {
+     "rrm": "RBU.6",
+     "framework": "ISO27001",
+     "target": "ISO27001-6.1.2",
+     "relationship": "subset",
+     "basis": "Vergleich der Analyseergebnisse mit den Risikokriterien ist der Bewertungsschritt in 6.1.2.",
+     "quote_source": "MUSS für jedes identifizierte Risiko die Risikobewertung anhand der festgelegten Risikokriterien einschließlich der Akzeptanz- und Eskalationsgrenzen ausführen",
+     "quote_target": "Information security risk assessment"
+    },
+    {
+     "rrm": "RBU.7",
+     "framework": "ISO27001",
+     "target": "ISO27001-6.1.2",
+     "relationship": "partial_overlap",
+     "basis": "Der Bewertungsstatus ist das Ergebnis der Bewertung gegen die Kriterien (Teil von 6.1.2), die Klausel kennt keine festen Statusstufen.",
+     "quote_source": "Der Bewertungsstatus macht den Handlungsbedarf deutlich",
+     "quote_target": "Information security risk assessment"
+    },
+    {
+     "rrm": "RBU.8",
+     "framework": "ISO27001",
+     "target": "ISO27001-6.1.2",
+     "relationship": "subset",
+     "basis": "Die Priorisierung analysierter Risiken für die Behandlung ist Teil von 6.1.2.",
+     "quote_source": "MUSS die Priorität der zu behandelnden Risiken auf Grundlage der Risikobewertung festlegen",
+     "quote_target": "Information security risk assessment"
+    },
+    {
+     "rrm": "RBU.8",
+     "framework": "BSI-GSPP",
+     "target": "UMS.2.2",
+     "relationship": "partial_overlap",
+     "basis": "Beide priorisieren auf Basis der Risikobewertung; RBU.8 priorisiert Risiken, UMS.2.2 Umsetzungsmaßnahmen unter Berücksichtigung von Abhängigkeiten und Ressourcen.",
+     "quote_source": "Die Priorisierung berücksichtigt die Risikohöhe",
+     "quote_target": "MUSS eine Priorisierung der festgelegten Maßnahmen auf Basis der Risikobewertung, Abhängigkeiten und Ressourcenverfügbarkeit festlegen"
+    },
+    {
+     "rrm": "RBT.1",
+     "framework": "ISO27001",
+     "target": "ISO27001-6.1.3",
+     "relationship": "subset",
+     "basis": "Auswahl geeigneter Behandlungsoptionen auf Basis der Bewertung ist ein Teil von 6.1.3 (daneben Maßnahmenfestlegung, Plan).",
+     "quote_source": "MUSS für jedes zu behandelnde Risiko eine geeignete Risikobehandlungsoption auf Grundlage der Risikobewertung festlegen",
+     "quote_target": "Information security risk treatment"
+    },
+    {
+     "rrm": "RBT.1",
+     "framework": "ISO27001",
+     "target": "ISO27001-8.3",
+     "relationship": "partial_overlap",
+     "basis": "Durchführung der Risikobehandlung und Dokumentation der Ergebnisse; RBT.1 nennt die Dokumentation der Optionsauswahl im Risikoregister.",
+     "quote_source": "Die Auswahl berücksichtigt Risikohöhe, Risikokriterien und Strategie und wird im individuellen Risikoregister dokumentiert.",
+     "quote_target": "Information security risk treatment (operation)"
+    },
+    {
+     "rrm": "RBT.2",
+     "framework": "ISO27001",
+     "target": "ISO27001-6.1.3",
+     "relationship": "partial_overlap",
+     "basis": "Der Vergleich von Optionen nach Wirkung, Kosten und Umsetzbarkeit begründet die Optionsauswahl und Maßnahmenfestlegung nach 6.1.3.",
+     "quote_source": "hinsichtlich ihrer erwarteten Wirkung, Kosten, Umsetzbarkeit und der einzuhaltenden Schutzanforderungen",
+     "quote_target": "Information security risk treatment"
+    },
+    {
+     "rrm": "RBT.3",
+     "framework": "ISO27001",
+     "target": "ISO27001-6.1.3",
+     "relationship": "subset",
+     "basis": "Festlegung der erforderlichen Maßnahmen ist der zentrale Teil von 6.1.3.",
+     "quote_source": "MUSS für die zu reduzierenden Risiken geeignete Sicherheitsmaßnahmen auf Grundlage der Risikobewertung festlegen",
+     "quote_target": "Information security risk treatment"
+    },
+    {
+     "rrm": "RBT.4",
+     "framework": "ISO27001",
+     "target": "ISO27001-9.1",
+     "relationship": "partial_overlap",
+     "basis": "Die Analyse der tatsächlichen Maßnahmenwirkung anhand von Nachweisen ist Teil der Bewertung der Leistung; 9.1 ist breiter.",
+     "quote_source": "Geeignete Wirksamkeitsnachweise sind beispielsweise Prüfergebnisse, Betriebsdaten oder aussagekräftige Kennzahlen.",
+     "quote_target": "Monitoring, measurement, analysis and evaluation"
+    },
+    {
+     "rrm": "RBT.4",
+     "framework": "BSI-GSPP",
+     "target": "UMS.1.2",
+     "relationship": "partial_overlap",
+     "basis": "Beide bestimmen das Restrisiko aus nicht oder noch nicht umgesetzten Maßnahmen; RBT.4 unterscheidet aktuelles und prognostiziertes Restrisiko und fordert Wirksamkeitsnachweise.",
+     "quote_source": "Das prognostizierte Restrisiko berücksichtigt zusätzlich die erwartete Wirkung geplanter Maßnahmen.",
+     "quote_target": "SOLLTE das bestehende Restrisiko durch die nicht umgesetzten Anforderungen festlegen"
+    },
+    {
+     "rrm": "RBT.5",
+     "framework": "ISO27001",
+     "target": "ISO27001-6.1.3",
+     "relationship": "subset",
+     "basis": "Der Risikobehandlungsplan ist ein Element von 6.1.3.",
+     "quote_source": "MUSS eine priorisierte Umsetzungsplanung für die Risikobehandlungsmaßnahmen mit Zuständigkeiten und Fristen festlegen",
+     "quote_target": "Information security risk treatment"
+    },
+    {
+     "rrm": "RBT.5",
+     "framework": "BSI-GSPP",
+     "target": "UMS.2.1",
+     "relationship": "partial_overlap",
+     "basis": "Beide fordern strukturierte Umsetzungsplanung; RBT.5 bezieht sich auf Risikobehandlungsmaßnahmen, UMS.2.1 auf nicht umgesetzte Anforderungen des Anforderungspakets.",
+     "quote_source": "MUSS eine priorisierte Umsetzungsplanung für die Risikobehandlungsmaßnahmen",
+     "quote_target": "MUSS Maßnahmen für die Umsetzung der bisher nicht umgesetzten Anforderungen des Anforderungspakets gemäß einer strukturierten Vorgehensweise festlegen"
+    },
+    {
+     "rrm": "RBT.5",
+     "framework": "BSI-GSPP",
+     "target": "UMS.3.1",
+     "relationship": "superset",
+     "basis": "UMS.3.1 verlangt eindeutige Zuständige; RBT.5 verlangt diese als einen Teil der Planung, bezogen auf Risikobehandlungsmaßnahmen.",
+     "quote_source": "mit Zuständigkeiten und Fristen festlegen",
+     "quote_target": "MUSS Zuständige für die Umsetzung der bisher nicht erfüllten Anforderungen eindeutig zuweisen"
+    },
+    {
+     "rrm": "RBT.5",
+     "framework": "BSI-GSPP",
+     "target": "UMS.4.1",
+     "relationship": "superset",
+     "basis": "UMS.4.1 verlangt Zieldaten; RBT.5 verlangt Fristen als einen Teil der Planung.",
+     "quote_source": "mit Zuständigkeiten und Fristen festlegen",
+     "quote_target": "MUSS ein realistisches Zieldatum für die Umsetzung der bisher nicht umgesetzten Anforderungen festlegen"
+    },
+    {
+     "rrm": "RBT.6",
+     "framework": "BSI-GSPP",
+     "target": "RISK.1.10",
+     "relationship": "equivalent",
+     "basis": "Wortlaut der Aussage ist identisch.",
+     "quote_source": "MUSS die Umsetzungsplanung durch die Risikoeigentümer autorisieren",
+     "quote_target": "MUSS die Umsetzungsplanung durch die Risikoeigentümer autorisieren"
+    },
+    {
+     "rrm": "RBT.6",
+     "framework": "ISO27001",
+     "target": "ISO27001-6.1.3",
+     "relationship": "subset",
+     "basis": "Die Freigabe des Behandlungsplans durch die Risikoeigentümer ist ein ausdrücklicher Teil von 6.1.3.",
+     "quote_source": "MUSS die Umsetzungsplanung durch die Risikoeigentümer autorisieren",
+     "quote_target": "Information security risk treatment"
+    },
+    {
+     "rrm": "RBT.7",
+     "framework": "ISO27001",
+     "target": "ISO27001-8.2",
+     "relationship": "partial_overlap",
+     "basis": "Wiederholung der Risikobeurteilung bei Nichterfüllung der Kriterien entspricht der anlassbezogenen Durchführung; 8.2 nennt geplante Intervalle und wesentliche Änderungen.",
+     "quote_source": "die Risikoanalyse, Risikobewertung und Risikobehandlung erneut ausführen",
+     "quote_target": "Information security risk assessment (operation)"
+    },
+    {
+     "rrm": "RBT.7",
+     "framework": "ISO27001",
+     "target": "ISO27001-8.3",
+     "relationship": "partial_overlap",
+     "basis": "Erneute Behandlung bei unzureichender Wirkung entspricht der Umsetzung des Behandlungsplans und Dokumentation der Ergebnisse.",
+     "quote_source": "Die Schritte werden im individuellen Risikoregister dokumentiert.",
+     "quote_target": "Information security risk treatment (operation)"
+    },
+    {
+     "rrm": "RBT.8",
+     "framework": "ISO27001",
+     "target": "ISO27001-6.1.3",
+     "relationship": "partial_overlap",
+     "basis": "Die Norm verlangt die Zustimmung der Risikoeigentümer zum Plan und zu Restrisiken; RBT.8 fordert nur Kenntnisnahme und schließt Akzeptanz ausdrücklich aus.",
+     "quote_source": "Die Kenntnisnahme ist keine Risikoakzeptanz.",
+     "quote_target": "Information security risk treatment"
+    },
+    {
+     "rrm": "RBT.8",
+     "framework": "BSI-GSPP",
+     "target": "UMS.1.2",
+     "relationship": "partial_overlap",
+     "basis": "Beide betreffen das Restrisiko offener Anforderungen; RBT.8 verlangt dessen Kenntnisnahme durch die Risikoeigentümer, UMS.1.2 dessen Festlegung.",
+     "quote_source": "einschließlich der Risiken offener Anforderungen",
+     "quote_target": "SOLLTE das bestehende Restrisiko durch die nicht umgesetzten Anforderungen festlegen"
+    },
+    {
+     "rrm": "RBT.8.1",
+     "framework": "ISO27001",
+     "target": "ISO27001-6.1.3",
+     "relationship": "partial_overlap",
+     "basis": "Die Norm verlangt Risikoeigentümer-Zustimmung zu Restrisiken; RBT.8.1 verlangt die Autorisierung durch die Institutionsleitung.",
+     "quote_source": "MUSS die Entscheidungen zum Umgang mit Informationsrisiken einschließlich der Akzeptanz von Risiken und der nach der Risikobehandlung verbleibenden Restrisiken durch die Institutionsleitung autorisieren",
+     "quote_target": "Information security risk treatment"
+    },
+    {
+     "rrm": "RBT.8.2",
+     "framework": "BSI-GSPP",
+     "target": "UMS.5.1",
+     "relationship": "partial_overlap",
+     "basis": "Beide fordern die Autorisierung von Ausnahmegenehmigungen; RBT.8.2 durch die Leitung für Risikoakzeptanz außerhalb der Kriterien, UMS.5.1 für Verpflichtungen durch eine zuständige Rolle.",
+     "quote_source": "im Rahmen einer zulässigen Ausnahmegenehmigung autorisieren",
+     "quote_target": "MUSS Ausnahmegenehmigungen für Verpflichtungen durch [eine zuständige Person oder Rolle] autorisieren"
+    },
+    {
+     "rrm": "RUDK.1",
+     "framework": "ISO27001",
+     "target": "ISO27001-8.2",
+     "relationship": "partial_overlap",
+     "basis": "Das Risikoregister hält die geforderten dokumentierten Ergebnisse der Risikobeurteilung fest.",
+     "quote_source": "MUSS die Ergebnisse der Risikobetrachtung einschließlich der Risikoentscheidungen und festgelegten Mindestangaben im individuellen Risikoregister dokumentieren",
+     "quote_target": "Information security risk assessment (operation)"
+    },
+    {
+     "rrm": "RUDK.1",
+     "framework": "ISO27001",
+     "target": "ISO27001-8.3",
+     "relationship": "partial_overlap",
+     "basis": "Das Risikoregister hält die Ergebnisse der Risikobehandlung und Entscheidungen fest.",
+     "quote_source": "Bei zu behandelnden Risiken werden Priorität, Behandlungsoption, Maßnahmenreferenz",
+     "quote_target": "Information security risk treatment (operation)"
+    },
+    {
+     "rrm": "RUDK.2",
+     "framework": "ISO27001",
+     "target": "ISO27001-7.4",
+     "relationship": "subset",
+     "basis": "Das Verfahren zur Risikokommunikation (Empfänger, Wege, Anlässe, intern/extern) ist ein Ausschnitt der in 7.4 geforderten Kommunikation.",
+     "quote_source": "MUSS ein Verfahren zur internen und externen Risikokommunikation festlegen",
+     "quote_target": "Communication"
+    },
+    {
+     "rrm": "RUDK.2",
+     "framework": "BSI-GSPP",
+     "target": "GC.10.1",
+     "relationship": "subset",
+     "basis": "RUDK.2 ist die risikospezifische Ausprägung des allgemeinen Kommunikationsverfahrens.",
+     "quote_source": "MUSS ein Verfahren zur internen und externen Risikokommunikation festlegen",
+     "quote_target": "MUSS ein Verfahren zum Kommunikationsmanagement hinsichtlich der internen und externen Kommunikation verankern"
+    },
+    {
+     "rrm": "RUDK.3",
+     "framework": "ISO27001",
+     "target": "ISO27001-9.3.2",
+     "relationship": "partial_overlap",
+     "basis": "Ergebnisse der Risikobeurteilung und Status der Risikobehandlung sind Eingaben der Managementbewertung; RUDK.3 verlangt regelmäßiges Reporting auch an andere Parteien.",
+     "quote_source": "MUSS die relevanten interessierten Parteien regelmäßig über die Risikobewertung, Risikobehandlungsmaßnahmen und deren Umsetzungsstatus informieren",
+     "quote_target": "Management review inputs"
+    },
+    {
+     "rrm": "RUDK.3",
+     "framework": "BSI-GSPP",
+     "target": "PERF.4.2",
+     "relationship": "partial_overlap",
+     "basis": "Beide verlangen regelmäßige Berichte an die Leitung; RUDK.3 betrifft Risikolage und Behandlung, PERF.4.2 den Stand des Managementsystems.",
+     "quote_source": "Die Institutionsleitung erhält insbesondere Informationen zur Risikolage",
+     "quote_target": "MUSS die Institutionsleitung über den Stand des Managementsystems [regelmäßig] anhand des Managementberichtes informieren"
+    },
+    {
+     "rrm": "RUDK.3",
+     "framework": "BSI-GSPP",
+     "target": "PERF.4.1.7",
+     "relationship": "partial_overlap",
+     "basis": "Der Status des Umsetzungsplans und das damit verringerte Risiko decken sich mit dem Reporting zu Behandlungsmaßnahmen und Umsetzungsstatus.",
+     "quote_source": "Risikobehandlungsmaßnahmen und deren Umsetzungsstatus",
+     "quote_target": "SOLLTE die erfolgreiche Umsetzung von Maßnahmen und des damit verringerten Risikos (Status des Umsetzungsplans)"
+    },
+    {
+     "rrm": "RUDK.4",
+     "framework": "ISO27001",
+     "target": "ISO27001-7.4",
+     "relationship": "partial_overlap",
+     "basis": "Anlassbezogene Information der Entscheidungsträger ist eine spezielle Kommunikation, die in 7.4 festzulegen ist.",
+     "quote_source": "SOLLTE die zuständigen Entscheidungsträger bei wesentlichen Veränderungen der Risikolage, kritischen Risiken und dringendem Entscheidungsbedarf",
+     "quote_target": "Communication"
+    },
+    {
+     "rrm": "RUDK.5",
+     "framework": "ISO27001",
+     "target": "ISO27001-9.1",
+     "relationship": "partial_overlap",
+     "basis": "Überprüfung von Umsetzungsstatus und Wirksamkeit der Maßnahmen ist Monitoring und Bewertung; 9.1 ist breiter.",
+     "quote_source": "MUSS den Umsetzungsstatus und die Wirksamkeit der festgelegten Risikobehandlungsmaßnahmen regelmäßig überprüfen",
+     "quote_target": "Monitoring, measurement, analysis and evaluation"
+    },
+    {
+     "rrm": "RUDK.5",
+     "framework": "BSI-GSPP",
+     "target": "UMS.6.1",
+     "relationship": "partial_overlap",
+     "basis": "Beide verlangen die Nachverfolgung der Maßnahmenumsetzung; RUDK.5 ergänzt die Wirksamkeit gegenüber erwarteter Wirkung.",
+     "quote_source": "Die Nachverfolgung betrachtet den Umsetzungsstand, Fristen und Abweichungen",
+     "quote_target": "MUSS ein Verfahren für die Nachverfolgung der Umsetzung von Maßnahmen verankern"
+    },
+    {
+     "rrm": "RUDK.5",
+     "framework": "BSI-GSPP",
+     "target": "PERF.1.2",
+     "relationship": "partial_overlap",
+     "basis": "Regelmäßige Überprüfung von Fortschritt und Fristeinhaltung des Umsetzungsplans entspricht dem Teil Umsetzungsstand und Fristen.",
+     "quote_source": "Umsetzungsstand, Fristen und Abweichungen",
+     "quote_target": "MUSS die [regelmäßige] Überprüfung und Fortschreibung des Umsetzungsplans in Bezug auf Fortschritt, Fristeinhaltung und inhaltlicher Korrektheit verankern"
+    },
+    {
+     "rrm": "RUDK.6",
+     "framework": "ISO27001",
+     "target": "ISO27001-8.2",
+     "relationship": "partial_overlap",
+     "basis": "Wiederholung der Risikobeurteilung in Intervallen und bei wesentlichen Änderungen; RUDK.6 umfasst auch Behandlung und Entscheidungen.",
+     "quote_source": "MUSS die Risikobetrachtung mindestens jährlich sowie bei geplanten oder eingetretenen wesentlichen Änderungen überprüfen",
+     "quote_target": "Information security risk assessment (operation)"
+    },
+    {
+     "rrm": "RUDK.7",
+     "framework": "ISO27001",
+     "target": "ISO27001-6.1.2",
+     "relationship": "partial_overlap",
+     "basis": "Die Norm verlangt konsistente, gültige und vergleichbare Ergebnisse; RUDK.7 verlangt die regelmäßige Überprüfung der Eignung der Verfahren.",
+     "quote_source": "Konsistenz und Nachvollziehbarkeit qualitativer Bewertungen",
+     "quote_target": "Information security risk assessment"
+    },
+    {
+     "rrm": "RUDK.7",
+     "framework": "ISO27001",
+     "target": "ISO27001-9.1",
+     "relationship": "partial_overlap",
+     "basis": "Überprüfung von Methoden und Modellen ist eine Bewertung von Prozessen; 9.1 ist allgemeiner.",
+     "quote_source": "Die Überprüfung betrachtet die Eignung der Methoden, Eingangsparameter, Annahmen und Modellgrenzen",
+     "quote_target": "Monitoring, measurement, analysis and evaluation"
+    },
+    {
+     "rrm": "RUDK.8",
+     "framework": "ISO27001",
+     "target": "ISO27001-5.2",
+     "relationship": "partial_overlap",
+     "basis": "Die Policy ist zu überprüfen und anzupassen; RUDK.8 betrifft die Risikostrategie.",
+     "quote_source": "Erkenntnisse aus Risikobetrachtungen unterstützen die Anpassung und gegebenenfalls erneute Autorisierung und Bekanntmachung.",
+     "quote_target": "Policy"
+    },
+    {
+     "rrm": "RUDK.8",
+     "framework": "ISO27001",
+     "target": "ISO27001-9.3.1",
+     "relationship": "partial_overlap",
+     "basis": "Eignung, Angemessenheit und Wirksamkeit prüfen entspricht dem Gegenstand der Managementbewertung; RUDK.8 betrifft die Strategie.",
+     "quote_source": "Die Überprüfung berücksichtigt die Aktualität, Eignung, Angemessenheit und Wirksamkeit der Strategie",
+     "quote_target": "Management review - General"
+    },
+    {
+     "rrm": "RUDK.9",
+     "framework": "ISO27001",
+     "target": "ISO27001-9.1",
+     "relationship": "partial_overlap",
+     "basis": "Eignung und Wirksamkeit des Risikomanagements gemessen an Zielen ist Bewertung der Leistung.",
+     "quote_source": "MUSS die Eignung, Angemessenheit und Wirksamkeit des Risikomanagements hinsichtlich der festgelegten Ziele regelmäßig überprüfen",
+     "quote_target": "Monitoring, measurement, analysis and evaluation"
+    },
+    {
+     "rrm": "RUDK.9",
+     "framework": "ISO27001",
+     "target": "ISO27001-9.3.1",
+     "relationship": "partial_overlap",
+     "basis": "Eignung, Angemessenheit und Wirksamkeit ist der Prüfgegenstand der Managementbewertung; RUDK.9 begrenzt auf das Risikomanagement.",
+     "quote_source": "MUSS die Eignung, Angemessenheit und Wirksamkeit des Risikomanagements hinsichtlich der festgelegten Ziele regelmäßig überprüfen",
+     "quote_target": "Management review - General"
+    },
+    {
+     "rrm": "RUDK.9",
+     "framework": "ISO27001",
+     "target": "ISO27001-10.1",
+     "relationship": "partial_overlap",
+     "basis": "Der Hinweis nennt die Überprüfung als Teil der Verbesserung des ISMS.",
+     "quote_source": "Sie kann Teil der Verbesserung des ISMS sein",
+     "quote_target": "Continual improvement"
+    },
+    {
+     "rrm": "RUDK.9",
+     "framework": "BSI-GSPP",
+     "target": "PERF.4.1",
+     "relationship": "subset",
+     "basis": "Risikomanagement ist nur ein Teil des ISMS, dessen Eignung, Angemessenheit und Wirksamkeit PERF.4.1 prüfen und berichten lässt.",
+     "quote_source": "MUSS die Eignung, Angemessenheit und Wirksamkeit des Risikomanagements",
+     "quote_target": "Ergebnisse der Überprüfungen der Eignung, Angemessenheit und Wirksamkeit des ISMS"
+    },
+    {
+     "rrm": "RUDK.9",
+     "framework": "BSI-GSPP",
+     "target": "VRB.1.1",
+     "relationship": "partial_overlap",
+     "basis": "Die Überprüfung kann Teil der Verbesserung sein; VRB.1.1 verlangt ein Verfahren für die gesamte Verbesserung.",
+     "quote_source": "Sie kann Teil der Verbesserung des ISMS sein",
+     "quote_target": "MUSS ein Verfahren zur kontinuierlichen Verbesserung des ISMS verankern"
+    }
+   ],
+   "no_counterpart": [
+    {
+     "rrm": "RRM.11.2",
+     "framework": "ISO27001",
+     "reason": "ISO 27001 kennt keine Aggregation zur Gesamtrisikoposition unter Abhängigkeiten."
+    },
+    {
+     "rrm": "RBT.8.2",
+     "framework": "ISO27001",
+     "reason": "ISO 27001 sieht keine Ausnahmegenehmigung zur Akzeptanz außerhalb der Akzeptanzkriterien vor."
+    },
+    {
+     "rrm": "RBT.9",
+     "framework": "ISO27001",
+     "reason": "ISO 27001 verlangt keine Befristung der Risikoakzeptanz."
+    },
+    {
+     "rrm": "RRM.8",
+     "framework": "BSI-GSPP",
+     "reason": "Keine der GS++-Kandidaten verlangt eigene Risikokriterien (nur als Gegenstand der Freigabe in RISK.1.5)."
+    },
+    {
+     "rrm": "RRM.9",
+     "framework": "BSI-GSPP",
+     "reason": "Akzeptanzkriterien kommen in den Kandidaten nicht als eigene Anforderung vor."
+    },
+    {
+     "rrm": "RRM.11",
+     "framework": "BSI-GSPP",
+     "reason": "Der kontinuierliche Steuerungsprozess hat in den Kandidaten keine Entsprechung."
+    },
+    {
+     "rrm": "RRM.11.1",
+     "framework": "BSI-GSPP",
+     "reason": "Risikoorientierte Managemententscheidungen sind in den Kandidaten nicht gefordert."
+    },
+    {
+     "rrm": "RRM.11.2",
+     "framework": "BSI-GSPP",
+     "reason": "Die Gesamtrisikoposition findet sich in den Kandidaten nicht."
+    },
+    {
+     "rrm": "RBU.2",
+     "framework": "BSI-GSPP",
+     "reason": "Bedrohungsanalyse ist in den Kandidaten nicht als eigene Anforderung enthalten."
+    },
+    {
+     "rrm": "RBU.3",
+     "framework": "BSI-GSPP",
+     "reason": "Strukturierte Risikobeschreibung fehlt in den Kandidaten."
+    },
+    {
+     "rrm": "RBU.4",
+     "framework": "BSI-GSPP",
+     "reason": "Risikoanalyse (Häufigkeit, Schaden, Höhe) fehlt in den Kandidaten."
+    },
+    {
+     "rrm": "RBU.5",
+     "framework": "BSI-GSPP",
+     "reason": "Dokumentation von Analysegrundlagen und Unsicherheiten fehlt in den Kandidaten."
+    },
+    {
+     "rrm": "RBU.6",
+     "framework": "BSI-GSPP",
+     "reason": "Bewertung gegen Risikokriterien fehlt in den Kandidaten."
+    },
+    {
+     "rrm": "RBU.7",
+     "framework": "BSI-GSPP",
+     "reason": "Bewertungsstatus fehlt in den Kandidaten."
+    },
+    {
+     "rrm": "RBT.1",
+     "framework": "BSI-GSPP",
+     "reason": "Auswahl der Risikobehandlungsoption fehlt in den Kandidaten."
+    },
+    {
+     "rrm": "RBT.2",
+     "framework": "BSI-GSPP",
+     "reason": "Vergleich von Behandlungsoptionen fehlt in den Kandidaten."
+    },
+    {
+     "rrm": "RBT.3",
+     "framework": "BSI-GSPP",
+     "reason": "Festlegung von Reduktionsmaßnahmen auf Basis der Risikobewertung hat in den Kandidaten keine Entsprechung."
+    },
+    {
+     "rrm": "RBT.7",
+     "framework": "BSI-GSPP",
+     "reason": "Iterative Risikobetrachtung hat in den Kandidaten keine Entsprechung."
+    },
+    {
+     "rrm": "RBT.8.1",
+     "framework": "BSI-GSPP",
+     "reason": "Autorisierung der Risikoakzeptanz durch die Leitung fehlt in den Kandidaten (UMS.5.1 betrifft nur Ausnahmen)."
+    },
+    {
+     "rrm": "RBT.9",
+     "framework": "BSI-GSPP",
+     "reason": "Befristung der Risikoakzeptanz fehlt in den Kandidaten."
+    },
+    {
+     "rrm": "RUDK.1",
+     "framework": "BSI-GSPP",
+     "reason": "Das individuelle Risikoregister fehlt in den Kandidaten."
+    },
+    {
+     "rrm": "RUDK.4",
+     "framework": "BSI-GSPP",
+     "reason": "Anlassbezogene Eskalation fehlt in den Kandidaten."
+    },
+    {
+     "rrm": "RUDK.6",
+     "framework": "BSI-GSPP",
+     "reason": "Mindestens jährliche Überprüfung der Risikobetrachtung fehlt in den Kandidaten."
+    },
+    {
+     "rrm": "RUDK.7",
+     "framework": "BSI-GSPP",
+     "reason": "Qualitätsprüfung von Risikomodellen fehlt in den Kandidaten."
+    },
+    {
+     "rrm": "RUDK.8",
+     "framework": "BSI-GSPP",
+     "reason": "Überprüfung der Risikostrategie fehlt in den Kandidaten."
+    }
+   ]
+  },
+  "b": {
+   "pairs": [
+    {
+     "rrm": "RRM.2",
+     "framework": "BSI-GSPP",
+     "target": "RISK.1.5",
+     "relationship": "subset",
+     "basis": "RRM.2 verlangt nur die gesonderte Autorisierung der Strategie, RISK.1.5 verlangt zusätzlich die Autorisierung von Verfahren, Rollen, Kriterien, Risikoappetit und Toleranz.",
+     "quote_source": "Risikomanagement SOLLTE die Risikomanagementstrategie durch die Institutionsleitung gesondert autorisieren.",
+     "quote_target": "Risikomanagement MUSS die Risikomanagementstrategie, Verfahren, Rollendefinitionen, Zuständigkeiten und Befugnisse, Risikokriterien sowie den Risikoappetit und die Risikotoleranz durch die Institutionsleitung autorisieren."
+    },
+    {
+     "rrm": "RRM.3",
+     "framework": "ISO27001",
+     "target": "ISO27001-7.4",
+     "relationship": "partial_overlap",
+     "basis": "Beide fordern Information der relevanten Parteien; ISO 7.4 regelt Kommunikation allgemein, RRM.3 gezielt die Risikomanagementstrategie.",
+     "quote_source": "Risikomanagement MUSS die relevanten interessierten Parteien über die Ziele und Festlegungen der Risikomanagementstrategie informieren.",
+     "quote_target": "Communication"
+    },
+    {
+     "rrm": "RRM.3",
+     "framework": "BSI-GSPP",
+     "target": "GC.10.1",
+     "relationship": "partial_overlap",
+     "basis": "RRM.3 ist die Kommunikation eines bestimmten Inhalts (Strategie), GC.10.1 das allgemeine Verfahren zur internen und externen Kommunikation.",
+     "quote_source": "Bestehende Kommunikationswege können genutzt werden.",
+     "quote_target": "Governance und Compliance MUSS ein Verfahren zum Kommunikationsmanagement hinsichtlich der internen und externen Kommunikation verankern."
+    },
+    {
+     "rrm": "RRM.4",
+     "framework": "BSI-GSPP",
+     "target": "RISK.1.3",
+     "relationship": "equivalent",
+     "basis": "Aussage und Wortlaut sind identisch.",
+     "quote_source": "Risikomanagement MUSS die Rolle des Risikoeigentümers mit den notwendigen Aufgaben, Zuständigkeiten und Entscheidungsbefugnissen mit den notwendigen Aufgaben und Befugnissen verankern.",
+     "quote_target": "Risikomanagement MUSS die Rolle des Risikoeigentümers mit den notwendigen Aufgaben, Zuständigkeiten und Entscheidungsbefugnissen mit den notwendigen Aufgaben und Befugnissen verankern."
+    },
+    {
+     "rrm": "RRM.4",
+     "framework": "ISO27001",
+     "target": "ISO27001-5.3",
+     "relationship": "partial_overlap",
+     "basis": "RRM.4 legt eine konkrete Rolle mit Befugnissen fest, was einen Teil der Rollen- und Befugniszuweisung nach 5.3 abdeckt.",
+     "quote_source": "Risikomanagement MUSS die Rolle des Risikoeigentümers mit den notwendigen Aufgaben, Zuständigkeiten und Entscheidungsbefugnissen",
+     "quote_target": "Organizational roles, responsibilities and authorities"
+    },
+    {
+     "rrm": "RRM.4",
+     "framework": "ISO27001",
+     "target": "ISO27001-6.1.2",
+     "relationship": "partial_overlap",
+     "basis": "Die Zuordnung von Risikoeigentümern gehört zur Risikobeurteilung; RRM.4 deckt nur diesen Teil ab.",
+     "quote_source": "Die Zuordnung wird im individuellen Risikoregister dokumentiert und aktuell gehalten.",
+     "quote_target": "Information security risk assessment"
+    },
+    {
+     "rrm": "RRM.5",
+     "framework": "BSI-GSPP",
+     "target": "RISK.1.5",
+     "relationship": "equivalent",
+     "basis": "Aussage und Wortlaut sind identisch.",
+     "quote_source": "Risikomanagement MUSS die Risikomanagementstrategie, Verfahren, Rollendefinitionen, Zuständigkeiten und Befugnisse, Risikokriterien sowie den Risikoappetit und die Risikotoleranz durch die Institutionsleitung autorisieren.",
+     "quote_target": "Risikomanagement MUSS die Risikomanagementstrategie, Verfahren, Rollendefinitionen, Zuständigkeiten und Befugnisse, Risikokriterien sowie den Risikoappetit und die Risikotoleranz durch die Institutionsleitung autorisieren."
+    },
+    {
+     "rrm": "RRM.5",
+     "framework": "BSI-GSPP",
+     "target": "GC.1.2",
+     "relationship": "subset",
+     "basis": "GC.1.2 verlangt die Autorisierung aller ISMS-Verfahren durch die Institutionsleitung, RRM.5 betrifft nur das Risikomanagement.",
+     "quote_source": "Die Autorisierung umfasst die Verfahren zur Risikoidentifikation, Risikoanalyse, Risikobewertung, Risikobehandlung und zum Reporting",
+     "quote_target": "Governance und Compliance MUSS alle festgelegten Verfahren für das ISMS durch die Institutionsleitung autorisieren."
+    },
+    {
+     "rrm": "RRM.6",
+     "framework": "ISO27001",
+     "target": "ISO27001-6.1.2",
+     "relationship": "partial_overlap",
+     "basis": "Risikoappetit und Risikotoleranz bilden die Grundlage der Akzeptanzkriterien, die bei der Risikobeurteilung festzulegen sind.",
+     "quote_source": "Risikoappetit und Risikotoleranz geben auch Orientierung für die Gesamtrisikoposition und die Priorisierung knapper Ressourcen.",
+     "quote_target": "Information security risk assessment"
+    },
+    {
+     "rrm": "RRM.6",
+     "framework": "BSI-GSPP",
+     "target": "RISK.1.5",
+     "relationship": "partial_overlap",
+     "basis": "RISK.1.5 fordert die Autorisierung von Risikoappetit und Risikotoleranz durch die Institutionsleitung, RRM.6 deren Festlegung durch diese; RISK.1.5 umfasst darüber hinaus weitere Gegenstände.",
+     "quote_source": "Risikomanagement MUSS den Risikoappetit und die Risikotoleranz durch die Institutionsleitung festlegen.",
+     "quote_target": "Risikomanagement MUSS die Risikomanagementstrategie, Verfahren, Rollendefinitionen, Zuständigkeiten und Befugnisse, Risikokriterien sowie den Risikoappetit und die Risikotoleranz durch die Institutionsleitung autorisieren."
+    },
+    {
+     "rrm": "RRM.7",
+     "framework": "BSI-GSPP",
+     "target": "GC.7.1",
+     "relationship": "partial_overlap",
+     "basis": "Beide verlangen einheitliche Einstufung von Geschäftsprozessen bzw. Informationen nach Schadensauswirkungen auf Schutzziele; GC.7.1 beschreibt das Verfahren, RRM.7 die Kriterien.",
+     "quote_source": "Die Kritikalität wird anhand der möglichen Schäden bei einer Beeinträchtigung von Vertraulichkeit, Integrität oder Verfügbarkeit beurteilt.",
+     "quote_target": "Governance und Compliance MUSS ein Verfahren für die Identifikation von Geschäftsprozessen und die Einstufung des Schutzbedarfs dieser Geschäftsprozesse oder der hierbei verarbeiteten Informationen verankern."
+    },
+    {
+     "rrm": "RRM.7",
+     "framework": "ISO27001",
+     "target": "A.5.12",
+     "relationship": "partial_overlap",
+     "basis": "Einstufung von Informationen nach Vertraulichkeit, Integrität und Verfügbarkeit entspricht dem Kern von RRM.7, das zusätzlich Geschäftsprozesse einbezieht.",
+     "quote_source": "Risikomanagement SOLLTE einheitliche Kriterien für die Kritikalität von Geschäftsprozessen bzw. -aktivitäten und Informationen verankern.",
+     "quote_target": "Classification of information"
+    },
+    {
+     "rrm": "RRM.8",
+     "framework": "ISO27001",
+     "target": "ISO27001-6.1.2",
+     "relationship": "partial_overlap",
+     "basis": "Das Festlegen von Risikokriterien für Identifikation und Bewertung ist Bestandteil des Risikobeurteilungsprozesses.",
+     "quote_source": "Risikomanagement MUSS einheitliche Risikokriterien für die Risikoidentifikation und Risikobewertung verankern.",
+     "quote_target": "Information security risk assessment"
+    },
+    {
+     "rrm": "RRM.9",
+     "framework": "ISO27001",
+     "target": "ISO27001-6.1.2",
+     "relationship": "partial_overlap",
+     "basis": "Akzeptanzkriterien sind Teil der festzulegenden Kriterien der Risikobeurteilung.",
+     "quote_source": "Risikomanagement MUSS einheitliche Kriterien für die Risikoakzeptanz unter Berücksichtigung des festgelegten Risikoappetits und der Risikotoleranz verankern.",
+     "quote_target": "Information security risk assessment"
+    },
+    {
+     "rrm": "RRM.10",
+     "framework": "BSI-GSPP",
+     "target": "RISK.1.1",
+     "relationship": "equivalent",
+     "basis": "Aussage und Wortlaut sind identisch.",
+     "quote_source": "Risikomanagement MUSS einheitliche Methoden nach [einem anerkannten Standard] verankern.",
+     "quote_target": "Risikomanagement MUSS einheitliche Methoden nach [einem anerkannten Standard] verankern."
+    },
+    {
+     "rrm": "RRM.10",
+     "framework": "BSI-GSPP",
+     "target": "GC.12.1",
+     "relationship": "equivalent",
+     "basis": "Beide verlangen eine einheitliche Methodik für das Risikomanagement unter Berücksichtigung von Kontext und interessierten Parteien.",
+     "quote_source": "Die Methoden berücksichtigen den institutionellen Kontext, die Anforderungen interessierter Parteien und die daraus abgeleiteten Ziele.",
+     "quote_target": "Governance und Compliance MUSS [eine einheitliche Methodik] für das Informationssicherheitsrisikomanagement unter Berücksichtigungen von Kontext, Geschäftsprozessanalyse und interessierten Parteien verankern."
+    },
+    {
+     "rrm": "RRM.10",
+     "framework": "ISO27001",
+     "target": "ISO27001-6.1.2",
+     "relationship": "partial_overlap",
+     "basis": "Ein festgelegter, einheitlich angewandter Beurteilungsprozess entspricht dem Kern von RRM.10, das zusätzlich Behandlung und anerkannten Standard fordert.",
+     "quote_source": "Die Verfahren zur Risikoidentifikation, Risikoanalyse, Risikobewertung und Risikobehandlung werden nachvollziehbar dokumentiert.",
+     "quote_target": "Information security risk assessment"
+    },
+    {
+     "rrm": "RBU.1",
+     "framework": "ISO27001",
+     "target": "ISO27001-6.1.2",
+     "relationship": "partial_overlap",
+     "basis": "Risikoidentifikation ist ein Schritt der Risikobeurteilung nach 6.1.2.",
+     "quote_source": "Risikomanagement MUSS die Risikoidentifikation für die relevanten Untersuchungsobjekte unter Berücksichtigung von Bedrohungen, Schwachstellen sowie vorhandenen und gegebenenfalls geplanten Sicherheitsmaßnahmen ausführen.",
+     "quote_target": "Information security risk assessment"
+    },
+    {
+     "rrm": "RBU.2",
+     "framework": "ISO27001",
+     "target": "A.5.7",
+     "relationship": "partial_overlap",
+     "basis": "Sammlung und Analyse von Bedrohungsinformationen unterstützt die Bedrohungsanalyse; RBU.2 ist auf die Relevanz für die Institution gerichtet.",
+     "quote_source": "Gefährdungsregister, Lageinformationen, Sicherheitsvorfälle, CERT-/CSIRT-Meldungen und Bedrohungsanalysen unterstützen die Ermittlung der institutionsspezifischen Gefährdungslage.",
+     "quote_target": "Threat intelligence"
+    },
+    {
+     "rrm": "RBU.2",
+     "framework": "ISO27001",
+     "target": "ISO27001-6.1.2",
+     "relationship": "partial_overlap",
+     "basis": "Bedrohungsanalyse ist Teilschritt der Risikobeurteilung.",
+     "quote_source": "Risikomanagement MUSS die Bedrohungen für alle relevanten Untersuchungsobjekte hinsichtlich ihrer Relevanz für die Institution analysieren.",
+     "quote_target": "Information security risk assessment"
+    },
+    {
+     "rrm": "RBU.3",
+     "framework": "ISO27001",
+     "target": "ISO27001-6.1.2",
+     "relationship": "partial_overlap",
+     "basis": "Die strukturierte Beschreibung von Ursachen, Ereignis und Auswirkungen konkretisiert die Risikoidentifikation nach 6.1.2.",
+     "quote_source": "Risikomanagement MUSS die identifizierten Risiken einschließlich ihrer Ursachen, Risikoereignisse und möglichen Auswirkungen in einer einheitlichen Struktur dokumentieren.",
+     "quote_target": "Information security risk assessment"
+    },
+    {
+     "rrm": "RBU.4",
+     "framework": "ISO27001",
+     "target": "ISO27001-6.1.2",
+     "relationship": "partial_overlap",
+     "basis": "Analyse von Ereignishäufigkeit, Schaden und Risikohöhe entspricht der Risikoanalyse nach 6.1.2; RRM geht in Details (Restrisiko, Abhängigkeiten) darüber hinaus.",
+     "quote_source": "Risikomanagement MUSS die identifizierten Risiken hinsichtlich Ereignishäufigkeit, Schadensauswirkungen und Risikohöhe unter Berücksichtigung vorhandener Sicherheitsmaßnahmen analysieren.",
+     "quote_target": "Information security risk assessment"
+    },
+    {
+     "rrm": "RBU.6",
+     "framework": "ISO27001",
+     "target": "ISO27001-6.1.2",
+     "relationship": "partial_overlap",
+     "basis": "Vergleich der Analyseergebnisse mit den Risikokriterien entspricht der Risikobewertung nach 6.1.2.",
+     "quote_source": "Risikomanagement MUSS für jedes identifizierte Risiko die Risikobewertung anhand der festgelegten Risikokriterien einschließlich der Akzeptanz- und Eskalationsgrenzen ausführen.",
+     "quote_target": "Information security risk assessment"
+    },
+    {
+     "rrm": "RBU.8",
+     "framework": "ISO27001",
+     "target": "ISO27001-6.1.2",
+     "relationship": "partial_overlap",
+     "basis": "Priorisierung analysierter Risiken für die Behandlung gehört zur Risikobeurteilung.",
+     "quote_source": "Risikomanagement MUSS die Priorität der zu behandelnden Risiken auf Grundlage der Risikobewertung festlegen.",
+     "quote_target": "Information security risk assessment"
+    },
+    {
+     "rrm": "RBU.8",
+     "framework": "BSI-GSPP",
+     "target": "UMS.2.2",
+     "relationship": "partial_overlap",
+     "basis": "RBU.8 priorisiert Risiken, UMS.2.2 priorisiert Maßnahmen auf Basis der Risikobewertung; beide sind risikobasierte Priorisierung.",
+     "quote_source": "Die Priorisierung berücksichtigt die Risikohöhe, die Überschreitung der Akzeptanzgrenzen, die Auswirkungen auf die Aufgabenerfüllung und die Dringlichkeit.",
+     "quote_target": "Umsetzung MUSS eine Priorisierung der festgelegten Maßnahmen auf Basis der Risikobewertung, Abhängigkeiten und Ressourcenverfügbarkeit festlegen."
+    },
+    {
+     "rrm": "RBT.1",
+     "framework": "ISO27001",
+     "target": "ISO27001-6.1.3",
+     "relationship": "subset",
+     "basis": "Auswahl der Behandlungsoption je Risiko ist ein Teil von 6.1.3, das zusätzlich Maßnahmenbestimmung und Vergleich verlangt.",
+     "quote_source": "Risikomanagement MUSS für jedes zu behandelnde Risiko eine geeignete Risikobehandlungsoption auf Grundlage der Risikobewertung festlegen.",
+     "quote_target": "Information security risk treatment"
+    },
+    {
+     "rrm": "RBT.2",
+     "framework": "ISO27001",
+     "target": "ISO27001-6.1.3",
+     "relationship": "partial_overlap",
+     "basis": "Der Vergleich von Optionen konkretisiert die Auswahl geeigneter Behandlungsoptionen.",
+     "quote_source": "Risikomanagement MUSS die geeigneten Risikobehandlungsoptionen hinsichtlich ihrer erwarteten Wirkung, Kosten, Umsetzbarkeit und der einzuhaltenden Schutzanforderungen in einem dem Risiko angemessenen Umfang analysieren.",
+     "quote_target": "Information security risk treatment"
+    },
+    {
+     "rrm": "RBT.3",
+     "framework": "ISO27001",
+     "target": "ISO27001-6.1.3",
+     "relationship": "subset",
+     "basis": "Festlegung von Sicherheitsmaßnahmen für zu reduzierende Risiken entspricht der Bestimmung notwendiger Maßnahmen nach 6.1.3.",
+     "quote_source": "Risikomanagement MUSS für die zu reduzierenden Risiken geeignete Sicherheitsmaßnahmen auf Grundlage der Risikobewertung festlegen.",
+     "quote_target": "Information security risk treatment"
+    },
+    {
+     "rrm": "RBT.3",
+     "framework": "BSI-GSPP",
+     "target": "UMS.2.1",
+     "relationship": "partial_overlap",
+     "basis": "Beide legen Maßnahmen fest; UMS.2.1 bezieht sich auf nicht umgesetzte Anforderungen, RBT.3 auf zu reduzierende Risiken.",
+     "quote_source": "Die Maßnahmen werden im individuellen Risikoregister referenziert und gemäß RBT.5 und RBT.6 geplant und freigegeben.",
+     "quote_target": "Umsetzung MUSS Maßnahmen für die Umsetzung der bisher nicht umgesetzten Anforderungen des Anforderungspakets gemäß einer strukturierten Vorgehensweise festlegen."
+    },
+    {
+     "rrm": "RBT.4",
+     "framework": "BSI-GSPP",
+     "target": "UMS.1.2",
+     "relationship": "partial_overlap",
+     "basis": "Beide bestimmen Restrisiko aus Umsetzungsstand; RBT.4 trennt zusätzlich aktuell/prognostiziert und Wirksamkeitsnachweise.",
+     "quote_source": "Das aktuelle Restrisiko berücksichtigt vorhandene Maßnahmen und ihre belegte oder nachvollziehbar geschätzte Wirkung.",
+     "quote_target": "Umsetzung SOLLTE das bestehende Restrisiko durch die nicht umgesetzten Anforderungen festlegen."
+    },
+    {
+     "rrm": "RBT.5",
+     "framework": "ISO27001",
+     "target": "ISO27001-6.1.3",
+     "relationship": "partial_overlap",
+     "basis": "Die priorisierte Umsetzungsplanung entspricht dem Risikobehandlungsplan nach 6.1.3.",
+     "quote_source": "Risikomanagement MUSS eine priorisierte Umsetzungsplanung für die Risikobehandlungsmaßnahmen mit Zuständigkeiten und Fristen festlegen.",
+     "quote_target": "Information security risk treatment"
+    },
+    {
+     "rrm": "RBT.5",
+     "framework": "BSI-GSPP",
+     "target": "UMS.2.1",
+     "relationship": "partial_overlap",
+     "basis": "Beide verlangen eine Umsetzungsplanung; RBT.5 bezieht sich auf Risikobehandlungsmaßnahmen, UMS.2.1 auf nicht umgesetzte Anforderungen.",
+     "quote_source": "Sie kann in bestehende Planungen integriert werden.",
+     "quote_target": "Umsetzung MUSS Maßnahmen für die Umsetzung der bisher nicht umgesetzten Anforderungen des Anforderungspakets gemäß einer strukturierten Vorgehensweise festlegen."
+    },
+    {
+     "rrm": "RBT.5",
+     "framework": "BSI-GSPP",
+     "target": "UMS.3.1",
+     "relationship": "superset",
+     "basis": "RBT.5 fordert Zuständigkeiten für Risikobehandlungsmaßnahmen und zusätzlich Priorisierung und Fristen.",
+     "quote_source": "Risikomanagement MUSS eine priorisierte Umsetzungsplanung für die Risikobehandlungsmaßnahmen mit Zuständigkeiten und Fristen festlegen.",
+     "quote_target": "Umsetzung MUSS Zuständige für die Umsetzung der bisher nicht erfüllten Anforderungen eindeutig zuweisen."
+    },
+    {
+     "rrm": "RBT.5",
+     "framework": "BSI-GSPP",
+     "target": "UMS.4.1",
+     "relationship": "superset",
+     "basis": "RBT.5 fordert Fristen für Risikobehandlungsmaßnahmen und zusätzlich Priorisierung und Zuständigkeiten.",
+     "quote_source": "Risikomanagement MUSS eine priorisierte Umsetzungsplanung für die Risikobehandlungsmaßnahmen mit Zuständigkeiten und Fristen festlegen.",
+     "quote_target": "Umsetzung MUSS ein realistisches Zieldatum für die Umsetzung der bisher nicht umgesetzten Anforderungen festlegen."
+    },
+    {
+     "rrm": "RBT.5",
+     "framework": "BSI-GSPP",
+     "target": "UMS.2.2",
+     "relationship": "partial_overlap",
+     "basis": "Beide priorisieren Maßnahmen anhand der Risikobewertung und Ressourcen.",
+     "quote_source": "Die Planung berücksichtigt die Risikobewertung, Dringlichkeit, erwartete Maßnahmenwirksamkeit und erforderliche Ressourcen.",
+     "quote_target": "Umsetzung MUSS eine Priorisierung der festgelegten Maßnahmen auf Basis der Risikobewertung, Abhängigkeiten und Ressourcenverfügbarkeit festlegen."
+    },
+    {
+     "rrm": "RBT.6",
+     "framework": "BSI-GSPP",
+     "target": "RISK.1.10",
+     "relationship": "equivalent",
+     "basis": "Aussage und Wortlaut sind identisch.",
+     "quote_source": "Risikomanagement MUSS die Umsetzungsplanung durch die Risikoeigentümer autorisieren.",
+     "quote_target": "Risikomanagement MUSS die Umsetzungsplanung durch die Risikoeigentümer autorisieren."
+    },
+    {
+     "rrm": "RBT.6",
+     "framework": "ISO27001",
+     "target": "ISO27001-6.1.3",
+     "relationship": "partial_overlap",
+     "basis": "Die Freigabe des Behandlungsplans durch Risikoeigentümer entspricht diesem Teil von 6.1.3.",
+     "quote_source": "Risikomanagement MUSS die Umsetzungsplanung durch die Risikoeigentümer autorisieren.",
+     "quote_target": "Information security risk treatment"
+    },
+    {
+     "rrm": "RBT.8.1",
+     "framework": "ISO27001",
+     "target": "ISO27001-6.1.3",
+     "relationship": "partial_overlap",
+     "basis": "Autorisierung der Restrisiken entspricht der Genehmigung von Restrisiken nach 6.1.3, hier aber durch die Institutionsleitung statt Risikoeigentümer.",
+     "quote_source": "Risikomanagement MUSS die Entscheidungen zum Umgang mit Informationsrisiken einschließlich der Akzeptanz von Risiken und der nach der Risikobehandlung verbleibenden Restrisiken durch die Institutionsleitung autorisieren.",
+     "quote_target": "Information security risk treatment"
+    },
+    {
+     "rrm": "RBT.8.2",
+     "framework": "BSI-GSPP",
+     "target": "UMS.5.1",
+     "relationship": "partial_overlap",
+     "basis": "Beide betreffen autorisierte Ausnahmen; RBT.8.2 bezieht sich auf Risikoakzeptanz außerhalb der Kriterien, UMS.5.1 auf Ausnahmen von Verpflichtungen.",
+     "quote_source": "Risikomanagement MUSS die Akzeptanz von Risiken außerhalb der Risikoakzeptanzkriterien durch die Institutionsleitung im Rahmen einer zulässigen Ausnahmegenehmigung autorisieren.",
+     "quote_target": "Umsetzung MUSS Ausnahmegenehmigungen für Verpflichtungen durch [eine zuständige Person oder Rolle] autorisieren."
+    },
+    {
+     "rrm": "RUDK.1",
+     "framework": "ISO27001",
+     "target": "ISO27001-8.2",
+     "relationship": "partial_overlap",
+     "basis": "Das Risikoregister hält die Ergebnisse der Risikobeurteilung als dokumentierte Information fest.",
+     "quote_source": "Risikomanagement MUSS die Ergebnisse der Risikobetrachtung einschließlich der Risikoentscheidungen und festgelegten Mindestangaben im individuellen Risikoregister dokumentieren.",
+     "quote_target": "Information security risk assessment (operation)"
+    },
+    {
+     "rrm": "RUDK.1",
+     "framework": "ISO27001",
+     "target": "ISO27001-8.3",
+     "relationship": "partial_overlap",
+     "basis": "Das Risikoregister hält auch Behandlungsentscheidungen und Maßnahmenstand fest, entsprechend der Dokumentation der Behandlungsergebnisse.",
+     "quote_source": "Bei zu behandelnden Risiken werden Priorität, Behandlungsoption, Maßnahmenreferenz, Umsetzungsstatus, aktuelles und gegebenenfalls prognostiziertes Restrisiko sowie Risikoentscheidung und gegebenenfalls Gültigkeitsdauer ergänzt.",
+     "quote_target": "Information security risk treatment (operation)"
+    },
+    {
+     "rrm": "RUDK.2",
+     "framework": "ISO27001",
+     "target": "ISO27001-7.4",
+     "relationship": "partial_overlap",
+     "basis": "RUDK.2 legt das Kommunikationsverfahren für Risiken fest, 7.4 verlangt Festlegung der Kommunikation allgemein.",
+     "quote_source": "Risikomanagement MUSS ein Verfahren zur internen und externen Risikokommunikation festlegen.",
+     "quote_target": "Communication"
+    },
+    {
+     "rrm": "RUDK.2",
+     "framework": "BSI-GSPP",
+     "target": "GC.10.1",
+     "relationship": "partial_overlap",
+     "basis": "Beide verlangen ein Verfahren für interne und externe Kommunikation; RUDK.2 beschränkt auf Risiken.",
+     "quote_source": "Risikomanagement MUSS ein Verfahren zur internen und externen Risikokommunikation festlegen.",
+     "quote_target": "Governance und Compliance MUSS ein Verfahren zum Kommunikationsmanagement hinsichtlich der internen und externen Kommunikation verankern."
+    },
+    {
+     "rrm": "RUDK.3",
+     "framework": "ISO27001",
+     "target": "ISO27001-9.3.2",
+     "relationship": "partial_overlap",
+     "basis": "Information der Leitung über Risikobewertung und Behandlungsstatus entspricht dem Eingangsthema der Managementbewertung.",
+     "quote_source": "Die Institutionsleitung erhält insbesondere Informationen zur Risikolage, zu Auswirkungen, Dringlichkeit, Datenqualität, Bewertungsstatus, Behandlungsoptionen und Entscheidungsbedarf.",
+     "quote_target": "Management review inputs"
+    },
+    {
+     "rrm": "RUDK.3",
+     "framework": "BSI-GSPP",
+     "target": "PERF.4.1.7",
+     "relationship": "partial_overlap",
+     "basis": "Beide berichten über den Umsetzungsstatus von Maßnahmen und das Risiko; PERF.4.1.7 im Managementbericht, RUDK.3 an alle Parteien.",
+     "quote_source": "Risikomanagement MUSS die relevanten interessierten Parteien regelmäßig über die Risikobewertung, Risikobehandlungsmaßnahmen und deren Umsetzungsstatus informieren.",
+     "quote_target": "Monitoring-Evaluation SOLLTE die erfolgreiche Umsetzung von Maßnahmen und des damit verringerten Risikos (Status des Umsetzungsplans) als Ergebnis der Überprüfung in einem Managementbericht dokumentieren."
+    },
+    {
+     "rrm": "RUDK.5",
+     "framework": "BSI-GSPP",
+     "target": "UMS.6.1",
+     "relationship": "equivalent",
+     "basis": "Beide verlangen die Nachverfolgung der Umsetzung von Maßnahmen.",
+     "quote_source": "Risikomanagement MUSS den Umsetzungsstatus und die Wirksamkeit der festgelegten Risikobehandlungsmaßnahmen regelmäßig überprüfen.",
+     "quote_target": "Umsetzung MUSS ein Verfahren für die Nachverfolgung der Umsetzung von Maßnahmen verankern."
+    },
+    {
+     "rrm": "RUDK.5",
+     "framework": "BSI-GSPP",
+     "target": "PERF.1.2",
+     "relationship": "partial_overlap",
+     "basis": "Beide prüfen regelmäßig Fortschritt und Fristen; RUDK.5 ergänzt die Wirksamkeit.",
+     "quote_source": "Die Nachverfolgung betrachtet den Umsetzungsstand, Fristen und Abweichungen",
+     "quote_target": "Monitoring-Evaluation MUSS die [regelmäßige] Überprüfung und Fortschreibung des Umsetzungsplans in Bezug auf Fortschritt, Fristeinhaltung und inhaltlicher Korrektheit verankern."
+    },
+    {
+     "rrm": "RUDK.5",
+     "framework": "ISO27001",
+     "target": "ISO27001-9.1",
+     "relationship": "partial_overlap",
+     "basis": "Regelmäßige Überprüfung von Umsetzung und Wirksamkeit ist Teil von Monitoring und Bewertung.",
+     "quote_source": "Risikomanagement MUSS den Umsetzungsstatus und die Wirksamkeit der festgelegten Risikobehandlungsmaßnahmen regelmäßig überprüfen.",
+     "quote_target": "Monitoring, measurement, analysis and evaluation"
+    },
+    {
+     "rrm": "RUDK.6",
+     "framework": "ISO27001",
+     "target": "ISO27001-8.2",
+     "relationship": "equivalent",
+     "basis": "Beurteilung in geplanten Abständen und bei wesentlichen Änderungen entspricht der jährlichen und anlassbezogenen Überprüfung.",
+     "quote_source": "Risikomanagement MUSS die Risikobetrachtung mindestens jährlich sowie bei geplanten oder eingetretenen wesentlichen Änderungen überprüfen.",
+     "quote_target": "Information security risk assessment (operation)"
+    },
+    {
+     "rrm": "RUDK.8",
+     "framework": "ISO27001",
+     "target": "ISO27001-9.3.1",
+     "relationship": "partial_overlap",
+     "basis": "Die Überprüfung der Strategie auf Eignung, Angemessenheit und Wirksamkeit kann Teil der Managementbewertung sein.",
+     "quote_source": "Die Überprüfung berücksichtigt die Aktualität, Eignung, Angemessenheit und Wirksamkeit der Strategie",
+     "quote_target": "Management review - General"
+    },
+    {
+     "rrm": "RUDK.9",
+     "framework": "ISO27001",
+     "target": "ISO27001-9.1",
+     "relationship": "partial_overlap",
+     "basis": "Bewertung von Leistung und Wirksamkeit des Risikomanagements gehört zu 9.1.",
+     "quote_source": "Risikomanagement MUSS die Eignung, Angemessenheit und Wirksamkeit des Risikomanagements hinsichtlich der festgelegten Ziele regelmäßig überprüfen.",
+     "quote_target": "Monitoring, measurement, analysis and evaluation"
+    },
+    {
+     "rrm": "RUDK.9",
+     "framework": "ISO27001",
+     "target": "ISO27001-9.3.1",
+     "relationship": "partial_overlap",
+     "basis": "Eignung, Angemessenheit und Wirksamkeit sind der Prüfmaßstab der Managementbewertung.",
+     "quote_source": "Sie kann Teil der Verbesserung des ISMS sein",
+     "quote_target": "Management review - General"
+    },
+    {
+     "rrm": "RUDK.9",
+     "framework": "ISO27001",
+     "target": "ISO27001-10.1",
+     "relationship": "partial_overlap",
+     "basis": "Die Überprüfung liefert Grundlage zur fortlaufenden Verbesserung von Eignung, Angemessenheit und Wirksamkeit.",
+     "quote_source": "Sie kann Teil der Verbesserung des ISMS sein",
+     "quote_target": "Continual improvement"
+    },
+    {
+     "rrm": "RUDK.9",
+     "framework": "BSI-GSPP",
+     "target": "PERF.4.1",
+     "relationship": "partial_overlap",
+     "basis": "Beide überprüfen Eignung, Angemessenheit und Wirksamkeit; RUDK.9 des Risikomanagements, PERF.4.1 des ISMS mit Berichtspflicht.",
+     "quote_source": "Risikomanagement MUSS die Eignung, Angemessenheit und Wirksamkeit des Risikomanagements hinsichtlich der festgelegten Ziele regelmäßig überprüfen.",
+     "quote_target": "Monitoring-Evaluation MUSS Ergebnisse der Überprüfungen der Eignung, Angemessenheit und Wirksamkeit des ISMS der Institution [regelmäßig] sowie anlassbezogen in einem Managementbericht dokumentieren."
+    }
+   ],
+   "no_counterpart": [
+    {
+     "rrm": "RRM.1",
+     "framework": "ISO27001",
+     "reason": "Strategie zum Umgang mit Risiken als Teil der Institutionsstrategie hat in den gelisteten Klauseln keinen Wortlautträger (5.2 betrifft die Sicherheitsleitlinie, nicht eine Risikostrategie)."
+    },
+    {
+     "rrm": "RRM.1",
+     "framework": "BSI-GSPP",
+     "reason": "GC.5.1.1 betrifft die Sicherheitsstrategie zur Zielerreichung, nicht die Strategie zum Umgang mit Risiken."
+    },
+    {
+     "rrm": "RRM.2",
+     "framework": "ISO27001",
+     "reason": "Autorisierung der Risikostrategie hat in den gelisteten Klauseln keinen eigenen Wortlautträger."
+    },
+    {
+     "rrm": "RRM.8",
+     "framework": "BSI-GSPP",
+     "reason": "Kein Kandidat verlangt Risikokriterien; RISK.1.5 autorisiert sie nur."
+    },
+    {
+     "rrm": "RRM.9",
+     "framework": "BSI-GSPP",
+     "reason": "Kein Kandidat verlangt Risikoakzeptanzkriterien."
+    },
+    {
+     "rrm": "RRM.11",
+     "framework": "ISO27001",
+     "reason": "Querschnittsanforderung zur Verknüpfung von Beurteilung, Behandlung und Überwachung; kein einzelner Klausel-Wortlautträger."
+    },
+    {
+     "rrm": "RRM.11",
+     "framework": "BSI-GSPP",
+     "reason": "Kein Kandidat beschreibt einen kontinuierlichen Risikosteuerungsprozess."
+    },
+    {
+     "rrm": "RRM.11.1",
+     "framework": "ISO27001",
+     "reason": "Berücksichtigung von Risikoergebnissen bei Investitions- und Ressourcenentscheidungen hat keinen Träger in den gelisteten Klauseln."
+    },
+    {
+     "rrm": "RRM.11.1",
+     "framework": "BSI-GSPP",
+     "reason": "GC.8.1 betrifft Ressourcenplanung des ISMS, nicht risikoorientierte Managemententscheidungen."
+    },
+    {
+     "rrm": "RRM.11.2",
+     "framework": "ISO27001",
+     "reason": "Gesamtrisikoposition ist in den gelisteten Klauseln nicht gefordert."
+    },
+    {
+     "rrm": "RRM.11.2",
+     "framework": "BSI-GSPP",
+     "reason": "Kein Kandidat verlangt Gesamtrisikoposition."
+    },
+    {
+     "rrm": "RBU.1",
+     "framework": "BSI-GSPP",
+     "reason": "GC.7.2 und STM.4.1 fordern nur, dass eine Risikobetrachtung stattfindet, nicht die Identifikation mit Bedrohungen, Schwachstellen und Maßnahmen."
+    },
+    {
+     "rrm": "RBU.2",
+     "framework": "BSI-GSPP",
+     "reason": "Kein Kandidat verlangt Bedrohungsanalyse."
+    },
+    {
+     "rrm": "RBU.3",
+     "framework": "BSI-GSPP",
+     "reason": "Kein Kandidat verlangt strukturierte Risikobeschreibung."
+    },
+    {
+     "rrm": "RBU.4",
+     "framework": "BSI-GSPP",
+     "reason": "Kein Kandidat verlangt Risikoanalyse mit Häufigkeit und Schaden."
+    },
+    {
+     "rrm": "RBU.5",
+     "framework": "ISO27001",
+     "reason": "Dokumentation von Datenquellen, Annahmen und Unsicherheiten ist in den gelisteten Klauseln nicht gefordert; 8.2 verlangt nur Aufbewahrung der Ergebnisse."
+    },
+    {
+     "rrm": "RBU.5",
+     "framework": "BSI-GSPP",
+     "reason": "Kein Kandidat verlangt Dokumentation von Analysegrundlagen."
+    },
+    {
+     "rrm": "RBU.6",
+     "framework": "BSI-GSPP",
+     "reason": "Kein Kandidat verlangt Risikobewertung gegen Kriterien."
+    },
+    {
+     "rrm": "RBU.7",
+     "framework": "ISO27001",
+     "reason": "Bewertungsstatus mit Handlungsbedarf hat keinen Wortlautträger in den gelisteten Klauseln."
+    },
+    {
+     "rrm": "RBU.7",
+     "framework": "BSI-GSPP",
+     "reason": "Kein Kandidat verlangt einen Bewertungsstatus."
+    },
+    {
+     "rrm": "RBT.1",
+     "framework": "BSI-GSPP",
+     "reason": "Kein Kandidat verlangt Auswahl von Risikobehandlungsoptionen."
+    },
+    {
+     "rrm": "RBT.2",
+     "framework": "BSI-GSPP",
+     "reason": "Kein Kandidat verlangt Vergleich von Behandlungsoptionen."
+    },
+    {
+     "rrm": "RBT.4",
+     "framework": "ISO27001",
+     "reason": "Getrennte Analyse von aktuellem und prognostiziertem Restrisiko nach Wirksamkeitsnachweisen hat keinen Träger in den gelisteten Klauseln."
+    },
+    {
+     "rrm": "RBT.7",
+     "framework": "ISO27001",
+     "reason": "Wiederholte Analyse-Bewertung-Behandlung bis zur Erfüllung der Kriterien hat keinen Wortlautträger in den gelisteten Klauseln."
+    },
+    {
+     "rrm": "RBT.7",
+     "framework": "BSI-GSPP",
+     "reason": "Kein Kandidat verlangt iterative Risikobetrachtung."
+    },
+    {
+     "rrm": "RBT.8",
+     "framework": "ISO27001",
+     "reason": "Kenntnisnahme (ausdrücklich keine Akzeptanz) hat keinen Träger; 6.1.3 verlangt Genehmigung, nicht Kenntnisnahme."
+    },
+    {
+     "rrm": "RBT.8",
+     "framework": "BSI-GSPP",
+     "reason": "Kein Kandidat verlangt Kenntnisnahme des Restrisikos; UMS.1.2 bestimmt es nur."
+    },
+    {
+     "rrm": "RBT.8.1",
+     "framework": "BSI-GSPP",
+     "reason": "UMS.5.1 betrifft Ausnahmen, nicht die Akzeptanz verbleibender Restrisiken."
+    },
+    {
+     "rrm": "RBT.8.2",
+     "framework": "ISO27001",
+     "reason": "Ausnahmegenehmigung außerhalb der Akzeptanzkriterien ist in den gelisteten Klauseln nicht geregelt."
+    },
+    {
+     "rrm": "RBT.9",
+     "framework": "ISO27001",
+     "reason": "Befristung temporärer Risikoakzeptanz hat keinen Träger in den gelisteten Klauseln."
+    },
+    {
+     "rrm": "RBT.9",
+     "framework": "BSI-GSPP",
+     "reason": "Kein Kandidat verlangt Befristung der Risikoakzeptanz."
+    },
+    {
+     "rrm": "RUDK.1",
+     "framework": "BSI-GSPP",
+     "reason": "Kein Kandidat verlangt ein Risikoregister."
+    },
+    {
+     "rrm": "RUDK.4",
+     "framework": "ISO27001",
+     "reason": "Anlassbezogene Eskalation an Entscheidungsträger hat keinen Wortlautträger in den gelisteten Klauseln."
+    },
+    {
+     "rrm": "RUDK.4",
+     "framework": "BSI-GSPP",
+     "reason": "Kein Kandidat verlangt anlassbezogene Risikoeskalation."
+    },
+    {
+     "rrm": "RUDK.6",
+     "framework": "BSI-GSPP",
+     "reason": "PERF.1.3 betrifft die Aktualität der Anforderungen, nicht der Risikobetrachtung."
+    },
+    {
+     "rrm": "RUDK.7",
+     "framework": "ISO27001",
+     "reason": "Prüfung von Modellen, Annahmen und Sensitivität hat keinen Träger in den gelisteten Klauseln."
+    },
+    {
+     "rrm": "RUDK.7",
+     "framework": "BSI-GSPP",
+     "reason": "Kein Kandidat verlangt Qualitätsprüfung der Risikoanalyse."
+    },
+    {
+     "rrm": "RUDK.8",
+     "framework": "BSI-GSPP",
+     "reason": "Kein Kandidat verlangt die Überprüfung der Risikomanagementstrategie."
+    }
+   ]
+  }
+ }
+}

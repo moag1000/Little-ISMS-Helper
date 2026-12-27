@@ -490,9 +490,16 @@ Frameworks lädt ihn.
 | Loader | `php bin/console app:load-bsi-risk-management [-u]` (`LoadBsiRiskManagementCommand`) |
 | Katalog | `fixtures/library/catalogues/bsi-risikomanagement/catalogue.json`, erzeugt von `python3 scripts/library/build_bsi_risikomanagement.py /tmp/sdt` |
 | Identität | Die UUID (`alt-identifier`) steht in `dataSourceMapping.rrm.uuid`; bei einer Umnummerierung folgt die Zeile ihrer Anforderung |
-| Nach dem Update | Der Post-Update-Schritt `gspp_catalogue` liest ihn neu ein, falls geladen |
+| Nach dem Update | Der Post-Update-Schritt `gspp_catalogue` liest Katalog und Zuordnungen neu ein, falls geladen |
 
-Zuordnungen zu ISO 27001 oder Grundschutz++ gibt es bewusst noch nicht; abgeleitete Zuordnungen zählen nur nach Prüfung.
+**Zuordnungen.** Eine amtliche BSI-Tabelle für diesen Katalog gibt es nicht. Die vier gemeinsamen Anforderungen (gleiche
+UUID) sind zu Grundschutz++ `equivalent` mit Konfidenz high. Alle anderen Paare stammen aus zwei unabhängigen Gutachten
+(`fixtures/library/mappings/panel_verdicts/bsi-rrm_review_v1.json`, je mit wörtlicher Fundstelle der RRM-Aussage); übernommen
+werden nur Paare, die beide nennen, bei abweichender Beziehung die schwächere (Konfidenz medium): 31 Paare zu ISO 27001:2022
+(Klauseln 5–10 und Annex A, vor allem 6.1.2, 6.1.3, 8.2, 8.3, 9.x) und 20 zu Grundschutz++, je mit Gegenrichtung
+(`bsi-rrm_to_*`, `*_to_bsi-rrm_v1.yaml`). 30 Paare, die nur ein Gutachter nannte, sind verworfen. Erzeugt von
+`python3 scripts/library/build_bsi_rrm_mappings.py` (ohne Bibliotheksklon); `BsiRiskManagementMappingTest` prüft, dass jedes
+Paar von beiden benannt ist und die Kennungen existieren. Der ISO-Teil nennt nur Klauseltitel, keinen Normtext.
 
 ---
 
