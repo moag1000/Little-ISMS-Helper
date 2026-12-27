@@ -81,13 +81,13 @@
                                     }[entityType] ?? 'nav-file-earmark-text' %}
 
                                     <i class="fa-icon fa-icon--{{ entityIcon }}" aria-hidden="true"></i>
-                                    <strong>{{ workflow.name }}</strong>
+                                    <strong>{{ workflow.name|workflow_name_label }}</strong>
                                 </div>
 
                                 {# Current Step Info #}
                                 <div class="small text-muted mb-1">
                                     <i class="fa-icon fa-icon--util-arrow-right" aria-hidden="true"></i>
-                                    {{ 'workflow.field.current_step'|trans({}, 'workflows') }}: {{ currentStep.name }}
+                                    {{ 'workflow.field.current_step'|trans({}, 'workflows') }}: {{ currentStep.name|workflow_step_label }}
                                 </div>
 
                                 {# Assignee Info #}
@@ -144,7 +144,7 @@
                 {% endfor %}
             </ul>
             {% for instance in pending_workflows|slice(0, 5) %}
-                {{ workflow_macros.decision_modals(instance.id, instance.workflow ? instance.workflow.name : '-', (instance.entityType|split('\\')|last) ~ ' #' ~ instance.entityId) }}
+                {{ workflow_macros.decision_modals(instance.id, instance.workflow ? instance.workflow.name|workflow_name_label : '-', (instance.entityType|split('\\')|last) ~ ' #' ~ instance.entityId) }}
             {% endfor %}
 
             {# View All Link #}

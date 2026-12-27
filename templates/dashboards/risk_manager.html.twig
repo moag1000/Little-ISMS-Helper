@@ -364,7 +364,7 @@
                         <div class="list-group-item">
                             <div class="d-flex justify-content-between align-items-center">
                                 <div>
-                                    <h6 class="mb-1">{{ instance.workflow ? instance.workflow.name : 'Workflow' }}</h6>
+                                    <h6 class="mb-1">{{ instance.workflow ? instance.workflow.name|workflow_name_label : 'Workflow' }}</h6>
                                     <small class="text-muted">{{ instance.entityType }} #{{ instance.entityId }}</small>
                                 </div>
                                 {% if instance.dueDate %}

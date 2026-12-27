@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}{{ workflow.name }} - {{ 'workflow.definition.title'|trans({}, 'workflows') }}{% endblock %}
+{% block title %}{{ workflow.name|workflow_name_label }} - {{ 'workflow.definition.title'|trans({}, 'workflows') }}{% endblock %}
 
 {% block body %}
 <div class="container-fluid mt-4">
@@ -10,11 +10,11 @@
                 <ol class="breadcrumb">
                     <li class="breadcrumb-item"><a href="{{ path('app_workflow_index') }}">{{ 'workflow.breadcrumb.home'|trans({}, 'workflows') }}</a></li>
                     <li class="breadcrumb-item"><a href="{{ path('app_workflow_definitions') }}">{{ 'workflow.breadcrumb.definitions'|trans({}, 'workflows') }}</a></li>
-                    <li class="breadcrumb-item active">{{ workflow.name }}</li>
+                    <li class="breadcrumb-item active">{{ workflow.name|workflow_name_label }}</li>
                 </ol>
             </nav>
             <h1>
-                <i class="fa-icon fa-icon--nav-process" aria-hidden="true"></i> {{ workflow.name }}
+                <i class="fa-icon fa-icon--nav-process" aria-hidden="true"></i> {{ workflow.name|workflow_name_label }}
                 {% if workflow.isActive %}
                     {% include '_components/_badge.html.twig' with { variant: 'success', content: 'workflow.status.active'|trans({}, 'workflows') } %}
                 {% else %}
@@ -53,7 +53,7 @@
                 {% block card_body %}
                     <dl class="row mb-0">
                         <dt class="col-sm-3">{{ 'workflow.field.name'|trans({}, 'workflows') }}</dt>
-                        <dd class="col-sm-9">{{ workflow.name }}</dd>
+                        <dd class="col-sm-9">{{ workflow.name|workflow_name_label }}</dd>
 
                         <dt class="col-sm-3">{{ 'workflow.field.description'|trans({}, 'workflows') }}</dt>
                         <dd class="col-sm-9">{{ workflow.description|default('—') }}</dd>
@@ -101,7 +101,7 @@
                                         <div>
                                             <h3 class="mb-1">
                                                 {% include '_components/_badge.html.twig' with { variant: 'primary', class: 'me-2', content: step.stepOrder } %}
-                                                {{ step.name }}
+                                                {{ step.name|workflow_step_label }}
                                             </h3>
                                             {% if step.description %}
                                                 <p class="mb-1 text-muted small">{{ step.description }}</p>
@@ -173,7 +173,7 @@
                                             {% endif %}
                                         </td>
                                         <td>
-                                            {{ instance.currentStep ? instance.currentStep.name : '—' }}
+                                            {{ instance.currentStep ? instance.currentStep.name|workflow_step_label : '—' }}
                                         </td>
                                         <td>{{ instance.startedAt|fa_datetime }}</td>
                                         <td>

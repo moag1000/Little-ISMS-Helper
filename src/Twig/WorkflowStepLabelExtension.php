@@ -37,6 +37,7 @@ final class WorkflowStepLabelExtension extends AbstractExtension
         return [
             new TwigFilter('workflow_step_label', $this->label(...)),
             new TwigFilter('workflow_step_description', $this->description(...)),
+            new TwigFilter('workflow_name_label', $this->name(...)),
         ];
     }
 
@@ -50,7 +51,32 @@ final class WorkflowStepLabelExtension extends AbstractExtension
         if ($translated !== $key) {
             return $translated;
         }
-        return $this->humanise($stepName);
+        // Regulatory chains carry readable English names ("Immediate Response (CISO)"): the word of the language, else as written.
+        $named = $this->translated('workflow.step_name.', $stepName);
+        if ($named !== null) {
+            return $named;
+        }
+
+        return str_contains($stepName, '_') ? $this->humanise($stepName) : $stepName;
+    }
+
+    /** Name of a workflow (the title of its chain) in the language of the page; an own workflow keeps its name. */
+    public function name(?string $workflowName): string
+    {
+        if ($workflowName === null || $workflowName === '') {
+            return '';
+        }
+
+        return $this->translated('workflow.name_label.', $workflowName) ?? $workflowName;
+    }
+
+    private function translated(string $prefix, string $name): ?string
+    {
+        $slug = trim((string) preg_replace('/[^a-z0-9]+/', '_', strtolower($name)), '_');
+        $key = $prefix . $slug;
+        $translated = $this->translator->trans($key, [], 'workflows');
+
+        return $translated !== $key ? $translated : null;
     }
 
     public function description(?string $stepName): ?string
