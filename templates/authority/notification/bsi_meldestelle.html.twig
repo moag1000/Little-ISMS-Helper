@@ -27,7 +27,7 @@
 <h2>1. Vorfallsbeschreibung</h2>
 <table>
     <tr><td class="label">Titel</td><td>{{ title }}</td></tr>
-    <tr><td class="label">Schweregrad</td><td>{{ severity }}</td></tr>
+    <tr><td class="label">Schweregrad</td><td>{{ ('incident.severity.' ~ (severity.value ?? severity)|lower)|trans({}, 'incident', 'de') }}</td></tr>
     <tr><td class="label">Entdeckungsdatum</td><td>{{ detected_at|fa_datetime }}</td></tr>
     <tr><td class="label">Status</td><td>{{ status }}</td></tr>
 </table>

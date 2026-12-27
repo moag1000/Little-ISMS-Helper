@@ -40,7 +40,7 @@
 
             <div class="escalation-box {% if severity in ['critical', 'high'] %}{{ severity }}{% endif %}">
                 <strong>{{ 'incident.escalation.alert'|trans({}, 'incident') }}</strong>
-                <p style="margin: 5px 0 0 0;">{{ 'incident.escalation.message'|trans({'%severity%': severity|upper, '%level%': escalation_level}, 'incident') }}</p>
+                <p style="margin: 5px 0 0 0;">{{ 'incident.escalation.message'|trans({'%severity%': ('incident.severity.' ~ (severity.value ?? severity)|lower)|trans({}, 'incident'), '%level%': escalation_level}, 'incident') }}</p>
             </div>
 
             <div class="field">

@@ -71,7 +71,7 @@
         status: _status,
         actions: _actions,
         facts: [
-            { label: 'show.status.severity'|trans({}, 'messages'), value: incident.severity ? incident.severity.value|upper : null },
+            { label: 'show.status.severity'|trans({}, 'messages'), value: incident.severity ? ('incident.severity.' ~ incident.severity.value)|trans({}, 'incident') : null },
             { label: 'show.status.detected'|trans({}, 'messages'), value: incident.detectedAt ? incident.detectedAt|fa_date : null },
             { label: 'incident.field.assigned_to'|trans({}, 'incident'), value: incident.assignedTo },
         ],
