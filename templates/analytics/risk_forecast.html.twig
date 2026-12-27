@@ -130,7 +130,7 @@
                             </div>
                         {% endblock %}
                         {% block card_body %}
-                            <div style="height: 300px; position: relative;">
+                            <div class="chart-box-300">
                                 <canvas role="img" aria-label="{{ 'analytics.forecast.chart.risk_forecast'|trans({}, 'analytics') }}" id="forecastChart"></canvas>
                             </div>
                         {% endblock %}
@@ -187,7 +187,7 @@
                             </div>
                         {% endblock %}
                         {% block card_body %}
-                            <div style="height: 300px; position: relative;">
+                            <div class="chart-box-300">
                                 <canvas role="img" aria-label="{{ 'analytics.forecast.velocity.chart_title'|trans({}, 'analytics') }}" id="velocityChart"></canvas>
                             </div>
                         {% endblock %}
@@ -204,13 +204,13 @@
                             <div class="row text-center mb-4">
                                 <div class="col-6">
                                     <div class="bg-danger bg-opacity-10 rounded p-3">
-                                        <h3 class="mb-0" style="color: var(--danger-strong, var(--danger)); font-weight: 700;">{{ velocity.last_30_days.new_risks }}</h3>
+                                        <h3 class="mb-0 stat-tone-danger">{{ velocity.last_30_days.new_risks }}</h3>
                                         <small class="text-muted">{{ 'analytics.forecast.velocity.new_risks'|trans({}, 'analytics') }}</small>
                                     </div>
                                 </div>
                                 <div class="col-6">
                                     <div class="bg-success bg-opacity-10 rounded p-3">
-                                        <h3 class="mb-0" style="color: var(--success-strong, var(--success)); font-weight: 700;">{{ velocity.last_30_days.closed_risks }}</h3>
+                                        <h3 class="mb-0 stat-tone-success">{{ velocity.last_30_days.closed_risks }}</h3>
                                         <small class="text-muted">{{ 'analytics.forecast.velocity.closed_risks'|trans({}, 'analytics') }}</small>
                                     </div>
                                 </div>

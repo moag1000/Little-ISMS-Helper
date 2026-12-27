@@ -69,7 +69,7 @@
                                aria-label="{{ 'planning.common.edit'|trans({}, 'planning') }} {{ group.name }}">
                                 <i class="fa-icon fa-icon--ui-edit" aria-hidden="true"></i>
                             </a>
-                            <form method="post" action="{{ path('app_planning_group_delete', {id: group.id}) }}" style="display:inline">
+                            <form class="d-inline" method="post" action="{{ path('app_planning_group_delete', {id: group.id}) }}">
                                 <input type="hidden" name="_token" value="{{ csrf_token('delete'~group.id) }}">
                                 <button type="submit" class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--danger"
                                         aria-label="{{ 'planning.common.delete'|trans({}, 'planning') }} {{ group.name }}"
