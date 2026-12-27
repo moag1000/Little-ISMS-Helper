@@ -406,6 +406,11 @@
                 </div>
             {% endif %}
 
+            {% set _doraAssessment = is_module_active('nis2_dora') and (is_granted('ROLE_MANAGER') or is_granted('RECORD_RESPONSIBLE', incident)) ? dora_major_assessment(incident) : null %}
+            {% if _doraAssessment %}
+                {{ _rep.majorAssessment(incident, _doraAssessment) }}
+            {% endif %}
+
             {% set _doraDuties = is_module_active('nis2_dora') ? reporting_duties(incident)|filter(d => d.type.value starts with 'dora_') : [] %}
             {% if _doraDuties|length > 0 %}
                 {{ _rep.dora(incident, _doraDuties) }}

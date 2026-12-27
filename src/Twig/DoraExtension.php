@@ -6,6 +6,8 @@ namespace App\Twig;
 
 use App\Entity\Tenant;
 use App\Service\TenantContext;
+use App\Entity\Incident;
+use App\Service\Incident\DoraMajorIncidentAssessor;
 use Twig\Attribute\AsTwigFunction;
 
 /**
@@ -20,6 +22,7 @@ final class DoraExtension
 {
     public function __construct(
         private readonly TenantContext $tenantContext,
+        private readonly DoraMajorIncidentAssessor $assessor,
     ) {
     }
 
@@ -39,5 +42,17 @@ final class DoraExtension
         }
 
         return $tenant->isDoraObligated();
+    }
+
+    /**
+     * Suggestion whether an incident is "major" (CDR 2024/1772). Null for
+     * organisations without a DORA category: the section stays hidden there.
+     *
+     * @return array<string, mixed>|null
+     */
+    #[AsTwigFunction('dora_major_assessment')]
+    public function majorAssessment(Incident $incident): ?array
+    {
+        return $this->isDoraObligated() ? $this->assessor->assess($incident) : null;
     }
 }

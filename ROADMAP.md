@@ -38,7 +38,7 @@ standardmäßig aus; „Mein Tag“ ist der Einstieg, kein weiteres Dashboard.
 
 Quelle: Abgleich der alten Roadmap mit dem Code am 2026-12-26 (Suche, nicht ausgeführt).
 
-- DORA-Hauptvorfall: automatische Klassifizierung nach Delegierter VO (EU) 2024/1772 (die 4-Stunden-Frist wird bereits geführt).
+- DORA-Hauptvorfall: Vorschlag je Kriterium ist da (Delegierte VO (EU) 2024/1772, nur Vorschlag, die Einstufung setzt eine Person). Offen: Felder für Anteile an Kunden, Partnern und Transaktionen, Ausfallzeit und unbefugten Zugriff, damit mehr Zeilen bewertbar werden.
 - BSI IT-Grundschutz: 200-3-Gefährdungen ohne Oberfläche; Erweiterung der Risikoanalyse.
 - TISAX: Geltungsbereich, Label und Prüfziel (AL) als Modell; KRITIS: Schwellenwerte und Nachweiszyklus; NIS-2: Betroffenheitsprüfung.
 - Maturity-Aggregation und Heatmap darstellen; ROI-Zähler verdrahten; Hartkodiertes Deutsch in Texten bereinigen.

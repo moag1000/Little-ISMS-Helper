@@ -131,6 +131,7 @@ final class StatusVocabulary
         'import_row' => ['new' => 'success', 'update' => 'primary', 'conflict' => 'warning', 'error' => 'danger'],
         'import_decision' => ['import' => 'success', 'update' => 'primary', 'merge' => 'primary', 'skip' => 'warning', 'error' => 'danger'],
         'coverage' => ['good' => 'success', 'warning' => 'warning', 'danger' => 'danger', 'info' => 'primary', 'na' => 'neutral'],
+        'dora_criterion' => ['met' => 'warning', 'not_met' => 'success', 'unknown' => 'neutral'],
         'security_zone' => ['public' => 'neutral', 'restricted' => 'primary', 'controlled' => 'warning', 'secure' => 'warning', 'high_security' => 'danger'],
         'governance_model' => ['hierarchical' => 'primary', 'shared' => 'warning'],
         'finding_severity' => ['major_nc' => 'danger', 'minor_nc' => 'warning', 'observation' => 'primary', 'opportunity' => 'success'],

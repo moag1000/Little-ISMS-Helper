@@ -79,6 +79,30 @@
     </div>
 {% endmacro %}
 
+{% macro majorAssessment(incident, a) %}
+    {% import '_components/_status_vocabulary.html.twig' as _status %}
+    {% set _rows = [a.critical, a.data]|merge(a.thresholds) %}
+    <div id="dora-assessment" class="detail-section fa-show-section" data-testid="dora-assessment">
+        <h3 class="h5">{{ 'incident.dora_assessment.title'|trans({}, 'incident') }}</h3>
+        <p class="text-muted mb-2">{{ 'incident.dora_assessment.intro'|trans({}, 'incident') }}</p>
+        <p class="mb-2" data-testid="dora-assessment-verdict">
+            <strong>{{ ('incident.dora_assessment.verdict.' ~ a.verdict)|trans({}, 'incident') }}</strong>
+            <span class="text-muted">{{ 'incident.dora_assessment.counts'|trans({'%met%': a.thresholdsMet, '%open%': a.thresholdsOpen}, 'incident') }}</span>
+        </p>
+        <ul class="list-unstyled mb-2">
+            {% for row in _rows %}
+                <li class="d-flex flex-wrap align-items-baseline gap-2 mb-1" data-testid="dora-assessment-{{ row.key }}">
+                    <strong>{{ ('incident.dora_assessment.criterion.' ~ row.key)|trans({}, 'incident') }}</strong>
+                    <span class="text-muted">{{ row.article }}</span>
+                    {{ _status.pill('dora_criterion', row.state, ('incident.dora_assessment.state.' ~ row.state)|trans({}, 'incident')) }}
+                    <span class="text-muted">{{ ('incident.dora_assessment.reason.' ~ row.reason)|trans(row.params, 'incident') }}</span>
+                </li>
+            {% endfor %}
+        </ul>
+        {% if a.recurring %}<p class="text-muted mb-0">{{ 'incident.dora_assessment.recurring'|trans({}, 'incident') }}</p>{% endif %}
+    </div>
+{% endmacro %}
+
 {% macro classifiedAt(incident) %}
     {% set _at = incident.doraMajorClassifiedAt %}
     <p class="mb-2" data-testid="dora-classified-at">

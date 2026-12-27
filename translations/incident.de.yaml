@@ -542,6 +542,56 @@ incident:
     affected_persons: mindestens 100 Betroffene
     financial_loss: Schaden ab 500.000 EUR
     malicious: Verdacht auf böswillige Handlung
+  dora_assessment:
+    title: 'Einordnung als schwerer IKT-Vorfall (Vorschlag)'
+    intro: 'Ein Vorschlag aus den Angaben dieses Vorfalls. Die Einstufung setzt eine berechtigte Person selbst. Was der Vorfall nicht erfasst, steht als „nicht bewertbar“, nie als „nein“.'
+    verdict:
+      likely_major: 'Spricht für einen schweren Vorfall: Nach den erfassten Angaben sind die Voraussetzungen erfüllt.'
+      open: 'Offen: Mit den erfassten Angaben ist noch nicht entschieden. Ergänzen Sie die Zeilen „nicht bewertbar“.'
+    counts: '%met% Schwellen erfüllt, %open% nicht bewertbar. Schwerer Vorfall: kritische Dienste betroffen und entweder unbefugter Zugriff oder mindestens zwei Schwellen.'
+    state:
+      met: 'erfüllt'
+      not_met: 'nicht erfüllt'
+      unknown: 'nicht bewertbar'
+    recurring: 'Wiederkehrender Vorfall: Mehrere Vorfälle mit gleicher Ursache können zusammen als ein schwerer Vorfall zählen (Art. 8 Abs. 2). Das prüft die berechtigte Person monatlich.'
+    criterion:
+      critical: 'Kritische Dienste betroffen'
+      unauthorised_access: 'Bösartiger unbefugter Zugriff gelungen'
+      clients_share: 'Anteil betroffener Kunden'
+      clients_count: 'Zahl betroffener Kunden'
+      counterparts_share: 'Anteil betroffener Finanzpartner'
+      transactions_share: 'Anteil betroffener Transaktionen'
+      transactions_value: 'Wert betroffener Transaktionen'
+      relevant_clients: 'Als relevant eingestufte Kunden oder Partner'
+      reputation: 'Reputationswirkung'
+      duration: 'Dauer'
+      downtime: 'Dienstausfall'
+      member_states: 'Auswirkung in mehreren Mitgliedstaaten'
+      data_impact: 'Auswirkung auf Daten'
+      costs: 'Kosten und Verluste'
+    reason:
+      critical_met: '%count% kritische oder wichtige Dienste am Vorfall erfasst.'
+      critical_unknown: 'Am Vorfall ist kein Dienst für kritische oder wichtige Funktionen erfasst.'
+      unauthorised_access_unknown: 'Der Vorfall hält nicht fest, ob ein bösartiger unbefugter Zugriff gelang.'
+      share_unknown: 'Der Vorfall hält keine Anteile an allen Kunden, Partnern oder Transaktionen fest.'
+      clients_unknown: 'Zahl betroffener Kunden nicht erfasst.'
+      clients_met: '%count% betroffene Kunden, Schwelle ist mehr als 100.000.'
+      clients_not_met: '%count% betroffene Kunden, Schwelle ist mehr als 100.000.'
+      relevant_unknown: 'Der Vorfall hält nicht fest, ob als relevant eingestufte Kunden oder Partner betroffen sind.'
+      reputation_unknown: 'Keine Angabe zur Reputationswirkung; Medienberichte und wiederholte Beschwerden sind nicht erfasst.'
+      reputation_score: 'Reputationswert %score% von 5 erfasst. Medienberichte, Beschwerden und Kundenverlust sind damit nicht belegt.'
+      duration_unknown: 'Zeitpunkt des Eintritts nicht erfasst.'
+      duration_running: 'Vorfall läuft seit %hours% Stunden, Schwelle ist mehr als 24 Stunden.'
+      duration_met: 'Dauer %hours% Stunden, Schwelle ist mehr als 24 Stunden.'
+      duration_not_met: 'Dauer %hours% Stunden, Schwelle ist mehr als 24 Stunden.'
+      downtime_unknown: 'Der Vorfall hält keine Ausfallzeit des Dienstes fest, Schwelle ist mehr als 2 Stunden.'
+      member_states_no_flag: 'Keine grenzüberschreitende Wirkung erfasst; die Zahl betroffener Mitgliedstaaten fehlt.'
+      member_states_count_missing: 'Grenzüberschreitend, die Zahl betroffener Mitgliedstaaten fehlt (Schwelle: mindestens zwei).'
+      data_met: 'Datenverlust oder Datenabfluss erfasst. Ob Geschäftsziele oder Aufsichtspflichten leiden, bewertet die berechtigte Person.'
+      data_none_recorded: 'Weder Datenverlust noch Datenabfluss erfasst; „nein“ lässt sich daraus nicht ableiten.'
+      costs_unknown: 'Geschätzte Kosten nicht erfasst.'
+      costs_met: '%amount% EUR geschätzt, Schwelle ist mehr als 100.000 EUR.'
+      costs_not_met: '%amount% EUR geschätzt, Schwelle ist mehr als 100.000 EUR.'
   reporting:
     mark_reported: Als gemeldet markieren
     reported_at: Meldezeitpunkt
