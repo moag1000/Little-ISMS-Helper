@@ -83,6 +83,7 @@ und stehen mit Administrator und Person im Audit-Log (`mfa_token_deleted`); den 
 
 ### Geändertes Verhalten (5.x)
 
+- **Neues Risiko: Restrisiko startet „noch nicht bewertet“ statt 1 × 1 (#1660).** Die Spalten dürfen leer sein (Migration läuft nach dem Update von selbst); bestehende Risiken behalten ihre Werte. Liste und Kopf zeigen „noch offen“, solange das Restrisiko fehlt; REST/MCP liefern `null`. Der Antrag auf Risikoakzeptanz nennt fehlenden Risikoappetit oder fehlende Restrisiko-Bewertung schon beim Öffnen, mit Link, und behält bei Ablehnung die eingetippte Begründung.
 - **4-Augen-Eingang: Knopf „Freigeben“ nur für Personen, die bestätigen dürfen (#1656).** Wer die Anfrage gestellt hat, sieht sie in „Mein Tag“ und im Eingang als „wartet auf Gegenzeichnung“ ohne Knopf; Personen ohne die Rolle des Schritts sehen sie nicht und zählen sie nicht im Zähler. Der Eingang zeigt Vorgang, Datensatz mit Link, Statuswechsel und Begründung statt des gespeicherten JSON. Keine Betreiberaktion nötig.
 - **BSI 200-3: Risiken benennen die elementare Gefährdung, neue Übersicht je Zielobjekt.** Mit dem Modul BSI IT-Grundschutz
   hat das Risikoformular das Feld „Elementare Gefährdung (BSI 200-3)“, und unter IT-Grundschutz gibt es die Seite „Elementare

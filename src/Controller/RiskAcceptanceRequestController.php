@@ -112,8 +112,16 @@ final class RiskAcceptanceRequestController extends AbstractController
             }
         }
 
+        $blocker = $this->riskAcceptanceWorkflowService->requestBlocker($risk);
+
         return $this->render('risk/request_acceptance.html.twig', [
             'risk' => $risk,
+            'blocker' => $blocker !== null ? $this->ruleMessage($blocker) : null,
+            'blocker_code' => $blocker?->getRuleCode(),
+            // A refused request keeps what was typed (#1660).
+            'justification' => $request->isMethod('POST') ? trim((string) $request->request->get('justification', '')) : '',
+            'expiry_value' => $request->isMethod('POST') && InputDate::ymd($request->request->get('expiry_date')) instanceof DateTimeInterface
+                ? (string) $request->request->get('expiry_date') : null,
             'thresholds' => $this->riskAcceptanceWorkflowService->getApprovalThresholds($risk),
             'required_level' => $this->riskAcceptanceWorkflowService->determineApprovalLevel($risk),
             'reevaluation' => $reevaluation,

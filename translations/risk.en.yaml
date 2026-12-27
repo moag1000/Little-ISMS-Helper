@@ -1,4 +1,7 @@
 risk:
+  residual:
+    not_assessed: 'Residual risk not assessed yet'
+    not_assessed_short: 'open'
   quant:
     section:
       title: 'Monetary Risk Quantification (SLE/ARO/ALE)'
@@ -420,6 +423,9 @@ risk:
       4: 'Major'
       5: 'Catastrophic'
   acceptance:
+    fix:
+      appetite: 'Maintain the risk appetite'
+      assessment: 'Edit the risk assessment'
     reevaluate_action: Re-evaluate or extend
     expiry_label: Acceptance valid until
     expiry_help: 'The acceptance is reviewed by then (ISO 27001 8.3), at most %months% months. The approval covers this date.'
