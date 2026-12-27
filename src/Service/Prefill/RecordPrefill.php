@@ -6,6 +6,7 @@ namespace App\Service\Prefill;
 
 use App\Entity\Asset;
 use App\Entity\BCExercise;
+use App\Entity\ElementaryThreat;
 use App\Entity\Incident;
 use App\Entity\InternalAudit;
 use App\Entity\Location;
@@ -21,6 +22,7 @@ use App\Repository\RiskRepository;
 use App\Repository\VulnerabilityRepository;
 use App\Service\Deadline\Source\ManagementTrainingSource;
 use App\Service\Location\LocationLayers;
+use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ObjectRepository;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -31,7 +33,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  * already knows. Only records of the same organisation are read; anything
  * else is ignored silently, so a foreign id never leaks data into a form.
  *
- * Sources: Risk ← Vulnerability, Incident, Asset, Location (map quick action);
+ * Sources: Risk ← Vulnerability, Incident, Asset, Location (map quick action), elementary threat (BSI 200-3, global catalogue);
  * Treatment plan ← Risk; internal audit and BC exercise ← Location (map);
  * board training ← the members of top management due (NIS-2 Art. 20 (2)).
  * Control → evidence needs no form: the control page uploads evidence in place.
@@ -46,6 +48,7 @@ class RecordPrefill
         private readonly RiskRepository $riskRepository,
         private readonly LocationRepository $locationRepository,
         private readonly LocationLayers $locationLayers,
+        private readonly EntityManagerInterface $entityManager,
         private readonly ?ManagementTrainingSource $managementTraining = null,
     ) {
     }
@@ -150,6 +153,33 @@ class RecordPrefill
                 $risk->setImpact($protection);
             }
         }
+
+        $this->elementaryThreat($risk, $request);
+    }
+
+    /**
+     * `?fromElementaryThreat=<id>` (BSI 200-3): the threat is a global catalogue entry, so no tenant check applies;
+     * the title names threat and target object, the description starts from the catalogue text.
+     */
+    private function elementaryThreat(Risk $risk, Request $request): void
+    {
+        $id = $request->query->getInt('fromElementaryThreat');
+        $threat = $id > 0 ? $this->entityManager->getRepository(ElementaryThreat::class)->find($id) : null;
+        if (!$threat instanceof ElementaryThreat) {
+            return;
+        }
+        $risk->setElementaryThreat($threat);
+        $label = $threat->getThreatId() . ' ' . $threat->getName();
+        $asset = $risk->getAsset();
+        $risk->setTitle($asset instanceof Asset
+            ? $this->trans('risk.prefill.title_from_threat_asset', ['%threat%' => $label, '%name%' => (string) $asset->getName()], 'risk')
+            : $label);
+        $risk->setThreat($threat->getName());
+        $risk->setDescription($this->derived(
+            (string) $threat->getDescription(),
+            $this->trans('risk.prefill.note_from_threat', ['%id%' => $threat->getThreatId()], 'risk'),
+        ));
+        $risk->setCategory('security');
     }
 
     public function treatmentPlan(RiskTreatmentPlan $plan, Request $request, ?Tenant $tenant): void

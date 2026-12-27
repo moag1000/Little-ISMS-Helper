@@ -222,6 +222,25 @@ wenn der neue Schutzbedarf hoeher ist. Dies triggert auch eine DPIA-Pruefung
 
 ---
 
+## 9a. Elementare Gefaehrdungen (BSI 200-3)
+
+Modul `bsi_grundschutz`. Der Katalog der 47 elementaren Gefaehrdungen (G 0.1 bis G 0.47, Tabelle `elementary_threat`) wird nach
+jedem Update automatisch geladen und abgeglichen (Schritt `elementary_threats` des Post-Update-Laufs,
+`ElementaryThreatCatalogueRefresh`; kein Kommandozeilenaufruf noetig, `app:load-elementary-threats` bleibt fuer Entwickler).
+Nummern und Namen folgen dem IT-Grundschutz-Kompendium; die Kurztexte sind eigene Beschreibungen, nicht der BSI-Wortlaut.
+Gegen den Primaertext der Edition ist der Katalog noch nicht Zeile fuer Zeile geprueft (offen, siehe ROADMAP).
+
+- **Bewertung = ein Risiko.** `Risk.elementaryThreat` (Feld nur mit dem BSI-Modul, auch in REST und MCP) benennt die Gefaehrdung, das
+  Risiko haengt am Zielobjekt (`Risk.asset`). Je Gefaehrdung und Zielobjekt gibt es also ein Risiko mit den ueblichen Skalen,
+  Behandlung und Freigaberegeln der Anwendung. Die Stufen des BSI-Standards 200-3 werden nicht nachgebildet.
+- **Seite** `/bsi-grundschutz-gefaehrdungen` (Manager): Liste der aktiven Assets mit der Zahl bewerteter Gefaehrdungen;
+  `?asset=<id>` zeigt die 47 Gefaehrdungen mit dem Risiko, das sie bewertet, oder „Nicht bewertet“ mit dem Link
+  „Risiko anlegen“. Der Link oeffnet das Risikoformular vorbelegt (`?fromAsset=…&fromElementaryThreat=…`, `RecordPrefill`).
+- **Offen:** Ob eine Gefaehrdung fuer ein Objekt unerheblich ist, wird nicht als eigene Entscheidung gespeichert; sie
+  bleibt „Nicht bewertet“, bis ein Risiko sie benennt (dort mit Begruendung und Annahme).
+
+---
+
 ## 10. Compliance-Wizard Checks (BSI)
 
 Dateiverzeichnis: `src/Service/ComplianceWizard/Check/PolicyWizard/Bsi/`

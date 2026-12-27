@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'threats.title'|trans({}, 'bsi_threats') }}{% endblock %}
+
+{% block body %}
+{% import '_components/_fa_page_header.html.twig' as _fa_page_header %}
+{{ _fa_page_header.render({
+    title: 'threats.title'|trans({}, 'bsi_threats'),
+    subtitle: 'threats.subtitle'|trans({'%total%': total}, 'bsi_threats')
+}) }}
+<div class="container-fluid">
+    {% if assets|length == 0 %}
+        {% include '_components/_empty_state.html.twig' with {
+            icon: 'nav-collection',
+            title: 'threats.empty.title'|trans({}, 'bsi_threats'),
+            message: 'threats.empty.message'|trans({}, 'bsi_threats'),
+        } %}
+    {% else %}
+        {% embed '_components/_fa_table.html.twig' with { compact: true } %}
+            {% block table_head %}
+                <tr>
+                    <th scope="col" class="fa-table__th">{{ 'threats.col.asset'|trans({}, 'bsi_threats') }}</th>
+                    <th scope="col" class="fa-table__th fa-table__th--num">{{ 'threats.col.protection'|trans({}, 'bsi_threats') }}</th>
+                    <th scope="col" class="fa-table__th fa-table__th--num">{{ 'threats.col.assessed'|trans({}, 'bsi_threats') }}</th>
+                </tr>
+            {% endblock %}
+            {% block table_body %}
+                {% for asset in assets %}
+                    {% set protection = max(asset.confidentialityValue ?? 0, asset.integrityValue ?? 0, asset.availabilityValue ?? 0) %}
+                    <tr class="fa-table__row">
+                        <th scope="row" class="fa-table__cell">
+                            <a href="{{ path('app_bsi_grundschutz_threats', {asset: asset.id}) }}">{{ asset.name }}</a>
+                        </th>
+                        <td class="fa-table__cell fa-table__cell--num">{{ protection > 0 ? protection ~ '/5' : '—' }}</td>
+                        <td class="fa-table__cell fa-table__cell--num">{{ counts[asset.id] ?? 0 }} / {{ total }}</td>
+                    </tr>
+                {% endfor %}
+            {% endblock %}
+        {% endembed %}
+    {% endif %}
+</div>
+{% endblock %}

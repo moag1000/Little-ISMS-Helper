@@ -37,6 +37,8 @@ risk:
     note_from_incident: '(Diese Erfassung wurde aus Vorfall ID=%id% abgeleitet.)'
     title_from_asset: 'Risiko für %name%'
     note_from_asset: '(Diese Erfassung wurde aus Asset ID=%id% abgeleitet.)'
+    title_from_threat_asset: '%threat% – %name%'
+    note_from_threat: '(Abgeleitet aus der elementaren Gefährdung %id% des BSI-Standards 200-3. Bitte auf das Zielobjekt anwenden.)'
   filter:
     owner_placeholder: Suche nach Verantwortlichem...
     level_label: Risikolevel
@@ -135,6 +137,7 @@ risk:
     asset: Betroffenes Asset
     description: Risikobeschreibung
     threat: Gefährdung
+    elementary_threat: 'Elementare Gefährdung (BSI 200-3)'
     threat_intelligence: Verknüpfte Threat Intelligence
     vulnerability: Schwachstelle
     linked_vulnerability: Verknüpfte Schwachstelle (CVE)
@@ -258,6 +261,7 @@ risk:
     description: Detaillierte Beschreibung des Risikoszenarios und möglicher Folgen
     threat: Die Bedrohung bzw. Gefährdung (z.B. Cyberangriff, Naturkatastrophe, menschliches
       Versagen)
+    elementary_threat: 'Welche elementare Gefährdung G 0.1 bis G 0.47 dieses Risiko bewertet. Eine Bewertung je Gefährdung und Zielobjekt (optional).'
     threat_intelligence: Verknüpfung zu strukturiertem Threat-Intelligence-Eintrag
       (optional, ergänzt Freitext).
     vulnerability: Die Schwachstelle, die durch die Gefährdung ausgenutzt werden könnte
@@ -544,6 +548,7 @@ risk:
       Personen...
     description: Detaillierte Beschreibung des Risikoszenarios...
     threat: Beschreiben Sie die Bedrohung (z.B. Cyberangriff, Naturkatastrophe)...
+    elementary_threat: '-- Elementare Gefährdung auswählen --'
     threat_intelligence: -- Threat-Intelligence-Eintrag auswählen --
     vulnerability: Beschreiben Sie die Schwachstelle, die ausgenutzt werden könnte...
     linked_vulnerability: -- Schwachstelle/CVE auswählen --

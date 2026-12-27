@@ -1175,6 +1175,15 @@
             </a>
             {% endif %}
             {% if is_module_active('bsi_grundschutz') %}
+            {% if route_accessible('app_bsi_grundschutz_threats') %}
+            <a href="{{ path('app_bsi_grundschutz_threats') }}" class="fly-item {% if current_route == 'app_bsi_grundschutz_threats' %}is-active{% endif %}" data-turbo-action="advance">
+                <span class="fly-item__icon"><i class="fa-icon fa-icon--compliance-shield" aria-hidden="true"></i></span>
+                <span class="fly-item__body">
+                    <span class="fly-item__title">{{ 'nav.bsi_threats'|trans({}, 'nav') }}</span>
+                    <span class="fly-item__sub">{{ 'nav.mega.desc.bsi_threats'|trans({}, 'nav') }}</span>
+                </span>
+            </a>
+            {% endif %}
             {% if route_accessible('app_compliance_cross_gap') %}
             <a href="{{ path('app_compliance_cross_gap', {_locale: _locale}) }}" class="fly-item {% if current_route == 'app_compliance_cross_gap' %}is-active{% endif %}" data-turbo-action="advance">
                 <span class="fly-item__icon"><i class="fa-icon fa-icon--compliance-shield" aria-hidden="true"></i></span>
