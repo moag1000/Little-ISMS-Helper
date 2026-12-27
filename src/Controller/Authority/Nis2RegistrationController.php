@@ -13,6 +13,7 @@ use App\Security\Voter\Authority\Nis2RegistrationProfileVoter;
 use App\Service\AuditLogger;
 use App\Service\Authority\Nis2BsiRegistrationService;
 use App\Service\ModuleConfigurationService;
+use App\Service\Nis2\Nis2ApplicabilityAssessor;
 use App\Service\TenantContext;
 use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
@@ -51,6 +52,7 @@ final class Nis2RegistrationController extends AbstractController
 
     public function __construct(
         private readonly Nis2BsiRegistrationService $registrationService,
+        private readonly Nis2ApplicabilityAssessor $assessor,
         private readonly TenantContext $tenantContext,
         private readonly AuditLogger $auditLogger,
         private readonly ModuleConfigurationService $moduleService,
@@ -78,8 +80,15 @@ final class Nis2RegistrationController extends AbstractController
 
         $validationErrors = $this->registrationService->validate($profile);
 
+        $proposal = $profile->applicability($this->assessor);
+
         return $this->render('authority/nis2_registration/index.html.twig', [
             'profile' => $profile,
+            'proposal' => $proposal,
+            'missingLabels' => array_map(
+                fn (string $key): string => $this->translator->trans('nis2_applicability.input.' . $key, [], 'nis2_applicability'),
+                $proposal->missing,
+            ),
             'validationErrors' => $validationErrors,
             'isComplete' => $validationErrors === [],
         ]);

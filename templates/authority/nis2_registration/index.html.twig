@@ -76,6 +76,29 @@
             </div>
         </div>
 
+        {# ── Betroffenheitsprüfung: proposal of BSIG § 28, confirmed in the form ── #}
+        {% if not proposal.determined %}
+            {% embed '_components/_fa_alert.html.twig' with { props: { variant: 'warning', icon: 'ui-clock' } } %}
+                {% block alert_body %}
+                    <strong>{{ 'nis2_applicability.undetermined_title'|trans({}, 'nis2_applicability') }}</strong>
+                    — {{ 'nis2_applicability.undetermined'|trans({ '%missing%': missingLabels|join(', ') }, 'nis2_applicability') }}
+                    <a href="{{ path('nis2_registration_edit') }}">{{ 'nis2_applicability.complete'|trans({}, 'nis2_applicability') }}</a>
+                {% endblock %}
+            {% endembed %}
+        {% elseif proposal.category != profile.nis2EntityCategory %}
+            {% embed '_components/_fa_alert.html.twig' with { props: { variant: 'warning', icon: 'status-warning' } } %}
+                {% block alert_body %}
+                    <strong>{{ 'nis2_applicability.differs_title'|trans({}, 'nis2_applicability') }}</strong>
+                    — {{ 'nis2_applicability.differs'|trans({
+                        '%proposal%': ('eu_authorities.nis2_registration.category.' ~ proposal.category)|trans({}, 'eu_authorities'),
+                        '%set%': ('eu_authorities.nis2_registration.category.' ~ profile.nis2EntityCategory)|trans({}, 'eu_authorities'),
+                        '%citation%': proposal.reasons|map(r => r[1])|join('; ')
+                    }, 'nis2_applicability') }}
+                    <a href="{{ path('nis2_registration_edit') }}">{{ 'nis2_applicability.review'|trans({}, 'nis2_applicability') }}</a>
+                {% endblock %}
+            {% endembed %}
+        {% endif %}
+
         {# ── Completeness Check ────────────────────────────────────────────────── #}
         {% if not isComplete %}
         <div class="card border-warning mb-4">
@@ -134,6 +157,15 @@
                     </div>
                     <div class="card-body">
                         <dl class="row mb-0">
+                            <dt class="col-sm-5">{{ 'eu_authorities.nis2_registration.field.entity_type'|trans }}</dt>
+                            <dd class="col-sm-7">
+                                {% if profile.nis2EntityType %}
+                                    {{ ('nis2_applicability.type.' ~ profile.nis2EntityType)|trans({}, 'nis2_applicability') }}
+                                {% else %}
+                                    —
+                                {% endif %}
+                            </dd>
+
                             <dt class="col-sm-5">{{ 'eu_authorities.nis2_registration.field.sector'|trans }}</dt>
                             <dd class="col-sm-7">
                                 {% if profile.nis2Sector %}

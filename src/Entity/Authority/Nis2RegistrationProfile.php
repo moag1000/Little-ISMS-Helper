@@ -8,6 +8,8 @@ use App\Entity\Tenant;
 use App\Entity\Trait\VersionedTrait;
 use App\Entity\User;
 use App\Repository\Authority\Nis2RegistrationProfileRepository;
+use App\Service\Nis2\Nis2Applicability;
+use App\Service\Nis2\Nis2ApplicabilityAssessor;
 use App\Validator\Constraint\SameTenantOwner;
 use DateTimeImmutable;
 use DateTimeInterface;
@@ -146,6 +148,20 @@ class Nis2RegistrationProfile
 
     #[ORM\Column(type: Types::DECIMAL, precision: 15, scale: 2, nullable: true)]
     private ?string $affectedAnnualTurnoverEur = null;
+
+    /** Annual balance sheet total (EUR): with turnover the second money limb of BSIG § 28 (1) 4 and (2) 3. */
+    #[ORM\Column(type: Types::DECIMAL, precision: 15, scale: 2, nullable: true)]
+    #[Assert\PositiveOrZero]
+    private ?string $affectedBalanceSheetEur = null;
+
+    /** Entity type of BSIG Anlage 1/2 (see Nis2ApplicabilityAssessor::TYPES) or "none"; null = not yet checked. */
+    #[ORM\Column(type: Types::STRING, length: 20, nullable: true)]
+    #[Assert\Choice(callback: [Nis2ApplicabilityAssessor::class, 'typeCodes'])]
+    private ?string $nis2EntityType = null;
+
+    /** Operates a critical facility (BSIG § 28 (1) 1): essential whatever the size. */
+    #[ORM\Column(type: Types::BOOLEAN, options: ['default' => false])]
+    private bool $operatesCriticalFacility = false;
 
     #[ORM\Column(type: Types::TEXT)]
     private string $ictDependencyDescription = '';
@@ -395,6 +411,57 @@ class Nis2RegistrationProfile
     {
         $this->affectedAnnualTurnoverEur = $affectedAnnualTurnoverEur;
         return $this;
+    }
+
+    public function getAffectedBalanceSheetEur(): ?string
+    {
+        return $this->affectedBalanceSheetEur;
+    }
+
+    public function setAffectedBalanceSheetEur(?string $affectedBalanceSheetEur): static
+    {
+        $this->affectedBalanceSheetEur = $affectedBalanceSheetEur;
+        return $this;
+    }
+
+    public function getNis2EntityType(): ?string
+    {
+        return $this->nis2EntityType;
+    }
+
+    /** The entity type fixes the sector of the registration (data once): a type sets its sector. */
+    public function setNis2EntityType(?string $nis2EntityType): static
+    {
+        $this->nis2EntityType = $nis2EntityType === '' ? null : $nis2EntityType;
+        $sector = Nis2ApplicabilityAssessor::sectorOf($this->nis2EntityType);
+        if ($sector !== null) {
+            $this->setNis2Sector($sector);
+        }
+
+        return $this;
+    }
+
+    public function operatesCriticalFacility(): bool
+    {
+        return $this->operatesCriticalFacility;
+    }
+
+    public function setOperatesCriticalFacility(bool $operatesCriticalFacility): static
+    {
+        $this->operatesCriticalFacility = $operatesCriticalFacility;
+        return $this;
+    }
+
+    /** The reasoned proposal for the category; the person confirms it in the form. */
+    public function applicability(Nis2ApplicabilityAssessor $assessor): Nis2Applicability
+    {
+        return $assessor->assess(
+            $this->nis2EntityType,
+            $this->affectedHeadcount > 0 ? $this->affectedHeadcount : null,
+            $this->affectedAnnualTurnoverEur !== null ? (float) $this->affectedAnnualTurnoverEur : null,
+            $this->affectedBalanceSheetEur !== null ? (float) $this->affectedBalanceSheetEur : null,
+            $this->operatesCriticalFacility,
+        );
     }
 
     public function getIctDependencyDescription(): string
