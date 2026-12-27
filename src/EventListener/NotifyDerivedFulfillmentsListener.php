@@ -68,7 +68,7 @@ final class NotifyDerivedFulfillmentsListener
         foreach ($notifyPerOwner as $payload) {
             try {
                 $this->emailService->sendGenericNotification(
-                    subject: sprintf('[ISMS] Source-Fulfillment geändert — %d Ableitung(en) neu prüfen', count($payload['logs'])),
+                    subject: new \Symfony\Component\Translation\TranslatableMessage('emails.subject.source_fulfillment_changed', ['%count%' => count($payload['logs'])], 'emails'),
                     template: 'emails/inheritance_source_updated.html.twig',
                     context: [
                         'source_fulfillment' => $event->fulfillment,

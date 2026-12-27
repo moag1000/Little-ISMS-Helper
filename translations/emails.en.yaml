@@ -1,4 +1,25 @@
 emails:
+    # Betreffzeilen in der Sprache der empfangenden Person (#1668)
+    subject:
+        treatment_plan_approval: 'Risk Treatment Plan Approval Required'
+        document_approval: 'Document Approval Required: %name%'
+        corrective_action_30d: 'Corrective Action 30-day target: %title%'
+        source_fulfillment_changed: '[ISMS] Source fulfilment changed, %count% derivation(s) to re-check'
+        dpia_suggested: 'Auto-DPIA suggested for processing activity "%name%"'
+        ict_policy_approved: 'Approved ICT-Policy: %name%'
+        training_assigned_count: 'You have been assigned %count% mandatory training(s)'
+        asset_protection_dpia: 'Asset protection need raised, DPIA need for %count% processing activity(ies)'
+        training_assigned: 'Mandatory training assigned: %title%'
+        access_review_escalation: 'Access review escalation: %role% for %user% requires your review'
+        incident_new: '[ISMS Alert] New Incident: %title%'
+        incident_updated: '[ISMS Update] Incident Updated: %title%'
+        approval_needed: '[ISMS Action Required] Approval Needed: %step% - %workflow%'
+        workflow_update: '[ISMS Info] Workflow Update: %step% - %workflow%'
+        risk_acceptance_request: '[ISMS Action Required] Risk Acceptance Approval: %title%'
+        risk_acceptance_approved: '[ISMS Info] Risk Acceptance Approved: %title%'
+        risk_acceptance_rejected: '[ISMS Alert] Risk Acceptance Rejected: %title%'
+        incident_escalation: '[ISMS Alert - %severity%] Incident Escalation: %title%'
+        data_breach_72h: '[URGENT - DATA BREACH] GDPR 72h Notification Required (GDPR Art. 33): %title%'
     ui_text:
         planned_completion: 'Planned completion:'
     # Common email elements

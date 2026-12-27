@@ -224,7 +224,7 @@ class RiskTreatmentPlanApprovalService
     ): void {
         try {
             $this->emailNotificationService->sendGenericNotification(
-                'Risk Treatment Plan Approval Required',
+                new \Symfony\Component\Translation\TranslatableMessage('emails.subject.treatment_plan_approval', [], 'emails'),
                 'emails/treatment_plan_approval_notification.html.twig',
                 [
                     'plan' => $riskTreatmentPlan,

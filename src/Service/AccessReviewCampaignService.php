@@ -376,11 +376,10 @@ final class AccessReviewCampaignService
         }
 
         $firstItem = $escalatedItems[0];
-        $subject   = sprintf(
-            'UAR Escalation: %s for %s requires your review',
-            $firstItem->getReviewedRole() ?? '?',
-            $firstItem->getSubjectUser()?->getEmail() ?? '?',
-        );
+        $subject   = new \Symfony\Component\Translation\TranslatableMessage('emails.subject.access_review_escalation', [
+            '%role%' => $firstItem->getReviewedRole() ?? '?',
+            '%user%' => $firstItem->getSubjectUser()?->getEmail() ?? '?',
+        ], 'emails');
 
         $this->emailNotificationService->sendGenericNotification(
             subject:    $subject,

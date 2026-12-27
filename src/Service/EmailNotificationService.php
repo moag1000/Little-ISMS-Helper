@@ -40,7 +40,10 @@ class EmailNotificationService
         private readonly MailerInterface $mailer,
         private readonly ?TenantEmailBrandingResolver $brandingResolver = null,
         private readonly string $fromEmail = 'noreply@little-isms.local',
-        private readonly string $fromName = 'Little ISMS Helper'
+        private readonly string $fromName = 'Little ISMS Helper',
+        private readonly ?\Symfony\Contracts\Translation\TranslatorInterface $translator = null,
+        #[\Symfony\Component\DependencyInjection\Attribute\Autowire('%app.default_locale%')]
+        private readonly string $defaultLocale = 'de',
     ) {
     }
 
@@ -59,6 +62,29 @@ class EmailNotificationService
         return new Address($this->fromEmail, $this->fromName);
     }
 
+    /**
+     * Subject in the language of the person who receives the mail (their account language, else the instance default),
+     * from the translations; without a translator (tests, early wiring) the English fallback text (#1668).
+     *
+     * @param array<string, string> $params
+     */
+    private function subjectFor(User|string $to, string $key, array $params, string $fallback): string
+    {
+        if (!$this->translator instanceof \Symfony\Contracts\Translation\TranslatorInterface) {
+            return $fallback;
+        }
+
+        return $this->sanitizeEmailSubject($this->translator->trans($key, $params, 'emails', $this->localeOf($to)));
+    }
+
+    /** The language the mail is written in: the recipient's account language, else the instance default. */
+    private function localeOf(User|string $to): string
+    {
+        $language = $to instanceof User ? $to->getLanguage() : null;
+
+        return is_string($language) && $language !== '' ? $language : $this->defaultLocale;
+    }
+
     public function sendIncidentNotification(Incident $incident, array $recipients): void
     {
         foreach ($recipients as $recipient) {
@@ -68,7 +94,8 @@ class EmailNotificationService
             $email = new TemplatedEmail()
                 ->from($this->createFromAddress())
                 ->to($recipient instanceof User ? $recipient->getEmail() : $recipient)
-                ->subject('[ISMS Alert] New Incident: ' . $safeTitle)
+                ->locale($this->localeOf($recipient))
+                ->subject($this->subjectFor($recipient, 'emails.subject.incident_new', ['%title%' => $safeTitle], '[ISMS Alert] New Incident: ' . $safeTitle))
                 ->htmlTemplate('emails/incident_notification.html.twig')
                 ->context([
                     'incident' => $incident,
@@ -87,7 +114,8 @@ class EmailNotificationService
             $email = new TemplatedEmail()
                 ->from($this->createFromAddress())
                 ->to($recipient instanceof User ? $recipient->getEmail() : $recipient)
-                ->subject('[ISMS Update] Incident Updated: ' . $safeTitle)
+                ->locale($this->localeOf($recipient))
+                ->subject($this->subjectFor($recipient, 'emails.subject.incident_updated', ['%title%' => $safeTitle], '[ISMS Update] Incident Updated: ' . $safeTitle))
                 ->htmlTemplate('emails/incident_update.html.twig')
                 ->context([
                     'incident' => $incident,
@@ -98,15 +126,20 @@ class EmailNotificationService
         }
     }
 
-    public function sendGenericNotification(string $subject, string $template, array $context, array $recipients): void
+    public function sendGenericNotification(string|\Symfony\Contracts\Translation\TranslatableInterface $subject, string $template, array $context, array $recipients): void
     {
         foreach ($recipients as $recipient) {
+            // A translatable subject is written in the language of each recipient (#1668); a plain string is sent as is.
+            $text = $subject instanceof \Symfony\Contracts\Translation\TranslatableInterface
+                ? ($this->translator instanceof \Symfony\Contracts\Translation\TranslatorInterface ? $subject->trans($this->translator, $this->localeOf($recipient)) : (string) $subject->trans(new \Symfony\Component\Translation\IdentityTranslator()))
+                : $subject;
             // Security: Sanitize subject to prevent email header injection (OWASP #3 - Injection)
-            $safeSubject = $this->sanitizeEmailSubject($subject);
+            $safeSubject = $this->sanitizeEmailSubject($text);
 
             $email = new TemplatedEmail()
                 ->from($this->createFromAddress())
                 ->to($recipient instanceof User ? $recipient->getEmail() : $recipient)
+                ->locale($this->localeOf($recipient))
                 ->subject($safeSubject)
                 ->htmlTemplate($template)
                 ->context($context);
@@ -150,7 +183,8 @@ class EmailNotificationService
             $email = new TemplatedEmail()
                 ->from($this->createFromAddress())
                 ->to($recipient->getEmail())
-                ->subject('[ISMS Action Required] Approval Needed: ' . $safeStepName . ' - ' . $safeWorkflowName)
+                ->locale($this->localeOf($recipient))
+                ->subject($this->subjectFor($recipient, 'emails.subject.approval_needed', ['%step%' => $safeStepName, '%workflow%' => $safeWorkflowName], '[ISMS Action Required] Approval Needed: ' . $safeStepName . ' - ' . $safeWorkflowName))
                 ->htmlTemplate('emails/workflow_assignment_notification.html.twig')
                 ->context([
                     'instance' => $workflowInstance,
@@ -177,7 +211,8 @@ class EmailNotificationService
             $email = new TemplatedEmail()
                 ->from($this->createFromAddress())
                 ->to($recipient->getEmail())
-                ->subject('[ISMS Info] Workflow Update: ' . $safeStepName . ' - ' . $safeWorkflowName)
+                ->locale($this->localeOf($recipient))
+                ->subject($this->subjectFor($recipient, 'emails.subject.workflow_update', ['%step%' => $safeStepName, '%workflow%' => $safeWorkflowName], '[ISMS Info] Workflow Update: ' . $safeStepName . ' - ' . $safeWorkflowName))
                 ->htmlTemplate('emails/workflow_notification_step.html.twig')
                 ->context([
                     'instance' => $workflowInstance,
@@ -205,7 +240,8 @@ class EmailNotificationService
         $templatedEmail = new TemplatedEmail()
             ->from($this->createFromAddress())
             ->to($user->getEmail())
-            ->subject('[ISMS Action Required] Risk Acceptance Approval: ' . $safeTitle)
+            ->locale($this->localeOf($user))
+            ->subject($this->subjectFor($user, 'emails.subject.risk_acceptance_request', ['%title%' => $safeTitle], '[ISMS Action Required] Risk Acceptance Approval: ' . $safeTitle))
             ->htmlTemplate('emails/risk_acceptance_request.html.twig')
             ->context([
                 'risk' => $risk,
@@ -233,7 +269,8 @@ class EmailNotificationService
         $templatedEmail = new TemplatedEmail()
             ->from($this->createFromAddress())
             ->to($riskOwner->getEmail())
-            ->subject('[ISMS Info] Risk Acceptance Approved: ' . $safeTitle)
+            ->locale($this->localeOf($riskOwner))
+            ->subject($this->subjectFor($riskOwner, 'emails.subject.risk_acceptance_approved', ['%title%' => $safeTitle], '[ISMS Info] Risk Acceptance Approved: ' . $safeTitle))
             ->htmlTemplate('emails/risk_acceptance_approved.html.twig')
             ->context([
                 'risk' => $risk,
@@ -262,7 +299,8 @@ class EmailNotificationService
         $templatedEmail = new TemplatedEmail()
             ->from($this->createFromAddress())
             ->to($riskOwner->getEmail())
-            ->subject('[ISMS Alert] Risk Acceptance Rejected: ' . $safeTitle)
+            ->locale($this->localeOf($riskOwner))
+            ->subject($this->subjectFor($riskOwner, 'emails.subject.risk_acceptance_rejected', ['%title%' => $safeTitle], '[ISMS Alert] Risk Acceptance Rejected: ' . $safeTitle))
             ->htmlTemplate('emails/risk_acceptance_rejected.html.twig')
             ->context([
                 'risk' => $risk,
@@ -296,7 +334,8 @@ class EmailNotificationService
         $templatedEmail = new TemplatedEmail()
             ->from($this->createFromAddress())
             ->to($user->getEmail())
-            ->subject("[ISMS Alert - {$severityLabel}] Incident Escalation: {$safeTitle}")
+            ->locale($this->localeOf($user))
+            ->subject($this->subjectFor($user, 'emails.subject.incident_escalation', ['%severity%' => $severityLabel, '%title%' => $safeTitle], "[ISMS Alert - {$severityLabel}] Incident Escalation: {$safeTitle}"))
             ->htmlTemplate('emails/incident_escalation.html.twig')
             ->context([
                 'incident' => $incident,
@@ -326,7 +365,8 @@ class EmailNotificationService
         $templatedEmail = new TemplatedEmail()
             ->from($this->createFromAddress())
             ->to($user->getEmail())
-            ->subject("[URGENT - DATA BREACH] GDPR 72h Notification Required: {$safeTitle}")
+            ->locale($this->localeOf($user))
+            ->subject($this->subjectFor($user, 'emails.subject.data_breach_72h', ['%title%' => $safeTitle], "[URGENT - DATA BREACH] GDPR 72h Notification Required: {$safeTitle}"))
             ->htmlTemplate('emails/data_breach_notification.html.twig')
             ->context(array_merge($context, [
                 'recipient' => $user,

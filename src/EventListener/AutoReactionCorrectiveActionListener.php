@@ -213,7 +213,7 @@ final class AutoReactionCorrectiveActionListener
             }
 
             $this->emailNotifier->sendGenericNotification(
-                sprintf('Corrective Action 30-day target: %s', (string) ($finding->getTitle() ?? '—')),
+                new \Symfony\Component\Translation\TranslatableMessage('emails.subject.corrective_action_30d', ['%title%' => (string) ($finding->getTitle() ?? '—')], 'emails'),
                 'emails/auto_reaction_corrective_action.html.twig',
                 [
                     'finding' => $finding,
