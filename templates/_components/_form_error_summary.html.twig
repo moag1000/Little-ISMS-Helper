@@ -13,7 +13,10 @@
             <ul class="mb-0 mt-1">
                 {% for error in errors %}
                     {% set origin = error.origin %}
-                    {% set label = origin is not null and not origin.root ? (origin.config.options.label ?? origin.name) : null %}
+                    {# isRoot(): `origin.root` is getRoot() in Twig and is never empty — the field name never showed (#1701). #}
+                    {% set label = origin is not null and not origin.isRoot() ? (origin.config.options.label ?? origin.name) : null %}
+                    {# A message that names its field itself ("Verantwortlich: …") is not prefixed a second time. #}
+                    {% if label and error.message matches '/^[^:]{2,60}:\\s/u' %}{% set label = null %}{% endif %}
                     <li>
                         {% if label %}{{ label is same as(false) ? origin.name : label|trans({}, origin.config.options.translation_domain ?? form.vars.translation_domain ?? false) }}: {% endif %}{{ error.message }}
                     </li>
