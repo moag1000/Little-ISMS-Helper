@@ -1,6 +1,7 @@
 import { Controller } from '@hotwired/stimulus';
 import { faT } from '../js/fa-i18n.js';
 import { faToast, faPrompt } from '../js/fa-alerts.js';
+import { escapeHtml } from '../js/fa-escape.js';
 
 /**
  * FairyAurora — Lifecycle Transition Dropdown Controller (lifecycle X.3)
@@ -76,7 +77,7 @@ export default class extends Controller {
                 return;
             }
             this._lockVersion = data.lock_version ?? null;
-            this._renderMenu(data.allowed_transitions ?? []);
+            this._renderMenu(data.allowed_transitions ?? [], data.withheld_hint ?? null);
         } catch (err) {
             this._renderError(faT('network_error'));
         }
@@ -93,10 +94,11 @@ export default class extends Controller {
 
     // ── Menu rendering ────────────────────────────────────────────────────────
 
-    _renderMenu(transitions) {
+    _renderMenu(transitions, withheldHint = null) {
         if (!this.hasMenuTarget) return;
         if (transitions.length === 0) {
-            this.menuTarget.innerHTML = `<div class="fa-menu__item fa-menu__item--muted" aria-disabled="true" role="menuitem">${this._t('no_transitions')}</div>`;
+            const text = withheldHint ? escapeHtml(withheldHint) : this._t('no_transitions');
+            this.menuTarget.innerHTML = `<div class="fa-menu__item fa-menu__item--muted" aria-disabled="true" role="menuitem">${text}</div>`;
             return;
         }
         this.menuTarget.innerHTML = transitions

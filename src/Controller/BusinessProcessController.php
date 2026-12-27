@@ -136,7 +136,7 @@ class BusinessProcessController extends AbstractController
             if ($this->isTurboFrameRequest($request)) {
                 return $this->businessProcessStreamSave($businessProcess, isNew: true);
             }
-            return $this->redirectToRoute('app_business_process_index', [], Response::HTTP_SEE_OTHER);
+            return $this->redirectToRoute('app_business_process_show', ['id' => $businessProcess->getId()], Response::HTTP_SEE_OTHER);
         }
 
         $status = ($form->isSubmitted() && !$form->isValid())

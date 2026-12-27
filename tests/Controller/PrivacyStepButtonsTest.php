@@ -187,6 +187,21 @@ final class PrivacyStepButtonsTest extends WebTestCase
     }
 
     #[Test]
+    public function anEmptyStatusMenuSaysWhoMayDoTheStep(): void
+    {
+        $review = (new \App\Entity\ManagementReview())->setTitle('MR')->setReviewDate(new \DateTime('+1 day'));
+        $review->setTenant($this->tenant);
+        $this->em->persist($review);
+        $this->em->flush();
+
+        $this->client->request('GET', '/lifecycle/management-review/' . $review->getId() . '/allowed-transitions');
+        self::assertResponseIsSuccessful();
+        $data = json_decode((string) $this->client->getResponse()->getContent(), true);
+        self::assertSame([], $data['allowed_transitions'], 'a DPO/manager may not complete a management review');
+        self::assertStringContainsString('top management', (string) ($data['withheld_hint'] ?? ''), 'the empty menu names who completes it (#1662)');
+    }
+
+    #[Test]
     public function notifyingTheAuthorityDoesNotWaitForASecondPerson(): void
     {
         $breach = (new DataBreach())->setTenant($this->tenant)->setReferenceNumber('B-' . uniqid())->setTitle('Panne')

@@ -315,12 +315,18 @@ class LifecycleController extends AbstractController
         $candidates = $mapping['workflow'] === self::APPROVAL_CHAIN_WORKFLOW ? [] : $workflow->getEnabledTransitions($entity);
 
         $allowed = [];
+        $withheldRoles = [];
         foreach ($candidates as $t) {
             $attr = sprintf('lifecycle.%s.%s', $mapping['workflow'], $t->getName());
+            $effective = $this->resolver->resolve($entity, $mapping['workflow'], $t->getName());
             if (!$this->isGranted($attr, $entity)) {
+                foreach ((array) ($effective['roles'] ?? []) as $role) {
+                    if (is_string($role)) {
+                        $withheldRoles[$role] = $this->translator->trans('lifecycle.dropdown.role.' . $role, [], 'lifecycle');
+                    }
+                }
                 continue;
             }
-            $effective = $this->resolver->resolve($entity, $mapping['workflow'], $t->getName());
             $fourEyes = (bool) ($effective['four_eyes'] ?? false);
             // Nobody else could countersign here (one-person organisation): the actor signs alone and
             // names, in the reason, who countersigned outside the system — the dropdown has to ask for it.
@@ -343,6 +349,10 @@ class LifecycleController extends AbstractController
             'current_status' => $current,
             'lock_version' => method_exists($entity, 'getLockVersion') ? $entity->getLockVersion() : null,
             'allowed_transitions' => $allowed,
+            // An empty menu says who can do what is withheld from this person (#1662), not just "nothing".
+            'withheld_hint' => $allowed === [] && $withheldRoles !== []
+                ? $this->translator->trans('lifecycle.dropdown.withheld', ['%roles%' => implode(', ', array_map(static fn (string $r, string $label): string => str_starts_with($label, 'lifecycle.dropdown.role.') ? $r : $label, array_keys($withheldRoles), $withheldRoles))], 'lifecycle')
+                : null,
         ]);
     }
 
