@@ -83,6 +83,8 @@ und stehen mit Administrator und Person im Audit-Log (`mfa_token_deleted`); den 
 
 ### Geändertes Verhalten (5.x)
 
+- **Abgelehnte Werte beim Schreiben über den Assistenten (MCP) (#1488):** Ein Wert, den die Prüfung ablehnte (z. B. eine Kategorie außerhalb der festen Liste), wurde trotz Fehlermeldung beim anschließenden Protokollieren mitgespeichert. Das ist behoben. Wer den Schreibzugang des Assistenten genutzt hat, sucht in der Oberfläche nach Einträgen mit rohem Kategoriewort (Schlüssel statt Beschriftung) und korrigiert sie von Hand. Keine Migration. Außerdem trägt das Audit-Log für Vorfallseskalationen jetzt Aktion und Objekttyp richtig.
+
 - **Formulare und Texte (#1651, #1655, #1659, #1661, #1662):** Ein abgelehntes Formular zeigt oben eine Fehlerübersicht; in Assistenten öffnet sich der erste Schritt mit Fehler. Pflichtfelder tragen ein Sternchen. Eine neue Datenpanne ist mit der einzigen Datenschutzbeauftragten und der erfassenden Person vorbelegt. Die Krisenstab-Seite zeigt Leitung, Vertretung, Kontakte, Mitglieder und Pläne. Ein leeres Statusmenü nennt die zuständige Rolle; ein neuer Geschäftsprozess öffnet seine Seite. Keine Aktion nötig.
 
 - **Benachrichtigungs-Mails: Betreff und Inhalt in der Sprache der empfangenden Person (#1668).** Maßgeblich ist die Sprache im Konto, sonst die Vorgabe der Instanz. Bisher kamen Betreffzeilen wie „GDPR 72h Notification Required“ auch für deutsche Konten auf Englisch. Betreffzeilen stehen in den Übersetzungen (`emails`); wer Postfachregeln auf die alten englischen Betreffe gebaut hat, muss sie anpassen.

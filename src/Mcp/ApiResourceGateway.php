@@ -17,6 +17,7 @@ use ApiPlatform\Metadata\Resource\Factory\ResourceNameCollectionFactoryInterface
 use App\Attribute\ModuleField;
 use App\Attribute\RequiresModule;
 use App\Service\ModuleConfigurationService;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpKernel\HttpKernelInterface;
@@ -71,6 +72,7 @@ class ApiResourceGateway
         private readonly PropertyMetadataFactoryInterface $propertyMetadata,
         private readonly PersonalDataPolicy $personalData,
         private readonly ?FieldSchema $schema = null,
+        private readonly ?EntityManagerInterface $entityManager = null,
     ) {
     }
 
@@ -319,6 +321,25 @@ class ApiResourceGateway
     }
 
     /**
+     * A refused write must leave nothing behind (#1488): the API denormalises into the managed entity before it
+     * validates, and the audit write that follows in this same request flushes the unit of work, which would
+     * store the refused value. Every entity the refusal left changed is dropped from the unit of work; the next
+     * read loads it again from the database.
+     */
+    private function discardRefusedChanges(): void
+    {
+        if ($this->entityManager === null) {
+            return;
+        }
+        $unitOfWork = $this->entityManager->getUnitOfWork();
+        $unitOfWork->computeChangeSets();
+        // Detached, not refreshed: a refresh leaves the entity scheduled with its stale change set.
+        foreach ([...$unitOfWork->getScheduledEntityUpdates(), ...$unitOfWork->getScheduledEntityInsertions()] as $entity) {
+            $this->entityManager->detach($entity);
+        }
+    }
+
+    /**
      * @param array<string, mixed>      $query
      * @param array<string, mixed>|null $body
      * @param class-string|null $class
@@ -347,6 +368,9 @@ class ApiResourceGateway
 
         $response = $this->httpKernel->handle($sub, HttpKernelInterface::SUB_REQUEST);
         $status = $response->getStatusCode();
+        if ($status >= 400) {
+            $this->discardRefusedChanges();
+        }
         if ($status === 401 || $status === 403) {
             throw McpToolException::denied($method === 'GET' ? 'Access denied: your role may not read this.' : 'Access denied: your role may not change this.');
         }

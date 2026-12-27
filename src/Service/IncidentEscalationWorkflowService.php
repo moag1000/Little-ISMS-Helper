@@ -167,8 +167,8 @@ class IncidentEscalationWorkflowService
 
         // Audit log
         $this->auditLogger->logCustom(
-            'incident_escalation',
             'data_breach_workflow_started',
+            'Incident',
             $incident->getId(),
             null,
             [
@@ -243,8 +243,8 @@ class IncidentEscalationWorkflowService
 
         // Audit log
         $this->auditLogger->logCustom(
-            'incident_escalation',
             'critical_incident_escalated',
+            'Incident',
             $incident->getId(),
             null,
             [
@@ -309,8 +309,8 @@ class IncidentEscalationWorkflowService
         }
 
         $this->auditLogger->logCustom(
-            'incident_escalation',
             'high_incident_escalated',
+            'Incident',
             $incident->getId(),
             null,
             [
@@ -365,8 +365,8 @@ class IncidentEscalationWorkflowService
         }
 
         $this->auditLogger->logCustom(
-            'incident_escalation',
             'medium_incident_escalated',
+            'Incident',
             $incident->getId(),
             null,
             ['incident_number' => $incident->getIncidentNumber()]
@@ -407,8 +407,8 @@ class IncidentEscalationWorkflowService
         }
 
         $this->auditLogger->logCustom(
-            'incident_escalation',
             'low_incident_logged',
+            'Incident',
             $incident->getId(),
             null,
             ['incident_number' => $incident->getIncidentNumber()]

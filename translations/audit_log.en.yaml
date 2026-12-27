@@ -129,6 +129,11 @@ audit_log:
         activity_30d: 'Activity in the last 30 days'
         day_entries: '%date%: %count% entries'
     action_label:
+        data_breach_workflow_started: 'Data breach process started'
+        critical_incident_escalated: 'Critical incident escalated'
+        high_incident_escalated: 'High incident escalated'
+        medium_incident_escalated: 'Medium incident escalated'
+        low_incident_logged: 'Low incident logged'
         create: 'Created'
         update: 'Updated'
         delete: 'Deleted'
