@@ -13,6 +13,7 @@ use Doctrine\ORM\Event\PostFlushEventArgs;
 use Doctrine\ORM\Event\PostPersistEventArgs;
 use Doctrine\ORM\Event\PostRemoveEventArgs;
 use Doctrine\ORM\Event\PostUpdateEventArgs;
+use Doctrine\ORM\Event\PreRemoveEventArgs;
 use Doctrine\ORM\Event\PreUpdateEventArgs;
 use Doctrine\ORM\Events;
 use Doctrine\ORM\UnitOfWork;
@@ -56,6 +57,7 @@ use Symfony\Contracts\Service\ResetInterface;
 #[AsDoctrineListener(event: Events::postPersist)]
 #[AsDoctrineListener(event: Events::preUpdate)]
 #[AsDoctrineListener(event: Events::postUpdate)]
+#[AsDoctrineListener(event: Events::preRemove)]
 #[AsDoctrineListener(event: Events::postRemove)]
 #[AsDoctrineListener(event: Events::postFlush)]
 final class AuditLogSubscriber implements ResetInterface
@@ -68,6 +70,9 @@ final class AuditLogSubscriber implements ResetInterface
      * @var \WeakMap<object, array{entityType: string, entityId: mixed, oldValues: array<string, mixed>, newValues: array<string, mixed>}>
      */
     private \WeakMap $pendingUpdates;
+
+    /** @var \WeakMap<object, int|null> ids of the records being deleted: Doctrine clears a generated id before postRemove */
+    private \WeakMap $removedIds;
 
     /**
      * Entries of the flush, written after it (S50): a write inside the running commit re-enters the UnitOfWork
@@ -110,6 +115,7 @@ final class AuditLogSubscriber implements ResetInterface
         private readonly AuditLogger $auditLogger
     ) {
         $this->pendingUpdates = new \WeakMap();
+        $this->removedIds = new \WeakMap();
     }
 
     /**
@@ -212,6 +218,15 @@ final class AuditLogSubscriber implements ResetInterface
         unset($this->pendingUpdates[$entity]);
     }
 
+    /** Remembers the id: after the DELETE Doctrine has already set it to null, and the trail would not say which record went. */
+    public function preRemove(PreRemoveEventArgs $preRemoveEventArgs): void
+    {
+        $entity = $preRemoveEventArgs->getObject();
+        if (!$entity instanceof AuditLog) {
+            $this->removedIds[$entity] = $this->getEntityId($entity);
+        }
+    }
+
     /**
      * Log entity deletion
      */
@@ -236,11 +251,15 @@ final class AuditLogSubscriber implements ResetInterface
         }
 
         $entityType = $this->auditLogger->getEntityTypeName($entity);
-        $entityId = $this->getEntityId($entity);
+        $entityId = $this->removedIds[$entity] ?? $this->getEntityId($entity);
+        unset($this->removedIds[$entity]);
         $values = array_diff_key(
             $this->auditLogger->extractEntityValues($entity),
             array_flip(self::NOT_LOGGED_ON_DELETE[$entityType] ?? []),
         );
+        if ($entityId !== null && array_key_exists('id', $values) && $values['id'] === null) {
+            $values['id'] = $entityId;
+        }
         $write = fn () => $this->auditLogger->aboutRecord($entity, fn () => $this->auditLogger->logDelete(
             $entityType,
             $entityId,
