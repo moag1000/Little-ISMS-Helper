@@ -1,5 +1,6 @@
 import { Controller } from '@hotwired/stimulus';
 import { faT } from '../js/fa-i18n.js';
+import { faToast } from '../js/fa-alerts.js';
 
 /**
  * Turbo Controller
@@ -138,9 +139,14 @@ export default class extends Controller {
     handleBeforeFetchResponse(event) {
         const { fetchResponse } = event.detail;
 
-        // Handle error responses (silently)
-        if (!fetchResponse.succeeded) {
-            // Could dispatch an event here if needed
+        // A refused request inside a dialog or frame must say so (#1657): the answer carries no frame, so Turbo
+        // would leave the dialog as it was and nothing visible happened.
+        if (!fetchResponse.succeeded && event.target?.tagName === 'TURBO-FRAME') {
+            const status = fetchResponse.statusCode ?? fetchResponse.response?.status ?? 0;
+            const message = status === 401 || status === 403
+                ? faT('forbidden')
+                : (status >= 400 ? faT('error_status', { '%status%': status }) : faT('unknown_error'));
+            faToast(message, 'error');
         }
 
         // File-download fix: when a Turbo-intercepted request returns

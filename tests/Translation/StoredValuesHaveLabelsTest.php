@@ -24,6 +24,7 @@ final class StoredValuesHaveLabelsTest extends KernelTestCase
         foreach (['organizational', 'people', 'physical', 'technological', 'Organizational', 'People'] as $v) {
             yield 'soa category ' . $v => ['soa.category.' . $v, 'soa'];
         }
+        yield 'rule dpo consultation' => ['business_rule.dpo_consultation_required', 'workflows'];
         foreach (['unknown_user', 'inactive', 'role_too_low', 'cross_tenant_forbidden'] as $v) {
             yield 'recipient ' . $v => ['form.recipient.' . $v, 'scheduled_reports'];
         }

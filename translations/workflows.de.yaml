@@ -388,3 +388,6 @@ lifecycle:
         stuck_title: 'Lifecycle überfällig — Deadline überschritten'
         workflow_label: 'Lifecycle'
         due: 'Fällig bis'
+
+business_rule:
+    dpo_consultation_required: 'Vor der Freigabe einer DSFA muss die Datenschutzbeauftragte angehört werden (Art. 35 Abs. 2 DSGVO).'
