@@ -258,6 +258,33 @@ register:
                 library: Bibliothek
                 hardware: Hardware und Firmware
                 other: Sonstige
+        tisax_label:
+            title: TISAX-Labels
+            purpose: Welche Prüfziele eines Geltungsbereichs bewertet wurden, mit Scope-ID, Datum des Abschlussgesprächs, Standorten, Nachweisen und Prüfdienstleister. Ein Label gilt drei Jahre (ENX TISAX Participant Handbook 2.8, Abschnitt 3.4); das Datum der nächsten Prüfung ist das Ende der Gültigkeit.
+            new: Label erfassen
+            empty: Keine Labels vorhanden.
+            field:
+                title: Geltungsbereich (Name des Scopes)
+                description: Umfang, Besonderheiten, Bedingungen des Prüfberichts
+                owner: Verantwortlich
+                category: Prüfziel
+                reference: Scope-ID
+                effectiveFrom: Abschlussgespräch am
+            help:
+                reference: Die Scope-ID nennt der Prüfdienstleister und steht im ENX-Portal.
+            category:
+                info_high: 'Info high (AL 2, nur Scopes bis 31.03.2024)'
+                info_very_high: 'Info very high (AL 3, nur Scopes bis 31.03.2024)'
+                confidential: 'Confidential (AL 2)'
+                strictly_confidential: 'Strictly confidential (AL 3)'
+                high_availability: 'High availability (AL 2)'
+                very_high_availability: 'Very high availability (AL 3)'
+                proto_parts: 'Proto parts (AL 3)'
+                proto_vehicles: 'Proto vehicles (AL 3)'
+                test_vehicles: 'Test vehicles (AL 2)'
+                proto_events: 'Proto events (AL 2)'
+                data: 'Data (AL 2)'
+                special_data: 'Special data (AL 3)'
     field:
         frequency: Rhythmus
         next_date: Nächster Termin

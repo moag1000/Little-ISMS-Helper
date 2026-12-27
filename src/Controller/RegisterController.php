@@ -45,7 +45,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 #[IsGranted('ROLE_USER')]
 final class RegisterController extends AbstractController
 {
-    private const string TYPE_PATTERN = 'issue_external|issue_internal|opportunity|legal_requirement|scope_interface|role|competence|communication|improvement|monitoring_source|crypto_object';
+    private const string TYPE_PATTERN = 'issue_external|issue_internal|opportunity|legal_requirement|scope_interface|role|competence|communication|improvement|monitoring_source|crypto_object|tisax_label';
 
     public function __construct(
         private readonly IsmsRegisterEntryRepository $entries,
@@ -78,7 +78,7 @@ final class RegisterController extends AbstractController
     #[Route('/register/{type}', name: 'app_register_list', requirements: ['type' => self::TYPE_PATTERN], methods: ['GET'])]
     public function list(Request $request, string $type): Response
     {
-        $registerType = RegisterType::from($type);
+        $registerType = $this->registerType($type);
         $tenant = $this->tenant();
         $archived = $request->query->get('archived') === '1';
         $list = ListQuery::of($this->entries->createQueryBuilder('e')->orderBy('e.title', \SortDirection::Ascending))
@@ -105,7 +105,7 @@ final class RegisterController extends AbstractController
     #[IsCsrfTokenValid('register_adopt')]
     public function adopt(Request $request, string $type): Response
     {
-        $registerType = RegisterType::from($type);
+        $registerType = $this->registerType($type);
         $tenant = $this->tenant();
         $chosen = array_flip(array_map('strval', $request->request->all('origins')));
         $selected = array_values(array_filter(
@@ -127,7 +127,7 @@ final class RegisterController extends AbstractController
     #[IsGranted('ROLE_MANAGER')]
     public function new(Request $request, string $type): Response
     {
-        $registerType = RegisterType::from($type);
+        $registerType = $this->registerType($type);
         $entry = (new IsmsRegisterEntry($registerType))
             ->setTenant($this->tenant())
             ->setNextReviewDate(new DateTimeImmutable(sprintf('today +%d months', $registerType->reviewMonths())));
@@ -325,10 +325,28 @@ final class RegisterController extends AbstractController
         return $this->tenantContext->getCurrentTenant() ?? throw new NotFoundHttpException();
     }
 
+    /** A register of a module that is switched off does not exist for this organisation. */
+    private function registerType(string $type): RegisterType
+    {
+        $registerType = RegisterType::from($type);
+        $this->assertModuleActive($registerType);
+
+        return $registerType;
+    }
+
+    private function assertModuleActive(RegisterType $type): void
+    {
+        $module = $type->requiredModule();
+        if ($module !== null && !$this->modules->isModuleActive($module)) {
+            throw $this->createNotFoundException();
+        }
+    }
+
     private function assertOwnTenant(IsmsRegisterEntry $entry): void
     {
         if ($entry->getTenant()?->getId() !== $this->tenant()->getId()) {
             throw new NotFoundHttpException();
         }
+        $this->assertModuleActive($entry->getType());
     }
 }

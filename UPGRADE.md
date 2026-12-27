@@ -83,6 +83,10 @@ und stehen mit Administrator und Person im Audit-Log (`mfa_token_deleted`); den 
 
 ### Geändertes Verhalten (5.x)
 
+- **TISAX: neues Register „TISAX-Labels“ (nur mit Modul TISAX).** Je Prüfziel eines Scopes ein Eintrag mit Scope-ID, Datum
+  des Abschlussgesprächs, verknüpften Standorten, Prüfdienstleister und Nachweisen; die nächste Prüfung (Gültigkeit drei Jahre)
+  erscheint in den Fristen. Es gibt nichts zu migrieren und nichts zu tun; wer TISAX nutzt, trägt seine Labels dort ein
+  ([TISAX-Onboarding](docs/user-guide/TISAX_ONBOARDING.md) 4a).
 - **BSI 200-3: Risiken benennen die elementare Gefährdung, neue Übersicht je Zielobjekt.** Mit dem Modul BSI IT-Grundschutz
   hat das Risikoformular das Feld „Elementare Gefährdung (BSI 200-3)“, und unter IT-Grundschutz gibt es die Seite „Elementare
   Gefährdungen“: je Asset die 47 Gefährdungen, bewertet oder offen, mit „Risiko anlegen“. Der Katalog (G 0.1 bis G 0.47) wird

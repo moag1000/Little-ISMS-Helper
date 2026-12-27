@@ -219,6 +219,9 @@ search_nav:
     register_monitoring:
         label: 'Überwachte Quellen'
         description: 'Was auf Auffälligkeiten überwacht wird, ISO 27001 A.8.16'
+    register_tisax:
+        label: 'TISAX-Labels'
+        description: 'Prüfziele, Scope-ID, Standorte und Gültigkeit der Labels, TISAX'
     register_crypto:
         label: 'Kryptoinventar'
         description: 'Zertifikate, Schlüssel, Verfahren, Kryptoagilität, ISO 27001 A.8.24'

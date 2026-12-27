@@ -131,6 +131,7 @@ final class RegisterControllerTest extends WebTestCase
     public function managerOpensEveryRegisterForm(): void
     {
         $tenant = $this->tenant();
+        $tenant->setActiveModules([...static::getContainer()->get(\App\Service\ModuleConfigurationService::class)->getInstanceDefaultModules(), 'tisax']);
         $manager = $this->user($tenant, ['ROLE_MANAGER']);
         $this->em->flush();
         $this->client->loginUser($manager);
@@ -139,6 +140,38 @@ final class RegisterControllerTest extends WebTestCase
             $this->client->request('GET', '/de/register/' . $type->value . '/new');
             self::assertResponseIsSuccessful($type->value);
         }
+    }
+
+    #[Test]
+    public function tisaxLabelRegisterExistsOnlyWithTheTisaxModule(): void
+    {
+        $modules = static::getContainer()->get(\App\Service\ModuleConfigurationService::class);
+        $without = $this->tenant();
+        $without->setActiveModules(array_values(array_diff($modules->getInstanceDefaultModules(), ['tisax'])));
+        $with = $this->tenant();
+        $with->setActiveModules([...$modules->getInstanceDefaultModules(), 'tisax']);
+        $off = $this->user($without, ['ROLE_MANAGER']);
+        $on = $this->user($with, ['ROLE_MANAGER']);
+        $entry = $this->entry($with, RegisterType::TISAX_LABEL, 'Frankfurt 2026');
+        $this->em->flush();
+
+        $this->client->loginUser($off);
+        $this->client->request('GET', '/de/register/tisax_label');
+        self::assertResponseStatusCodeSame(404);
+        $this->client->request('GET', '/de/register');
+        self::assertStringNotContainsString('tisax_label', (string) $this->client->getResponse()->getContent());
+
+        $this->client->loginUser($on);
+        $crawler = $this->client->request('GET', '/de/register/tisax_label');
+        self::assertResponseIsSuccessful();
+        self::assertStringContainsString('Frankfurt 2026', (string) $this->client->getResponse()->getContent());
+        $crawler = $this->client->request('GET', '/de/register/tisax_label/new');
+        self::assertCount(12, $crawler->filter('select[name$="[category]"] option:not([value=""])'));
+        self::assertStringContainsString('Strictly confidential (AL 3)', (string) $this->client->getResponse()->getContent());
+        $this->client->request('GET', '/de/register');
+        self::assertStringContainsString('tisax_label', (string) $this->client->getResponse()->getContent());
+        $this->client->request('GET', '/de/register/entry/' . $entry->getId());
+        self::assertResponseIsSuccessful();
     }
 
     #[Test]
