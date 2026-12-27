@@ -31,7 +31,7 @@
         status: _status,
         facts: [
             { label: 'show.status.type'|trans({}, 'messages'), value: ('crisis_team.type.' ~ crisis_team.teamType)|trans({}, 'crisis_team') },
-            { label: 'crisis_team.field.team_leader'|trans({}, 'crisis_team'), value: crisis_team.teamLeader ? crisis_team.teamLeader.email : null },
+            { label: 'crisis_team.field.team_leader'|trans({}, 'crisis_team'), value: crisis_team.effectiveTeamLeader },
         ],
         workflow: workflow_state(crisis_team),
     }) }}
@@ -48,10 +48,31 @@
     <div id="details" class="fa-show-section">
     {% embed '_components/_card.html.twig' %}
         {% block card_body %}
+            {% set _rows = [
+                { key: 'is_active', html: include('_components/_badge.html.twig', { variant: crisis_team.isActive ? 'success' : 'danger', content: (crisis_team.isActive ? 'show.status.active' : 'show.status.inactive')|trans({}, 'messages') }) },
+                { key: 'team_leader', value: crisis_team.effectiveTeamLeader, more: crisis_team.allTeamLeaderOwners|slice(1) },
+                { key: 'deputy_leader', value: crisis_team.effectiveDeputyLeader, more: crisis_team.allDeputyLeaderOwners|slice(1) },
+                { key: 'primary_phone', value: crisis_team.primaryPhone },
+                { key: 'primary_email', value: crisis_team.primaryEmail },
+                { key: 'meeting_location', value: crisis_team.meetingLocation },
+                { key: 'backup_meeting_location', value: crisis_team.backupMeetingLocation },
+                { key: 'virtual_meeting_url', value: crisis_team.virtualMeetingUrl },
+                { key: 'description', value: crisis_team.description },
+                { key: 'alert_procedures', value: crisis_team.alertProcedures },
+                { key: 'decision_authority', value: crisis_team.decisionAuthority },
+                { key: 'communication_protocols', value: crisis_team.communicationProtocols },
+                { key: 'training_schedule', value: crisis_team.trainingSchedule },
+            ] %}
             <dl class="row">
-                <dt class="col-sm-3">{{ ('crisis_team.type.' ~ crisis_team.teamType)|trans({}, 'crisis_team') }}</dt><dd class="col-sm-9">{% include '_components/_badge.html.twig' with { variant: 'primary', content: ('crisis_team.type.' ~ crisis_team.teamType)|trans({}, 'crisis_team') } %}</dd>
-                <dt class="col-sm-3">{{ 'crisis_team.field.is_active'|trans({}, 'crisis_team') }}</dt><dd class="col-sm-9">{% include '_components/_badge.html.twig' with { variant: crisis_team.isActive ? 'success' : 'danger', content: crisis_team.isActive ? 'yes'|trans({}, 'messages') : 'no'|trans({}, 'messages') } %}</dd>
-                {% if crisis_team.teamLeader %}<dt class="col-sm-3">{{ 'crisis_team.field.team_leader'|trans({}, 'crisis_team') }}</dt><dd class="col-sm-9">{{ crisis_team.teamLeader.email }}</dd>{% endif %}
+                {% for _row in _rows %}
+                    {% if _row.html is defined or _row.value|default %}
+                        <dt class="col-sm-3">{{ ('crisis_team.field.' ~ _row.key)|trans({}, 'crisis_team') }}</dt>
+                        <dd class="col-sm-9">
+                            {%- if _row.html is defined %}{{ _row.html|raw }}{% else %}{{ _row.value|nl2br }}{% endif -%}
+                            {%- if _row.more|default %} <span class="text-muted">({{ 'crisis_team.field.deputies'|trans({}, 'crisis_team') }}: {{ _row.more|join(', ') }})</span>{% endif -%}
+                        </dd>
+                    {% endif %}
+                {% endfor %}
                 {% set _on_call = current_on_call(crisis_team.tenant.crisisTeamOnCall) %}
                 {% if _on_call %}
                     <dt class="col-sm-3">{{ 'admin.tenant_settings.crisis_team_on_call'|trans({}, 'admin') }}</dt>
@@ -61,7 +82,29 @@
                         <span class="text-muted">· {{ _on_call.date|fa_date }}</span>
                     </dd>
                 {% endif %}
-                {% if crisis_team.description %}<dt class="col-sm-3">{{ 'crisis_team.field.description'|trans({}, 'crisis_team') }}</dt><dd class="col-sm-9">{{ crisis_team.description|nl2br }}</dd>{% endif %}
+                {% if crisis_team.personMembers|length > 0 or crisis_team.members|length > 0 %}
+                    <dt class="col-sm-3">{{ 'crisis_team.field.person_members'|trans({}, 'crisis_team') }}</dt>
+                    <dd class="col-sm-9">
+                        <ul class="list-unstyled mb-0">
+                            {% for _person in crisis_team.personMembers %}
+                                <li>{{ _person.fullName }}{% if _person.phone %} · {{ _person.phone }}{% endif %}{% if _person.email %} · {{ _person.email }}{% endif %}</li>
+                            {% endfor %}
+                            {% for _member in crisis_team.members %}
+                                <li>{{ _member.name|default('') }}{% if _member.role|default %} ({{ _member.role }}){% endif %}{% if _member.contact|default %} · {{ _member.contact }}{% endif %}</li>
+                            {% endfor %}
+                        </ul>
+                    </dd>
+                {% endif %}
+                {% if crisis_team.bcPlans|length > 0 %}
+                    <dt class="col-sm-3">{{ 'crisis_team.field.business_continuity_plans'|trans({}, 'crisis_team') }}</dt>
+                    <dd class="col-sm-9">
+                        <ul class="list-unstyled mb-0">
+                            {% for _plan in crisis_team.bcPlans %}
+                                <li>{% if route_accessible('app_bc_plan_show') %}<a href="{{ path('app_bc_plan_show', { id: _plan.id }) }}">{{ _plan.name }}</a>{% else %}{{ _plan.name }}{% endif %}</li>
+                            {% endfor %}
+                        </ul>
+                    </dd>
+                {% endif %}
             </dl>
         {% endblock %}
     {% endembed %}

@@ -166,6 +166,33 @@ class CrisisTeamControllerTest extends WebTestCase
     }
 
     #[Test]
+    public function testShowPrintsLeaderDeputyContactsAndMembers(): void
+    {
+        $leader = new \App\Entity\Person();
+        $leader->setFullName('Lena Leitung');
+        $leader->setTenant($this->testTenant);
+        $deputy = new \App\Entity\Person();
+        $deputy->setFullName('Viktor Vertretung');
+        $deputy->setTenant($this->testTenant);
+        $this->entityManager->persist($leader);
+        $this->entityManager->persist($deputy);
+        $this->testTeam->setTeamLeaderPerson($leader);
+        $this->testTeam->setDeputyLeaderPerson($deputy);
+        $this->testTeam->setPrimaryPhone('+49 30 1234567');
+        $this->testTeam->setMeetingLocation('Raum Nord');
+        $this->testTeam->addMember(['name' => 'Mia Mitglied', 'role' => 'Technik', 'contact' => '0170 99']);
+        $this->entityManager->flush();
+
+        $this->client->loginUser($this->testUser);
+        $this->client->request('GET', '/en/crisis-team/' . $this->testTeam->getId());
+        $this->assertResponseIsSuccessful();
+        $text = (string) $this->client->getResponse()->getContent();
+        foreach (['Lena Leitung', 'Viktor Vertretung', '+49 30 1234567', 'Raum Nord', 'Mia Mitglied', '0170 99'] as $needle) {
+            self::assertStringContainsString($needle, $text, 'the page of a crisis team shows ' . $needle . ' (#1659)');
+        }
+    }
+
+    #[Test]
     public function testEditRequiresAuthentication(): void
     {
         $this->client->request('GET', '/en/crisis-team/' . $this->testTeam->getId() . '/edit');

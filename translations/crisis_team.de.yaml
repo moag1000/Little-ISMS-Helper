@@ -25,6 +25,7 @@ crisis_team:
         team_name: Teamname
         description: Beschreibung
         team_type: Team-Typ
+        deputies: Vertretungen
         is_active: Aktiv
         team_leader: Teamleiter
         team_leader_person: 'Teamleiter (Person)'
