@@ -35,7 +35,7 @@ policy:
 
                     1. **Vollständigkeit des Verarbeitungsverzeichnisses** (Art. 30 DSGVO; ISO 27701 Cl. 7.2.8 / 8.2.6) — Zielwert: 100 % aller Verfahren erfasst, Toleranz 0.
                     2. **DSFA-Abdeckung** (Art. 35 DSGVO) — alle Hochrisiko-Verarbeitungen mit gültiger DSFA, Toleranz 0.
-                    3. **DSR-Bearbeitungsfrist** (Art. 12 Abs. 3 DSGVO) — durchschnittliche Bearbeitungszeit < 14 Kalendertage gegenüber gesetzlicher Frist von 30 Tagen.
+                    3. **DSR-Bearbeitungsfrist** (Art. 12 Abs. 3 DSGVO) — durchschnittliche Bearbeitungszeit < 14 Kalendertage gegenüber der gesetzlichen Frist von einem Monat.
                     4. **Datenpannen-Meldequote** (Art. 33 DSGVO) — Reduktion meldepflichtiger Verletzungen gegenüber Vorjahr.
                     5. **Schulungs-Abschlussquote** (Art. 39 Abs. 1 lit. b DSGVO) — 100 % aller Beschäftigten mit aktueller Datenschutz-Schulung.
                     6. **Drittland-Übermittlungen mit gültigem Transfer-Mechanismus** (Kapitel V DSGVO) — 100 %, Toleranz 0.
@@ -531,7 +531,7 @@ policy:
 
                     - **Default**: 30 Kalendertage ab Eingang (bzw. ab Vorlage Identitätsnachweise);
                     - **Verlängerung**: bis zu 60 zusätzliche Tage (also max. 90) bei Komplexität oder hohem Antragsvolumen;
-                    - **Verlängerungsmitteilung** muss **innerhalb der ersten 30 Tage** an Betroffene erfolgen mit Begründung;
+                    - **Verlängerungsmitteilung** muss **innerhalb des ersten Monats** an Betroffene erfolgen mit Begründung;
                     - **Ablehnung** (offensichtlich unbegründet oder exzessiv, Art. 12 Abs. 5 lit. b): mit Begründung und Hinweis auf Beschwerderecht (Art. 77) und Klagerecht (Art. 79).
 
                     Organisations-Ziel: durchschnittliche Bearbeitungszeit < 14 Kalendertage.

@@ -35,7 +35,7 @@ policy:
 
                     1. **Completeness of the records of processing activities** (Art. 30 GDPR; ISO 27701 Cl. 7.2.8 / 8.2.6) — target: 100 % of processing operations recorded, tolerance 0.
                     2. **DPIA coverage** (Art. 35 GDPR) — all high-risk processing operations with valid DPIA, tolerance 0.
-                    3. **DSR processing time** (Art. 12(3) GDPR) — average processing time < 14 calendar days versus statutory 30 days.
+                    3. **DSR processing time** (Art. 12(3) GDPR) — average processing time < 14 calendar days versus the statutory period of one month.
                     4. **Data-breach notification rate** (Art. 33 GDPR) — reduction of notifiable breaches versus prior year.
                     5. **Training completion rate** (Art. 39(1)(b) GDPR) — 100 % of employees with current data-protection training.
                     6. **Third-country transfers with valid mechanism** (Chapter V GDPR) — 100 %, tolerance 0.
@@ -531,7 +531,7 @@ policy:
 
                     - **Default**: 30 calendar days from receipt (or from identity-proof presentation);
                     - **Extension**: up to 60 additional days (i.e. max. 90) for complexity or high request volume;
-                    - **Extension notification** must occur **within the first 30 days** with reasons;
+                    - **Extension notification** must occur **within the first month** with reasons;
                     - **Refusal** (manifestly unfounded or excessive, Art. 12(5)(b)): with reasons and reference to right of complaint (Art. 77) and right of action (Art. 79).
 
                     Organisation goal: average processing time < 14 calendar days.
