@@ -31,7 +31,8 @@ framework:
                         # S21: the responsible person acts too — the controller opens the step to
                         # MANAGER_OR_RESPONSIBLE and the deadline reminder goes to them.
                         responsible: true
-                        four_eyes: true
+                        # No four-eyes: the step documents a notification that has already gone out; the 72-hour
+                        # deadline of Art. 33 must not wait for a second person (#1652).
                         module: privacy
                         reason_required: true
                 notify_subjects:

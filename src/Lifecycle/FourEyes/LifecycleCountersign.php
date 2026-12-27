@@ -64,6 +64,36 @@ final class LifecycleCountersign
     }
 
     /**
+     * For a specialist button (breach, DPIA, data subject request, …) that applies a
+     * lifecycle step by itself: when the step needs a second person, files the
+     * counter-sign request — the same one the status menu files — and returns it;
+     * returns null when the caller may apply the step now (not four-eyes, or nobody
+     * else could confirm). The entity slug is found from the workflow name.
+     *
+     * @throws InvalidTransitionException
+     * @throws ReasonRequiredException
+     */
+    public function requestIfNeeded(
+        object $entity,
+        string $workflowName,
+        string $transitionName,
+        User $actor,
+        ?string $reason,
+    ): ?FourEyesApprovalRequest {
+        if (!$this->needsCountersign($entity, $workflowName, $transitionName, $actor)) {
+            return null;
+        }
+        foreach ($this->entityTypes->knownSlugs() as $slug) {
+            if (($this->entityTypes->lookup($slug)['workflow'] ?? null) === $workflowName) {
+                return $this->request($entity, $slug, $workflowName, $transitionName, $actor, $reason);
+            }
+        }
+
+        // @intentional-assertion: a four-eyes workflow without registry entry cannot be confirmed in the inbox
+        throw new \LogicException(sprintf('No entity type is registered for workflow "%s".', $workflowName));
+    }
+
+    /**
      * Files (or returns the already pending) counter-sign request. The
      * transition must be possible now and carry its reason when one is needed.
      *

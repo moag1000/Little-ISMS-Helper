@@ -187,6 +187,7 @@ dsr:
 
     # Flash messages
     flash:
+        countersign_requested: 'Counter-signature requested. The rejection takes effect once a second person confirms it in the four-eyes inbox.'
         invalid_csrf: "Invalid CSRF token."
         created: Data subject request created.
         updated: Data subject request updated.

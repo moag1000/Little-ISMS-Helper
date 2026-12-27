@@ -16,6 +16,7 @@ use App\Controller\Trait\BulkActionTrait;
 use App\Entity\Asset;
 use App\Entity\DataProtectionImpactAssessment;
 use App\Entity\Risk;
+use App\Lifecycle\FourEyes\LifecycleCountersign;
 use App\Enum\DpiaStatus;
 use App\Form\DataProtectionImpactAssessmentType;
 use App\Repository\CommentRepository;
@@ -67,6 +68,7 @@ class DPIAController extends AbstractController
         private readonly TranslatorInterface $translator,
         private readonly TenantContext $tenantContext,
         private readonly Security $security,
+        private readonly LifecycleCountersign $countersign,
         private readonly ?DataProtectionImpactAssessmentRepository $dpiaRepository = null,
         private readonly ?CommentRepository $commentRepository = null,
         private readonly ?DpiaPreFiller $dpiaPreFiller = null,
@@ -297,6 +299,15 @@ class DPIAController extends AbstractController
         $comments = $request->request->getString('approval_comments');
 
         try {
+            // The same path as the status menu: when a second person has to confirm, ask for it
+            // (four-eyes inbox) instead of approving alone and failing in English.
+            $this->dataProtectionImpactAssessmentService->assertApprovable($dataProtectionImpactAssessment);
+            $countersign = $this->countersign->requestIfNeeded($dataProtectionImpactAssessment, 'dpia_lifecycle', 'approve', $this->currentUser(), $comments ?: null);
+            if ($countersign !== null) {
+                $this->addFlash('info', $this->translator->trans('dpia.countersign_requested', [], 'privacy'));
+
+                return $this->redirectToRoute('app_dpia_show', ['id' => $dataProtectionImpactAssessment->getId()]);
+            }
             $this->dataProtectionImpactAssessmentService->approve($dataProtectionImpactAssessment, $this->currentUser(), $comments ?: null);
             $this->addFlash('success', $this->translator->trans('dpia.approved', [], 'privacy'));
         } catch (RuntimeException $e) {

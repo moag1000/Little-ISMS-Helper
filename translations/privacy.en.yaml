@@ -1817,6 +1817,7 @@ dpia:
 
 # ─── DPIA Lifecycle/Event Messages (TODO_2026-05-22 S12) ─────
 dpia.approved: 'DPIA approved.'
+dpia.countersign_requested: 'Counter-signature requested. The approval takes effect once a second person confirms it in the four-eyes inbox.'
 dpia.cloned: 'DPIA cloned.'
 dpia.created: 'DPIA created.'
 dpia.deleted: 'DPIA deleted.'
