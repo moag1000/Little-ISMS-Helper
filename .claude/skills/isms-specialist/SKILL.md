@@ -402,6 +402,8 @@ mit abgeschlossenem TLPT erfüllt), Meldefristen 4h/24h/72h/1 Monat, Wizard-Prü
 
 **Betroffenheit (BSIG in der Fassung BGBl. 2025 I Nr. 301, § 28 und Anlagen 1/2, am Text gelesen 2026-12-27):** besonders wichtig sind Betreiber kritischer Anlagen, qualifizierte Vertrauensdiensteanbieter, TLD-Registries, DNS-Diensteanbieter (jede Größe), Telekommunikation ab 50 Beschäftigten oder Umsatz und Bilanzsumme je über 10 Mio. EUR und große Einrichtungen der Anlage 1 (ab 250 Beschäftigten oder Umsatz über 50 Mio. EUR **und** Bilanzsumme über 43 Mio. EUR); wichtig sind mittlere Einrichtungen der Anlagen 1 und 2 (ab 50 Beschäftigten oder Umsatz und Bilanzsumme je über 10 Mio. EUR). Beides sind Und-Verknüpfungen von Umsatz und Bilanzsumme, nie Umsatz allein. Umsetzung im Tool: `docs/NIS2.md` Abschnitt 10a (`Nis2ApplicabilityAssessor`, Vorschlag, Person bestätigt).
 
+**KRITIS-Schwellen (BSI-KritisV, Fassung nach Art. 3 Abs. 1 G v. 15.05.2026, BGBl. 2026 I Nr. 148, Anhänge 1 bis 5 Teil 3, am Text gelesen 2026-12-27):** Schwelle erreicht bei Wert ≥ Schwellenwert, ein Kriterium genügt; Versorgungsgrad je Kalenderjahr bis 31. März ermitteln. Anhänge 6 bis 9 sind im Tool noch nicht übernommen. Umsetzung: `docs/NIS2.md` 10b (`KritisThresholdAssessor`).
+
 ## TISAX / VDA-ISA Knowledge
 
 Automotive information-security assessment scheme run by **ENX Association** on

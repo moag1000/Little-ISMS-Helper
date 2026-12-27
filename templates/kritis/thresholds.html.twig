@@ -1,0 +1,63 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'kritis.title'|trans({}, 'kritis_thresholds') }}{% endblock %}
+
+{% block body %}
+{% import '_components/_fa_page_header.html.twig' as _fa_page_header %}
+{% import '_components/_fa_alert.html.twig' as _fa_alert %}
+{{ _fa_page_header.render({
+    title: 'kritis.title'|trans({}, 'kritis_thresholds'),
+    subtitle: 'kritis.subtitle'|trans({}, 'kritis_thresholds')
+}) }}
+<div class="container-fluid">
+    {{ _fa_alert.render({ variant: 'info', body: 'kritis.scope_note'|trans({}, 'kritis_thresholds') }) }}
+
+    <form method="get" class="mb-4">
+        <label for="kritis-category" class="form-label">{{ 'kritis.field.category'|trans({}, 'kritis_thresholds') }}</label>
+        <select id="kritis-category" name="category" class="form-select fa-cyber-input__field mb-3">
+            <option value="">{{ 'kritis.field.category_placeholder'|trans({}, 'kritis_thresholds') }}</option>
+            {% for sector, annex in sectors %}
+                <optgroup label="{{ ('kritis.sector.' ~ sector)|trans({}, 'kritis_thresholds') }}">
+                    {% for item in categories %}{% if item.annex == annex %}
+                        <option value="{{ item.id }}" {% if category and category.id == item.id %}selected{% endif %}>{{ item.code }} {{ item.name }} ({{ item.group }})</option>
+                    {% endif %}{% endfor %}
+                </optgroup>
+            {% endfor %}
+        </select>
+
+        {% if category %}
+            <h2 class="h5">{{ 'kritis.criteria.title'|trans({}, 'kritis_thresholds') }}</h2>
+            <p class="text-muted">{{ 'kritis.criteria.help'|trans({}, 'kritis_thresholds') }}</p>
+            {% for criterion in category.criteria %}
+                <div class="mb-3">
+                    <label for="kritis-v-{{ loop.index0 }}" class="form-label">{{ criterion.text }}</label>
+                    <div class="d-flex align-items-center gap-3">
+                        <input id="kritis-v-{{ loop.index0 }}" type="text" inputmode="decimal" name="v[{{ loop.index0 }}]"
+                               value="{{ values[loop.index0] ?? '' }}" class="form-control fa-cyber-input__field w-auto">
+                        <span class="text-muted">
+                            {% if criterion.threshold == 0 %}{{ 'kritis.criteria.flag'|trans({}, 'kritis_thresholds') }}
+                            {% else %}{{ 'kritis.criteria.threshold'|trans({'%value%': criterion.threshold|number_format(0, ',', ' ')}, 'kritis_thresholds') }}{% endif %}
+                        </span>
+                    </div>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <button type="submit" class="fa-cyber-btn fa-cyber-btn--primary">
+            {{ (category ? 'kritis.action.check' : 'kritis.action.show')|trans({}, 'kritis_thresholds') }}
+        </button>
+    </form>
+
+    {% if result %}
+        {% set reached = result.status == 'reached' %}
+        {{ _fa_alert.render({
+            variant: reached ? 'warning' : 'info',
+            title: ('kritis.result.' ~ result.status ~ '.title')|trans({}, 'kritis_thresholds'),
+            body: ('kritis.result.' ~ result.status ~ '.body')|trans({'%citation%': result.citation}, 'kritis_thresholds'),
+        }) }}
+        {% if reached %}
+            <p><a href="{{ path('nis2_registration_edit') }}">{{ 'kritis.result.to_profile'|trans({}, 'kritis_thresholds') }}</a></p>
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}
