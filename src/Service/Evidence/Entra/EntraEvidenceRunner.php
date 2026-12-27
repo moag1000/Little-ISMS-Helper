@@ -107,15 +107,31 @@ class EntraEvidenceRunner
     /**
      * Fetches one statement. Only counts leave this method.
      *
-     * @return array{string, array<string, int>, array<string, int>} result, text parameters, numbers for the audit log
+     * @return array{string, array<string, int|string>, array<string, int|string>} result, text parameters, numbers for the audit log
      */
     private function statement(Tenant $tenant, string $check): array
     {
         if ($check === 'conditional_access') {
-            $c = ConditionalAccessCounts::fromPages($this->graph->pages($tenant, GraphClient::BASE_URL . 'identity/conditionalAccess/policies'));
-            $n = ['enabled' => $c->enabled, 'require_mfa_all' => $c->requireMfaForAll, 'with_exclusions' => $c->requireMfaForAllWithExclusions];
+            try {
+                $defaults = ($this->graph->object($tenant, GraphClient::SECURITY_DEFAULTS_URL)['isEnabled'] ?? null);
+                $defaults = is_bool($defaults) ? $defaults : null;
+            } catch (EntraFetchException) {
+                $defaults = null; // unknown stays unknown: the text says "not readable", it is never read as off
+            }
+            $c = ConditionalAccessCounts::fromPages($this->graph->pages($tenant, GraphClient::BASE_URL . 'identity/conditionalAccess/policies'), $defaults);
+            $n = ['enabled' => $c->enabled, 'broad_mfa' => $c->broadMfa, 'with_exclusions' => $c->broadMfaWithExclusions, 'narrowed' => $c->narrowedMfa,
+                'authentication_strength' => $c->authenticationStrength, 'report_only' => $c->reportOnly, 'unrecognised' => $c->unrecognised, 'security_defaults' => $defaults === null ? 'unknown' : ($defaults ? 'on' : 'off')];
 
-            return [$c->result(), ['%enabled%' => $c->enabled, '%all%' => $c->requireMfaForAll, '%excluded%' => $c->requireMfaForAllWithExclusions], $n];
+            return [$c->result(), [
+                '%enabled%' => $c->enabled,
+                '%all%' => $c->broadMfa,
+                '%excluded%' => $c->broadMfaWithExclusions,
+                '%narrowed%' => $c->narrowedMfa,
+                '%strength%' => $c->authenticationStrength,
+                '%report_only%' => $c->reportOnly,
+                '%unrecognised%' => $c->unrecognised,
+                '%defaults%' => $this->text->t($tenant, 'suggestions.text.entra.security_defaults.' . ($defaults === null ? 'unknown' : ($defaults ? 'on' : 'off'))),
+            ], $n];
         }
         if ($check === 'privileged_roles') {
             $c = PrivilegedRoleCounts::fromPages($this->graph->pages($tenant, PrivilegedRoleCounts::URL));

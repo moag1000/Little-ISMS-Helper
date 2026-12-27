@@ -251,13 +251,17 @@ suggestions:
                 deviation: Abweichung
                 info: Hinweis
         entra:
+            security_defaults:
+                'on': eingeschaltet
+                'off': ausgeschaltet
+                unknown: nicht lesbar
             source:
                 mfa: Microsoft Entra ID, MFA-Registrierung
                 conditional_access: Microsoft Entra ID, bedingter Zugriff
                 privileged_roles: Microsoft Entra ID, privilegierte Rollen
             summary:
                 mfa: 'Von %members% Mitgliedskonten haben %registered% eine zweite Stufe registriert, bei den %admins% Administratorkonten sind es %admins_registered%; dazu %guests% Gastkonten (nicht bewertet). Gezählt ist die Registrierung, nicht die Durchsetzung durch bedingten Zugriff.'
-                conditional_access: 'Von %enabled% eingeschalteten Richtlinien für bedingten Zugriff verlangen %all% eine zweite Stufe für alle Benutzer und alle Anwendungen, davon %excluded% mit Ausnahmen (Konten, Gruppen oder Rollen). Nur eingeschaltete Richtlinien zählen, nicht „nur Bericht“. Wege über Sicherheitsstandards, Authentifizierungsstärken oder je-Benutzer-MFA erkennt die Prüfung nicht.'
+                conditional_access: 'Von %enabled% eingeschalteten Richtlinien für bedingten Zugriff verlangen %all% die zweite Stufe für alle Benutzer und alle Anwendungen ohne weitere Einschränkung, davon %excluded% mit Ausnahmen (Konten, Gruppen, Rollen, Anwendungen). Weitere: %narrowed% mit zusätzlicher Einschränkung (Risiko, Gerät, Ort, Plattform), %strength% mit Authentifizierungsstärke (nicht bewertet), %report_only% nur im Berichtsmodus (erzwingt nichts), %unrecognised% mit einem Wert, den diese Prüfung nicht kennt. Sicherheitsstandards: %defaults%. Wege über je-Benutzer-MFA erkennt die Prüfung nicht.'
                 privileged_roles: 'Die Rolle Globaler Administrator ist %global_admins% verschiedenen Konten, Gruppen oder Diensten dauerhaft zugewiesen. Zeitlich berechtigte Zuweisungen (Privileged Identity Management) sind nicht enthalten. Nur die Zahl, keine Namen.'
         record_transition:
             title: 'Status ändern: %record% (%from% → %to%)'

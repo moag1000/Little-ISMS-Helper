@@ -16,9 +16,9 @@ entra:
         title: Was abgerufen wird
         intro: 'Jede Aussage gehört zu einer Maßnahme der Organisation und braucht eine eigene Berechtigung. Leer lassen, was nicht abgerufen werden soll; dann braucht die App-Registrierung diese Berechtigung auch nicht.'
         mfa: Maßnahme für die MFA-Registrierung
-        mfa_help: 'Berechtigung AuditLog.Read.All. Zahl der Konten mit zweiter Stufe, auch Administratoren und Gäste (nur gezählt).'
+        mfa_help: 'Berechtigung AuditLog.Read.All, Lizenz Entra ID P1 oder P2. Zahl der Konten mit zweiter Stufe, auch Administratoren und Gäste (nur gezählt).'
         conditional_access: Maßnahme für bedingten Zugriff
-        conditional_access_help: 'Berechtigung Policy.Read.All. Wird die zweite Stufe für alle Benutzer und Anwendungen verlangt (Durchsetzung)?'
+        conditional_access_help: 'Berechtigung Policy.Read.All, Lizenz Entra ID P1 für bedingten Zugriff (Sicherheitsstandards gehen ohne). Wird die zweite Stufe für alle Benutzer und Anwendungen verlangt (Durchsetzung)?'
         privileged_roles: Maßnahme für privilegierte Rollen
         privileged_roles_help: 'Berechtigung RoleManagement.Read.Directory. Wie vielen Konten die Rolle Globaler Administrator zugewiesen ist (nur die Zahl).'
     run:

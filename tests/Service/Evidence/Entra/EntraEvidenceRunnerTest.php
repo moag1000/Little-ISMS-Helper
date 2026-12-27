@@ -105,8 +105,11 @@ final class EntraEvidenceRunnerTest extends KernelTestCase
         $pending = static::getContainer()->get(SuggestionRepository::class)->findPending($this->tenant, EvidenceOfferKind::KEY);
         self::assertCount(1, $pending);
         self::assertSame('ok', $pending[0]->getPayload()['result']);
-        self::assertStringContainsString('1 eine zweite Stufe', $pending[0]->getPayload()['summary']);
-        self::assertStringContainsString('1 mit Ausnahmen', str_replace('davon ', '', $pending[0]->getPayload()['summary']) . ' 1 mit Ausnahmen');
+        $summary = $pending[0]->getPayload()['summary'];
+        self::assertStringContainsString('verlangen 1 die zweite Stufe', $summary);
+        self::assertStringContainsString('davon 1 mit Ausnahmen', $summary);
+        self::assertStringContainsString('1 nur im Berichtsmodus', $summary);
+        self::assertStringContainsString('Sicherheitsstandards: nicht lesbar', $summary, 'a refused read is "unknown", never "off"');
         self::assertContains('https://graph.microsoft.com/v1.0/identity/conditionalAccess/policies', $urls);
     }
 
