@@ -8114,6 +8114,12 @@ a.fa-matrix-table__cell:focus-visible {
     max-height: 85vh;
 }
 
+/* In a page the wizard is no dialog: a height limit would let its content run over the footer (#1697). */
+.fa-wizard-inline .fa-modal--wizard {
+    max-height: none;
+    overflow: visible;
+}
+
 /* ── Wizard header: title + compact pip-rail ─────────────────────────────── */
 
 .fa-modal__wizard-header {
