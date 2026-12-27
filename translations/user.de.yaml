@@ -72,7 +72,7 @@ user:
         note_existing_email: 'Benutzer mit bereits existierenden E-Mail-Adressen werden übersprungen'
         note_random_password: 'Wenn kein Passwort angegeben wird, wird ein zufälliges Passwort generiert'
         note_role_case: 'Rollennamen müssen exakt übereinstimmen (Groß-/Kleinschreibung beachten)'
-        note_default_role: 'Alle importierten Benutzer erhalten automatisch die ROLE_USER'
+        note_default_role: 'Alle importierten Benutzer erhalten automatisch die Rolle „Benutzer“'
     new: 'Neuer Benutzer'
     create: 'Benutzer erstellen'
     section:

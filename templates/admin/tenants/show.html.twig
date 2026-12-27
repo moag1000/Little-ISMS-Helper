@@ -581,7 +581,7 @@
                                                         {% endif %}
                                                         <br>
                                                         <small class="text-muted">
-                                                            {{ 'common.roles'|trans({}, 'messages') }}: {{ user.roles|join(', ') }}
+                                                            {{ 'common.roles'|trans({}, 'messages') }}: {{ user.roles|map(r => role_label(r))|join(', ') }}
                                                         </small></div>
 </div>
                                             <div class="d-flex align-items-center gap-2">
