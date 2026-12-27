@@ -390,4 +390,8 @@ lifecycle:
         due: 'Fällig bis'
 
 business_rule:
+    terminal_state: 'Die Anfrage ist bereits abgeschlossen oder abgelehnt.'
+    identity_not_verified: 'Vor dem Abschluss muss die Identität der betroffenen Person geprüft sein (Art. 12 Abs. 6 DSGVO).'
+    already_extended: 'Die Frist ist bereits verlängert worden.'
+    invalid_transition: 'Dieser Statuswechsel ist nicht möglich.'
     dpo_consultation_required: 'Vor der Freigabe einer DSFA muss die Datenschutzbeauftragte angehört werden (Art. 35 Abs. 2 DSGVO).'

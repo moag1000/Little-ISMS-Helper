@@ -410,6 +410,26 @@ class ComplianceCertificateControllerTest extends WebTestCase
         $this->em->flush();
     }
 
+    /** #1702: with confidence 0 nothing was recognised; the page must not claim that fields were prefilled. */
+    #[Test]
+    public function confirmDraftSaysSoWhenNothingWasRecognised(): void
+    {
+        $this->client->loginUser($this->managerUser);
+
+        $draftCert = $this->makeOcrDraftCert();
+        $draftCert->setExtractionConfidence(0.0);
+        $this->em->flush();
+        $this->client->request('GET', '/en/compliance/certificates/' . $draftCert->getId() . '/confirm-draft');
+        $this->assertResponseIsSuccessful();
+
+        $body = (string) $this->client->getResponse()->getContent();
+        self::assertStringContainsString('Nothing was recognised', $body);
+        self::assertStringNotContainsString('auto-extracted values', $body);
+
+        $this->safeRemoveOne($draftCert);
+        $this->em->flush();
+    }
+
     /**
      * Posting the confirm-draft form maps the corrected fields onto the cert,
      * flips extractionSource to 'ocr+confirmed', and redirects to preview.

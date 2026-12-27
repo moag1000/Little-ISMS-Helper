@@ -30,6 +30,8 @@
 
         {% include '_components/_form_error_summary.html.twig' with { form: form } only %}
 
+        {# In the page (not in a dialog) nothing limits the height: the card grows and the footer stays below it (#1697). #}
+        <div class="fa-wizard-inline">
         {{ _fa_modal_wizard.render({
             id: 'gdpr-breach-wizard',
             title: 'data_breach.wizard.new_title'|trans({}, 'privacy'),
@@ -69,6 +71,7 @@
                 submit: { label: 'data_breach.wizard.action.submit'|trans({}, 'privacy'), variant: 'danger' }
             }
         }) }}
+        </div>
 
     {{ form_end(form) }}
 </div>

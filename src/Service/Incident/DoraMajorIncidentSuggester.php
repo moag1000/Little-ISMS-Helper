@@ -143,7 +143,7 @@ final class DoraMajorIncidentSuggester
 
         $count = $incident->getCriticalServicesAffected()->count();
         if ($count > 0) {
-            return $this->row('critical', 'Art. 6(a)', self::MET, 'critical_met', ['%count%' => (string) $count]);
+            return $this->row('critical', 'Art. 6(a)', self::MET, 'critical_met', ['%count%' => self::num($count)]);
         }
 
         return $this->row('critical', 'Art. 6', self::UNKNOWN, 'critical_unknown');
@@ -182,7 +182,7 @@ final class DoraMajorIncidentSuggester
             'Art. 9(1)(b)',
             $clients > self::CLIENTS_THRESHOLD ? self::MET : self::NOT_MET,
             $clients > self::CLIENTS_THRESHOLD ? 'clients_met' : 'clients_not_met',
-            ['%count%' => (string) $clients],
+            ['%count%' => self::num($clients)],
         );
     }
 
@@ -267,7 +267,7 @@ final class DoraMajorIncidentSuggester
 
         // Still running and not yet past 24 h: the outcome is not known.
         if ($open && !$exceeded) {
-            return $this->row('duration', 'Art. 9(3)(a)', self::UNKNOWN, 'duration_running', ['%hours%' => (string) $hours]);
+            return $this->row('duration', 'Art. 9(3)(a)', self::UNKNOWN, 'duration_running', ['%hours%' => self::num($hours)]);
         }
 
         return $this->row(
@@ -275,7 +275,7 @@ final class DoraMajorIncidentSuggester
             'Art. 9(3)(a)',
             $exceeded ? self::MET : self::NOT_MET,
             $exceeded ? 'duration_met' : 'duration_not_met',
-            ['%hours%' => (string) $hours],
+            ['%hours%' => self::num($hours)],
         );
     }
 
@@ -292,7 +292,7 @@ final class DoraMajorIncidentSuggester
         }
         $met = $minutes > self::DOWNTIME_MINUTES;
 
-        return $this->row('downtime', 'Art. 9(3)(b)', $met ? self::MET : self::NOT_MET, $met ? 'downtime_met' : 'downtime_not_met', ['%minutes%' => (string) $minutes]);
+        return $this->row('downtime', 'Art. 9(3)(b)', $met ? self::MET : self::NOT_MET, $met ? 'downtime_met' : 'downtime_not_met', ['%minutes%' => self::num($minutes)]);
     }
 
     /**
@@ -308,7 +308,7 @@ final class DoraMajorIncidentSuggester
         }
         $met = $count >= 2;
 
-        return $this->row('member_states', 'Art. 9(4)', $met ? self::MET : self::NOT_MET, $met ? 'member_states_met' : 'member_states_not_met', ['%count%' => (string) $count]);
+        return $this->row('member_states', 'Art. 9(4)', $met ? self::MET : self::NOT_MET, $met ? 'member_states_met' : 'member_states_not_met', ['%count%' => self::num($count)]);
     }
 
     /**
@@ -358,7 +358,7 @@ final class DoraMajorIncidentSuggester
         }
         $met = (float) $percent > $threshold;
 
-        return $this->row($key, $article, $met ? self::MET : self::NOT_MET, $met ? 'share_met' : 'share_not_met', ['%percent%' => (string) (float) $percent, '%threshold%' => (string) $threshold]);
+        return $this->row($key, $article, $met ? self::MET : self::NOT_MET, $met ? 'share_met' : 'share_not_met', ['%percent%' => self::num((float) $percent), '%threshold%' => self::num($threshold)]);
     }
 
     /**
@@ -381,5 +381,14 @@ final class DoraMajorIncidentSuggester
     private function row(string $key, string $article, string $state, string $reason, array $params = []): array
     {
         return ['key' => $key, 'article' => $article, 'state' => $state, 'reason' => $reason, 'params' => $params];
+    }
+
+    /** A number in the notation of the current language: "12,5", "150.000" (#1702); the reasons are shown to people. */
+    private static function num(int|float $value): string
+    {
+        $formatter = new \NumberFormatter(\Locale::getDefault(), \NumberFormatter::DECIMAL);
+        $formatter->setAttribute(\NumberFormatter::MAX_FRACTION_DIGITS, 2);
+
+        return $formatter->format($value) ?: (string) $value;
     }
 }

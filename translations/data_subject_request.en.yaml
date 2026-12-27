@@ -186,7 +186,10 @@ dsr:
         deadline_approaching: "Deadline Approaching"
 
     # Flash messages
+    hint:
+        reject_not_yet: 'Rejecting is not possible from the status “%status%”. Start processing the request first.'
     flash:
+        transition_not_possible: 'This step is not possible from the status “%status%”. Reload the page and check the current status.'
         countersign_requested: 'Counter-signature requested. The rejection takes effect once a second person confirms it in the four-eyes inbox.'
         invalid_csrf: "Invalid CSRF token."
         created: Data subject request created.

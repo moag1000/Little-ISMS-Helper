@@ -16,14 +16,16 @@
 
     {{ _fa_page_header.render({
         title: 'compliance.certificate.confirm_draft.title'|trans({}, 'compliance'),
-        subtitle: 'compliance.certificate.confirm_draft.subtitle'|trans({}, 'compliance')
+        subtitle: (certificate.extractionConfidence is not null and (certificate.extractionConfidence * 100)|round == 0 ? 'compliance.certificate.confirm_draft.subtitle_nothing_found' : 'compliance.certificate.confirm_draft.subtitle')|trans({}, 'compliance')
     }) }}
 
     {% set confidence = certificate.extractionConfidence %}
+    {# Nothing recognised (confidence 0): do not say that fields were prefilled (#1702). #}
+    {% set nothing_found = confidence is not null and (confidence * 100)|round == 0 %}
     <div class="fa-alert fa-alert--warning d-flex align-items-center justify-content-between flex-wrap gap-2" role="status">
         <span class="d-flex align-items-center gap-2">
             <i class="fa-icon fa-icon--status-warning fa-alert__icon" aria-hidden="true"></i>
-            <span class="fa-alert__message">{{ 'compliance.certificate.confirm_draft.review_notice'|trans({}, 'compliance') }}</span>
+            <span class="fa-alert__message">{{ (nothing_found ? 'compliance.certificate.confirm_draft.nothing_found' : 'compliance.certificate.confirm_draft.review_notice')|trans({}, 'compliance') }}</span>
         </span>
         {% if confidence is not null %}
             {% set pct = (confidence * 100)|round %}

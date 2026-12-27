@@ -1139,6 +1139,8 @@ compliance:
             title: 'Extrahierte Felder bestätigen'
             subtitle: 'OCR hat die folgenden Felder aus Ihrem hochgeladenen Zertifikat vorbefüllt.'
             review_notice: 'Bitte prüfen & korrigieren Sie die automatisch extrahierten Werte, bevor Sie fortfahren.'
+            nothing_found: 'Es wurde nichts erkannt. Bitte tragen Sie die Werte von Hand ein.'
+            subtitle_nothing_found: 'Aus dem hochgeladenen Zertifikat konnte nichts gelesen werden.'
             confidence: 'Erkennungssicherheit'
             confirm_and_preview: 'Bestätigen & Abdeckung anzeigen'
         field:

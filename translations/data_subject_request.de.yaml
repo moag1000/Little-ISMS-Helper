@@ -186,7 +186,10 @@ dsr:
         deadline_approaching: "Frist nähert sich"
 
     # Flash-Meldungen
+    hint:
+        reject_not_yet: 'Ablehnen ist aus dem Status „%status%“ nicht möglich. Nehmen Sie die Anfrage zuerst in Bearbeitung.'
     flash:
+        transition_not_possible: 'Dieser Schritt ist aus dem Status „%status%“ nicht möglich. Laden Sie die Seite neu und prüfen Sie den aktuellen Status.'
         countersign_requested: 'Gegenzeichnung angefragt. Die Ablehnung wird wirksam, sobald eine zweite Person sie im Vier-Augen-Eingang bestätigt.'
         invalid_csrf: "Ungültiges CSRF-Token."
         created: Betroffenenanfrage erstellt.

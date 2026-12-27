@@ -20,6 +20,7 @@ kritis:
     help: 'Tragen Sie je Kriterium den Wert ein, der auf Ihre Anlage zutrifft. Ein Kriterium ohne Wert gilt als nicht angegeben. Ein Kriterium genügt.'
     threshold: 'Schwellenwert: %value%'
     flag: 'Merkmal: Wert über 0 eintragen, wenn es zutrifft'
+    invalid: 'Keine gültige Zahl. Beispiele: 20,5 oder 1.234,5. Der Wert darf nicht negativ sein.'
     flag_open: '-- offen --'
     flag_yes: 'Ja'
     flag_no: 'Nein'

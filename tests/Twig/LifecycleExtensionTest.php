@@ -24,7 +24,7 @@ final class LifecycleExtensionTest extends TestCase
 {
     private function makeExtension(Security $security): LifecycleExtension
     {
-        return new LifecycleExtension(new LifecycleRegistry(), $security);
+        return new LifecycleExtension(new LifecycleRegistry(), $security, new \Symfony\Component\Workflow\Registry());
     }
 
     #[Test]

@@ -429,6 +429,23 @@ class DataBreachControllerTest extends WebTestCase
         $this->assertResponseRedirects();
     }
 
+    /**
+     * #1697: in the page the wizard is no dialog. Its height limit (85vh) let the content run over the footer and hid
+     * "Weiter" on common laptop screens; the wrapper lifts the limit, the stylesheet must keep that rule.
+     */
+    #[Test]
+    public function testNewWizardInThePageIsNotHeightLimited(): void
+    {
+        $this->loginAsUser($this->managerUser);
+
+        $crawler = $this->client->request('GET', '/en/data-breach/new');
+
+        $this->assertResponseIsSuccessful();
+        self::assertCount(1, $crawler->filter('.fa-wizard-inline #gdpr-breach-wizard'));
+        $css = (string) file_get_contents(__DIR__ . '/../../assets/styles/fairy-aurora-components.css');
+        self::assertMatchesRegularExpression('/\.fa-wizard-inline \.fa-modal--wizard\s*\{[^}]*max-height:\s*none/', $css);
+    }
+
     #[Test]
     public function testNewRequiresManagerRole(): void
     {

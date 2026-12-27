@@ -146,6 +146,7 @@ final class Nis2RegistrationProfileType extends AbstractType implements SectionM
                 'label' => 'eu_authorities.nis2_registration.field.turnover',
                 'required' => false,
                 'scale' => 2,
+                'grouping' => true,
                 'help' => 'eu_authorities.nis2_registration.help.turnover',
                 'translation_domain' => 'eu_authorities',
             ])
@@ -153,6 +154,7 @@ final class Nis2RegistrationProfileType extends AbstractType implements SectionM
                 'label' => 'eu_authorities.nis2_registration.field.balance_sheet',
                 'required' => false,
                 'scale' => 2,
+                'grouping' => true,
                 'help' => 'eu_authorities.nis2_registration.help.balance_sheet',
                 'translation_domain' => 'eu_authorities',
             ])

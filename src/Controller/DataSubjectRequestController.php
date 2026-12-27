@@ -15,7 +15,9 @@ use App\Controller\Trait\ModuleGatedControllerTrait;
 use App\Controller\Trait\BulkActionTrait;
 use App\Entity\DataSubjectRequest;
 use App\Entity\User;
+use App\Exception\BusinessRule\BusinessRuleException;
 use App\Lifecycle\FourEyes\LifecycleCountersign;
+use App\Lifecycle\InvalidTransitionException;
 use App\Enum\DataSubjectRequestStatus;
 use App\Form\DataSubjectRequestType;
 use App\Repository\CommentRepository;
@@ -290,8 +292,8 @@ class DataSubjectRequestController extends AbstractController
         try {
             $this->dataSubjectRequestService->complete($dsr, $responseDescription);
             $this->flashSuccess('dsr.flash.completed');
-        } catch (RuntimeException $e) {
-            $this->addFlash('error', $e->getMessage());
+        } catch (RuntimeException|\DomainException $e) {
+            $this->addFlash('error', $this->refusalText($e));
         }
 
         return $this->redirectToRoute('app_data_subject_request_show', ['id' => $dsr->getId()]);
@@ -408,7 +410,7 @@ class DataSubjectRequestController extends AbstractController
             $this->dataSubjectRequestService->reject($dsr, $rejectionReason, $actor instanceof User ? $actor : null);
             $this->flashSuccess('dsr.flash.rejected');
         } catch (RuntimeException|\DomainException $e) {
-            $this->addFlash('error', $e->getMessage());
+            $this->addFlash('error', $this->refusalText($e));
         }
 
         return $this->redirectToRoute('app_data_subject_request_show', ['id' => $dsr->getId()]);
@@ -440,8 +442,8 @@ class DataSubjectRequestController extends AbstractController
         try {
             $this->dataSubjectRequestService->extend($dsr, $extensionReason);
             $this->flashSuccess('dsr.flash.extended');
-        } catch (RuntimeException $e) {
-            $this->addFlash('error', $e->getMessage());
+        } catch (RuntimeException|\DomainException $e) {
+            $this->addFlash('error', $this->refusalText($e));
         }
 
         return $this->redirectToRoute('app_data_subject_request_show', ['id' => $dsr->getId()]);
@@ -560,5 +562,28 @@ class DataSubjectRequestController extends AbstractController
             'DataSubjectRequest',
             $this->auditLogger,
         );
+    }
+
+    /**
+     * A refusal in the person's language (#1698): the workflow's and the service's own messages are English and name
+     * raw status codes. A rule with a code has its text under `business_rule.<code>`; anything else is shown as thrown.
+     */
+    private function refusalText(\Throwable $e): string
+    {
+        $translator = $this->getTranslator();
+        if ($e instanceof InvalidTransitionException) {
+            $status = $translator->trans('status_word.' . strtolower($e->fromStatus), [], 'status_words');
+
+            return $translator->trans('dsr.flash.transition_not_possible', ['%status%' => $status], 'data_subject_request');
+        }
+        if ($e instanceof BusinessRuleException && $e->getRuleCode() !== null) {
+            $key = 'business_rule.' . $e->getRuleCode();
+            $text = $translator->trans($key, $e->getMessageParams(), 'workflows');
+            if ($text !== $key) {
+                return $text;
+            }
+        }
+
+        return $e->getMessage();
     }
 }
