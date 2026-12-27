@@ -55,9 +55,7 @@ readonly class MyDayInboxEnricher
         foreach (['workflows_pending', 'workflows_overdue'] as $key) {
             $inbox[$key] = array_map(fn (array $item): array => $this->labelWorkflow($item, $labels), $inbox[$key] ?? []);
         }
-        $inbox['four_eyes'] = array_map(fn (array $item): array => [
-            'title' => $this->translator->trans('four_eyes.action.' . $item['title'], [], 'four_eyes'),
-        ] + $item, $inbox['four_eyes'] ?? []);
+        $inbox['four_eyes'] = array_map(fn (array $item): array => $this->fourEyesItem($item), $inbox['four_eyes'] ?? []);
 
         $inbox['alva_hints'] = $this->alvaItems();
         $inbox['risk_acceptance_pending'] = array_map(fn (array $item): array => $this->acceptanceItem($item), $inbox['risk_acceptance_pending'] ?? []);
@@ -71,6 +69,30 @@ readonly class MyDayInboxEnricher
         }
 
         return $inbox;
+    }
+
+    /**
+     * One counter-sign request in words: "Datenschutz-Folgenabschätzung „X“: Entwurf → In Prüfung", who asked, and
+     * for the requester that the request waits for somebody else (#1656).
+     *
+     * @param array<string, mixed> $item
+     * @return array<string, mixed>
+     */
+    private function fourEyesItem(array $item): array
+    {
+        $item['title'] = $this->translator->trans('four_eyes.action.' . $item['title'], [], 'four_eyes');
+        $view = $item['four_eyes_view'] ?? null;
+        if (is_array($view) && $view['record'] !== '') {
+            $step = $view['from'] !== null && $view['to'] !== null ? sprintf(' · %s → %s', $view['from'], $view['to']) : '';
+            $item['title'] .= ': ' . $view['record'] . $step;
+        }
+        if ($item['four_eyes_waiting'] ?? false) {
+            $item['subtitle'] = $this->translator->trans('four_eyes.waiting', [], 'four_eyes');
+        } else {
+            $item['subtitle'] = $this->translator->trans('four_eyes.requested_by', [], 'four_eyes') . ' ' . $item['subtitle'];
+        }
+
+        return $item;
     }
 
     /**

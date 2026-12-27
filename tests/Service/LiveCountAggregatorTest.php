@@ -55,8 +55,11 @@ final class LiveCountAggregatorTest extends TestCase
      * Instead we build LiveCountAggregator in a way that allows us to inject the dependencies
      * and test the non-MyDayAggregator methods directly.
      */
-    private function buildAggregator(int $myDayTotal = 0): LiveCountAggregator
+    private function buildAggregator(int $myDayTotal = 0, bool $mayConfirm = true): LiveCountAggregator
     {
+        $decisions = $this->createStub(\App\Lifecycle\FourEyes\CountersignDecisions::class);
+        $decisions->method('mayConfirm')->willReturn($mayConfirm);
+
         // We need a MyDayAggregator instance. Since it's final and requires many
         // constructor args, we build it with all-mocked dependencies.
         $myDayAggregator = $this->buildMyDayAggregator($myDayTotal);
@@ -67,6 +70,7 @@ final class LiveCountAggregatorTest extends TestCase
             $this->fourEyesRepo,
             $this->workflowInstanceRepo,
             $this->createStub(MyDayInboxEnricher::class),
+            $decisions,
         );
     }
 
@@ -133,6 +137,7 @@ final class LiveCountAggregatorTest extends TestCase
                 \App\Tests\Stub\PersonaResolverFactory::create(),
                 $registry,
             )),
+            $this->createStub(\App\Lifecycle\FourEyes\CountersignDecisions::class),
         );
     }
 
@@ -168,7 +173,7 @@ final class LiveCountAggregatorTest extends TestCase
             $this->createMock(FourEyesApprovalRequest::class),
         ];
 
-        $this->fourEyesRepo->expects($this->once())->method('findPendingFor')
+        $this->fourEyesRepo->expects($this->exactly(2))->method('findPendingFor')
             ->with($user, $tenant)
             ->willReturn($requests);
 
@@ -176,6 +181,7 @@ final class LiveCountAggregatorTest extends TestCase
         $count   = $service->getInboxCount($user, $tenant);
 
         self::assertSame(3, $count);
+        self::assertSame(0, $this->buildAggregator(0, false)->getInboxCount($user, $tenant), 'requests the person may not confirm are not counted (#1656)');
     }
 
     #[Test]

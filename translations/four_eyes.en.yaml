@@ -33,6 +33,11 @@ four_eyes:
     error:
         approver_required_user_or_person: 'At least one of Approver (User) or Approver (Person) must be set.'
 
+    waiting: 'Waits for a counter-signature by another person.'
+    reason: 'Reason'
+    own:
+        title: 'Requested by you'
+
     approve: 'Approve'
     reject: 'Reject'
     reassign_approver: 'Reassign approver'

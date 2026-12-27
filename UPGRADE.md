@@ -83,6 +83,7 @@ und stehen mit Administrator und Person im Audit-Log (`mfa_token_deleted`); den 
 
 ### Geändertes Verhalten (5.x)
 
+- **4-Augen-Eingang: Knopf „Freigeben“ nur für Personen, die bestätigen dürfen (#1656).** Wer die Anfrage gestellt hat, sieht sie in „Mein Tag“ und im Eingang als „wartet auf Gegenzeichnung“ ohne Knopf; Personen ohne die Rolle des Schritts sehen sie nicht und zählen sie nicht im Zähler. Der Eingang zeigt Vorgang, Datensatz mit Link, Statuswechsel und Begründung statt des gespeicherten JSON. Keine Betreiberaktion nötig.
 - **BSI 200-3: Risiken benennen die elementare Gefährdung, neue Übersicht je Zielobjekt.** Mit dem Modul BSI IT-Grundschutz
   hat das Risikoformular das Feld „Elementare Gefährdung (BSI 200-3)“, und unter IT-Grundschutz gibt es die Seite „Elementare
   Gefährdungen“: je Asset die 47 Gefährdungen, bewertet oder offen, mit „Risiko anlegen“. Der Katalog (G 0.1 bis G 0.47) wird
