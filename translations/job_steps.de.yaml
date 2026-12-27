@@ -1,0 +1,47 @@
+# Fortschrittstexte der Hintergrundaufgaben, in der Sprache der Person, die sie gestartet hat (#1702).
+certificate_ocr:
+    step:
+        check: Texterkennung wird geprüft…
+        text: Text wird aus der Zertifikatsdatei gelesen…
+        fields: Felder des Zertifikats werden erkannt…
+        write: Entwurfsfelder werden geschrieben…
+        done: 'Fertig. Entwurf für das Zertifikat geschrieben (Sicherheit %confidence% %).'
+export:
+    wrote: '%done% von %total% Zeilen geschrieben…'
+    users:
+        loading: Benutzerliste wird geladen…
+        building: 'CSV für %count% Benutzer wird erstellt…'
+        done: 'Fertig. %count% Benutzer in %file% geschrieben (%kb% KB).'
+    risks:
+        loading_tenant: 'Risiken der Organisation „%tenant%“ werden geladen…'
+        loading_all: Risiken aller Organisationen werden geladen (Export für die ganze Instanz)…
+        building: 'CSV für %count% Risiken wird erstellt…'
+        done: 'Fertig. %count% Risiken in %file% geschrieben (%kb% KB).'
+    vvt:
+        loading: Verarbeitungsverzeichnis wird geladen…
+        building: 'CSV für %count% Verarbeitungstätigkeiten wird erstellt…'
+        done: 'Fertig. %count% Verarbeitungstätigkeiten in %file% geschrieben (%kb% KB).'
+    data:
+        preparing: '%format%-Export für %count% Datenarten wird vorbereitet…'
+        loading: '%name% wird geladen…'
+        writing: Exportdatei wird geschrieben…
+        done: 'Fertig. %file% geschrieben (%kb% KB). Zum Speichern „Herunterladen“ wählen.'
+    bundle:
+        building: 'Zertifizierungspaket für „%tenant%“ wird erstellt (Regelwerke: %frameworks%)…'
+        generating: PDFs und CSV-Dateien werden erzeugt…
+        zip: ZIP-Datei wird zusammengestellt…
+        done: 'Fertig. %file% geschrieben (%documents% Dokumente, %kb% KB).'
+    konzern:
+        bad_date: 'Das Stichtagsdatum ist ungültig und wird ignoriert: %error%'
+        building: 'Konzern-Zertifizierungspaket für „%tenant%“ wird erstellt (Regelwerke: %frameworks%)…'
+        aggregating: Pakete der Gesellschaften werden zusammengeführt…
+        zip: Konzern-ZIP-Datei wird zusammengestellt…
+        done: 'Fertig. %file% geschrieben (%subsidiaries% Gesellschaften, %documents% Dokumente, %kb% KB).'
+    analytics:
+        loading: 'Datensatz „%type%“ wird geladen…'
+        writing: '%count% Zeilen werden in die CSV-Datei geschrieben…'
+        done: 'Fertig. %count% Zeilen „%type%“ in %file% geschrieben (%kb% KB).'
+    policy_zip:
+        building: 'Prüfpaket der Richtlinien für „%tenant%“ wird erstellt…'
+        collecting: Dokumente und Nachweise werden gesammelt…
+        done: 'Fertig. %file% geschrieben (%kb% KB).'

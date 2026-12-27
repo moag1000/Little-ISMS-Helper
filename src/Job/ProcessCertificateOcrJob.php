@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Job;
 
+use Symfony\Component\Translation\TranslatableMessage;
 use App\Service\Upload\ProtectedUploads;
 use App\Entity\ComplianceCertificate;
 use App\Exception\Module\ModuleNotActiveException;
@@ -58,7 +59,7 @@ final class ProcessCertificateOcrJob implements AsyncJobInterface
     {
         $certId = (int) $ctx->arg('certificateId');
 
-        $ctx->progress(0, 4, 'Checking OCR availability…');
+        $ctx->progress(0, 4, new TranslatableMessage('certificate_ocr.step.check', [], 'job_steps'));
 
         // 1. Capability gate — leave the manual record untouched if OCR is off.
         if (!$this->ocrDetector->isAvailable()) {
@@ -76,26 +77,24 @@ final class ProcessCertificateOcrJob implements AsyncJobInterface
 
         // 2. Resolve the stored document to an absolute disk path.
         $absPath = $this->resolveDocumentPath($cert);
-        $ctx->progress(1, 4, 'Extracting text from certificate file…');
+        $ctx->progress(1, 4, new TranslatableMessage('certificate_ocr.step.text', [], 'job_steps'));
 
         // 3. pdftotext (digital) → tesseract (scan) fallback, behind a seam.
         $text = $this->pdfTextExtractor->extractText($absPath);
 
         // 4. Heuristic field extraction (pure).
-        $ctx->progress(2, 4, 'Extracting certificate fields…');
+        $ctx->progress(2, 4, new TranslatableMessage('certificate_ocr.step.fields', [], 'job_steps'));
         $draft = $this->fieldExtractor->extract($text);
 
         // 5. Map the draft onto the certificate (only the extractable fields).
-        $ctx->progress(3, 4, 'Writing draft fields…');
+        $ctx->progress(3, 4, new TranslatableMessage('certificate_ocr.step.write', [], 'job_steps'));
         $this->applyDraft($cert, $draft);
 
         $this->em->flush();
 
-        $ctx->progress(4, 4, sprintf(
-            'Done. OCR draft written for certificate #%d (confidence %.0f%%).',
-            $certId,
-            $draft['confidence'] * 100,
-        ));
+        $ctx->progress(4, 4, new TranslatableMessage('certificate_ocr.step.done', [
+            '%confidence%' => (int) round($draft['confidence'] * 100),
+        ], 'job_steps'));
     }
 
     /**

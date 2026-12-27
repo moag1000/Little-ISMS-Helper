@@ -83,6 +83,20 @@ enum RegisterType: string
         };
     }
 
+    /**
+     * Fields without which an entry says too little to count as current: a TISAX label without objective, scope ID
+     * and closing meeting date proves nothing (#1702). The entry is saved, but shown as incomplete.
+     *
+     * @return list<string>
+     */
+    public function requiredFields(): array
+    {
+        return match ($this) {
+            self::TISAX_LABEL => ['category', 'reference', 'effectiveFrom'],
+            default => [],
+        };
+    }
+
     public function uses(string $field): bool
     {
         return in_array($field, $this->fields(), true);

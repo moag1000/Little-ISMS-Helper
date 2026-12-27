@@ -28,9 +28,11 @@
 
     {% set _status %}{{ entry.archived
         ? _pill.render('register.state.archived'|trans({}, 'register'), 'neutral')
-        : (entry.reviewOverdue
-            ? _pill.render('register.state.review_overdue'|trans({}, 'register'), 'danger')
-            : _pill.render('register.state.active'|trans({}, 'register'), 'success')) }}{% endset %}
+        : (entry.incomplete
+            ? _pill.render('register.state.incomplete'|trans({}, 'register'), 'warning')
+            : (entry.reviewOverdue
+                ? _pill.render('register.state.review_overdue'|trans({}, 'register'), 'danger')
+                : _pill.render('register.state.active'|trans({}, 'register'), 'success'))) }}{% endset %}
     {% set _bandActions %}
         {% set _canManage = is_granted('ROLE_MANAGER') %}
         {% if _canManage or is_granted('RECORD_RESPONSIBLE', entry) %}

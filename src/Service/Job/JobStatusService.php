@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace App\Service\Job;
 
+use Symfony\Contracts\Translation\TranslatableInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
+use Symfony\Component\Translation\IdentityTranslator;
 use App\Entity\User;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpKernel\KernelInterface;
@@ -34,6 +37,7 @@ final class JobStatusService
     public function __construct(
         private readonly KernelInterface $kernel,
         private readonly ?Security $security = null,
+        private readonly ?TranslatorInterface $translator = null,
     ) {
     }
 
@@ -107,13 +111,16 @@ final class JobStatusService
         $this->write($id, $data);
     }
 
-    public function updateProgress(string $id, int $current, int $total, ?string $message = null): void
+    public function updateProgress(string $id, int $current, int $total, string|TranslatableInterface|null $message = null): void
     {
         $data = $this->readRaw($id);
         $data['progress_current'] = $current;
         $data['progress_total'] = $total;
         if ($message !== null) {
-            $data['message'] = $message;
+            // A translatable message is written in the job's language (JobLocale) so nobody reads English steps (#1702).
+            $data['message'] = is_string($message)
+                ? $message
+                : $message->trans($this->translator ?? new IdentityTranslator());
         }
         $data['updated_at'] = time();
         $this->write($id, $data);

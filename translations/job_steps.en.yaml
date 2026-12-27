@@ -1,0 +1,47 @@
+# Progress texts of background jobs, in the language of the person who started them (#1702).
+certificate_ocr:
+    step:
+        check: Checking text recognition…
+        text: Reading text from the certificate file…
+        fields: Recognising certificate fields…
+        write: Writing draft fields…
+        done: 'Done. Draft written for the certificate (confidence %confidence%%).'
+export:
+    wrote: 'Wrote %done% of %total% rows…'
+    users:
+        loading: Loading the user list…
+        building: 'Building the CSV for %count% users…'
+        done: 'Done. Wrote %count% users to %file% (%kb% KB).'
+    risks:
+        loading_tenant: 'Loading risks of "%tenant%"…'
+        loading_all: Loading risks of all organisations (instance-wide export)…
+        building: 'Building the CSV for %count% risks…'
+        done: 'Done. Wrote %count% risks to %file% (%kb% KB).'
+    vvt:
+        loading: Loading the record of processing activities…
+        building: 'Building the CSV for %count% processing activities…'
+        done: 'Done. Wrote %count% processing activities to %file% (%kb% KB).'
+    data:
+        preparing: 'Preparing the %format% export for %count% kinds of data…'
+        loading: 'Loading %name%…'
+        writing: Writing the export file…
+        done: 'Done. Wrote %file% (%kb% KB). Choose "Download" to save it.'
+    bundle:
+        building: 'Building the certification bundle for "%tenant%" (frameworks: %frameworks%)…'
+        generating: Generating PDFs and CSV files…
+        zip: Assembling the ZIP file…
+        done: 'Done. Wrote %file% (%documents% documents, %kb% KB).'
+    konzern:
+        bad_date: 'The cut-off date is invalid and is ignored: %error%'
+        building: 'Building the group certification bundle for "%tenant%" (frameworks: %frameworks%)…'
+        aggregating: Merging the bundles of the subsidiaries…
+        zip: Assembling the group ZIP file…
+        done: 'Done. Wrote %file% (%subsidiaries% subsidiaries, %documents% documents, %kb% KB).'
+    analytics:
+        loading: 'Loading the "%type%" dataset…'
+        writing: 'Writing %count% rows to the CSV file…'
+        done: 'Done. Wrote %count% "%type%" rows to %file% (%kb% KB).'
+    policy_zip:
+        building: 'Building the policy audit pack for "%tenant%"…'
+        collecting: Collecting documents and evidence…
+        done: 'Done. Wrote %file% (%kb% KB).'

@@ -342,6 +342,30 @@ class IsmsRegisterEntry
         return $this;
     }
 
+    /** @return list<string> the fields of {@see RegisterType::requiredFields()} that are empty */
+    public function missingFields(): array
+    {
+        $missing = [];
+        foreach ($this->type->requiredFields() as $field) {
+            $value = match ($field) {
+                'category' => $this->category,
+                'reference' => $this->reference,
+                'effectiveFrom' => $this->effectiveFrom,
+                default => 'unchecked',
+            };
+            if ($value === null || (is_string($value) && trim($value) === '')) {
+                $missing[] = $field;
+            }
+        }
+
+        return $missing;
+    }
+
+    public function isIncomplete(): bool
+    {
+        return !$this->isArchived() && $this->missingFields() !== [];
+    }
+
     public function isReviewOverdue(?DateTimeInterface $today = null): bool
     {
         $today ??= new DateTimeImmutable('today');

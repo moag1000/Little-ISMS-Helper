@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Job;
 
+use Symfony\Component\Translation\TranslatableMessage;
 use App\Service\DataExport\EntityDataExporter;
 use App\Service\Job\JobTenantScope;
 use Symfony\Component\HttpKernel\KernelInterface;
@@ -59,17 +60,17 @@ final class ExportDataJob implements AsyncJobInterface
 
         $scope = $this->tenantScope->resolve($ctx);
 
-        $ctx->message(sprintf('Preparing %s export for %d entity class(es)…', strtoupper($format), $total));
+        $ctx->message(new TranslatableMessage('export.data.preparing', ['%format%' => strtoupper($format), '%count%' => $total], 'job_steps'));
 
         $exportData = $this->exporter->export(
             $selectedEntities,
             $scope,
             static function (int $done, int $all, string $shortName) use ($ctx): void {
-                $ctx->progress($done, $all, sprintf('Loading %s…', $shortName));
+                $ctx->progress($done, $all, new TranslatableMessage('export.data.loading', ['%name%' => $shortName], 'job_steps'));
             },
         );
 
-        $ctx->message('Writing export file to disk…');
+        $ctx->message(new TranslatableMessage('export.data.writing', [], 'job_steps'));
         $jobId = $ctx->getJobId();
         $path = $this->path($jobId, $format);
         $this->ensureExportDir(dirname($path));
@@ -81,11 +82,7 @@ final class ExportDataJob implements AsyncJobInterface
         }
 
         $size = (int) (@filesize($path) ?: 0);
-        $ctx->progress($total, $total, sprintf(
-            'Done. Wrote %s (%d KB) — click Download to save.',
-            basename($path),
-            (int) round($size / 1024),
-        ));
+        $ctx->progress($total, $total, new TranslatableMessage('export.data.done', ['%file%' => basename($path), '%kb%' => (int) round($size / 1024)], 'job_steps'));
     }
 
     /**
