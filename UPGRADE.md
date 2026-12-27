@@ -59,6 +59,8 @@ und stehen mit Administrator und Person im Audit-Log (`mfa_token_deleted`); den 
 
 ### Direkt nach dem Update (5.x)
 
+- **Neuer Katalog BSI Risikomanagement (optional).** 41 Anforderungen des BSI zum Risikomanagement (Rahmenwerk, Beurteilung, Behandlung,
+  Überwachung), unter Admin > Compliance > Frameworks ladbar. Ohne Klick ändert sich nichts.
 - **Neuer Katalog BSI AIC4 (optional).** Wer Cloud-Dienste mit maschinellem Lernen betreibt und nach AIC4 geprüft werden will,
   lädt ihn unter Admin > Compliance > Frameworks (41 Kriterien, Ausgabe Januar 2021, mit den C5:2020-Verweisen des BSI). Ohne
   Klick ändert sich nichts. Ein C5-Bericht für den KI-Dienst ist laut AIC4 (PC-01) Voraussetzung.
@@ -80,6 +82,12 @@ und stehen mit Administrator und Person im Audit-Log (`mfa_token_deleted`); den 
   holt dann am 1. jedes Monats die Zahlen und legt sie als Nachweis-Vorschlag in die Vorschlagsliste; eine Person nimmt ihn an.
   Das Geheimnis wird mit dem Anwendungsschlüssel verschlüsselt (`APP_SECRET` nie ändern, sonst neu eintragen). Der Server braucht
   ausgehend HTTPS zu `login.microsoftonline.com` und `graph.microsoft.com`.
+
+- **BSI Grundschutz++ (neuer Stand, nichts zu tun).** Wer den Katalog geladen hat: Der automatische Schritt nach dem Update
+  liest den Stand vom 18.12.2026 (1014 statt 1000 Anforderungen) und die amtlichen Zuordnungen neu ein. Das BSI hat 72
+  Anforderungen umnummeriert; jede Zeile bleibt bei ihrer Anforderung und trägt nur die neue Kennung, Erfüllungsstände
+  bleiben. Zuordnungen, die das BSI ersetzt hat, werden stillgelegt. Zehn bisher bestätigte abgeleitete Zuordnungen
+  (NIS-2, C5:2026, DORA) zählen nicht mehr, bis sie neu geprüft sind; die Hinweise zu ihnen bleiben sichtbar.
 
 ### Geändertes Verhalten (5.x)
 

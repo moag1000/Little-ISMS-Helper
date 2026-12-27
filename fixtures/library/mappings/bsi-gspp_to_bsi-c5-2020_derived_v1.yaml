@@ -175,11 +175,11 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.7.10): BSI C5:2020 AM-04 → ISO → Grundschutz++ NOT.4.9.'
-- source: ASST.2.4
+- source: ASST.2.5
   target: AM-05
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.12): BSI C5:2020 AM-05 → ISO → Grundschutz++ ASST.2.4.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.12): BSI C5:2020 AM-05 → ISO → Grundschutz++ ASST.2.5.'
 - source: BES.6.6
   target: AM-05
   relationship: partial_overlap
@@ -190,21 +190,21 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.11): BSI C5:2020 AM-05 → ISO → Grundschutz++ PERS.6.1.'
-- source: SENS.8.6
+- source: SENS.8.9
   target: AM-05
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.11): BSI C5:2020 AM-05 → ISO → Grundschutz++ SENS.8.6.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.11): BSI C5:2020 AM-05 → ISO → Grundschutz++ SENS.8.9.'
 - source: ASST.2.1.1
   target: AM-06
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.10): BSI C5:2020 AM-06 → ISO → Grundschutz++ ASST.2.1.1.'
-- source: ASST.2.4
+- source: ASST.2.5
   target: AM-06
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.12): BSI C5:2020 AM-06 → ISO → Grundschutz++ ASST.2.4.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.12): BSI C5:2020 AM-06 → ISO → Grundschutz++ ASST.2.5.'
 - source: ASST.3.1
   target: AM-06
   relationship: partial_overlap
@@ -234,27 +234,27 @@ mappings:
   target: BCM-01
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30): BSI C5:2020 BCM-01 → ISO → Grundschutz++ NOT.3.1.'
-- source: NOT.3.2
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.29): BSI C5:2020 BCM-01 → ISO → Grundschutz++ NOT.3.1.'
+- source: NOT.3.3
   target: BCM-01
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.29): BSI C5:2020 BCM-01 → ISO → Grundschutz++ NOT.3.2.'
-- source: NOT.3.6
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.29): BSI C5:2020 BCM-01 → ISO → Grundschutz++ NOT.3.3.'
+- source: NOT.3.5
   target: BCM-01
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.29): BSI C5:2020 BCM-01 → ISO → Grundschutz++ NOT.3.6.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30): BSI C5:2020 BCM-01 → ISO → Grundschutz++ NOT.3.5.'
+- source: NOT.4.14
+  target: BCM-01
+  relationship: partial_overlap
+  confidence: medium
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30): BSI C5:2020 BCM-01 → ISO → Grundschutz++ NOT.4.14.'
 - source: NOT.4.15
   target: BCM-01
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30): BSI C5:2020 BCM-01 → ISO → Grundschutz++ NOT.4.15.'
-- source: NOT.4.16
-  target: BCM-01
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30): BSI C5:2020 BCM-01 → ISO → Grundschutz++ NOT.4.16.'
 - source: NOT.4.2
   target: BCM-01
   relationship: partial_overlap
@@ -279,27 +279,27 @@ mappings:
   target: BCM-02
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30): BSI C5:2020 BCM-02 → ISO → Grundschutz++ NOT.3.1.'
-- source: NOT.3.2
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.29): BSI C5:2020 BCM-02 → ISO → Grundschutz++ NOT.3.1.'
+- source: NOT.3.3
   target: BCM-02
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.29): BSI C5:2020 BCM-02 → ISO → Grundschutz++ NOT.3.2.'
-- source: NOT.3.6
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.29): BSI C5:2020 BCM-02 → ISO → Grundschutz++ NOT.3.3.'
+- source: NOT.3.5
   target: BCM-02
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.29): BSI C5:2020 BCM-02 → ISO → Grundschutz++ NOT.3.6.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30): BSI C5:2020 BCM-02 → ISO → Grundschutz++ NOT.3.5.'
+- source: NOT.4.14
+  target: BCM-02
+  relationship: partial_overlap
+  confidence: medium
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30): BSI C5:2020 BCM-02 → ISO → Grundschutz++ NOT.4.14.'
 - source: NOT.4.15
   target: BCM-02
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30): BSI C5:2020 BCM-02 → ISO → Grundschutz++ NOT.4.15.'
-- source: NOT.4.16
-  target: BCM-02
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30): BSI C5:2020 BCM-02 → ISO → Grundschutz++ NOT.4.16.'
 - source: NOT.4.2
   target: BCM-02
   relationship: partial_overlap
@@ -324,27 +324,27 @@ mappings:
   target: BCM-03
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30): BSI C5:2020 BCM-03 → ISO → Grundschutz++ NOT.3.1.'
-- source: NOT.3.2
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.29): BSI C5:2020 BCM-03 → ISO → Grundschutz++ NOT.3.1.'
+- source: NOT.3.3
   target: BCM-03
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.29): BSI C5:2020 BCM-03 → ISO → Grundschutz++ NOT.3.2.'
-- source: NOT.3.6
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.29): BSI C5:2020 BCM-03 → ISO → Grundschutz++ NOT.3.3.'
+- source: NOT.3.5
   target: BCM-03
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.29): BSI C5:2020 BCM-03 → ISO → Grundschutz++ NOT.3.6.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30): BSI C5:2020 BCM-03 → ISO → Grundschutz++ NOT.3.5.'
+- source: NOT.4.14
+  target: BCM-03
+  relationship: partial_overlap
+  confidence: medium
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30): BSI C5:2020 BCM-03 → ISO → Grundschutz++ NOT.4.14.'
 - source: NOT.4.15
   target: BCM-03
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30): BSI C5:2020 BCM-03 → ISO → Grundschutz++ NOT.4.15.'
-- source: NOT.4.16
-  target: BCM-03
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30): BSI C5:2020 BCM-03 → ISO → Grundschutz++ NOT.4.16.'
 - source: NOT.4.2
   target: BCM-03
   relationship: partial_overlap
@@ -369,27 +369,27 @@ mappings:
   target: BCM-04
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30): BSI C5:2020 BCM-04 → ISO → Grundschutz++ NOT.3.1.'
-- source: NOT.3.2
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.29): BSI C5:2020 BCM-04 → ISO → Grundschutz++ NOT.3.1.'
+- source: NOT.3.3
   target: BCM-04
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.29): BSI C5:2020 BCM-04 → ISO → Grundschutz++ NOT.3.2.'
-- source: NOT.3.6
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.29): BSI C5:2020 BCM-04 → ISO → Grundschutz++ NOT.3.3.'
+- source: NOT.3.5
   target: BCM-04
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.29): BSI C5:2020 BCM-04 → ISO → Grundschutz++ NOT.3.6.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30): BSI C5:2020 BCM-04 → ISO → Grundschutz++ NOT.3.5.'
+- source: NOT.4.14
+  target: BCM-04
+  relationship: partial_overlap
+  confidence: medium
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30): BSI C5:2020 BCM-04 → ISO → Grundschutz++ NOT.4.14.'
 - source: NOT.4.15
   target: BCM-04
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30): BSI C5:2020 BCM-04 → ISO → Grundschutz++ NOT.4.15.'
-- source: NOT.4.16
-  target: BCM-04
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30): BSI C5:2020 BCM-04 → ISO → Grundschutz++ NOT.4.16.'
 - source: NOT.4.2
   target: BCM-04
   relationship: partial_overlap
@@ -400,16 +400,16 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30): BSI C5:2020 BCM-04 → ISO → Grundschutz++ NOT.4.3.'
+- source: GC.3.1.1
+  target: COM-01
+  relationship: superset
+  confidence: medium
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.31): BSI C5:2020 COM-01 → ISO → Grundschutz++ GC.3.1.1.'
 - source: GC.3.1.3
   target: COM-01
   relationship: superset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.31): BSI C5:2020 COM-01 → ISO → Grundschutz++ GC.3.1.3.'
-- source: GC.7.1.1
-  target: COM-01
-  relationship: superset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.31): BSI C5:2020 COM-01 → ISO → Grundschutz++ GC.7.1.1.'
 - source: PERF.2.1
   target: COM-01
   relationship: superset
@@ -670,11 +670,11 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.21): BSI C5:2020 COS-01 → ISO → Grundschutz++ BES.5.2.'
-- source: DET.4.5
+- source: DET.4.6
   target: COS-01
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.12): BSI C5:2020 COS-01 → ISO → Grundschutz++ DET.4.5.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.12): BSI C5:2020 COS-01 → ISO → Grundschutz++ DET.4.6.'
 - source: DLS.3.1.1
   target: COS-01
   relationship: partial_overlap
@@ -785,11 +785,6 @@ mappings:
   relationship: superset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.16): BSI C5:2020 COS-03 → ISO → Grundschutz++ DET.4.1.'
-- source: DET.4.11
-  target: COS-03
-  relationship: superset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.16): BSI C5:2020 COS-03 → ISO → Grundschutz++ DET.4.11.'
 - source: DET.4.12
   target: COS-03
   relationship: superset
@@ -805,6 +800,11 @@ mappings:
   relationship: superset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.16): BSI C5:2020 COS-03 → ISO → Grundschutz++ DET.4.14.'
+- source: DET.4.15
+  target: COS-03
+  relationship: superset
+  confidence: medium
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.16): BSI C5:2020 COS-03 → ISO → Grundschutz++ DET.4.15.'
 - source: DET.4.2
   target: COS-03
   relationship: superset
@@ -815,11 +815,11 @@ mappings:
   relationship: superset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.16): BSI C5:2020 COS-03 → ISO → Grundschutz++ DET.4.3.'
-- source: DET.4.6
+- source: DET.4.7
   target: COS-03
   relationship: superset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.16): BSI C5:2020 COS-03 → ISO → Grundschutz++ DET.4.6.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.16): BSI C5:2020 COS-03 → ISO → Grundschutz++ DET.4.7.'
 - source: DLS.3.1.1
   target: COS-03
   relationship: superset
@@ -970,11 +970,11 @@ mappings:
   relationship: superset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.14): BSI C5:2020 COS-08 → ISO → Grundschutz++ ASST.4.5.'
-- source: DET.4.5
+- source: DET.4.6
   target: COS-08
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.12): BSI C5:2020 COS-08 → ISO → Grundschutz++ DET.4.5.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.12): BSI C5:2020 COS-08 → ISO → Grundschutz++ DET.4.6.'
 - source: ASST.4.1
   target: CRY-01
   relationship: superset
@@ -1010,16 +1010,16 @@ mappings:
   relationship: superset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.24): BSI C5:2020 CRY-01 → ISO → Grundschutz++ BER.7.8.'
+- source: GC.3.1.1
+  target: CRY-01
+  relationship: superset
+  confidence: medium
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.31): BSI C5:2020 CRY-01 → ISO → Grundschutz++ GC.3.1.1.'
 - source: GC.3.1.3
   target: CRY-01
   relationship: superset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.31): BSI C5:2020 CRY-01 → ISO → Grundschutz++ GC.3.1.3.'
-- source: GC.7.1.1
-  target: CRY-01
-  relationship: superset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.31): BSI C5:2020 CRY-01 → ISO → Grundschutz++ GC.7.1.1.'
 - source: KONF.10.2
   target: CRY-01
   relationship: superset
@@ -1130,16 +1130,16 @@ mappings:
   relationship: superset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.26): BSI C5:2020 CRY-02 → ISO → Grundschutz++ DEV.2.1.'
+- source: GC.3.1.1
+  target: CRY-02
+  relationship: superset
+  confidence: medium
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.31): BSI C5:2020 CRY-02 → ISO → Grundschutz++ GC.3.1.1.'
 - source: GC.3.1.3
   target: CRY-02
   relationship: superset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.31): BSI C5:2020 CRY-02 → ISO → Grundschutz++ GC.3.1.3.'
-- source: GC.7.1.1
-  target: CRY-02
-  relationship: superset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.31): BSI C5:2020 CRY-02 → ISO → Grundschutz++ GC.7.1.1.'
 - source: KONF.10.2
   target: CRY-02
   relationship: superset
@@ -1205,16 +1205,16 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.34): BSI C5:2020 CRY-03 → ISO → Grundschutz++ BES.2.3.'
-- source: GC.7.1.1
+- source: GC.3.1.1
   target: CRY-03
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.34): BSI C5:2020 CRY-03 → ISO → Grundschutz++ GC.7.1.1.'
-- source: GC.7.1.2
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.34): BSI C5:2020 CRY-03 → ISO → Grundschutz++ GC.3.1.1.'
+- source: GC.3.1.2
   target: CRY-03
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.34): BSI C5:2020 CRY-03 → ISO → Grundschutz++ GC.7.1.2.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.34): BSI C5:2020 CRY-03 → ISO → Grundschutz++ GC.3.1.2.'
 - source: KONF.10.2
   target: CRY-03
   relationship: superset
@@ -1421,21 +1421,21 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.29): BSI C5:2020 DEV-02 → ISO → Grundschutz++ TEST.3.1.1.'
-- source: TEST.3.1.10
+- source: TEST.3.1.11
   target: DEV-02
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.29): BSI C5:2020 DEV-02 → ISO → Grundschutz++ TEST.3.1.10.'
-- source: TEST.3.1.4
-  target: DEV-02
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.29): BSI C5:2020 DEV-02 → ISO → Grundschutz++ TEST.3.1.4.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.29): BSI C5:2020 DEV-02 → ISO → Grundschutz++ TEST.3.1.11.'
 - source: TEST.3.1.5
   target: DEV-02
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.29): BSI C5:2020 DEV-02 → ISO → Grundschutz++ TEST.3.1.5.'
+- source: TEST.3.1.6
+  target: DEV-02
+  relationship: partial_overlap
+  confidence: medium
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.29): BSI C5:2020 DEV-02 → ISO → Grundschutz++ TEST.3.1.6.'
 - source: TEST.1.1
   target: DEV-03
   relationship: partial_overlap
@@ -1661,21 +1661,21 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.29): BSI C5:2020 DEV-06 → ISO → Grundschutz++ TEST.3.1.1.'
-- source: TEST.3.1.10
+- source: TEST.3.1.11
   target: DEV-06
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.29): BSI C5:2020 DEV-06 → ISO → Grundschutz++ TEST.3.1.10.'
-- source: TEST.3.1.4
-  target: DEV-06
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.29): BSI C5:2020 DEV-06 → ISO → Grundschutz++ TEST.3.1.4.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.29): BSI C5:2020 DEV-06 → ISO → Grundschutz++ TEST.3.1.11.'
 - source: TEST.3.1.5
   target: DEV-06
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.29): BSI C5:2020 DEV-06 → ISO → Grundschutz++ TEST.3.1.5.'
+- source: TEST.3.1.6
+  target: DEV-06
+  relationship: partial_overlap
+  confidence: medium
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.29): BSI C5:2020 DEV-06 → ISO → Grundschutz++ TEST.3.1.6.'
 - source: TEST.4.1
   target: DEV-06
   relationship: partial_overlap
@@ -1746,21 +1746,21 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.29): BSI C5:2020 DEV-07 → ISO → Grundschutz++ TEST.3.1.1.'
-- source: TEST.3.1.10
+- source: TEST.3.1.11
   target: DEV-07
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.29): BSI C5:2020 DEV-07 → ISO → Grundschutz++ TEST.3.1.10.'
-- source: TEST.3.1.4
-  target: DEV-07
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.29): BSI C5:2020 DEV-07 → ISO → Grundschutz++ TEST.3.1.4.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.29): BSI C5:2020 DEV-07 → ISO → Grundschutz++ TEST.3.1.11.'
 - source: TEST.3.1.5
   target: DEV-07
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.29): BSI C5:2020 DEV-07 → ISO → Grundschutz++ TEST.3.1.5.'
+- source: TEST.3.1.6
+  target: DEV-07
+  relationship: partial_overlap
+  confidence: medium
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.29): BSI C5:2020 DEV-07 → ISO → Grundschutz++ TEST.3.1.6.'
 - source: TEST.4.1
   target: DEV-07
   relationship: partial_overlap
@@ -1891,11 +1891,11 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.31): BSI C5:2020 DEV-10 → ISO → Grundschutz++ KONF.6.1.3.'
-- source: TEST.3.1.3
+- source: TEST.3.1.4
   target: DEV-10
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.11): BSI C5:2020 DEV-10 → ISO → Grundschutz++ TEST.3.1.3.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.11): BSI C5:2020 DEV-10 → ISO → Grundschutz++ TEST.3.1.4.'
 - source: PERS.3.5
   target: HR-01
   relationship: partial_overlap
@@ -1986,31 +1986,36 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.15): BSI C5:2020 IDM-01 → ISO → Grundschutz++ ARCH.4.1.'
-- source: BER.5.1
+- source: BER.4.1
   target: IDM-01
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.15, A.8.3): BSI C5:2020 IDM-01 → ISO → Grundschutz++ BER.5.1.'
-- source: BER.5.2
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.15, A.8.3): BSI C5:2020 IDM-01 → ISO → Grundschutz++ BER.4.1.'
+- source: BER.4.3
   target: IDM-01
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.3): BSI C5:2020 IDM-01 → ISO → Grundschutz++ BER.5.2.'
-- source: BER.5.3
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.3): BSI C5:2020 IDM-01 → ISO → Grundschutz++ BER.4.3.'
+- source: BER.4.4
   target: IDM-01
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.15, A.8.3): BSI C5:2020 IDM-01 → ISO → Grundschutz++ BER.5.3.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.15, A.8.3): BSI C5:2020 IDM-01 → ISO → Grundschutz++ BER.4.4.'
+- source: BER.5.8
+  target: IDM-01
+  relationship: partial_overlap
+  confidence: medium
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.5): BSI C5:2020 IDM-01 → ISO → Grundschutz++ BER.5.8.'
+- source: BER.5.9
+  target: IDM-01
+  relationship: partial_overlap
+  confidence: medium
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.5): BSI C5:2020 IDM-01 → ISO → Grundschutz++ BER.5.9.'
 - source: BER.6.4
   target: IDM-01
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.5): BSI C5:2020 IDM-01 → ISO → Grundschutz++ BER.6.4.'
-- source: BER.6.5
-  target: IDM-01
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.5): BSI C5:2020 IDM-01 → ISO → Grundschutz++ BER.6.5.'
 - source: GEB.3.3
   target: IDM-01
   relationship: partial_overlap
@@ -2036,171 +2041,166 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.3): BSI C5:2020 IDM-01 → ISO → Grundschutz++ KONF.6.5.'
-- source: BER.3.5
+- source: BER.3.6
   target: IDM-02
   relationship: superset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.2): BSI C5:2020 IDM-02 → ISO → Grundschutz++ BER.3.5.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.2): BSI C5:2020 IDM-02 → ISO → Grundschutz++ BER.3.6.'
+- source: BER.4.1
+  target: IDM-02
+  relationship: superset
+  confidence: medium
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2020 IDM-02 → ISO → Grundschutz++ BER.4.1.'
 - source: BER.4.1.2
   target: IDM-02
   relationship: superset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.2): BSI C5:2020 IDM-02 → ISO → Grundschutz++ BER.4.1.2.'
-- source: BER.5.1
+- source: BER.4.3
   target: IDM-02
   relationship: superset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2020 IDM-02 → ISO → Grundschutz++ BER.5.1.'
-- source: BER.5.2
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2020 IDM-02 → ISO → Grundschutz++ BER.4.3.'
+- source: BER.4.4
   target: IDM-02
   relationship: superset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2020 IDM-02 → ISO → Grundschutz++ BER.5.2.'
-- source: BER.5.3
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2020 IDM-02 → ISO → Grundschutz++ BER.4.4.'
+- source: BER.4.8
   target: IDM-02
   relationship: superset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2020 IDM-02 → ISO → Grundschutz++ BER.5.3.'
-- source: BER.5.8
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2020 IDM-02 → ISO → Grundschutz++ BER.4.8.'
+- source: BER.5.9
   target: IDM-02
   relationship: superset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2020 IDM-02 → ISO → Grundschutz++ BER.5.8.'
-- source: BER.6.5
-  target: IDM-02
-  relationship: superset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.2): BSI C5:2020 IDM-02 → ISO → Grundschutz++ BER.6.5.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.2): BSI C5:2020 IDM-02 → ISO → Grundschutz++ BER.5.9.'
 - source: SENS.10.2
   target: IDM-02
   relationship: superset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.2): BSI C5:2020 IDM-02 → ISO → Grundschutz++ SENS.10.2.'
-- source: BER.5.1
+- source: BER.4.1
   target: IDM-03
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2020 IDM-03 → ISO → Grundschutz++ BER.5.1.'
-- source: BER.5.2
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2020 IDM-03 → ISO → Grundschutz++ BER.4.1.'
+- source: BER.4.3
   target: IDM-03
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2020 IDM-03 → ISO → Grundschutz++ BER.5.2.'
-- source: BER.5.3
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2020 IDM-03 → ISO → Grundschutz++ BER.4.3.'
+- source: BER.4.4
   target: IDM-03
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2020 IDM-03 → ISO → Grundschutz++ BER.5.3.'
-- source: BER.5.8
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2020 IDM-03 → ISO → Grundschutz++ BER.4.4.'
+- source: BER.4.8
   target: IDM-03
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2020 IDM-03 → ISO → Grundschutz++ BER.5.8.'
-- source: BER.3.5
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2020 IDM-03 → ISO → Grundschutz++ BER.4.8.'
+- source: BER.3.6
   target: IDM-04
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.2): BSI C5:2020 IDM-04 → ISO → Grundschutz++ BER.3.5.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.2): BSI C5:2020 IDM-04 → ISO → Grundschutz++ BER.3.6.'
+- source: BER.4.1
+  target: IDM-04
+  relationship: partial_overlap
+  confidence: medium
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2020 IDM-04 → ISO → Grundschutz++ BER.4.1.'
 - source: BER.4.1.2
   target: IDM-04
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.2): BSI C5:2020 IDM-04 → ISO → Grundschutz++ BER.4.1.2.'
-- source: BER.5.1
+- source: BER.4.3
   target: IDM-04
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2020 IDM-04 → ISO → Grundschutz++ BER.5.1.'
-- source: BER.5.2
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2020 IDM-04 → ISO → Grundschutz++ BER.4.3.'
+- source: BER.4.4
   target: IDM-04
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2020 IDM-04 → ISO → Grundschutz++ BER.5.2.'
-- source: BER.5.3
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2020 IDM-04 → ISO → Grundschutz++ BER.4.4.'
+- source: BER.4.8
   target: IDM-04
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2020 IDM-04 → ISO → Grundschutz++ BER.5.3.'
-- source: BER.5.8
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2020 IDM-04 → ISO → Grundschutz++ BER.4.8.'
+- source: BER.5.9
   target: IDM-04
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2020 IDM-04 → ISO → Grundschutz++ BER.5.8.'
-- source: BER.6.5
-  target: IDM-04
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.2): BSI C5:2020 IDM-04 → ISO → Grundschutz++ BER.6.5.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.2): BSI C5:2020 IDM-04 → ISO → Grundschutz++ BER.5.9.'
 - source: SENS.10.2
   target: IDM-04
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.2): BSI C5:2020 IDM-04 → ISO → Grundschutz++ SENS.10.2.'
-- source: BER.5.1
+- source: BER.4.1
   target: IDM-05
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2020 IDM-05 → ISO → Grundschutz++ BER.5.1.'
-- source: BER.5.2
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2020 IDM-05 → ISO → Grundschutz++ BER.4.1.'
+- source: BER.4.3
   target: IDM-05
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2020 IDM-05 → ISO → Grundschutz++ BER.5.2.'
-- source: BER.5.3
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2020 IDM-05 → ISO → Grundschutz++ BER.4.3.'
+- source: BER.4.4
   target: IDM-05
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2020 IDM-05 → ISO → Grundschutz++ BER.5.3.'
-- source: BER.5.8
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2020 IDM-05 → ISO → Grundschutz++ BER.4.4.'
+- source: BER.4.8
   target: IDM-05
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2020 IDM-05 → ISO → Grundschutz++ BER.5.8.'
-- source: BER.3.5
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2020 IDM-05 → ISO → Grundschutz++ BER.4.8.'
+- source: BER.3.6
   target: IDM-06
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.2): BSI C5:2020 IDM-06 → ISO → Grundschutz++ BER.3.5.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.2): BSI C5:2020 IDM-06 → ISO → Grundschutz++ BER.3.6.'
 - source: BER.4.1.2
   target: IDM-06
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.2): BSI C5:2020 IDM-06 → ISO → Grundschutz++ BER.4.1.2.'
-- source: BER.6.5
+- source: BER.5.9
   target: IDM-06
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.2): BSI C5:2020 IDM-06 → ISO → Grundschutz++ BER.6.5.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.2): BSI C5:2020 IDM-06 → ISO → Grundschutz++ BER.5.9.'
 - source: DET.3.1
   target: IDM-06
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): BSI C5:2020 IDM-06 → ISO → Grundschutz++ DET.3.1.'
-- source: DET.3.2
+- source: DET.3.5
   target: IDM-06
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): BSI C5:2020 IDM-06 → ISO → Grundschutz++ DET.3.2.'
-- source: DET.3.3
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): BSI C5:2020 IDM-06 → ISO → Grundschutz++ DET.3.5.'
+- source: DET.3.7
   target: IDM-06
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): BSI C5:2020 IDM-06 → ISO → Grundschutz++ DET.3.3.'
-- source: DET.3.4
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): BSI C5:2020 IDM-06 → ISO → Grundschutz++ DET.3.7.'
+- source: DET.3.9
   target: IDM-06
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): BSI C5:2020 IDM-06 → ISO → Grundschutz++ DET.3.4.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): BSI C5:2020 IDM-06 → ISO → Grundschutz++ DET.3.9.'
 - source: DET.4.1
   target: IDM-06
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.16): BSI C5:2020 IDM-06 → ISO → Grundschutz++ DET.4.1.'
-- source: DET.4.11
-  target: IDM-06
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.16): BSI C5:2020 IDM-06 → ISO → Grundschutz++ DET.4.11.'
 - source: DET.4.12
   target: IDM-06
   relationship: partial_overlap
@@ -2216,6 +2216,11 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.16): BSI C5:2020 IDM-06 → ISO → Grundschutz++ DET.4.14.'
+- source: DET.4.15
+  target: IDM-06
+  relationship: partial_overlap
+  confidence: medium
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.16): BSI C5:2020 IDM-06 → ISO → Grundschutz++ DET.4.15.'
 - source: DET.4.2
   target: IDM-06
   relationship: partial_overlap
@@ -2226,11 +2231,11 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.16): BSI C5:2020 IDM-06 → ISO → Grundschutz++ DET.4.3.'
-- source: DET.4.6
+- source: DET.4.7
   target: IDM-06
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.16): BSI C5:2020 IDM-06 → ISO → Grundschutz++ DET.4.6.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.16): BSI C5:2020 IDM-06 → ISO → Grundschutz++ DET.4.7.'
 - source: GC.9.1.1.3
   target: IDM-06
   relationship: partial_overlap
@@ -2241,11 +2246,11 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.2): BSI C5:2020 IDM-06 → ISO → Grundschutz++ SENS.10.2.'
-- source: BER.3.19
+- source: BER.3.16
   target: IDM-08
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.17): BSI C5:2020 IDM-08 → ISO → Grundschutz++ BER.3.19.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.17): BSI C5:2020 IDM-08 → ISO → Grundschutz++ BER.3.16.'
 - source: BER.6.1
   target: IDM-08
   relationship: partial_overlap
@@ -2271,11 +2276,11 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.17): BSI C5:2020 IDM-08 → ISO → Grundschutz++ SENS.4.1.6.'
-- source: BER.3.19
+- source: BER.3.16
   target: IDM-09
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.17): BSI C5:2020 IDM-09 → ISO → Grundschutz++ BER.3.19.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.17): BSI C5:2020 IDM-09 → ISO → Grundschutz++ BER.3.16.'
 - source: BER.6.1
   target: IDM-09
   relationship: partial_overlap
@@ -2651,6 +2656,11 @@ mappings:
   relationship: equivalent
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (10.2): BSI C5:2020 OIS-01 → ISO → Grundschutz++ VRB.7.1.'
+- source: GC.10.1
+  target: OIS-02
+  relationship: superset
+  confidence: medium
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.1): BSI C5:2020 OIS-02 → ISO → Grundschutz++ GC.10.1.'
 - source: GC.5.1
   target: OIS-02
   relationship: equivalent
@@ -2675,7 +2685,7 @@ mappings:
   target: OIS-02
   relationship: superset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.1, A.5.2): BSI C5:2020 OIS-02 → ISO → Grundschutz++ GC.9.1.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.2): BSI C5:2020 OIS-02 → ISO → Grundschutz++ GC.9.1.'
 - source: GC.9.1.1
   target: OIS-02
   relationship: superset
@@ -2706,16 +2716,16 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.3): BSI C5:2020 OIS-04 → ISO → Grundschutz++ GC.9.1.1.3.'
-- source: GC.9.1
+- source: GC.10.1
   target: OIS-05
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.5): BSI C5:2020 OIS-05 → ISO → Grundschutz++ GC.9.1.'
-- source: GC.9.1.1
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.5): BSI C5:2020 OIS-05 → ISO → Grundschutz++ GC.10.1.'
+- source: GC.10.1.1
   target: OIS-05
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.5, A.5.6): BSI C5:2020 OIS-05 → ISO → Grundschutz++ GC.9.1.1.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.5, A.5.6): BSI C5:2020 OIS-05 → ISO → Grundschutz++ GC.10.1.1.'
 - source: GC.12.1
   target: OIS-06
   relationship: superset
@@ -2861,11 +2871,6 @@ mappings:
   relationship: superset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.6): BSI C5:2020 OPS-01 → ISO → Grundschutz++ ARCH.9.3.'
-- source: DET.4.15
-  target: OPS-01
-  relationship: superset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.6): BSI C5:2020 OPS-01 → ISO → Grundschutz++ DET.4.15.'
 - source: DET.4.16
   target: OPS-01
   relationship: superset
@@ -2876,6 +2881,11 @@ mappings:
   relationship: superset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.6): BSI C5:2020 OPS-01 → ISO → Grundschutz++ DET.4.17.'
+- source: DET.4.18
+  target: OPS-01
+  relationship: superset
+  confidence: medium
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.6): BSI C5:2020 OPS-01 → ISO → Grundschutz++ DET.4.18.'
 - source: KONF.9.1
   target: OPS-01
   relationship: superset
@@ -2901,11 +2911,6 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.6): BSI C5:2020 OPS-02 → ISO → Grundschutz++ ARCH.9.3.'
-- source: DET.4.15
-  target: OPS-02
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.6): BSI C5:2020 OPS-02 → ISO → Grundschutz++ DET.4.15.'
 - source: DET.4.16
   target: OPS-02
   relationship: partial_overlap
@@ -2916,6 +2921,11 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.6): BSI C5:2020 OPS-02 → ISO → Grundschutz++ DET.4.17.'
+- source: DET.4.18
+  target: OPS-02
+  relationship: partial_overlap
+  confidence: medium
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.6): BSI C5:2020 OPS-02 → ISO → Grundschutz++ DET.4.18.'
 - source: KONF.9.1
   target: OPS-02
   relationship: partial_overlap
@@ -2971,21 +2981,21 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.10): BSI C5:2020 OPS-06 → ISO → Grundschutz++ ASST.7.3.2.'
-- source: BER.5.1
+- source: BER.4.1
   target: OPS-06
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.3): BSI C5:2020 OPS-06 → ISO → Grundschutz++ BER.5.1.'
-- source: BER.5.2
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.3): BSI C5:2020 OPS-06 → ISO → Grundschutz++ BER.4.1.'
+- source: BER.4.3
   target: OPS-06
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.3): BSI C5:2020 OPS-06 → ISO → Grundschutz++ BER.5.2.'
-- source: BER.5.3
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.3): BSI C5:2020 OPS-06 → ISO → Grundschutz++ BER.4.3.'
+- source: BER.4.4
   target: OPS-06
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.3): BSI C5:2020 OPS-06 → ISO → Grundschutz++ BER.5.3.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.3): BSI C5:2020 OPS-06 → ISO → Grundschutz++ BER.4.4.'
 - source: BER.7.1
   target: OPS-06
   relationship: partial_overlap
@@ -3041,11 +3051,11 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.3): BSI C5:2020 OPS-06 → ISO → Grundschutz++ KONF.6.5.'
-- source: NOT.4.10
+- source: NOT.4.13
   target: OPS-06
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.13): BSI C5:2020 OPS-06 → ISO → Grundschutz++ NOT.4.10.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.13): BSI C5:2020 OPS-06 → ISO → Grundschutz++ NOT.4.13.'
 - source: NOT.4.14
   target: OPS-06
   relationship: partial_overlap
@@ -3056,11 +3066,6 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.13): BSI C5:2020 OPS-06 → ISO → Grundschutz++ NOT.4.15.'
-- source: NOT.4.16
-  target: OPS-06
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.13): BSI C5:2020 OPS-06 → ISO → Grundschutz++ NOT.4.16.'
 - source: NOT.4.2
   target: OPS-06
   relationship: partial_overlap
@@ -3081,6 +3086,11 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.13): BSI C5:2020 OPS-06 → ISO → Grundschutz++ NOT.4.6.'
+- source: NOT.4.6.1
+  target: OPS-06
+  relationship: partial_overlap
+  confidence: medium
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.13): BSI C5:2020 OPS-06 → ISO → Grundschutz++ NOT.4.6.1.'
 - source: NOT.4.7
   target: OPS-06
   relationship: partial_overlap
@@ -3091,11 +3101,11 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.13): BSI C5:2020 OPS-06 → ISO → Grundschutz++ NOT.4.8.'
-- source: NOT.4.10
+- source: NOT.4.13
   target: OPS-08
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.13): BSI C5:2020 OPS-08 → ISO → Grundschutz++ NOT.4.10.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.13): BSI C5:2020 OPS-08 → ISO → Grundschutz++ NOT.4.13.'
 - source: NOT.4.14
   target: OPS-08
   relationship: partial_overlap
@@ -3106,11 +3116,6 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.13): BSI C5:2020 OPS-08 → ISO → Grundschutz++ NOT.4.15.'
-- source: NOT.4.16
-  target: OPS-08
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.13): BSI C5:2020 OPS-08 → ISO → Grundschutz++ NOT.4.16.'
 - source: NOT.4.2
   target: OPS-08
   relationship: partial_overlap
@@ -3131,6 +3136,11 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.13): BSI C5:2020 OPS-08 → ISO → Grundschutz++ NOT.4.6.'
+- source: NOT.4.6.1
+  target: OPS-08
+  relationship: partial_overlap
+  confidence: medium
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.13): BSI C5:2020 OPS-08 → ISO → Grundschutz++ NOT.4.6.1.'
 - source: NOT.4.7
   target: OPS-08
   relationship: partial_overlap
@@ -3166,11 +3176,11 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.14): BSI C5:2020 OPS-09 → ISO → Grundschutz++ GEB.9.1.3.'
-- source: NOT.4.10
+- source: NOT.4.13
   target: OPS-09
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.13): BSI C5:2020 OPS-09 → ISO → Grundschutz++ NOT.4.10.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.13): BSI C5:2020 OPS-09 → ISO → Grundschutz++ NOT.4.13.'
 - source: NOT.4.14
   target: OPS-09
   relationship: partial_overlap
@@ -3181,11 +3191,6 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.13): BSI C5:2020 OPS-09 → ISO → Grundschutz++ NOT.4.15.'
-- source: NOT.4.16
-  target: OPS-09
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.13): BSI C5:2020 OPS-09 → ISO → Grundschutz++ NOT.4.16.'
 - source: NOT.4.2
   target: OPS-09
   relationship: partial_overlap
@@ -3206,6 +3211,11 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.13): BSI C5:2020 OPS-09 → ISO → Grundschutz++ NOT.4.6.'
+- source: NOT.4.6.1
+  target: OPS-09
+  relationship: partial_overlap
+  confidence: medium
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.13): BSI C5:2020 OPS-09 → ISO → Grundschutz++ NOT.4.6.1.'
 - source: NOT.4.7
   target: OPS-09
   relationship: partial_overlap
@@ -3221,21 +3231,21 @@ mappings:
   relationship: superset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): BSI C5:2020 OPS-10 → ISO → Grundschutz++ DET.3.1.'
-- source: DET.3.2
+- source: DET.3.5
   target: OPS-10
   relationship: superset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): BSI C5:2020 OPS-10 → ISO → Grundschutz++ DET.3.2.'
-- source: DET.3.3
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): BSI C5:2020 OPS-10 → ISO → Grundschutz++ DET.3.5.'
+- source: DET.3.7
   target: OPS-10
   relationship: superset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): BSI C5:2020 OPS-10 → ISO → Grundschutz++ DET.3.3.'
-- source: DET.3.4
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): BSI C5:2020 OPS-10 → ISO → Grundschutz++ DET.3.7.'
+- source: DET.3.9
   target: OPS-10
   relationship: superset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): BSI C5:2020 OPS-10 → ISO → Grundschutz++ DET.3.4.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): BSI C5:2020 OPS-10 → ISO → Grundschutz++ DET.3.9.'
 - source: ASST.3.7
   target: OPS-11
   relationship: partial_overlap
@@ -3276,26 +3286,26 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): BSI C5:2020 OPS-11 → ISO → Grundschutz++ DET.3.1.'
-- source: DET.3.2
+- source: DET.3.5
   target: OPS-11
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): BSI C5:2020 OPS-11 → ISO → Grundschutz++ DET.3.2.'
-- source: DET.3.3
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): BSI C5:2020 OPS-11 → ISO → Grundschutz++ DET.3.5.'
+- source: DET.3.7
   target: OPS-11
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): BSI C5:2020 OPS-11 → ISO → Grundschutz++ DET.3.3.'
-- source: DET.3.4
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): BSI C5:2020 OPS-11 → ISO → Grundschutz++ DET.3.7.'
+- source: DET.3.9
   target: OPS-11
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): BSI C5:2020 OPS-11 → ISO → Grundschutz++ DET.3.4.'
-- source: TEST.3.1.3
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): BSI C5:2020 OPS-11 → ISO → Grundschutz++ DET.3.9.'
+- source: TEST.3.1.4
   target: OPS-11
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.11): BSI C5:2020 OPS-11 → ISO → Grundschutz++ TEST.3.1.3.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.11): BSI C5:2020 OPS-11 → ISO → Grundschutz++ TEST.3.1.4.'
 - source: ASST.7.2
   target: OPS-12
   relationship: partial_overlap
@@ -3311,21 +3321,21 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.10): BSI C5:2020 OPS-12 → ISO → Grundschutz++ ASST.7.3.2.'
-- source: BER.5.1
+- source: BER.4.1
   target: OPS-12
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.3): BSI C5:2020 OPS-12 → ISO → Grundschutz++ BER.5.1.'
-- source: BER.5.2
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.3): BSI C5:2020 OPS-12 → ISO → Grundschutz++ BER.4.1.'
+- source: BER.4.3
   target: OPS-12
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.3): BSI C5:2020 OPS-12 → ISO → Grundschutz++ BER.5.2.'
-- source: BER.5.3
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.3): BSI C5:2020 OPS-12 → ISO → Grundschutz++ BER.4.3.'
+- source: BER.4.4
   target: OPS-12
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.3): BSI C5:2020 OPS-12 → ISO → Grundschutz++ BER.5.3.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.3): BSI C5:2020 OPS-12 → ISO → Grundschutz++ BER.4.4.'
 - source: BES.6.2
   target: OPS-12
   relationship: partial_overlap
@@ -3341,21 +3351,21 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): BSI C5:2020 OPS-12 → ISO → Grundschutz++ DET.3.1.'
-- source: DET.3.2
+- source: DET.3.5
   target: OPS-12
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): BSI C5:2020 OPS-12 → ISO → Grundschutz++ DET.3.2.'
-- source: DET.3.3
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): BSI C5:2020 OPS-12 → ISO → Grundschutz++ DET.3.5.'
+- source: DET.3.7
   target: OPS-12
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): BSI C5:2020 OPS-12 → ISO → Grundschutz++ DET.3.3.'
-- source: DET.3.4
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): BSI C5:2020 OPS-12 → ISO → Grundschutz++ DET.3.7.'
+- source: DET.3.9
   target: OPS-12
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): BSI C5:2020 OPS-12 → ISO → Grundschutz++ DET.3.4.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): BSI C5:2020 OPS-12 → ISO → Grundschutz++ DET.3.9.'
 - source: KONF.6.13
   target: OPS-12
   relationship: partial_overlap
@@ -3371,11 +3381,6 @@ mappings:
   relationship: superset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.16): BSI C5:2020 OPS-13 → ISO → Grundschutz++ DET.4.1.'
-- source: DET.4.11
-  target: OPS-13
-  relationship: superset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.16): BSI C5:2020 OPS-13 → ISO → Grundschutz++ DET.4.11.'
 - source: DET.4.12
   target: OPS-13
   relationship: superset
@@ -3391,6 +3396,11 @@ mappings:
   relationship: superset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.16): BSI C5:2020 OPS-13 → ISO → Grundschutz++ DET.4.14.'
+- source: DET.4.15
+  target: OPS-13
+  relationship: superset
+  confidence: medium
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.16): BSI C5:2020 OPS-13 → ISO → Grundschutz++ DET.4.15.'
 - source: DET.4.2
   target: OPS-13
   relationship: superset
@@ -3401,11 +3411,11 @@ mappings:
   relationship: superset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.16): BSI C5:2020 OPS-13 → ISO → Grundschutz++ DET.4.3.'
-- source: DET.4.6
+- source: DET.4.7
   target: OPS-13
   relationship: superset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.16): BSI C5:2020 OPS-13 → ISO → Grundschutz++ DET.4.6.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.16): BSI C5:2020 OPS-13 → ISO → Grundschutz++ DET.4.7.'
 - source: REA.2.1
   target: OPS-13
   relationship: superset
@@ -3426,46 +3436,46 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): BSI C5:2020 OPS-14 → ISO → Grundschutz++ DET.3.1.'
-- source: DET.3.2
+- source: DET.3.5
   target: OPS-14
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): BSI C5:2020 OPS-14 → ISO → Grundschutz++ DET.3.2.'
-- source: DET.3.3
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): BSI C5:2020 OPS-14 → ISO → Grundschutz++ DET.3.5.'
+- source: DET.3.7
   target: OPS-14
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): BSI C5:2020 OPS-14 → ISO → Grundschutz++ DET.3.3.'
-- source: DET.3.4
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): BSI C5:2020 OPS-14 → ISO → Grundschutz++ DET.3.7.'
+- source: DET.3.9
   target: OPS-14
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): BSI C5:2020 OPS-14 → ISO → Grundschutz++ DET.3.4.'
-- source: BER.3.5
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): BSI C5:2020 OPS-14 → ISO → Grundschutz++ DET.3.9.'
+- source: BER.3.6
   target: OPS-16
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.18): BSI C5:2020 OPS-16 → ISO → Grundschutz++ BER.3.5.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.18): BSI C5:2020 OPS-16 → ISO → Grundschutz++ BER.3.6.'
 - source: DET.3.1
   target: OPS-16
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): BSI C5:2020 OPS-16 → ISO → Grundschutz++ DET.3.1.'
-- source: DET.3.2
+- source: DET.3.5
   target: OPS-16
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): BSI C5:2020 OPS-16 → ISO → Grundschutz++ DET.3.2.'
-- source: DET.3.3
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): BSI C5:2020 OPS-16 → ISO → Grundschutz++ DET.3.5.'
+- source: DET.3.7
   target: OPS-16
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): BSI C5:2020 OPS-16 → ISO → Grundschutz++ DET.3.3.'
-- source: DET.3.4
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): BSI C5:2020 OPS-16 → ISO → Grundschutz++ DET.3.7.'
+- source: DET.3.9
   target: OPS-16
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): BSI C5:2020 OPS-16 → ISO → Grundschutz++ DET.3.4.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.15): BSI C5:2020 OPS-16 → ISO → Grundschutz++ DET.3.9.'
 - source: KONF.10.1
   target: OPS-16
   relationship: partial_overlap
@@ -3856,51 +3866,51 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.16): BSI C5:2020 PS-04 → ISO → Grundschutz++ BER.3.1.'
-- source: BER.3.13
+- source: BER.3.15
   target: PS-04
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.16): BSI C5:2020 PS-04 → ISO → Grundschutz++ BER.3.13.'
-- source: BER.3.4
-  target: PS-04
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.16): BSI C5:2020 PS-04 → ISO → Grundschutz++ BER.3.4.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.16): BSI C5:2020 PS-04 → ISO → Grundschutz++ BER.3.15.'
 - source: BER.3.5
   target: PS-04
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.2): BSI C5:2020 PS-04 → ISO → Grundschutz++ BER.3.5.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.16): BSI C5:2020 PS-04 → ISO → Grundschutz++ BER.3.5.'
+- source: BER.3.6
+  target: PS-04
+  relationship: partial_overlap
+  confidence: medium
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.2): BSI C5:2020 PS-04 → ISO → Grundschutz++ BER.3.6.'
+- source: BER.4.1
+  target: PS-04
+  relationship: partial_overlap
+  confidence: medium
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2020 PS-04 → ISO → Grundschutz++ BER.4.1.'
 - source: BER.4.1.2
   target: PS-04
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.2): BSI C5:2020 PS-04 → ISO → Grundschutz++ BER.4.1.2.'
-- source: BER.5.1
+- source: BER.4.3
   target: PS-04
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2020 PS-04 → ISO → Grundschutz++ BER.5.1.'
-- source: BER.5.2
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2020 PS-04 → ISO → Grundschutz++ BER.4.3.'
+- source: BER.4.4
   target: PS-04
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2020 PS-04 → ISO → Grundschutz++ BER.5.2.'
-- source: BER.5.3
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2020 PS-04 → ISO → Grundschutz++ BER.4.4.'
+- source: BER.4.8
   target: PS-04
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2020 PS-04 → ISO → Grundschutz++ BER.5.3.'
-- source: BER.5.8
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2020 PS-04 → ISO → Grundschutz++ BER.4.8.'
+- source: BER.5.9
   target: PS-04
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2020 PS-04 → ISO → Grundschutz++ BER.5.8.'
-- source: BER.6.5
-  target: PS-04
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.2): BSI C5:2020 PS-04 → ISO → Grundschutz++ BER.6.5.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.2): BSI C5:2020 PS-04 → ISO → Grundschutz++ BER.5.9.'
 - source: GEB.3.1
   target: PS-04
   relationship: partial_overlap
@@ -4116,31 +4126,36 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.15): BSI C5:2020 PSS-08 → ISO → Grundschutz++ ARCH.4.1.'
-- source: BER.5.1
+- source: BER.4.1
   target: PSS-08
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.15, A.8.3): BSI C5:2020 PSS-08 → ISO → Grundschutz++ BER.5.1.'
-- source: BER.5.2
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.15, A.8.3): BSI C5:2020 PSS-08 → ISO → Grundschutz++ BER.4.1.'
+- source: BER.4.3
   target: PSS-08
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.3): BSI C5:2020 PSS-08 → ISO → Grundschutz++ BER.5.2.'
-- source: BER.5.3
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.3): BSI C5:2020 PSS-08 → ISO → Grundschutz++ BER.4.3.'
+- source: BER.4.4
   target: PSS-08
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.15, A.8.3): BSI C5:2020 PSS-08 → ISO → Grundschutz++ BER.5.3.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.15, A.8.3): BSI C5:2020 PSS-08 → ISO → Grundschutz++ BER.4.4.'
+- source: BER.5.8
+  target: PSS-08
+  relationship: partial_overlap
+  confidence: medium
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.5): BSI C5:2020 PSS-08 → ISO → Grundschutz++ BER.5.8.'
+- source: BER.5.9
+  target: PSS-08
+  relationship: partial_overlap
+  confidence: medium
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.5): BSI C5:2020 PSS-08 → ISO → Grundschutz++ BER.5.9.'
 - source: BER.6.4
   target: PSS-08
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.5): BSI C5:2020 PSS-08 → ISO → Grundschutz++ BER.6.4.'
-- source: BER.6.5
-  target: PSS-08
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.5): BSI C5:2020 PSS-08 → ISO → Grundschutz++ BER.6.5.'
 - source: GEB.3.3
   target: PSS-08
   relationship: partial_overlap
@@ -4171,31 +4186,36 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.15): BSI C5:2020 PSS-09 → ISO → Grundschutz++ ARCH.4.1.'
-- source: BER.5.1
+- source: BER.4.1
   target: PSS-09
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.15, A.8.3): BSI C5:2020 PSS-09 → ISO → Grundschutz++ BER.5.1.'
-- source: BER.5.2
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.15, A.8.3): BSI C5:2020 PSS-09 → ISO → Grundschutz++ BER.4.1.'
+- source: BER.4.3
   target: PSS-09
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.3): BSI C5:2020 PSS-09 → ISO → Grundschutz++ BER.5.2.'
-- source: BER.5.3
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.3): BSI C5:2020 PSS-09 → ISO → Grundschutz++ BER.4.3.'
+- source: BER.4.4
   target: PSS-09
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.15, A.8.3): BSI C5:2020 PSS-09 → ISO → Grundschutz++ BER.5.3.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.15, A.8.3): BSI C5:2020 PSS-09 → ISO → Grundschutz++ BER.4.4.'
+- source: BER.5.8
+  target: PSS-09
+  relationship: partial_overlap
+  confidence: medium
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.5): BSI C5:2020 PSS-09 → ISO → Grundschutz++ BER.5.8.'
+- source: BER.5.9
+  target: PSS-09
+  relationship: partial_overlap
+  confidence: medium
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.5): BSI C5:2020 PSS-09 → ISO → Grundschutz++ BER.5.9.'
 - source: BER.6.4
   target: PSS-09
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.5): BSI C5:2020 PSS-09 → ISO → Grundschutz++ BER.6.4.'
-- source: BER.6.5
-  target: PSS-09
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.5): BSI C5:2020 PSS-09 → ISO → Grundschutz++ BER.6.5.'
 - source: GEB.3.3
   target: PSS-09
   relationship: partial_overlap
@@ -4286,16 +4306,16 @@ mappings:
   relationship: subset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.25): BSI C5:2020 SIM-02 → ISO → Grundschutz++ DET.6.1.'
-- source: GC.9.1
+- source: GC.10.1
   target: SIM-02
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.5): BSI C5:2020 SIM-02 → ISO → Grundschutz++ GC.9.1.'
-- source: GC.9.1.1
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.5): BSI C5:2020 SIM-02 → ISO → Grundschutz++ GC.10.1.'
+- source: GC.10.1.1
   target: SIM-02
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.5, A.5.6): BSI C5:2020 SIM-02 → ISO → Grundschutz++ GC.9.1.1.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.5, A.5.6): BSI C5:2020 SIM-02 → ISO → Grundschutz++ GC.10.1.1.'
 - source: REA.1.1
   target: SIM-02
   relationship: partial_overlap
@@ -4391,6 +4411,11 @@ mappings:
   relationship: subset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.6.8): BSI C5:2020 SIM-05 → ISO → Grundschutz++ SENS.2.8.'
+- source: GC.10.1
+  target: SP-01
+  relationship: partial_overlap
+  confidence: medium
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.1): BSI C5:2020 SP-01 → ISO → Grundschutz++ GC.10.1.'
 - source: GC.5.1.3
   target: SP-01
   relationship: partial_overlap
@@ -4401,16 +4426,16 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.1): BSI C5:2020 SP-01 → ISO → Grundschutz++ GC.5.1.4.'
-- source: GC.9.1
-  target: SP-01
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.1): BSI C5:2020 SP-01 → ISO → Grundschutz++ GC.9.1.'
 - source: PERF.1.3
   target: SP-01
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.1): BSI C5:2020 SP-01 → ISO → Grundschutz++ PERF.1.3.'
+- source: GC.10.1
+  target: SP-02
+  relationship: partial_overlap
+  confidence: medium
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.1): BSI C5:2020 SP-02 → ISO → Grundschutz++ GC.10.1.'
 - source: GC.5.1.3
   target: SP-02
   relationship: partial_overlap
@@ -4421,11 +4446,6 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.1): BSI C5:2020 SP-02 → ISO → Grundschutz++ GC.5.1.4.'
-- source: GC.9.1
-  target: SP-02
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.1): BSI C5:2020 SP-02 → ISO → Grundschutz++ GC.9.1.'
 - source: PERF.1.3
   target: SP-02
   relationship: partial_overlap
@@ -4651,11 +4671,11 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.23): BSI C5:2020 SSO-05 → ISO → Grundschutz++ BES.6.3.'
-- source: DET.3.2
+- source: DET.3.4
   target: SSO-05
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.23): BSI C5:2020 SSO-05 → ISO → Grundschutz++ DET.3.2.'
+  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.23): BSI C5:2020 SSO-05 → ISO → Grundschutz++ DET.3.4.'
 - source: DLS.3.6
   target: SSO-05
   relationship: partial_overlap

@@ -16,7 +16,7 @@ Das Tool implementiert drei BSI-Produkte:
 | Produkt | Version | Scope |
 |---|---|---|
 | **BSI IT-Grundschutz-Kompendium** | Edition 2023 | 10 Schichten, 117 Bausteine, ~360 Anforderungen |
-| **BSI Grundschutz++ (BSI-Standard 300-1)** | Anwenderkatalog 2026-10 | 1000 Anforderungen (Methodik, Risikomanagement, Stand-der-Technik-Kernel), siehe § 14 |
+| **BSI Grundschutz++ (BSI-Standard 300-1)** | Anwenderkatalog, Stand 2026-12-18 | 1014 Anforderungen (Methodik, Risikomanagement, Stand-der-Technik-Kernel), siehe § 14 |
 | **BSI C5 Cloud Computing Compliance Criteria Catalogue** | 2020 + 2026 | Cloud-Sicherheit, 17 Domanen |
 
 ---
@@ -330,8 +330,25 @@ veröffentlicht (CC BY-SA 4.0).
 Der Generator erzeugt Katalog **und** Mappings aus einem festen Commit der BSI-Bibliothek;
 die erzeugten Dateien nicht von Hand ändern, sondern neu generieren.
 
+**Umnummerierung (Dezember 2026).** Das BSI nummeriert Anforderungen zwischen Veröffentlichungen um (72 beim Sprung vom
+Stand 2026-10-22 auf 2026-12-18; eine Kennung kann danach eine andere Anforderung meinen) und führt seit Dezember die
+lesbare Kennung (`GC.1.1`) in der Eigenschaft `label`, die OSCAL-`id` ist `_<UUID>`. Stabil ist die UUID
+(`alt-identifier`, im Katalog als `uuid`). Deshalb gilt: Der Ladebefehl erkennt Zeilen an der UUID (beim Laden eingetragen in
+`dataSourceMapping.gspp.uuid`, für Zeilen aus der ersten Fassung über `ids_2026-10.json`, die nie neu erzeugt wird) und
+benennt sie um; Erfüllungsstände hängen an der Zeile und bleiben bei ihrer Anforderung. Von Hand gepflegte Verweise
+(`derived_review_v1.json`, Prüfurteile für das Kompendium, `config/policy_norm_map.yaml`) folgen der UUID über
+`python3 scripts/library/remap_gspp_ids.py <git-ref der alten Fassung>`; danach die drei Ableitungsskripte erneut laufen
+lassen (Reihenfolge steht im Kopf des Skripts). Nach jedem Neuerzeugen: Diff zwischen alter und neuer Fassung lesen, nicht
+nur die Tests.
+
+**Stand des Neuerzeugens 2026-12-27 (Commit `6d4a2b8`).** 1014 statt 1000 Anforderungen (14 neu, keine zurückgezogen), 72
+umnummeriert, bei 69 Anforderungen der Text geändert, bei 20 das Modalverb. Von den 166 geprüften abgeleiteten Paaren sind
+10 nicht mehr ableitbar, weil das BSI im Mapping ISO 27001 → Grundschutz++ andere Ziele nennt; sie sind aus der Prüfdatei
+entfernt (ein Hinweis, nicht mehr zählend) und warten auf ein neues Urteil. Bei 11 weiteren geprüften Paaren hat sich der Text
+des Ziels geändert; sie bleiben bestätigt und gehören in die nächste Prüfrunde.
+
 **Aufbau.** 95 Methodik-Anforderungen (Praktik GC = Governance und Compliance usw.),
-4 Anforderungen zum Risikomanagement, 901 Kernel-Anforderungen. Jede verschachtelte
+4 Anforderungen zum Risikomanagement, 915 Kernel-Anforderungen. Jede verschachtelte
 Anforderung hat ein eigenes Modalverb und zählt deshalb als eigene Zeile im
 Erfüllungsgrad (keine `parentRequirement`; der OSCAL-Parent steht in
 `dataSourceMapping.gspp.parent`).
@@ -372,7 +389,7 @@ Urteile mit Belegstellen in `derived_review_v1.json`): je Richtung 60 von 151 be
 Eingangs-Mappings das Skript erneut laufen lassen.
 
 **Ergänzung Kompendium → GS++.** Das BSI-Mapping deckt 510 der 1834 Kompendium-Anforderungen ab
-(Stand der BSI-Bibliothek geprüft am 2026-11-07, Commit `c3f3785`: Mapping unverändert seit 2026-07-21).
+(Stand der BSI-Bibliothek: Commit `6d4a2b8` vom 2026-12-18; das BSI hat das Mapping am 2026-12-08 und 2026-12-18 geändert).
 Für die übrigen 1324 schlägt `python3 scripts/library/derive_itgs_gspp_review.py candidates <dir>` je
 Anforderung bis zu zehn GS++-Kandidaten vor: Ziele, die das BSI anderen Anforderungen desselben Bausteins
 gibt, der amtliche Pfad über ISO 27001 (BSI-CRT und BSI-Mapping ISO → GS++) und Textähnlichkeit. Zwei
@@ -449,6 +466,40 @@ das Skript erneut laufen lassen.
 Alle anderen Standards (IT-Grundschutz, C5, NIS-2, DORA, TISAX, SOC 2, ISO 27701, BCM) stehen ebenso
 als Zeilen in der Normtabelle; die früheren angehängten Ergänzungsabschnitte und ihre Kataloge
 wurden mit dem Weben der Richtlinien (Dezember 2026) entfernt.
+
+**Profile.** Das BSI veröffentlicht Profile von Grundschutz++ (Lieferkettensicherheit 164, DIVA 181, WLAN Enterprise 47,
+WLAN Personal und Gastnetze 37, Webserver 45 Anforderungen). Jedes Profil ist eine Auswahl aus den 1014 Anforderungen. In der
+Anforderungsliste (`/compliance/requirement?framework=<Grundschutz++>`) filtert „Nach Profil filtern“ darauf; in die
+Datenbank wird nichts kopiert. Die Auswahl steht in `fixtures/library/catalogues/bsi-grundschutz-plusplus/profiles.json`, erzeugt
+von `python3 scripts/library/build_gspp_profiles.py /tmp/sdt` direkt nach `build_bsi_grundschutz_plusplus.py` (gleicher
+Bibliotheks-Commit, die Kennungen folgen der Umnummerierung; `GsppProfilesTest` schlägt bei Abweichung fehl). Der Entwurf
+„Mindeststandard TLS“ ist bewusst nicht dabei (Entwurf, nur 8 von 17 Anforderungen in Grundschutz++).
+
+---
+
+## 14a. BSI Anforderungen zum Risikomanagement (`BSI-RRM`)
+
+Eigener Katalog mit 41 Anforderungen aus der Stand-der-Technik-Bibliothek (CC BY-SA 4.0; Rahmenwerk `RRM`, Risikobeurteilung
+`RBU`, Risikobehandlung `RBT`, Überwachung, Dokumentation und Kommunikation `RUDK`). Er ist eine Orientierung ohne eigene
+Verbindlichkeit und ergänzt ISO 27001 Kapitel 6.1 und ISO 27005; Grundschutz++ übernimmt nur vier davon (`RISK.1.1`, `RISK.1.3`,
+`RISK.1.5`, `RISK.1.10`, gleiche UUID), die übrigen 37 gibt es nur hier. Ohne Klick ändert sich nichts: Admin > Compliance >
+Frameworks lädt ihn.
+
+| Was | Wo |
+|---|---|
+| Loader | `php bin/console app:load-bsi-risk-management [-u]` (`LoadBsiRiskManagementCommand`) |
+| Katalog | `fixtures/library/catalogues/bsi-risikomanagement/catalogue.json`, erzeugt von `python3 scripts/library/build_bsi_risikomanagement.py /tmp/sdt` |
+| Identität | Die UUID (`alt-identifier`) steht in `dataSourceMapping.rrm.uuid`; bei einer Umnummerierung folgt die Zeile ihrer Anforderung |
+| Nach dem Update | Der Post-Update-Schritt `gspp_catalogue` liest Katalog und Zuordnungen neu ein, falls geladen |
+
+**Zuordnungen.** Eine amtliche BSI-Tabelle für diesen Katalog gibt es nicht. Die vier gemeinsamen Anforderungen (gleiche
+UUID) sind zu Grundschutz++ `equivalent` mit Konfidenz high. Alle anderen Paare stammen aus zwei unabhängigen Gutachten
+(`fixtures/library/mappings/panel_verdicts/bsi-rrm_review_v1.json`, je mit wörtlicher Fundstelle der RRM-Aussage); übernommen
+werden nur Paare, die beide nennen, bei abweichender Beziehung die schwächere (Konfidenz medium): 31 Paare zu ISO 27001:2022
+(Klauseln 5–10 und Annex A, vor allem 6.1.2, 6.1.3, 8.2, 8.3, 9.x) und 20 zu Grundschutz++, je mit Gegenrichtung
+(`bsi-rrm_to_*`, `*_to_bsi-rrm_v1.yaml`). 30 Paare, die nur ein Gutachter nannte, sind verworfen. Erzeugt von
+`python3 scripts/library/build_bsi_rrm_mappings.py` (ohne Bibliotheksklon); `BsiRiskManagementMappingTest` prüft, dass jedes
+Paar von beiden benannt ist und die Kennungen existieren. Der ISO-Teil nennt nur Klauseltitel, keinen Normtext.
 
 ---
 

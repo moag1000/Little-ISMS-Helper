@@ -199,7 +199,7 @@ final class PrivacyStepButtonsTest extends WebTestCase
         self::assertResponseIsSuccessful();
         $data = json_decode((string) $this->client->getResponse()->getContent(), true);
         self::assertSame([], $data['allowed_transitions'], 'a DPO/manager may not complete a management review');
-        self::assertStringContainsString('top management', (string) ($data['withheld_hint'] ?? ''), 'the empty menu names who completes it (#1662)');
+        self::assertStringContainsString('Top management', (string) ($data['withheld_hint'] ?? ''), 'the empty menu names who completes it (#1662)');
     }
 
     #[Test]

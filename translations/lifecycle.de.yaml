@@ -374,14 +374,7 @@ lifecycle:
         no_transitions: 'Keine Statuswechsel verfügbar.'
         load_error: 'Statuswechsel konnten nicht geladen werden.'
         conflict: 'Der Datensatz wurde zwischenzeitlich geändert – die Seite wird neu geladen.'
-        withheld: 'Dieser Schritt ist %roles% vorbehalten.'
-        role:
-            ROLE_TOP_MGMT: 'der Leitung'
-            ROLE_DPO: 'der Datenschutzbeauftragten'
-            ROLE_CISO: 'dem CISO'
-            ROLE_ISB: 'dem ISB'
-            ROLE_MANAGER: 'Managern'
-            ROLE_ADMIN: 'Administratoren'
+        withheld: 'Der nächste Schritt liegt bei: %roles%.'
 
     field:
         status: Status

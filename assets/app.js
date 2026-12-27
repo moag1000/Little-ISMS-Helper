@@ -13,6 +13,9 @@ import './js/fa-alerts.js';
 // _floating_toolbar.html.twig).
 import * as Turbo from '@hotwired/turbo';
 import { auroraTurboConfirm } from './js/turbo-confirm.js';
+import { registerVisitAction } from './js/turbo-stream-visit.js';
+
+registerVisitAction(Turbo);
 
 if (Turbo.config?.forms) {
     Turbo.config.forms.confirm = auroraTurboConfirm;

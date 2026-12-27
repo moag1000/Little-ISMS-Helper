@@ -261,7 +261,12 @@ final class MappingLibraryLoader
             }
         }
 
-        $this->retireDroppedDerivedPairs($sourceTag, $libraryProvenanceSource, $keptPairs);
+        $this->retireDroppedDerivedPairs(
+            $sourceTag,
+            $libraryProvenanceSource,
+            $keptPairs,
+            ($library['provenance']['retire_dropped_pairs'] ?? false) === true,
+        );
         $this->entityManager->flush();
 
         // MQS-Score für jedes geladene Mapping berechnen
@@ -295,13 +300,14 @@ final class MappingLibraryLoader
     /**
      * A derived pair the review dropped (different topics) leaves the library file; its row
      * from an earlier import must not linger as a hint, so it is retired. Only the derived
-     * pivot libraries are pruned, curated libraries keep rows they no longer list.
+     * pivot libraries are pruned, curated libraries keep rows they no longer list, unless the library says
+     * `provenance.retire_dropped_pairs: true` (generated from an official source that moves its targets).
      *
      * @param list<string> $keptPairs "sourceId>targetId" of every pair the file still lists
      */
-    private function retireDroppedDerivedPairs(string $sourceTag, ?string $provenanceSource, array $keptPairs): void
+    private function retireDroppedDerivedPairs(string $sourceTag, ?string $provenanceSource, array $keptPairs, bool $retireDropped = false): void
     {
-        if ($provenanceSource !== ComplianceMapping::PROVENANCE_DERIVED_PIVOT) {
+        if ($provenanceSource !== ComplianceMapping::PROVENANCE_DERIVED_PIVOT && !$retireDropped) {
             return;
         }
         $kept = array_flip($keptPairs);

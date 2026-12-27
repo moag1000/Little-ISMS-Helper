@@ -36,6 +36,7 @@ final class FrameworkCode
         'NIS2UMSUCG',
         'BSI_GRUNDSCHUTZ',
         'BSI-GSPP',
+        'BSI-RRM',
         'GDPR',
         'BDSG',
         'ISO27001',

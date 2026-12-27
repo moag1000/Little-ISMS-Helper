@@ -82,6 +82,24 @@ The above copyright notice and this permission notice shall be included in all c
 
 ---
 
+### BSI Stand-der-Technik-Bibliothek (Grundschutz++)
+
+- **Anwenderkatalog Grundschutz++**, Elementare Gefährdungen (Kennungen und Namen) und die amtlichen Zuordnungen ISO/IEC 27001
+  → Grundschutz++ und IT-Grundschutz-Kompendium → Grundschutz++, © Bundesamt für Sicherheit in der Informationstechnik (BSI),
+  Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0),
+  https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek (Commit in `fixtures/library/catalogues/bsi-grundschutz-plusplus/catalogue.json`).
+  Geändert: Parameter-Platzhalter aufgelöst, Struktur für den Import vereinfacht, Kennungen auf die lesbare Form gebracht,
+  Zuordnungen auf die aktuelle Nummerierung aufgelöst und um eigene Zuordnungen ergänzt (abgeleitete Dateien).
+  Die Dateien `fixtures/library/catalogues/bsi-grundschutz-plusplus/` und die daraus erzeugten Dateien
+  `fixtures/library/mappings/*bsi-gspp*` bleiben unter **CC BY-SA 4.0** (Lizenztext: https://creativecommons.org/licenses/by-sa/4.0/legalcode),
+  getrennt von der AGPL für den Quellcode.
+- **Profile zu Grundschutz++** (Lieferkettensicherheit, DIVA, WLAN Enterprise, WLAN Personal und Gastnetze, Webserver), © Bundesamt für Sicherheit in der
+  Informationstechnik (BSI), CC BY-SA 4.0, https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek —
+  `fixtures/library/catalogues/bsi-grundschutz-plusplus/profiles.json` (Auswahl der Anforderungen je Profil, auf deren Kennungen aufgelöst; bleibt unter CC BY-SA 4.0).
+- **BSI Anforderungen zum Risikomanagement**, © Bundesamt für Sicherheit in der Informationstechnik (BSI), CC BY-SA 4.0,
+  https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek (Commit in `fixtures/library/catalogues/bsi-risikomanagement/catalogue.json`).
+  Geändert: Parameter-Platzhalter aufgelöst, Struktur für den Import vereinfacht. Die Datei bleibt unter **CC BY-SA 4.0**, getrennt von der AGPL.
+
 ### Bundled Geodata (location map)
 
 - **GeoNames** postal codes and places, CC BY 4.0, https://www.geonames.org/ —

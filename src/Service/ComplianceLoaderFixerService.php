@@ -39,6 +39,7 @@ final class ComplianceLoaderFixerService
         'TISAX'           => 'TISAX (VDA-ISA 6.0)',
         'BSI_GRUNDSCHUTZ' => 'BSI IT-Grundschutz',
         'BSI-GSPP'        => 'BSI Grundschutz++ (300-1)',
+        'BSI-RRM'         => 'BSI Risikomanagement',
         'BSI-C5'          => 'BSI C5:2020',
         'BSI-C5-2026'     => 'BSI C5:2026',
         'BSI-AIC4'        => 'BSI AIC4 (2021)',

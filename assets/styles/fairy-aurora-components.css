@@ -104,6 +104,16 @@ main > .container-fluid {
     position: relative;
 }
 
+/* Die Seitenleiste bleibt beim Scrollen stehen (#1662): sticky unter der Kopfleiste, eigene Scrollleiste, wenn der
+   Inhalt höher ist als das Fenster. Unter 768 px ist sie die ausfahrbare Schublade (app.css) und bleibt unberührt. */
+@media (min-width: 768px) {
+    .app-sidebar {
+        position: sticky;
+        top: var(--top-nav-height, 52px);
+        max-height: calc(100vh - var(--top-nav-height, 52px));
+    }
+}
+
 .app-sidebar > * {
     position: relative;
     z-index: 1; /* local stacking-context */
@@ -412,6 +422,12 @@ html[data-theme="dark"] .fa-cyber-btn--danger:not(:hover) {
     flex-direction: column;
     gap: 6px;
     width: 100%;
+}
+
+/* Zeilen im Raster: ein Feld in einer Bootstrap-Spalte hat keinen Abstand nach unten, die Beschriftung des nächsten
+   Feldes klebte am Rahmen darüber (#1662). `.mb-3` an der Spalte gewinnt weiter (Utility mit !important). */
+.row:not([class*="g-"], [class*="gy-"]) > [class*="col"]:has(> .fa-cyber-input) {
+    margin-bottom: var(--space-4);
 }
 
 .fa-cyber-input__header {
@@ -4100,6 +4116,22 @@ button.fa-filter-chip.fa-filter-chip--active {
     background-color: var(--primary) !important;
     color: var(--on-primary) !important;
     border-color: var(--primary-strong) !important;
+}
+/* Im Eingabefeld-Rahmen zeichnet der Rahmen des Felds (Eckmarken, Fokus); das Steuerelement von Tom-Select
+   bekommt keinen zweiten (#1662). */
+.fa-cyber-input .fa-cyber-input__frame .ts-wrapper.ts-wrapper .ts-control {
+    border: 0 !important;
+    border-radius: 0 !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+/* Die leere Auswahl („Vorfall auswählen…") ist der Platzhalter, kein gewählter Eintrag: kein Chip. */
+.ts-wrapper.ts-wrapper.single .ts-control > .item[data-value=""] {
+    background-color: transparent !important;
+    border: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    color: var(--fg-3) !important;
 }
 /* Dropdown panel */
 .ts-dropdown.ts-dropdown,
@@ -7996,6 +8028,10 @@ a.fa-matrix-table__cell:focus-visible {
 
 .fa-form-section__grid--single {
     grid-template-columns: 1fr;
+}
+/* Aufeinanderfolgende Rasterzeilen (Datenpannen-Assistent) hatten keinen Abstand: die Beschriftung klebte am Feld darüber (#1662). */
+.fa-form-section__grid + .fa-form-section__grid {
+    margin-top: 14px;
 }
 
 /* ── Footer ───────────────────────────────────────────────────────────────── */
