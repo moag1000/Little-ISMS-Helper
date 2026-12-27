@@ -1135,8 +1135,9 @@ compliance:
         ocr:
             enter_by_hand: 'Angaben selbst eintragen'
             available_hint: 'OCR ist verfügbar — nach dem Hochladen werden die Zertifikatsfelder automatisch extrahiert, damit Sie sie prüfen und bestätigen können.'
-            job_label: 'Zertifikatsfelder werden extrahiert'
-            job_subtitle: 'OCR-Verarbeitung des hochgeladenen Zertifikats läuft…'
+            job_label: 'Zertifikat lesen'
+            job_subtitle: 'Das hochgeladene Zertifikat wird gelesen. Danach prüfen Sie die erkannten Felder.'
+            next_check_fields: 'Weiter: Felder prüfen'
         confirm_draft:
             title: 'Extrahierte Felder bestätigen'
             subtitle: 'OCR hat die folgenden Felder aus Ihrem hochgeladenen Zertifikat vorbefüllt.'
