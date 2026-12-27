@@ -27,4 +27,19 @@ final class RoleLabelExtension
 
         return $this->translator->getCatalogue()->has($id, 'user') ? $this->translator->trans($id, [], 'user') : $name;
     }
+
+    /** What the role allows, in the language of the page; a self-made role keeps the text its author wrote. */
+    #[AsTwigFunction('role_description')]
+    public function description(string $name, ?string $stored): string
+    {
+        if (str_starts_with($name, 'ROLE_') && $this->translator instanceof TranslatorBagInterface) {
+            // The same texts the role administration shows for the system roles.
+            $id = 'role_management.description.system.' . $name;
+            if ($this->translator->getCatalogue()->has($id, 'role_management')) {
+                return $this->translator->trans($id, [], 'role_management');
+            }
+        }
+
+        return (string) $stored;
+    }
 }
