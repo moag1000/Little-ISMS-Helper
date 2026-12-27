@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Job;
 
+use Symfony\Component\Translation\TranslatableMessage;
 use App\Entity\Tenant;
 use App\Repository\TenantRepository;
 use App\Service\AuditLogger;
@@ -69,11 +70,8 @@ final class ExportPolicyTenantZipJob implements AsyncJobInterface
             includeEvidence: (bool) $ctx->arg('includeEvidence', true),
         );
 
-        $ctx->message(sprintf(
-            'Building Policy-Wizard ZIP audit-pack for tenant "%s"…',
-            (string) ($tenant->getName() ?? $tenant->getCode() ?? $tenant->getId() ?? ''),
-        ));
-        $ctx->progress(1, 2, 'Collecting documents + evidence…');
+        $ctx->message(new TranslatableMessage('export.policy_zip.building', ['%tenant%' => (string) ($tenant->getName() ?? $tenant->getCode() ?? $tenant->getId() ?? '')], 'jobs'));
+        $ctx->progress(1, 2, new TranslatableMessage('export.policy_zip.collecting', [], 'jobs'));
 
         $zip = $this->zipExporter->exportTenantPolicySet($tenant, $options);
 
@@ -103,11 +101,7 @@ final class ExportPolicyTenantZipJob implements AsyncJobInterface
         );
 
         $size = (int) (@filesize($path) ?: 0);
-        $ctx->progress(2, 2, sprintf(
-            'Done. Wrote %s (%d KB).',
-            basename($path),
-            (int) round($size / 1024),
-        ));
+        $ctx->progress(2, 2, new TranslatableMessage('export.policy_zip.done', ['%file%' => basename($path), '%kb%' => (int) round($size / 1024)], 'jobs'));
     }
 
     private function ensureExportDir(string $dir): void

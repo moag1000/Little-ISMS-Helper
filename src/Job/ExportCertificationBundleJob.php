@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Job;
 
+use Symfony\Component\Translation\TranslatableMessage;
 use App\Repository\TenantRepository;
 use App\Service\Export\CertificationBundleExporter;
 use DateTimeImmutable;
@@ -71,19 +72,15 @@ final class ExportCertificationBundleJob implements AsyncJobInterface
 
         $locale = is_string($ctx->arg('locale')) ? (string) $ctx->arg('locale') : 'de';
 
-        $ctx->message(sprintf(
-            'Building certification bundle for tenant "%s" (frameworks: %s)…',
-            (string) $tenant->getName(),
-            implode(', ', $frameworks),
-        ));
-        $ctx->progress(1, 3, 'Generating PDFs + CSVs…');
+        $ctx->message(new TranslatableMessage('export.bundle.building', ['%tenant%' => (string) $tenant->getName(), '%frameworks%' => implode(', ', $frameworks)], 'jobs'));
+        $ctx->progress(1, 3, new TranslatableMessage('export.bundle.generating', [], 'jobs'));
 
         $result = $this->localeSwitcher->runWithLocale(
             $locale,
             fn () => $this->exporter->export($tenant, $frameworks, $asOfDate),
         );
 
-        $ctx->progress(2, 3, 'Assembling ZIP…');
+        $ctx->progress(2, 3, new TranslatableMessage('export.bundle.zip', [], 'jobs'));
 
         $tempPath = (string) $result['path'];
         $finalPath = $this->path($ctx->getJobId());
@@ -101,12 +98,7 @@ final class ExportCertificationBundleJob implements AsyncJobInterface
         $size = (int) (@filesize($finalPath) ?: 0);
         $documentCount = (int) ($result['document_count'] ?? 0);
 
-        $ctx->progress(3, 3, sprintf(
-            'Done. Wrote %s (%d documents, %d KB).',
-            $result['filename'] ?? basename($finalPath),
-            $documentCount,
-            (int) round($size / 1024),
-        ));
+        $ctx->progress(3, 3, new TranslatableMessage('export.bundle.done', ['%file%' => (string) ($result['filename'] ?? basename($finalPath)), '%documents%' => $documentCount, '%kb%' => (int) round($size / 1024)], 'jobs'));
     }
 
     private function ensureExportDir(string $dir): void

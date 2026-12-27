@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Job;
 
+use Symfony\Component\Translation\TranslatableMessage;
 use App\Entity\Risk;
 use App\Entity\User;
 use App\Repository\RiskRepository;
@@ -63,8 +64,8 @@ final class ExportRisksJob implements AsyncJobInterface
         $owner = $ctx->arg('owner');
 
         $ctx->message($tenant !== null
-            ? sprintf('Loading risks for tenant "%s"…', $tenant->getName())
-            : 'Loading risks of all tenants (instance-wide SUPER_ADMIN export)…');
+            ? new TranslatableMessage('export.risks.loading_tenant', ['%tenant%' => (string) $tenant->getName()], 'jobs')
+            : new TranslatableMessage('export.risks.loading_all', [], 'jobs'));
 
         // null tenant = explicit instance-wide export (SUPER_ADMIN without tenant only)
         $risks = $tenant !== null
@@ -99,7 +100,7 @@ final class ExportRisksJob implements AsyncJobInterface
         $risks = array_values($risks);
 
         $total = count($risks);
-        $ctx->progress(0, max($total, 1), sprintf('Building CSV for %d risk(s)…', $total));
+        $ctx->progress(0, max($total, 1), new TranslatableMessage('export.risks.building', ['%count%' => $total], 'jobs'));
 
         $treatmentMap = [
             'accept' => 'Akzeptieren',
@@ -192,7 +193,7 @@ final class ExportRisksJob implements AsyncJobInterface
                 fputcsv($handle, array_map([CsvSanitizer::class, 'sanitize'], $row), ';', escape: '\\');
 
                 if (($i + 1) % 50 === 0 || $i + 1 === $total) {
-                    $ctx->progress($i + 1, max($total, 1), sprintf('Wrote %d / %d row(s)…', $i + 1, $total));
+                    $ctx->progress($i + 1, max($total, 1), new TranslatableMessage('export.wrote', ['%done%' => $i + 1, '%total%' => $total], 'jobs'));
                 }
             }
         } finally {
@@ -200,12 +201,7 @@ final class ExportRisksJob implements AsyncJobInterface
         }
 
         $size = (int) (@filesize($path) ?: 0);
-        $ctx->progress($total, max($total, 1), sprintf(
-            'Done. Wrote %d risk(s) → %s (%d KB).',
-            $total,
-            basename($path),
-            (int) round($size / 1024),
-        ));
+        $ctx->progress($total, max($total, 1), new TranslatableMessage('export.risks.done', ['%count%' => $total, '%file%' => basename($path), '%kb%' => (int) round($size / 1024)], 'jobs'));
     }
 
     private function ensureExportDir(string $dir): void

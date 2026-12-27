@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Job;
 
+use Symfony\Component\Translation\TranslatableMessage;
 use App\Entity\Risk;
 use App\Entity\Tenant;
 use App\Repository\AssetRepository;
@@ -52,11 +53,11 @@ final class ExportAnalyticsJob implements AsyncJobInterface
 
         $tenant = $this->tenantScope->resolve($ctx);
 
-        $ctx->message(sprintf('Loading %s dataset…', $type));
+        $ctx->message(new TranslatableMessage('export.analytics.loading', ['%type%' => $type], 'jobs'));
         $rows = $this->rows($type, $tenant);
 
         $total = max(count($rows) - 1, 0); // exclude header for progress display
-        $ctx->progress(0, max($total, 1), sprintf('Writing %d row(s) to CSV…', $total));
+        $ctx->progress(0, max($total, 1), new TranslatableMessage('export.analytics.writing', ['%count%' => $total], 'jobs'));
 
         $path = $this->path($ctx->getJobId());
         $this->ensureExportDir(dirname($path));
@@ -71,7 +72,7 @@ final class ExportAnalyticsJob implements AsyncJobInterface
             foreach ($rows as $i => $row) {
                 fputcsv($handle, array_map([CsvSanitizer::class, 'sanitize'], $row), escape: '\\');
                 if ($i > 0 && ($i % 100 === 0 || $i === count($rows) - 1)) {
-                    $ctx->progress($i, max($total, 1), sprintf('Wrote %d / %d row(s)…', $i, $total));
+                    $ctx->progress($i, max($total, 1), new TranslatableMessage('export.wrote', ['%done%' => $i, '%total%' => $total], 'jobs'));
                 }
             }
         } finally {
@@ -79,13 +80,7 @@ final class ExportAnalyticsJob implements AsyncJobInterface
         }
 
         $size = (int) (@filesize($path) ?: 0);
-        $ctx->progress($total, max($total, 1), sprintf(
-            'Done. Wrote %d %s row(s) → %s (%d KB).',
-            $total,
-            $type,
-            basename($path),
-            (int) round($size / 1024),
-        ));
+        $ctx->progress($total, max($total, 1), new TranslatableMessage('export.analytics.done', ['%count%' => $total, '%type%' => $type, '%file%' => basename($path), '%kb%' => (int) round($size / 1024)], 'jobs'));
     }
 
     /**

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Job;
 
 use App\Service\Job\JobStatusService;
+use Symfony\Contracts\Translation\TranslatableInterface;
 
 /**
  * Runtime context passed to an async job during execution.
@@ -58,7 +59,7 @@ final class JobContext
      * Update progress counters (and optionally a message) on the status file.
      * Call this inside processing loops to give meaningful UI feedback.
      */
-    public function progress(int $current, int $total, ?string $message = null): void
+    public function progress(int $current, int $total, string|TranslatableInterface|null $message = null): void
     {
         $this->statusService->updateProgress($this->jobId, $current, $total, $message);
     }
@@ -66,7 +67,7 @@ final class JobContext
     /**
      * Update the free-text status message without changing counters.
      */
-    public function message(string $text): void
+    public function message(string|TranslatableInterface $text): void
     {
         $this->statusService->updateProgress(
             $this->jobId,

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Job;
 
+use Symfony\Component\Translation\TranslatableMessage;
 use App\Repository\TenantRepository;
 use App\Service\Export\CertificationBundleExporter;
 use DateTimeImmutable;
@@ -70,7 +71,7 @@ final class ExportKonzernCertificationBundleJob implements AsyncJobInterface
             try {
                 $asOfDate = new DateTimeImmutable($rawAsOf);
             } catch (\Throwable $e) {
-                $ctx->message('Ignoring invalid asOfDate: ' . $e->getMessage());
+                $ctx->message(new TranslatableMessage('export.konzern.bad_date', ['%error%' => $e->getMessage()], 'jobs'));
                 $asOfDate = null;
             }
         }
@@ -92,19 +93,15 @@ final class ExportKonzernCertificationBundleJob implements AsyncJobInterface
 
         $locale = is_string($ctx->arg('locale')) ? (string) $ctx->arg('locale') : 'de';
 
-        $ctx->message(sprintf(
-            'Building Konzern certification bundle for holding "%s" (frameworks: %s)…',
-            (string) $tenant->getName(),
-            implode(', ', $frameworks),
-        ));
-        $ctx->progress(1, 3, 'Aggregating per-subsidiary bundles…');
+        $ctx->message(new TranslatableMessage('export.konzern.building', ['%tenant%' => (string) $tenant->getName(), '%frameworks%' => implode(', ', $frameworks)], 'jobs'));
+        $ctx->progress(1, 3, new TranslatableMessage('export.konzern.aggregating', [], 'jobs'));
 
         $result = $this->localeSwitcher->runWithLocale(
             $locale,
             fn () => $this->exporter->exportKonzern($tenant, $frameworks, $asOfDate, $includeOnly),
         );
 
-        $ctx->progress(2, 3, 'Assembling Konzern ZIP…');
+        $ctx->progress(2, 3, new TranslatableMessage('export.konzern.zip', [], 'jobs'));
 
         $tempPath = (string) $result['path'];
         $finalPath = $this->path($ctx->getJobId());
@@ -122,13 +119,7 @@ final class ExportKonzernCertificationBundleJob implements AsyncJobInterface
         $documentCount = (int) ($result['document_count'] ?? 0);
         $subsidiaryCount = (int) ($result['subsidiary_count'] ?? 0);
 
-        $ctx->progress(3, 3, sprintf(
-            'Done. Wrote %s (%d subsidiaries, %d documents, %d KB).',
-            $result['filename'] ?? basename($finalPath),
-            $subsidiaryCount,
-            $documentCount,
-            (int) round($size / 1024),
-        ));
+        $ctx->progress(3, 3, new TranslatableMessage('export.konzern.done', ['%file%' => (string) ($result['filename'] ?? basename($finalPath)), '%subsidiaries%' => $subsidiaryCount, '%documents%' => $documentCount, '%kb%' => (int) round($size / 1024)], 'jobs'));
     }
 
     private function ensureExportDir(string $dir): void

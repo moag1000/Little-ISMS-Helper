@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Job;
 
+use Symfony\Component\Translation\TranslatableMessage;
 use App\Exception\Tenant\TenantNotFoundException;
 use App\Service\Job\JobTenantScope;
 use App\Service\Privacy\Art30Register;
@@ -35,7 +36,7 @@ final class ExportProcessingActivityVvtJob implements AsyncJobInterface
 
     public function run(JobContext $ctx): void
     {
-        $ctx->message('Loading VVT dataset…');
+        $ctx->message(new TranslatableMessage('export.vvt.loading', [], 'jobs'));
         // The VVT is per organisation (GDPR Art. 30) — no instance-wide variant.
         $tenant = $this->tenantScope->resolve($ctx)
             ?? throw new TenantNotFoundException(null, 'The VVT export needs an organisation scope.');
@@ -44,7 +45,7 @@ final class ExportProcessingActivityVvtJob implements AsyncJobInterface
         $activities = $exportData['processing_activities'] ?? [];
         $total = count($activities);
 
-        $ctx->progress(0, max($total, 1), sprintf('Building VVT CSV for %d activity record(s)…', $total));
+        $ctx->progress(0, max($total, 1), new TranslatableMessage('export.vvt.building', ['%count%' => $total], 'jobs'));
 
         $path = $this->path($ctx->getJobId());
         $this->ensureExportDir(dirname($path));
@@ -64,7 +65,7 @@ final class ExportProcessingActivityVvtJob implements AsyncJobInterface
                 fputcsv($handle, array_map([CsvSanitizer::class, 'sanitize'], $row), escape: '\\');
 
                 if (($i + 1) % 50 === 0 || $i + 1 === $total) {
-                    $ctx->progress($i + 1, max($total, 1), sprintf('Wrote %d / %d activity row(s)…', $i + 1, $total));
+                    $ctx->progress($i + 1, max($total, 1), new TranslatableMessage('export.wrote', ['%done%' => $i + 1, '%total%' => $total], 'jobs'));
                 }
             }
         } finally {
@@ -72,12 +73,7 @@ final class ExportProcessingActivityVvtJob implements AsyncJobInterface
         }
 
         $size = (int) (@filesize($path) ?: 0);
-        $ctx->progress($total, max($total, 1), sprintf(
-            'Done. Wrote %d processing activity record(s) → %s (%d KB).',
-            $total,
-            basename($path),
-            (int) round($size / 1024),
-        ));
+        $ctx->progress($total, max($total, 1), new TranslatableMessage('export.vvt.done', ['%count%' => $total, '%file%' => basename($path), '%kb%' => (int) round($size / 1024)], 'jobs'));
     }
 
     private function ensureExportDir(string $dir): void
