@@ -96,8 +96,10 @@ und stehen mit Administrator und Person im Audit-Log (`mfa_token_deleted`); den 
 - **Neues Risiko: Restrisiko startet „noch nicht bewertet“ statt 1 × 1 (#1660).** Die Spalten dürfen leer sein (Migration läuft nach dem Update von selbst); bestehende Risiken behalten ihre Werte. Liste und Kopf zeigen „noch offen“, solange das Restrisiko fehlt; REST/MCP liefern `null`. Der Antrag auf Risikoakzeptanz nennt fehlenden Risikoappetit oder fehlende Restrisiko-Bewertung schon beim Öffnen, mit Link, und behält bei Ablehnung die eingetippte Begründung.
 - **TISAX: neues Register „TISAX-Labels“ (nur mit Modul TISAX).** Je Prüfziel eines Scopes ein Eintrag mit Scope-ID, Datum
   des Abschlussgesprächs, verknüpften Standorten, Prüfdienstleister und Nachweisen; die nächste Prüfung (Gültigkeit drei Jahre)
-  erscheint in den Fristen. Es gibt nichts zu migrieren und nichts zu tun; wer TISAX nutzt, trägt seine Labels dort ein
-  ([TISAX-Onboarding](docs/user-guide/TISAX_ONBOARDING.md) 4a).
+  erscheint in den Fristen. Die nächste Prüfung steht standardmäßig auf 24 Monate (Beginn der Erneuerung, das Handbuch rät zu mindestens einem Jahr
+  Vorlauf vor Ablauf der drei Jahre). Es gibt nichts zu migrieren und nichts zu tun; wer TISAX nutzt, trägt seine Labels dort ein
+  ([TISAX-Onboarding](docs/user-guide/TISAX_ONBOARDING.md) 4a). Die Namen der elementaren Gefährdungen G 0.14 und G 0.28 sind an die BSI-Schreibweise
+  angeglichen und werden beim Update von selbst nachgezogen.
 - **4-Augen-Eingang: Knopf „Freigeben“ nur für Personen, die bestätigen dürfen (#1656).** Wer die Anfrage gestellt hat, sieht sie in „Mein Tag“ und im Eingang als „wartet auf Gegenzeichnung“ ohne Knopf; Personen ohne die Rolle des Schritts sehen sie nicht und zählen sie nicht im Zähler. Der Eingang zeigt Vorgang, Datensatz mit Link, Statuswechsel und Begründung statt des gespeicherten JSON. Keine Betreiberaktion nötig.
 - **BSI 200-3: Risiken benennen die elementare Gefährdung, neue Übersicht je Zielobjekt.** Mit dem Modul BSI IT-Grundschutz
   hat das Risikoformular das Feld „Elementare Gefährdung (BSI 200-3)“, und unter IT-Grundschutz gibt es die Seite „Elementare

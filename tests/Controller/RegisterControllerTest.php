@@ -153,6 +153,7 @@ final class RegisterControllerTest extends WebTestCase
         $off = $this->user($without, ['ROLE_MANAGER']);
         $on = $this->user($with, ['ROLE_MANAGER']);
         $entry = $this->entry($with, RegisterType::TISAX_LABEL, 'Frankfurt 2026');
+        $entry->setCategory('special_data');
         $this->em->flush();
 
         $this->client->loginUser($off);
@@ -172,6 +173,9 @@ final class RegisterControllerTest extends WebTestCase
         self::assertStringContainsString('tisax_label', (string) $this->client->getResponse()->getContent());
         $this->client->request('GET', '/de/register/entry/' . $entry->getId());
         self::assertResponseIsSuccessful();
+        $content = (string) $this->client->getResponse()->getContent();
+        self::assertStringContainsString('Datenschutz', $content, 'special data is assessed against the data protection catalogue');
+        self::assertStringContainsString('Data (AL 2)', $content, 'special data brings the label Data');
     }
 
     #[Test]
