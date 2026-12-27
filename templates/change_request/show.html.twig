@@ -41,8 +41,8 @@
         status: _status,
         actions: _actions,
         facts: [
-            { label: 'show.status.priority'|trans({}, 'messages'), value: change_request.priority },
-            { label: 'show.status.type'|trans({}, 'messages'), value: change_request.changeType },
+            { label: 'show.status.priority'|trans({}, 'messages'), value: change_request.priority|status_label },
+            { label: 'show.status.type'|trans({}, 'messages'), value: ('change_request.change_type.' ~ change_request.changeType)|trans({}, 'change_requests') },
             { label: 'change_request.field.requested_by'|trans({}, 'change_requests'), value: change_request.requestedBy },
             { label: 'change_request.field.planned_implementation'|trans({}, 'change_requests'), value: change_request.plannedImplementationDate ? change_request.plannedImplementationDate|fa_date : null },
         ],

@@ -25,6 +25,7 @@ crisis_team:
         team_name: 'Team Name'
         description: Description
         team_type: 'Team Type'
+        deputies: Deputies
         is_active: Active
         team_leader: 'Team Leader'
         team_leader_person: 'Team Leader (Person)'

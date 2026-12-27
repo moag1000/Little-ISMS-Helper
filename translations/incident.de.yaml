@@ -95,11 +95,11 @@ incident:
   status:
     open: Offen
     in_progress: In Bearbeitung
-    resolved: Gelöst
+    resolved: Behoben
     closed: Abgeschlossen
     reported: Gemeldet
     in_investigation: In Untersuchung
-    in_resolution: In Lösung
+    in_resolution: In Behebung
   nis2_timeline:
     title: NIS2 Meldezeitplan (Artikel 23)
     description: Gemäß NIS2-Richtlinie (EU 2022/2555) müssen bedeutende Vorfälle innerhalb
@@ -310,7 +310,7 @@ incident:
     cross_border_impact: Hat der Vorfall Auswirkungen auf andere EU-Mitgliedstaaten?
     affected_users_count: Geschätzte Anzahl betroffener Nutzer/Kunden
     national_authority: Zuständige nationale Behörde (z.B. BSI in Deutschland)
-    data_breach_occurred: 'Wenn aktiviert, sollten Sie zusätzlich eine Datenpanne unter Privacy/GDPR → Datenpannen erfassen. Dies löst KEINE automatische Erstellung aus — Sie müssen die Datenpanne separat melden.'
+    data_breach_occurred: 'Wenn aktiviert: Beim Speichern wird ein Entwurf der Datenpanne vorbelegt angelegt; die 72-Stunden-Frist (Art. 33 DSGVO) läuft ab dem Zeitpunkt der Erkennung.'
     resolution_after_investigation: Typischerweise erst nach Abschluss der Untersuchung
       ausfüllen
     root_cause_vs_corrective: 'Root-Cause = WARUM ist es passiert (Ursachen-Analyse, technisch/organisatorisch). Corrective-Action = WAS unternehmen wir, damit es nicht wieder passiert. Beide Felder gehören zusammen, sind aber nicht austauschbar — bei externen Audits (ISO 27001 Kl. 10.2) werden beide getrennt geprüft.'

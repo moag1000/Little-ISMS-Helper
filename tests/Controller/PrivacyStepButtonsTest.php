@@ -166,6 +166,43 @@ final class PrivacyStepButtonsTest extends WebTestCase
     }
 
     #[Test]
+    public function aRefusedBreachSaveSaysWhatIsMissingAndTheFirstCaptureIsPrefilled(): void
+    {
+        $service = static::getContainer()->get(\App\Service\DataBreachService::class);
+        static::getContainer()->get(\App\Service\TenantContext::class)->setCurrentTenant($this->tenant);
+        $breach = $service->prepareNewBreach();
+        $service->prefillResponsible($breach, $this->dpo);
+        self::assertNull($breach->getDataProtectionOfficer(), 'two data protection officers: nobody is guessed');
+
+        $this->secondDpo->setIsActive(false);
+        $this->em->flush();
+        $resolver = static::getContainer()->get(\App\Service\Responsibility\ResponsibilityResolver::class);
+        \Closure::fromCallable([$resolver, 'reset'])();
+        $breach = $service->prepareNewBreach();
+        $service->prefillResponsible($breach, $this->dpo);
+        self::assertSame($this->dpo->getId(), $breach->getDataProtectionOfficer()?->getId(), 'the one officer is entered beforehand (#1651)');
+
+        $this->client->request('POST', '/en/data-breach/new', ['data_breach' => ['_token' => 'csrf-token']], [], ['HTTP_ORIGIN' => 'http://localhost', 'HTTP_REFERER' => 'http://localhost/']);
+        self::assertResponseStatusCodeSame(422);
+        self::assertStringContainsString('The form was not saved', (string) $this->client->getResponse()->getContent(), 'a refused save names what is missing at the top');
+    }
+
+    #[Test]
+    public function anEmptyStatusMenuSaysWhoMayDoTheStep(): void
+    {
+        $review = (new \App\Entity\ManagementReview())->setTitle('MR')->setReviewDate(new \DateTime('+1 day'));
+        $review->setTenant($this->tenant);
+        $this->em->persist($review);
+        $this->em->flush();
+
+        $this->client->request('GET', '/lifecycle/management-review/' . $review->getId() . '/allowed-transitions');
+        self::assertResponseIsSuccessful();
+        $data = json_decode((string) $this->client->getResponse()->getContent(), true);
+        self::assertSame([], $data['allowed_transitions'], 'a DPO/manager may not complete a management review');
+        self::assertStringContainsString('top management', (string) ($data['withheld_hint'] ?? ''), 'the empty menu names who completes it (#1662)');
+    }
+
+    #[Test]
     public function notifyingTheAuthorityDoesNotWaitForASecondPerson(): void
     {
         $breach = (new DataBreach())->setTenant($this->tenant)->setReferenceNumber('B-' . uniqid())->setTitle('Panne')

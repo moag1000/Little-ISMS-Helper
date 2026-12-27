@@ -19,7 +19,7 @@ scheduled_report.form.day_of_month: 'Day of Month'
 scheduled_report.form.day_of_month_help: 'Only for monthly reports (1-28)'
 scheduled_report.form.recipients: Recipients
 scheduled_report.form.recipients_placeholder: 'Enter email addresses (one per line or comma-separated)'
-scheduled_report.form.recipients_help: 'Enter one or more email addresses'
+scheduled_report.form.recipients_help: 'One or more email addresses. Recipients need an active account in this organisation with at least the Manager role.'
 scheduled_report.form.configuration: Configuration
 scheduled_report.form.schedule_settings: 'Schedule Settings'
 scheduled_report.form.output_settings: 'Output Settings'

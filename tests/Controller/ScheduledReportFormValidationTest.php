@@ -100,7 +100,8 @@ class ScheduledReportFormValidationTest extends KernelTestCase
         self::assertFalse($form->isValid(), 'Form must reject recipient below ROLE_MANAGER.');
 
         $errors = (string) $form->getErrors(true, true);
-        self::assertStringContainsString('role_too_low', $errors);
+        self::assertStringContainsString('Mindestrolle ROLE_MANAGER', $errors, 'the refusal is worded, not a raw key (#1661)');
+        self::assertStringNotContainsString('form.recipient', $errors);
     }
 
     #[Test]

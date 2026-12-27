@@ -168,7 +168,7 @@ training:
         flash_saved: '%count% neue Pflichtteilnehmer zugewiesen.'
         flash_not_mandatory: 'Training ist nicht als Pflicht markiert — Audience-Picker übersprungen.'
     low_completion_rate:
-        title: 'Pflichttraining: Abschlussquote bei %rate%%%'
+        title: 'Pflichttraining: Abschlussquote bei %rate%%'
         body: 'Nur %completed% von %total% Teilnehmenden haben das Pflichttraining abgeschlossen (%rate%%). ISO 27001 A.6.3 / Cl. 7.3: Nachweise einholen.'
         action: 'Ausstehende Teilnehmer erinnern'
 

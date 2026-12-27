@@ -1006,6 +1006,11 @@ data_breach:
         risk_level: '<strong>🎯 Risikostufe für Betroffene</strong><br><em>Frage: Welches Risiko besteht für die Rechte und Freiheiten der Betroffenen?</em><br><br>Bewerten Sie das Risiko basierend auf:<br>• Art der Daten (sensibel?)<br>• Menge der Betroffenen<br>• Mögliche Folgen (Identitätsdiebstahl?)<br><br><em>Ab "Hoch" → Meldung an Aufsichtsbehörde erforderlich (Art. 33)</em>'
     data_categories:
         personal_identification: 'Personenidentifikation (Name, ID-Nr.)'
+        identification: 'Personenidentifikation (Name, ID-Nr.)'
+        contact: 'Kontaktdaten (Adresse, E-Mail, Telefon)'
+        financial: 'Finanzdaten (Bankverbindung, Kreditkarte)'
+        health: Gesundheitsdaten
+        behavioral: Verhaltensdaten
         contact_information: 'Kontaktdaten (Adresse, E-Mail, Telefon)'
         financial_data: 'Finanzdaten (Bankverbindung, Kreditkarte)'
         health_data: 'Gesundheitsdaten'

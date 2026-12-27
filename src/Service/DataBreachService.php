@@ -34,6 +34,7 @@ final class DataBreachService
         private readonly AuditLogger $auditLogger,
         private readonly LoggerInterface $logger,
         private readonly LifecycleTransitionInterface $lifecycleService,
+        private readonly ?\App\Service\Responsibility\ResponsibilityResolver $responsibility = null,
     ) {
     }
 
@@ -59,6 +60,26 @@ final class DataBreachService
         $dataBreach->setRequiresSubjectNotification(false);
 
         return $dataBreach;
+    }
+
+    /**
+     * The first capture of a breach must not fail on two people nobody thought of while the 72 hours run (#1651):
+     * the one data protection officer of the organisation (when there is exactly one) and the person who registers
+     * the breach as assessor are entered beforehand; both stay changeable.
+     */
+    public function prefillResponsible(DataBreach $breach, ?User $actor): void
+    {
+        $tenant = $breach->getTenant();
+        if ($this->responsibility instanceof \App\Service\Responsibility\ResponsibilityResolver && $tenant instanceof Tenant
+            && $breach->getDataProtectionOfficer() === null && $breach->getDataProtectionOfficerPerson() === null) {
+            $dpos = $this->responsibility->usersHolding($tenant, 'ROLE_DPO');
+            if (count($dpos) === 1) {
+                $breach->setDataProtectionOfficer($dpos[0]);
+            }
+        }
+        if ($breach->getAssessorPerson() === null && $actor instanceof User && $actor->getLinkedPerson() !== null) {
+            $breach->setAssessorPerson($actor->getLinkedPerson());
+        }
     }
 
     /**

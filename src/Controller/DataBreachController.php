@@ -149,6 +149,7 @@ class DataBreachController extends AbstractController
     {
         // Create a new breach with tenant and reference number pre-set
         $breach = $this->dataBreachService->prepareNewBreach();
+        $this->dataBreachService->prefillResponsible($breach, $this->getUser() instanceof \App\Entity\User ? $this->getUser() : null);
 
         // Pre-fill from linked Incident (GDPR Art. 33 trigger)
         $fromIncidentId = $request->query->getInt('from_incident', 0);
