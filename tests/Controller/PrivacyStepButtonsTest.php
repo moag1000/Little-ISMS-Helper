@@ -176,7 +176,8 @@ final class PrivacyStepButtonsTest extends WebTestCase
 
         $this->secondDpo->setIsActive(false);
         $this->em->flush();
-        static::getContainer()->get(\App\Service\Responsibility\ResponsibilityResolver::class)->reset();
+        $resolver = static::getContainer()->get(\App\Service\Responsibility\ResponsibilityResolver::class);
+        \Closure::fromCallable([$resolver, 'reset'])();
         $breach = $service->prepareNewBreach();
         $service->prefillResponsible($breach, $this->dpo);
         self::assertSame($this->dpo->getId(), $breach->getDataProtectionOfficer()?->getId(), 'the one officer is entered beforehand (#1651)');
