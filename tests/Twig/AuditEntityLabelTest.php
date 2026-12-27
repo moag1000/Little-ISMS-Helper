@@ -37,4 +37,21 @@ final class AuditEntityLabelTest extends KernelTestCase
         self::assertSame('Crisis team', $extension->entityLabel('CrisisTeam'));
         self::assertSame('Some new thing', $extension->entityLabel('SomeNewThing'), 'an unlisted type is split into words');
     }
+
+    /** #1661: the detail page of an entry had "Titel", "Untertitel", "Old Values" as texts in the German file. */
+    #[Test]
+    public function theDetailPageTextsAreWordsOfEachLanguageNotPlaceholders(): void
+    {
+        self::bootKernel();
+        $translator = self::getContainer()->get(TranslatorInterface::class);
+        foreach (['title', 'detail.subtitle', 'entry', 'changes', 'old_values', 'new_values'] as $key) {
+            $de = $translator->trans('audit_log.' . $key, ['%id%' => 7], 'audit_log', 'de');
+            $en = $translator->trans('audit_log.' . $key, ['%id%' => 7], 'audit_log', 'en');
+            self::assertNotSame($de, $en, $key . ' reads the same in both languages');
+            self::assertNotContains($de, ['Titel', 'Untertitel', 'Entry', 'Changes', 'Old Values', 'New Values'], $key);
+        }
+        self::assertStringContainsString('7', $translator->trans('audit_log.entry', ['%id%' => 7], 'audit_log', 'de'), 'the entry number is shown');
+        self::assertSame('1 Eintrag', $translator->trans('entity_history.entry_count', ['%count%' => 1], 'messages', 'de'));
+        self::assertSame('3 Einträge', $translator->trans('entity_history.entry_count', ['%count%' => 3], 'messages', 'de'));
+    }
 }

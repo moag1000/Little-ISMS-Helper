@@ -546,7 +546,7 @@ email_notification:
 entity_history:
     title: 'Entity History'
     section: History
-    entry_count: '%count% entries'
+    entry_count: '%count% entry|%count% entries'
     show_details: 'Show details'
     no_entries: 'No entries available'
     subtitle: 'Change history and audit trail'
