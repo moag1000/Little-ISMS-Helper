@@ -254,7 +254,7 @@ sie nicht, verdankt ihnen aber Anregungen.
 - **[microsoft/data-protection-mapping-project](https://github.com/microsoft/data-protection-mapping-project):**
   Mapping-Daten zu Datenschutzgesetzen (archiviert).
 - **[BSI Stand-der-Technik-Bibliothek](https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek):** die amtliche, maschinenlesbare
-  Quelle (OSCAL) für den Anwenderkatalog Grundschutz++ und die Zuordnungen ISO 27001 und Kompendium → Grundschutz++, CC BY-SA 4.0
+  Quelle (OSCAL) für den Anwenderkatalog Grundschutz++, die BSI-Anforderungen zum Risikomanagement und die Zuordnungen ISO 27001 und Kompendium → Grundschutz++, CC BY-SA 4.0
   (Nennung in [NOTICE.md](NOTICE.md)). Dieses Projekt erzeugt daraus seinen Katalog.
 - **[coolstartnow/isms-builder](https://github.com/coolstartnow/isms-builder):** selbst gehostetes ISMS für ISO 27001, NIS2,
   DSGVO und IT-Grundschutz.

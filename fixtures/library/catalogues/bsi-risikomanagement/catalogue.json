@@ -1,0 +1,484 @@
+{
+ "source": {
+  "title": "BSI Anforderungen zum Risikomanagement",
+  "publisher": "Bundesamt für Sicherheit in der Informationstechnik (BSI)",
+  "version": "2026-12-17T14:06:49Z",
+  "last_modified": "2026-12-17T14:06:49Z",
+  "repository": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek",
+  "commit": "6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5",
+  "path": "control_layer/Risikomanagement/BSI-Anforderungen-zum-Risikomanagement-catalog.json",
+  "license": "CC BY-SA 4.0",
+  "attribution": "BSI Anforderungen zum Risikomanagement © Bundesamt für Sicherheit in der Informationstechnik, CC BY-SA 4.0. Inhalt unverändert übernommen; Parameter-Platzhalter aufgelöst, Struktur für den Import vereinfacht."
+ },
+ "groups": [
+  {
+   "id": "RRM",
+   "title": "Rahmenwerk des Risikomanagements"
+  },
+  {
+   "id": "RBU",
+   "title": "Risikobeurteilung"
+  },
+  {
+   "id": "RBT",
+   "title": "Risikobehandlung"
+  },
+  {
+   "id": "RUDK",
+   "title": "Risikoüberwachung, -dokumentation und -kommunikation"
+  }
+ ],
+ "requirements": [
+  {
+   "id": "RRM.1",
+   "parent": null,
+   "topic": "RRM",
+   "title": "Risikomanagementstrategie",
+   "statement": "Risikomanagement MUSS eine Strategie zum Umgang mit Informations- und Cybersicherheitsrisiken als Bestandteil des institutionsweiten Risikomanagements verankern.",
+   "guidance": "Die Strategie beschreibt die Ziele und Grundsätze des Umgangs mit Informations- und Cybersicherheitsrisiken. Sie berücksichtigt den institutionellen Kontext, die Anforderungen interessierter Parteien sowie Risikoappetit und Risikotoleranz. Sie kann Teil der Institutionsstrategie oder der Informationssicherheitsleitlinie sein. Die Strategie richtet das Risikomanagement auf vorausschauende Entscheidungen, eine gezielte Beeinflussung der Risikolage und die Stärkung der Widerstandsfähigkeit der Institution aus.",
+   "modal_verb": "MUSS",
+   "sec_level": "normal-SdT",
+   "uuid": "cae95832-a79a-4da8-8b7a-3fc1c3a306df"
+  },
+  {
+   "id": "RRM.2",
+   "parent": null,
+   "topic": "RRM",
+   "title": "Autorisierung der Risikomanagementstrategie",
+   "statement": "Risikomanagement SOLLTE die Risikomanagementstrategie durch die Institutionsleitung gesondert autorisieren.",
+   "guidance": "Die Institutionsleitung bestätigt die Ziele und Grundsätze der Strategie und deren Übereinstimmung mit den strategischen Zielen der Institution. Dazu gehören Risikoappetit, Risikotoleranz und die Grundsätze der Risikobehandlung.",
+   "modal_verb": "SOLLTE",
+   "sec_level": "normal-SdT",
+   "uuid": "ae66317a-5c2d-4926-ae33-c57285afa2bf"
+  },
+  {
+   "id": "RRM.3",
+   "parent": null,
+   "topic": "RRM",
+   "title": "Bekanntmachung der Risikomanagementstrategie",
+   "statement": "Risikomanagement MUSS die relevanten interessierten Parteien über die Ziele und Festlegungen der Risikomanagementstrategie informieren.",
+   "guidance": "Die Informationen werden entsprechend den Aufgaben und dem Informationsbedarf der interessierten Parteien aufbereitet. Bestehende Kommunikationswege können genutzt werden. Auch Änderungen der Strategie werden bekannt gemacht.",
+   "modal_verb": "MUSS",
+   "sec_level": "normal-SdT",
+   "uuid": "5863c37f-22b8-4b43-96ea-9cf9abcded1c"
+  },
+  {
+   "id": "RRM.4",
+   "parent": null,
+   "topic": "RRM",
+   "title": "Risikoeigentümer",
+   "statement": "Risikomanagement MUSS die Rolle des Risikoeigentümers mit den notwendigen Aufgaben, Zuständigkeiten und Entscheidungsbefugnissen mit den notwendigen Aufgaben und Befugnissen verankern.",
+   "guidance": "Risikoeigentümer überwachen die ihnen zugeordneten Risiken, wählen Behandlungsoptionen aus und geben die Umsetzungsplanung im Rahmen ihrer Befugnisse frei. In der Regel übernimmt der Eigentümer des betroffenen Geschäftsprozesses diese Rolle; bei übergreifenden Risiken richtet sich die Zuordnung nach den Verantwortungsbereichen und Befugnissen. Die Befugnisse richten sich nach RRM.5; darüber hinausgehende Entscheidungen werden eskaliert. Operative Maßnahmenumsetzung und Autorisierung der Risikoakzeptanz (RBT.8.1) sind davon zu unterscheiden. Die Zuordnung wird im individuellen Risikoregister dokumentiert und aktuell gehalten. Risikoeigentümer beurteilen auch Veränderungen der ihnen zugeordneten Risiken und veranlassen erforderliche Anpassungen der Behandlung im Rahmen ihrer Befugnisse.",
+   "modal_verb": "MUSS",
+   "sec_level": "normal-SdT",
+   "uuid": "1a225ac3-6072-44ba-bfd6-b30e52477dd4"
+  },
+  {
+   "id": "RRM.5",
+   "parent": null,
+   "topic": "RRM",
+   "title": "Freigabe des Risikomanagements",
+   "statement": "Risikomanagement MUSS die Risikomanagementstrategie, Verfahren, Rollendefinitionen, Zuständigkeiten und Befugnisse, Risikokriterien sowie den Risikoappetit und die Risikotoleranz durch die Institutionsleitung autorisieren.",
+   "guidance": "Die Autorisierung umfasst die Verfahren zur Risikoidentifikation, Risikoanalyse, Risikobewertung, Risikobehandlung und zum Reporting sowie Rollen, Befugnisse, Risikokriterien, Akzeptanz- und Eskalationsgrenzen, Risikoappetit und Risikotoleranz. Sie kann im Rahmen der Strategie erfolgen und wird bei wesentlichen Änderungen erneuert. Sie ist von der Autorisierung einzelner Risikoakzeptanzentscheidungen nach RBT.8.1 zu unterscheiden.",
+   "modal_verb": "MUSS",
+   "sec_level": "normal-SdT",
+   "uuid": "75cea6b4-d254-462e-9d20-09085e81f1dc"
+  },
+  {
+   "id": "RRM.6",
+   "parent": null,
+   "topic": "RRM",
+   "title": "Risikoappetit und Risikotoleranz",
+   "statement": "Risikomanagement MUSS den Risikoappetit und die Risikotoleranz durch die Institutionsleitung festlegen.",
+   "guidance": "Der Risikoappetit orientiert sich an den Geschäftszielen. Die Risikotoleranz konkretisiert die Grenzen für den Umgang mit Risiken. Risikoappetit und Risikotoleranz geben auch Orientierung für die Gesamtrisikoposition und die Priorisierung knapper Ressourcen.",
+   "modal_verb": "MUSS",
+   "sec_level": "normal-SdT",
+   "uuid": "162c1099-8bc3-4bc7-851a-636291308bb1"
+  },
+  {
+   "id": "RRM.7",
+   "parent": null,
+   "topic": "RRM",
+   "title": "Kritikalitätskriterien für Geschäftsprozesse",
+   "statement": "Risikomanagement SOLLTE einheitliche Kriterien für die Kritikalität von Geschäftsprozessen bzw. -aktivitäten und Informationen verankern.",
+   "guidance": "Die Kritikalität wird anhand der möglichen Schäden bei einer Beeinträchtigung von Vertraulichkeit, Integrität oder Verfügbarkeit beurteilt. Die Geschäfts- und Schutzziele sowie nachvollziehbare Stufen bilden hierfür die Grundlage.",
+   "modal_verb": "SOLLTE",
+   "sec_level": "normal-SdT",
+   "uuid": "b092d4cb-5c4e-49bc-a1ce-f40d22d3b5ec"
+  },
+  {
+   "id": "RRM.8",
+   "parent": null,
+   "topic": "RRM",
+   "title": "Risikokriterien",
+   "statement": "Risikomanagement MUSS einheitliche Risikokriterien für die Risikoidentifikation und Risikobewertung verankern.",
+   "guidance": "Die Risikokriterien unterstützen die Auswahl relevanter Risiken und ermöglichen den Vergleich der Analyseergebnisse und die Bestimmung des Handlungsbedarfs. Sie können qualitativ, quantitativ oder hybrid ausgestaltet sein und unterstützen die Priorisierung. Für die Gesamtrisikoposition nach RRM.11.2 eignen sich abgestimmte Kriterien mit vergleichbaren Bezugszeiträumen; nicht vergleichbare Auswirkungen können getrennt beurteilt werden.",
+   "modal_verb": "MUSS",
+   "sec_level": "normal-SdT",
+   "uuid": "f6e125dc-4554-4ad9-82d7-5b0bca97521a"
+  },
+  {
+   "id": "RRM.9",
+   "parent": null,
+   "topic": "RRM",
+   "title": "Kriterien für die Risikoakzeptanz",
+   "statement": "Risikomanagement MUSS einheitliche Kriterien für die Risikoakzeptanz unter Berücksichtigung des festgelegten Risikoappetits und der Risikotoleranz verankern.",
+   "guidance": "Akzeptanz- und Eskalationsgrenzen konkretisieren Risikoappetit und Risikotoleranz. Sie berücksichtigen Ereignishäufigkeit oder methodenabhängige Eintrittswahrscheinlichkeit mit Bezugszeitraum, monetäre und nichtmonetäre Auswirkungen, Ziele, verbindliche Schutzanforderungen und Unsicherheiten. Quantitative Kriterien können beispielsweise erwartete Verluste oder Überschreitungswahrscheinlichkeiten betreffen. Die Einhaltung der Kriterien ersetzt nicht die Autorisierung nach RBT.8.1.",
+   "modal_verb": "MUSS",
+   "sec_level": "normal-SdT",
+   "uuid": "a687403b-f8ca-4f15-8978-ceb295106f62"
+  },
+  {
+   "id": "RRM.10",
+   "parent": null,
+   "topic": "RRM",
+   "title": "Methodik für das Risikomanagement",
+   "statement": "Risikomanagement MUSS einheitliche Methoden nach [einem anerkannten Standard] verankern.",
+   "guidance": "Die Methoden berücksichtigen den institutionellen Kontext, die Anforderungen interessierter Parteien und die daraus abgeleiteten Ziele. Die Auswahl der Methoden bleibt frei. Die Verfahren zur Risikoidentifikation, Risikoanalyse, Risikobewertung und Risikobehandlung werden nachvollziehbar dokumentiert. Die Methodik unterstützt szenariobasierte Analysen, den Umgang mit Unsicherheit sowie die Betrachtung von Abhängigkeiten und Gesamtrisiken. Die Auswahl richtet sich nach Tragweite der Entscheidung und Datenlage.",
+   "modal_verb": "MUSS",
+   "sec_level": "normal-SdT",
+   "uuid": "b6f7870d-6113-4039-974b-df571540c2f3"
+  },
+  {
+   "id": "RRM.11",
+   "parent": null,
+   "topic": "RRM",
+   "title": "Aktive Risikosteuerung",
+   "statement": "Risikomanagement MUSS einen kontinuierlichen Steuerungsprozess für Informations- und Cybersicherheitsrisiken unter Berücksichtigung der Institutionsziele verankern.",
+   "guidance": "Die aktive Risikosteuerung verbindet die Risikobeurteilung (RBU), die Risikobehandlung (RBT) sowie die Überwachung, Dokumentation und Kommunikation (RUDK). Ziel ist es, Risiken vorausschauend zu beeinflussen und die Handlungsfähigkeit der Institution zu stärken. Erkenntnisse aus der Überwachung fließen in die erneute Risikobetrachtung und die Entscheidungsprozesse ein.",
+   "modal_verb": "MUSS",
+   "sec_level": "normal-SdT",
+   "uuid": "fc24a230-4033-48b7-8e46-51b31a5084f1"
+  },
+  {
+   "id": "RRM.11.1",
+   "parent": "RRM.11",
+   "topic": "RRM",
+   "title": "Risikoorientierte Managemententscheidungen",
+   "statement": "Risikomanagement MUSS die Berücksichtigung der Ergebnisse der Risikobetrachtung bei wesentlichen strategischen und operativen Entscheidungen verankern.",
+   "guidance": "Die Ergebnisse unterstützen beispielsweise Investitions-, Beschaffungs- und Ressourcenentscheidungen sowie organisatorische oder technische Veränderungen. Dabei werden die Auswirkungen der Handlungsoptionen auf die Risikolage und die verbindlichen Schutzanforderungen berücksichtigt. Die Zuständigkeiten und die Autorisierung der Risikoakzeptanz nach RBT.8.1 bleiben unberührt.",
+   "modal_verb": "MUSS",
+   "sec_level": "normal-SdT",
+   "uuid": "cb859761-ec92-42bc-b8d6-9a4d69340f0a"
+  },
+  {
+   "id": "RRM.11.2",
+   "parent": "RRM.11",
+   "topic": "RRM",
+   "title": "Steuerung der Gesamtrisikoposition",
+   "statement": "Risikomanagement SOLLTE die Gesamtrisikoposition aus den wesentlichen Informations- und Cybersicherheitsrisiken unter Berücksichtigung ihrer Abhängigkeiten anhand festgelegter Risikokriterien analysieren.",
+   "guidance": "",
+   "modal_verb": "SOLLTE",
+   "sec_level": "normal-SdT",
+   "uuid": "22b7c2d3-0437-4fb9-88ef-cd55ea88f7d5"
+  },
+  {
+   "id": "RBU.1",
+   "parent": null,
+   "topic": "RBU",
+   "title": "Risikoidentifikation",
+   "statement": "Risikomanagement MUSS die Risikoidentifikation für die relevanten Untersuchungsobjekte unter Berücksichtigung von Bedrohungen, Schwachstellen sowie vorhandenen und gegebenenfalls geplanten Sicherheitsmaßnahmen ausführen.",
+   "guidance": "Die Risikoidentifikation erfolgt vorzugsweise auf Ebene der Geschäftsprozesse und bei Bedarf ergänzend auf Ebene kritischer Assets. Alle relevanten Assets, Bedrohungen, Schwachstellen und vorhandenen Barrieren werden berücksichtigt.  Gefährdungsregister und abstrakte Risikoszenarien unterstützen die Kontextübertragung; sie ersetzen nicht die Vollständigkeitsprüfung. Vorhandene und geplante Maßnahmen werden entsprechend ihrem Umsetzungsstatus getrennt berücksichtigt; ihre Wirkung wird nach RBT.4 analysiert.  Ausgangspunkt sind konkrete mögliche Schadensszenarien und deren Auswirkungen auf die Geschäftsprozesse und Handlungsfähigkeit. Auch seltene Szenarien mit außergewöhnlich schweren Folgen können relevant sein.",
+   "modal_verb": "MUSS",
+   "sec_level": "normal-SdT",
+   "uuid": "f7d54d17-7791-4335-8b3a-4cc12cbb7948"
+  },
+  {
+   "id": "RBU.2",
+   "parent": null,
+   "topic": "RBU",
+   "title": "Bedrohungsanalyse",
+   "statement": "Risikomanagement MUSS die Bedrohungen für alle relevanten Untersuchungsobjekte hinsichtlich ihrer Relevanz für die Institution analysieren.",
+   "guidance": "Die Betrachtung umfasst relevante Assets, beispielsweise Software, Netz- und Systemarchitekturen, Informationen, Anlagen und Einrichtungen. Bei Bedarf werden einzelne Assets untersucht. Gefährdungsregister, Lageinformationen, Sicherheitsvorfälle, CERT-/CSIRT-Meldungen und Bedrohungsanalysen unterstützen die Ermittlung der institutionsspezifischen Gefährdungslage. Gemeinsame Bedrohungen mehrerer Untersuchungsobjekte, etwa durch gemeinsam genutzte Dienste, können Hinweise auf übergreifende Risiken geben.",
+   "modal_verb": "MUSS",
+   "sec_level": "normal-SdT",
+   "uuid": "769d62fd-de07-4bea-b632-3e7d2dcd88f5"
+  },
+  {
+   "id": "RBU.3",
+   "parent": null,
+   "topic": "RBU",
+   "title": "Strukturierte Beschreibung von Risiken",
+   "statement": "Risikomanagement MUSS die identifizierten Risiken einschließlich ihrer Ursachen, Risikoereignisse und möglichen Auswirkungen in einer einheitlichen Struktur dokumentieren.",
+   "guidance": "Die Risikobeschreibung umfasst das Untersuchungsobjekt, Bedrohungen und Schwachstellen, auslösende und begünstigende Bedingungen, Risikoereignis, mögliche Auswirkungen und Schutzziele. Vorhandene und geplante Sicherheitsmaßnahmen werden getrennt dargestellt. Abstrakte Risikoszenarien können als Ausgangspunkt dienen und mittels Bow-Tie konkretisiert werden. Die Beschreibung erfolgt im individuellen Risikoregister oder über eindeutige Referenzen. Die Trennung von Ursachen, Risikoereignis und Folgen ermöglicht die gezielte Zuordnung präventiver und schadensbegrenzender Barrieren. Bekannte Verknüpfungen zu anderen Szenarien können referenziert werden.",
+   "modal_verb": "MUSS",
+   "sec_level": "normal-SdT",
+   "uuid": "61837017-6f72-4cf7-ab6e-7b1a343cab0b"
+  },
+  {
+   "id": "RBU.4",
+   "parent": null,
+   "topic": "RBU",
+   "title": "Risikoanalyse",
+   "statement": "Risikomanagement MUSS die identifizierten Risiken hinsichtlich Ereignishäufigkeit, Schadensauswirkungen und Risikohöhe unter Berücksichtigung vorhandener Sicherheitsmaßnahmen analysieren.",
+   "guidance": "Die Ereignishäufigkeit beschreibt die erwartete Anzahl eindeutig definierter Ereignisse je Bezugszeitraum und ist von der Eintrittswahrscheinlichkeit zu unterscheiden. Monetäre und nichtmonetäre Schadensauswirkungen werden unter Berücksichtigung der Untersuchungsobjekte, Schutzziele und vorhandenen Barrieren ermittelt. Aktuelles und prognostiziertes Restrisiko werden unter Berücksichtigung des Umsetzungsstatus getrennt betrachtet (RBT.4). Die Analyse kann qualitativ, quantitativ oder hybrid erfolgen, beispielsweise mit Bow-Tie-Analysen oder Simulationen. Soweit die Datenlage dies erlaubt, bieten Bandbreiten und Wahrscheinlichkeitsverteilungen eine aussagekräftigere Grundlage als alleinige Risikoklassen. Gemeinsame Ursachen, zeitgleich mögliche Ereignisse und sich verstärkende Folgen werden bei relevanten Abhängigkeiten betrachtet. Die Ergebnisse unterstützen die Gesamtrisikoposition nach RRM.11.2.",
+   "modal_verb": "MUSS",
+   "sec_level": "normal-SdT",
+   "uuid": "6c1c5a5b-61eb-43c5-a457-f40419cdd995"
+  },
+  {
+   "id": "RBU.5",
+   "parent": null,
+   "topic": "RBU",
+   "title": "Dokumentation der Analysegrundlagen und Unsicherheiten",
+   "statement": "Risikomanagement MUSS die Datenquellen, Annahmen, Eingangsparameter, Datenqualität und wesentlichen Unsicherheiten der Risikoanalyse dokumentieren.",
+   "guidance": "Als Quellen kommen insbesondere Vorfall- und Betriebsdaten, Lageinformationen, externe Statistiken, wissenschaftliche Erkenntnisse und Expertenschätzungen in Betracht. Empirische Daten, Schätzungen und Annahmen werden unterschieden; Datenlücken und nicht belastbare Quantifizierungen werden kenntlich gemacht. Bei quantitativen Analysen sind Bezugszeitraum, Einheiten, Verteilungen, Modellannahmen und Modellversionen relevant. Zufallsbedingte Schwankungen sind von Wissensunsicherheit zu unterscheiden. Auch nachvollziehbar hergeleitete Expertenschätzungen und Bandbreiten können bei begrenzter Datenlage als Eingangsgrößen dienen. Nicht quantifizierbare Unsicherheiten bleiben erkennbar.",
+   "modal_verb": "MUSS",
+   "sec_level": "normal-SdT",
+   "uuid": "efd4b9ae-b406-4b1a-821e-d2679ef8e83a"
+  },
+  {
+   "id": "RBU.6",
+   "parent": null,
+   "topic": "RBU",
+   "title": "Abgleich mit den Risikokriterien",
+   "statement": "Risikomanagement MUSS für jedes identifizierte Risiko die Risikobewertung anhand der festgelegten Risikokriterien einschließlich der Akzeptanz- und Eskalationsgrenzen ausführen.",
+   "guidance": "Die Ergebnisse der Risikoanalyse werden anhand der Risikokriterien beurteilt. Dabei werden monetäre und nichtmonetäre Auswirkungen, Datenqualität und Unsicherheit berücksichtigt. Quantitative Risikomaße können beispielsweise erwartete Verluste, Verlustquantile oder Überschreitungswahrscheinlichkeiten sein. Der Vergleich bildet die Grundlage für den Bewertungsstatus und die Risikobehandlung, ersetzt aber keine Autorisierung der Risikoakzeptanz. Bei seltenen Szenarien mit außergewöhnlich schweren Auswirkungen können Stress- oder Szenarioanalysen die Beurteilung der Widerstandsfähigkeit unterstützen, auch wenn keine belastbare Eintrittswahrscheinlichkeit vorliegt.",
+   "modal_verb": "MUSS",
+   "sec_level": "normal-SdT",
+   "uuid": "fa3a4b54-34b5-4939-8db9-caf7c70c91ff"
+  },
+  {
+   "id": "RBU.7",
+   "parent": null,
+   "topic": "RBU",
+   "title": "Festlegung des Bewertungsstatus",
+   "statement": "Risikomanagement SOLLTE für jedes betrachtete Risiko einen Bewertungsstatus auf Grundlage der festgelegten Risikokriterien und der Belastbarkeit der Risikoanalyse festlegen.",
+   "guidance": "Der Bewertungsstatus macht den Handlungsbedarf deutlich: Akzeptabel bedeutet dokumentieren und regelmäßig überprüfen; behandlungsbedürftig bedeutet Risikobehandlung planen; kritisch bedeutet unverzüglich eskalieren und eine Entscheidung herbeiführen. Bei nicht ausreichend bewertbaren Risiken werden Informationen beschafft oder eine vorläufige Vorsorgeentscheidung getroffen. Der Bewertungsstatus ist keine Risikoakzeptanz (RBT.8.1).",
+   "modal_verb": "SOLLTE",
+   "sec_level": "normal-SdT",
+   "uuid": "05f5762d-6be0-4b6d-a926-a26ef6c08c2a"
+  },
+  {
+   "id": "RBU.8",
+   "parent": null,
+   "topic": "RBU",
+   "title": "Priorisierung der Risiken",
+   "statement": "Risikomanagement MUSS die Priorität der zu behandelnden Risiken auf Grundlage der Risikobewertung festlegen.",
+   "guidance": "Die Priorisierung berücksichtigt die Risikohöhe, die Überschreitung der Akzeptanzgrenzen, die Auswirkungen auf die Aufgabenerfüllung und die Dringlichkeit. Ergänzend können die Gefährdungslage, Abhängigkeiten, Belastbarkeit der Bewertung und verbindliche Schutzanforderungen einbezogen werden. Einheitliche Risikokennzahlen können die Vergleichbarkeit unterstützen. Die Bedeutung einzelner Risiken für die Gesamtrisikoposition sowie die Wirkung gemeinsamer Behandlungsmaßnahmen können die Priorisierung beeinflussen.",
+   "modal_verb": "MUSS",
+   "sec_level": "normal-SdT",
+   "uuid": "cc28b642-6e72-45d9-ab4b-98c85eb74e30"
+  },
+  {
+   "id": "RBT.1",
+   "parent": null,
+   "topic": "RBT",
+   "title": "Risikobehandlung",
+   "statement": "Risikomanagement MUSS für jedes zu behandelnde Risiko eine geeignete Risikobehandlungsoption auf Grundlage der Risikobewertung festlegen.",
+   "guidance": "Als Risikobehandlungsoptionen kommen Risikoreduktion, Risikovermeidung, Risikotransfer und Risikoakzeptanz in Betracht. Die Auswahl berücksichtigt Risikohöhe, Risikokriterien und Strategie und wird im individuellen Risikoregister dokumentiert. Die Risikoakzeptanz wird nach RBT.8.1 autorisiert. Die Behandlungsoptionen richten sich auf die gezielte Veränderung oder bewusste Übernahme des Risikos. Eine Risikoübertragung kann nur einen Teil der Folgen betreffen und hebt die Verantwortung der Institution nicht auf.",
+   "modal_verb": "MUSS",
+   "sec_level": "normal-SdT",
+   "uuid": "8e34ed24-39e1-42c2-a1db-7fc71cf8210f"
+  },
+  {
+   "id": "RBT.2",
+   "parent": null,
+   "topic": "RBT",
+   "title": "Vergleich von Risikobehandlungsoptionen",
+   "statement": "Risikomanagement MUSS die geeigneten Risikobehandlungsoptionen hinsichtlich ihrer erwarteten Wirkung, Kosten, Umsetzbarkeit und der einzuhaltenden Schutzanforderungen in einem dem Risiko angemessenen Umfang analysieren.",
+   "guidance": "Der Vergleich richtet sich nach Tragweite und Dringlichkeit des Risikos und betrachtet Wirkung, Kosten und Umsetzbarkeit möglichst für denselben Bezugszeitraum. Bei ausreichender Datenlage kann die erwartete Risikoreduktion quantitativ verglichen werden. Verbindliche Schutzanforderungen bleiben unberührt. Neben der Wirkung auf das einzelne Risiko kann die Wirkung einer Option auf mehrere Risiken und die Gesamtrisikoposition berücksichtigt werden.",
+   "modal_verb": "MUSS",
+   "sec_level": "normal-SdT",
+   "uuid": "bb114bdf-a1ee-4433-a36c-913cf488f66c"
+  },
+  {
+   "id": "RBT.3",
+   "parent": null,
+   "topic": "RBT",
+   "title": "Maßnahmen zur Risikoreduktion",
+   "statement": "Risikomanagement MUSS für die zu reduzierenden Risiken geeignete Sicherheitsmaßnahmen auf Grundlage der Risikobewertung festlegen.",
+   "guidance": "Die Auswahl der Maßnahmen orientiert sich an der erwarteten Risikoreduktion. Sicherheitsanforderungen der SdT-Bibliothek können hierfür herangezogen werden. Referenzzuordnung, konkrete Umsetzung und nachgewiesene Wirksamkeit sind zu unterscheiden. Die Maßnahmen werden im individuellen Risikoregister referenziert und gemäß RBT.5 und RBT.6 geplant und freigegeben. Präventive Maßnahmen setzen an Ursachen und Eintrittsbedingungen an; schadensbegrenzende Maßnahmen reduzieren mögliche Folgen. Eine ursachenorientierte Auswahl kann durch Bow-Tie-Analysen unterstützt werden.",
+   "modal_verb": "MUSS",
+   "sec_level": "normal-SdT",
+   "uuid": "686d50d7-7316-4b2a-8307-d9f54f67a2e5"
+  },
+  {
+   "id": "RBT.4",
+   "parent": null,
+   "topic": "RBT",
+   "title": "Analyse der Maßnahmenwirksamkeit",
+   "statement": "Risikomanagement MUSS die risikoreduzierende Wirkung vorhandener und gegebenenfalls geplanter Sicherheitsmaßnahmen unter Berücksichtigung des Umsetzungsstatus und der Wirksamkeitsnachweise getrennt analysieren.",
+   "guidance": "Das aktuelle Restrisiko berücksichtigt vorhandene Maßnahmen und ihre belegte oder nachvollziehbar geschätzte Wirkung. Das prognostizierte Restrisiko berücksichtigt zusätzlich die erwartete Wirkung geplanter Maßnahmen. Der Umsetzungsstatus und die verfügbaren Wirksamkeitsnachweise werden getrennt betrachtet. Ein Referenzmapping ist kein Wirksamkeitsnachweis; dieselbe Maßnahmenwirkung wird nicht mehrfach angerechnet. Die erwartete Wirkung bildet eine Vergleichsgrundlage für die spätere Überprüfung nach RUDK.5. Geeignete Wirksamkeitsnachweise sind beispielsweise Prüfergebnisse, Betriebsdaten oder aussagekräftige Kennzahlen.",
+   "modal_verb": "MUSS",
+   "sec_level": "normal-SdT",
+   "uuid": "8389ddd4-4cb9-4fc7-8194-b8264c4b7e21"
+  },
+  {
+   "id": "RBT.5",
+   "parent": null,
+   "topic": "RBT",
+   "title": "Planung der Risikobehandlungsmaßnahmen",
+   "statement": "Risikomanagement MUSS eine priorisierte Umsetzungsplanung für die Risikobehandlungsmaßnahmen mit Zuständigkeiten und Fristen festlegen.",
+   "guidance": "Die Planung berücksichtigt die Risikobewertung, Dringlichkeit, erwartete Maßnahmenwirksamkeit und erforderliche Ressourcen. Sie kann in bestehende Planungen integriert werden. Überprüfbare Wirksamkeitskriterien können in der Umsetzungsplanung festgelegt und mit dem erwarteten Behandlungsergebnis verknüpft werden.",
+   "modal_verb": "MUSS",
+   "sec_level": "normal-SdT",
+   "uuid": "21156350-a88e-48c0-807e-46a26e229339"
+  },
+  {
+   "id": "RBT.6",
+   "parent": null,
+   "topic": "RBT",
+   "title": "Freigabe der Umsetzungsplanung",
+   "statement": "Risikomanagement MUSS die Umsetzungsplanung durch die Risikoeigentümer autorisieren.",
+   "guidance": "Der Umsetzungsplan enthält insbesondere Anforderungen, Geltungsbereich, Verantwortliche, Fristen, Priorität, Status, ergänzende Aktivitäten, begründete offene Risiken, Ressourcen, Abhängigkeiten und die dokumentierte Freigabe mit Unterschrift. Er dient der Fortschrittskontrolle, dem Reporting und Audits. Die Freigabe ersetzt keine Risikoakzeptanz nach RBT.8.1.",
+   "modal_verb": "MUSS",
+   "sec_level": "normal-SdT",
+   "uuid": "6162c7df-8813-47d4-bbad-4f182c810292"
+  },
+  {
+   "id": "RBT.7",
+   "parent": null,
+   "topic": "RBT",
+   "title": "Iterative Risikobetrachtung",
+   "statement": "Risikomanagement MUSS für Risiken, die die Risikoakzeptanzkriterien nicht erfüllen und für die keine zulässige Ausnahmegenehmigung vorliegt, die Risikoanalyse, Risikobewertung und Risikobehandlung erneut ausführen.",
+   "guidance": "Bei erneuter Analyse und Bewertung werden die erwartete und tatsächliche Maßnahmenwirkung sowie aktuelles und prognostiziertes Restrisiko unterschieden. Werden die Kriterien weiterhin nicht erfüllt, kommen weitere Behandlungsoptionen in Betracht. Die Schritte werden im individuellen Risikoregister dokumentiert. Eine Ausnahme richtet sich nach RBT.8.2. Erkenntnisse aus der Überwachung nach RUDK.5 und RUDK.6, insbesondere unzureichende Maßnahmenwirkung oder wesentliche Änderungen der Risikolage, können eine erneute Risikobetrachtung auslösen.",
+   "modal_verb": "MUSS",
+   "sec_level": "normal-SdT",
+   "uuid": "9d39309b-d677-407e-827d-27ee89569b69"
+  },
+  {
+   "id": "RBT.8",
+   "parent": null,
+   "topic": "RBT",
+   "title": "Kenntnisnahme des Restrisikos",
+   "statement": "Risikomanagement MUSS die Kenntnisnahme des Restrisikos durch die Risikoeigentümer verankern.",
+   "guidance": "Die Risikoeigentümer kennen das aktuelle Restrisiko einschließlich der Risiken offener Anforderungen. Der Umsetzungsplan dient als Grundlage. Die Kenntnisnahme ist keine Risikoakzeptanz.",
+   "modal_verb": "MUSS",
+   "sec_level": "normal-SdT",
+   "uuid": "3e515ecc-0f01-4a43-90c8-c165ae3d28ee"
+  },
+  {
+   "id": "RBT.8.1",
+   "parent": "RBT.8",
+   "topic": "RBT",
+   "title": "Autorisierung der Risikoakzeptanz",
+   "statement": "Risikomanagement MUSS die Entscheidungen zum Umgang mit Informationsrisiken einschließlich der Akzeptanz von Risiken und der nach der Risikobehandlung verbleibenden Restrisiken durch die Institutionsleitung autorisieren.",
+   "guidance": "Die Autorisierung umfasst insbesondere die nach der Risikobehandlung verbleibenden Restrisiken. Sie kann auch über die Freigabe des individuellen Risikoregisters oder einer zusammenfassenden Entscheidungsvorlage erfolgen. Die Befugnisse der Risikoeigentümer bei der operativen Risikobehandlung bleiben unberührt.",
+   "modal_verb": "MUSS",
+   "sec_level": "normal-SdT",
+   "uuid": "f30110c8-c478-4179-aeb1-4560bace8a84"
+  },
+  {
+   "id": "RBT.8.2",
+   "parent": "RBT.8",
+   "topic": "RBT",
+   "title": "Ausnahmegenehmigung",
+   "statement": "Risikomanagement MUSS die Akzeptanz von Risiken außerhalb der Risikoakzeptanzkriterien durch die Institutionsleitung im Rahmen einer zulässigen Ausnahmegenehmigung autorisieren.",
+   "guidance": "Die Ausnahmegenehmigung ist eine bewusste Entscheidung trotz Nichterfüllung der Risikoakzeptanzkriterien. Sie berücksichtigt Aufwand, erwartete Risikoreduktion und mögliche Folgen. Im Rahmen von Grundschutz++ ersetzt sie keine anwendbare MUSS-Anforderung; verbindliche Schutzanforderungen bleiben unberührt.",
+   "modal_verb": "MUSS",
+   "sec_level": "normal-SdT",
+   "uuid": "19dff0f0-5bc6-44f6-b746-00bf41a39e34"
+  },
+  {
+   "id": "RBT.9",
+   "parent": null,
+   "topic": "RBT",
+   "title": "Befristung der Risikoakzeptanz",
+   "statement": "Risikomanagement MUSS für temporär akzeptierte Risiken eine Gültigkeitsdauer festlegen.",
+   "guidance": "Die Gültigkeitsdauer wird gemeinsam mit der Risikoentscheidung im individuellen Risikoregister dokumentiert. Vor ihrem Ablauf erfolgt eine erneute Risikobetrachtung.",
+   "modal_verb": "MUSS",
+   "sec_level": "normal-SdT",
+   "uuid": "9d16a868-bb7d-4c91-8fd3-c4f6b502d3c7"
+  },
+  {
+   "id": "RUDK.1",
+   "parent": null,
+   "topic": "RUDK",
+   "title": "Individuelles Risikoregister",
+   "statement": "Risikomanagement MUSS die Ergebnisse der Risikobetrachtung einschließlich der Risikoentscheidungen und festgelegten Mindestangaben im individuellen Risikoregister dokumentieren.",
+   "guidance": "Das individuelle Risikoregister enthält je Risiko mindestens Risiko-ID, Untersuchungsobjekt, Risikobeschreibung, Schutzziele (mindestens Vertraulichkeit, Integrität und Verfügbarkeit), Analyseergebnisse beziehungsweise Risikohöhe, Bewertungsstatus und Risikoeigentümer. Bei Referenzszenarien wird die Szenario-ID ergänzt; das öffentliche Szenarienregister bleibt getrennt. Bei zu behandelnden Risiken werden Priorität, Behandlungsoption, Maßnahmenreferenz, Umsetzungsstatus, aktuelles und gegebenenfalls prognostiziertes Restrisiko sowie Risikoentscheidung und gegebenenfalls Gültigkeitsdauer ergänzt. Analysegrundlagen richten sich nach RBU.5. Die Angaben werden fortlaufend vervollständigt und aktualisiert; eindeutige Verweise vermeiden redundante Datenhaltung. Für die aktive Steuerung können zusätzlich wesentliche Risikoabhängigkeiten, Risikoindikatoren, Wirksamkeitskriterien, Wirksamkeitsnachweise und Bezüge zur Gesamtrisikoposition nach RRM.11.2 referenziert werden.",
+   "modal_verb": "MUSS",
+   "sec_level": "normal-SdT",
+   "uuid": "0b71b042-8b3d-45c1-b09f-eac8479298a9"
+  },
+  {
+   "id": "RUDK.2",
+   "parent": null,
+   "topic": "RUDK",
+   "title": "Risikokommunikation",
+   "statement": "Risikomanagement MUSS ein Verfahren zur internen und externen Risikokommunikation festlegen.",
+   "guidance": "Das Verfahren beschreibt Empfänger, Zuständigkeiten, Kommunikationswege, Inhalte, Zeitpunkte und Anlässe der internen und externen Risikokommunikation einschließlich Lieferanten und Dritter. Es unterstützt Risikoentscheidungen und kann bestehende Kommunikationsverfahren nutzen.",
+   "modal_verb": "MUSS",
+   "sec_level": "normal-SdT",
+   "uuid": "25e0145d-c255-4202-b5a1-c22e73a4e25c"
+  },
+  {
+   "id": "RUDK.3",
+   "parent": null,
+   "topic": "RUDK",
+   "title": "Reporting",
+   "statement": "Risikomanagement MUSS die relevanten interessierten Parteien regelmäßig über die Risikobewertung, Risikobehandlungsmaßnahmen und deren Umsetzungsstatus informieren.",
+   "guidance": "Die Institutionsleitung erhält insbesondere Informationen zur Risikolage, zu Auswirkungen, Dringlichkeit, Datenqualität, Bewertungsstatus, Behandlungsoptionen und Entscheidungsbedarf. Managementreport und Dashboard können hierfür genutzt werden. Risikoeigentümer erhalten die für ihren Verantwortungsbereich relevanten Informationen. Die Berichterstattung kann die Gesamtrisikoposition, Veränderungen der Risikolage, die tatsächliche Maßnahmenwirkung im Vergleich zur erwarteten Wirkung sowie anstehende Managemententscheidungen umfassen.",
+   "modal_verb": "MUSS",
+   "sec_level": "normal-SdT",
+   "uuid": "3d8480a4-7aea-44dc-bb34-1ea70b269288"
+  },
+  {
+   "id": "RUDK.4",
+   "parent": null,
+   "topic": "RUDK",
+   "title": "Anlassbezogene Risikokommunikation",
+   "statement": "Risikomanagement SOLLTE die zuständigen Entscheidungsträger bei wesentlichen Veränderungen der Risikolage, kritischen Risiken und dringendem Entscheidungsbedarf entsprechend den festgelegten Eskalationskriterien unverzüglich informieren.",
+   "guidance": "Anlassbezogene Kommunikation ergänzt das regelmäßige Reporting. Anlässe sind beispielsweise überschrittene Akzeptanz- oder Eskalationsgrenzen, neue kritische Risiken, veränderte Gefährdungslagen, unzureichende Maßnahmenwirksamkeit, Verzögerungen, Lieferantenrisiken oder unzureichende Analysegrundlagen bei potenziell schweren Risiken. Die Information umfasst Veränderungen, Auswirkungen, Dringlichkeit, Belastbarkeit und Entscheidungsbedarf; hierfür kann ein Managementreport genutzt werden. Risikoindikatoren und festgelegte Schwellenwerte können Hinweise auf sich abzeichnende Verschlechterungen geben und die rechtzeitige Eskalation unterstützen.",
+   "modal_verb": "SOLLTE",
+   "sec_level": "normal-SdT",
+   "uuid": "f67d661a-b202-402d-a016-e9294a80ce71"
+  },
+  {
+   "id": "RUDK.5",
+   "parent": null,
+   "topic": "RUDK",
+   "title": "Nachverfolgung der Risikobehandlungsmaßnahmen",
+   "statement": "Risikomanagement MUSS den Umsetzungsstatus und die Wirksamkeit der festgelegten Risikobehandlungsmaßnahmen regelmäßig überprüfen.",
+   "guidance": "Die Nachverfolgung betrachtet den Umsetzungsstand, Fristen und Abweichungen sowie die tatsächliche Wirksamkeit im Vergleich zur erwarteten Wirkung. Die Ergebnisse können im individuellen Risikoregister oder Umsetzungsplan dokumentiert und im Dashboard dargestellt werden.",
+   "modal_verb": "MUSS",
+   "sec_level": "normal-SdT",
+   "uuid": "acb5fe9d-99c8-45e5-ada2-a878fe91d2ea"
+  },
+  {
+   "id": "RUDK.6",
+   "parent": null,
+   "topic": "RUDK",
+   "title": "Überprüfung der Risikobetrachtung",
+   "statement": "Risikomanagement MUSS die Risikobetrachtung mindestens jährlich sowie bei geplanten oder eingetretenen wesentlichen Änderungen überprüfen.",
+   "guidance": "Die Überprüfung umfasst die Ergebnisse der Risikoidentifikation, Risikoanalyse, Risikobewertung, Risikobehandlung und die Risikoentscheidungen. Anlässe sind beispielsweise Änderungen an Untersuchungsobjekten, Assets, Bedrohungen, Schwachstellen, Sicherheitsmaßnahmen, rechtlichen Rahmenbedingungen oder Risikokriterien. Auch die Gültigkeitsdauer befristeter Risikoakzeptanzen wird berücksichtigt. Bei Bedarf erfolgen eine erneute Risikobetrachtung und Aktualisierung des individuellen Risikoregisters. Frühwarnindikatoren, etwa Veränderungen der Bedrohungslage, Schwachstellen, Abhängigkeiten oder der Barrierenwirksamkeit, unterstützen die Erkennung von Überprüfungsanlässen. Auch neue Technologien und außergewöhnliche Schadensszenarien können Anlass zur Neubetrachtung sein.",
+   "modal_verb": "MUSS",
+   "sec_level": "normal-SdT",
+   "uuid": "251f14cf-be9b-4d92-bd33-185eb4d5c80e"
+  },
+  {
+   "id": "RUDK.7",
+   "parent": null,
+   "topic": "RUDK",
+   "title": "Qualität der Risikoanalyse und Risikobewertung",
+   "statement": "Risikomanagement SOLLTE die Eignung und Belastbarkeit der Verfahren und Modelle zur Risikoanalyse und Risikobewertung regelmäßig überprüfen.",
+   "guidance": "Die Überprüfung betrachtet die Eignung der Methoden, Eingangsparameter, Annahmen und Modellgrenzen sowie die Konsistenz und Nachvollziehbarkeit qualitativer Bewertungen. Bei quantitativen Modellen eignen sich beispielsweise Plausibilitätsprüfungen, Sensitivitätsanalysen und Modellvalidierungen; bei Simulationen auch Stabilitäts- und Reproduzierbarkeitsprüfungen. Doppelzählungen und Abhängigkeiten zwischen Risiken werden berücksichtigt. Methodische Einschränkungen werden kommuniziert. Bei der Überprüfung der Gesamtrisikobetrachtung sind insbesondere die Plausibilität der modellierten Abhängigkeiten und die Aussagekraft der Aggregation relevant.",
+   "modal_verb": "SOLLTE",
+   "sec_level": "normal-SdT",
+   "uuid": "abc10cb3-39a6-4aea-aee4-75c64d4a5bc3"
+  },
+  {
+   "id": "RUDK.8",
+   "parent": null,
+   "topic": "RUDK",
+   "title": "Überprüfung der Risikomanagementstrategie",
+   "statement": "Risikomanagement MUSS die Risikomanagementstrategie regelmäßig sowie bei wesentlichen Änderungen der Rahmenbedingungen überprüfen.",
+   "guidance": "Die Überprüfung berücksichtigt die Aktualität, Eignung, Angemessenheit und Wirksamkeit der Strategie sowie Änderungen der Ziele, Rahmenbedingungen, Anforderungen interessierter Parteien und Risikolage. Erkenntnisse aus Risikobetrachtungen unterstützen die Anpassung und gegebenenfalls erneute Autorisierung und Bekanntmachung.",
+   "modal_verb": "MUSS",
+   "sec_level": "normal-SdT",
+   "uuid": "b9f78360-8f08-4d22-b03d-851844b2a569"
+  },
+  {
+   "id": "RUDK.9",
+   "parent": null,
+   "topic": "RUDK",
+   "title": "Wirksamkeit des Risikomanagements",
+   "statement": "Risikomanagement MUSS die Eignung, Angemessenheit und Wirksamkeit des Risikomanagements hinsichtlich der festgelegten Ziele regelmäßig überprüfen.",
+   "guidance": "Die Überprüfung betrachtet insbesondere die Zielerreichung, die Qualität der Risikobewertungen, die Vollständigkeit des individuellen Risikoregisters, die Aktualität der Risikobetrachtungen und die Wirksamkeit der Risikobehandlung. Sie kann Teil der Verbesserung des ISMS sein und ist von der Überprüfung einzelner Risikobetrachtungen (RUDK.6) zu unterscheiden. Die Überprüfung kann insbesondere zeigen, ob die Ergebnisse tatsächlich in Entscheidungen einfließen, ob die Risikolage im Rahmen der festgelegten Kriterien gesteuert wird und ob erkannte Abweichungen zu Anpassungen führen. Die Überprüfung umfasst auch die Eignung und Belastbarkeit der eingesetzten Verfahren und Modelle.",
+   "modal_verb": "MUSS",
+   "sec_level": "normal-SdT",
+   "uuid": "685b5027-c3a2-4fbb-be9d-90e17b044f6f"
+  }
+ ]
+}

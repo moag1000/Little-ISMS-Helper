@@ -213,6 +213,10 @@ final class FrameworkApplicabilityService
             'bucket' => self::BUCKET_OPTIONAL,
             'reason_key' => 'setup.applicability.reason.iso27005_risk',
         ];
+        $result['BSI-RRM'] = [
+            'bucket' => self::BUCKET_OPTIONAL,
+            'reason_key' => 'setup.applicability.reason.bsi_rrm',
+        ];
         $result['BSI-C5'] = [
             'bucket' => $has('cloud_services') && $isDE ? self::BUCKET_RECOMMENDED : self::BUCKET_OPTIONAL,
             'reason_key' => 'setup.applicability.reason.bsi_c5',
