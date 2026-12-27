@@ -133,6 +133,21 @@ class RiskAcceptanceWorkflowService
         return $this->requestAcceptance($risk, $user, $justification, $expiry);
     }
 
+    /**
+     * What stands in the way of a request right now, or null: asked before the person fills in the form (#1660), so a
+     * missing risk appetite or an unassessed residual risk is named first, with the way to fix it, not after typing.
+     */
+    public function requestBlocker(Risk $risk): ?\App\Exception\BusinessRule\BusinessRuleException
+    {
+        try {
+            $this->assertRequestPossible($risk);
+        } catch (\App\Exception\BusinessRule\BusinessRuleException $e) {
+            return $e;
+        }
+
+        return null;
+    }
+
     /** The rules requestAcceptance() applies, checked without touching the risk. */
     private function assertRequestPossible(Risk $risk): void
     {

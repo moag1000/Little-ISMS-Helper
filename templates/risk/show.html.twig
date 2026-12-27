@@ -95,7 +95,7 @@
         status: _status,
         actions: _actions,
         facts: [
-            { label: 'show.status.level'|trans({}, 'messages'), value: risk_level_label(risk_level_band(risk.residualRiskLevel, risk.tenant)) ~ ' (' ~ risk.residualRiskLevel ~ ')' },
+            { label: 'show.status.level'|trans({}, 'messages'), value: risk.residualAssessed ? risk_level_label(risk_level_band(risk.residualRiskLevel, risk.tenant)) ~ ' (' ~ risk.residualRiskLevel ~ ')' : 'risk.residual.not_assessed'|trans({}, 'risk') },
             { label: 'show.status.owner'|trans({}, 'messages'), value: can_view_field('Risk', 'owner') ? risk.effectiveRiskOwner : null },
             { label: 'show.status.next_review'|trans({}, 'messages'), value: risk.reviewDate ? risk.reviewDate|fa_date : null },
         ],

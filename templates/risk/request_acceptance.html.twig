@@ -35,6 +35,21 @@
                 </div>
             {% endblock %}
             {% block card_body %}
+                {% if blocker %}
+                    {# Said before the form is filled in, with the way to fix it (#1660). #}
+                    <div class="fa-alert fa-alert--warning mb-4" role="alert">
+                        <i class="fa-icon fa-icon--status-warning fa-alert__icon" aria-hidden="true"></i>
+                        <div class="fa-alert__body">
+                            <p class="mb-1">{{ blocker }}</p>
+                            {% if blocker_code in ['risk_appetite_missing', 'risk_appetite_not_approved'] %}
+                                <a href="{{ path('app_risk_appetite_index') }}">{{ 'risk.acceptance.fix.appetite'|trans({}, 'risk') }}</a>
+                            {% elseif blocker_code in ['residual_incomplete', 'assessment_incomplete', 'risk_appetite_exceeded'] %}
+                                <a href="{{ path('app_risk_edit', {id: risk.id}) }}">{{ 'risk.acceptance.fix.assessment'|trans({}, 'risk') }}</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endif %}
+
                 {# Risk Summary #}
                 <div class="fa-alert fa-alert--info mb-4" role="alert">
                     <i class="fa-icon fa-icon--status-info fa-alert__icon" aria-hidden="true"></i>
@@ -51,8 +66,8 @@
                         </div>
                         <div class="col-md-6">
                             <strong>{{ 'risk.residual_assessment'|trans({}, 'risk') }}:</strong>
-                            {{ risk.residualRiskLevel }}
-                            ({{ risk.residualProbability }} × {{ risk.residualImpact }})
+                            {% if risk.residualAssessed %}{{ risk.residualRiskLevel }}
+                            ({{ risk.residualProbability }} × {{ risk.residualImpact }}){% else %}{{ 'risk.residual.not_assessed'|trans({}, 'risk') }}{% endif %}
                         </div>
                     </div>
                     </div>
@@ -78,7 +93,7 @@
                             rows="6"
                             required
                             placeholder="{{ 'risk.acceptance.justification_help'|trans({}, 'risk') }}"
-                        ></textarea>
+                        >{{ justification|default('') }}</textarea>
                         <div class="form-text">
                             {{ 'risk.acceptance.justification_help'|trans({}, 'risk') }}
                         </div>
@@ -87,7 +102,7 @@
                     <div class="mb-4">
                         <label for="expiry_date" class="form-label required">{{ 'risk.acceptance.expiry_label'|trans({}, 'risk') }}</label>
                         <input type="date" class="form-control fa-cyber-input__field w-auto" id="expiry_date" name="expiry_date" required
-                               value="{{ default_expiry|date('Y-m-d') }}" max="{{ max_expiry|date('Y-m-d') }}">
+                               value="{{ expiry_value|default(default_expiry|date('Y-m-d')) }}" max="{{ max_expiry|date('Y-m-d') }}">
                         <div class="form-text">{{ 'risk.acceptance.expiry_help'|trans({'%months%': max_months}, 'risk') }}</div>
                     </div>
 

@@ -42,7 +42,9 @@
         </div>
     </td>
     <td class="text-center">
-        {% if residual < riskScore %}
+        {% if not risk.residualAssessed %}
+            <span class="text-muted">{{ 'risk.residual.not_assessed_short'|trans({}, 'risk') }}</span>
+        {% elseif residual < riskScore %}
             <span class="risk-score risk-score-improved">
                 {{ residual }}
                 <i class="fa-icon fa-icon--util-arrow-down text-success" aria-hidden="true"></i>

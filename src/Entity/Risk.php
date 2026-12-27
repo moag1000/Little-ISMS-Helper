@@ -233,16 +233,16 @@ class Risk
     #[Assert\Range(notInRangeMessage: 'risk.validation.impact_range', min: 1, max: 5)]
     private ?int $impact = null;
 
-    // Set default values for required fields
-    #[ORM\Column(type: Types::INTEGER)]
+    // Residual risk starts unassessed (null), not as 1 x 1 "low": an empty section must not read as a finished one (#1660).
+    #[ORM\Column(type: Types::INTEGER, nullable: true)]
     #[Groups(['risk:read', 'risk:write'])]
     #[Assert\Range(notInRangeMessage: 'risk.validation.residual_probability_range', min: 1, max: 5)]
-    private ?int $residualProbability = 1;
+    private ?int $residualProbability = null;
 
-    #[ORM\Column(type: Types::INTEGER)]
+    #[ORM\Column(type: Types::INTEGER, nullable: true)]
     #[Groups(['risk:read', 'risk:write'])]
     #[Assert\Range(notInRangeMessage: 'risk.validation.residual_impact_range', min: 1, max: 5)]
-    private ?int $residualImpact = 1;
+    private ?int $residualImpact = null;
 
     #[ORM\Column(type: 'string', length: 50, nullable: true, enumType: TreatmentStrategy::class)]
     #[Groups(['risk:read', 'risk:write'])]
@@ -268,10 +268,7 @@ class Risk
     #[Groups(['risk:read', 'risk:write'])]
     #[ApiProperty(security: "is_granted('ROLE_MANAGER')")] // PII — mirror FieldVisibilityResolver Risk.owner
     #[MaxDepth(1)]
-    // Either-or slot: validateOwnerEitherOr() (Entity callback) enforces
-    // "at least one of riskOwner / riskOwnerPerson". A blanket NotNull would
-    // block the Person path, which is the canonical PoC flow for orgs that
-    // run master-data Persons without User accounts.
+    // Either-or slot, enforced by validateOwnerEitherOr(): a blanket NotNull would block the Person path.
     #[SameTenantOwner]
     private ?User $riskOwner = null;
 
@@ -788,6 +785,13 @@ class Risk
         return $this->getInherentRiskLevel();
     }
 
+    /** True once both residual values are set; until then the residual risk is "not assessed", not "low". */
+    #[Groups(['risk:read'])]
+    public function isResidualAssessed(): bool
+    {
+        return $this->residualProbability !== null && $this->residualImpact !== null;
+    }
+
     #[Groups(['risk:read'])]
     public function getResidualRiskLevel(): int
     {
@@ -1194,9 +1198,7 @@ class Risk
         return $this->acceptanceApprovedByUser?->getFullName() ?? $this->acceptanceApprovedBy;
     }
 
-    // -------------------------------------------------------------------------
     // Entity-level validators
-    // -------------------------------------------------------------------------
 
     /**
      * Owner Either-Or — at least one of
@@ -1264,9 +1266,7 @@ class Risk
         }
     }
 
-    // -------------------------------------------------------------------------
     // Justification & Decision fields (T31.1.2)
-    // -------------------------------------------------------------------------
 
     public function getLikelihoodJustification(): ?string
     {

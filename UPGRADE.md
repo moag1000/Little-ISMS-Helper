@@ -86,6 +86,7 @@ und stehen mit Administrator und Person im Audit-Log (`mfa_token_deleted`); den 
 - **KRITIS: neue Seite „KRITIS-Schwellenprüfung“ (Modul NIS-2/DORA, Manager).** Zeigt je Anlagenkategorie der BSI-KritisV (Anhänge 1 bis 5), ob der
   Versorgungsgrad den Schwellenwert erreicht; ein Vorschlag für das NIS-2-Profil, nichts wird gespeichert. Anhänge 6 bis 9 fehlen noch und sind auf der
   Seite benannt. Es gibt nichts zu migrieren und nichts zu tun ([NIS-2](docs/NIS2.md) 10b).
+- **Neues Risiko: Restrisiko startet „noch nicht bewertet“ statt 1 × 1 (#1660).** Die Spalten dürfen leer sein (Migration läuft nach dem Update von selbst); bestehende Risiken behalten ihre Werte. Liste und Kopf zeigen „noch offen“, solange das Restrisiko fehlt; REST/MCP liefern `null`. Der Antrag auf Risikoakzeptanz nennt fehlenden Risikoappetit oder fehlende Restrisiko-Bewertung schon beim Öffnen, mit Link, und behält bei Ablehnung die eingetippte Begründung.
 - **TISAX: neues Register „TISAX-Labels“ (nur mit Modul TISAX).** Je Prüfziel eines Scopes ein Eintrag mit Scope-ID, Datum
   des Abschlussgesprächs, verknüpften Standorten, Prüfdienstleister und Nachweisen; die nächste Prüfung (Gültigkeit drei Jahre)
   erscheint in den Fristen. Es gibt nichts zu migrieren und nichts zu tun; wer TISAX nutzt, trägt seine Labels dort ein
