@@ -292,7 +292,7 @@ checklist:
     feeds_fulfillment: 'Every verdict feeds the requirement''s fulfilment (valid 12 months). Non compliant lowers it, compliant on a fully met requirement verifies it.'
     empty:
         title: 'No requirements in scope.'
-        text: 'Choose a framework in the audit or load the catalogue; the checklist is then built from it.'
+        text: 'Choose a framework in the audit or load the catalogue; then press “Add from scope”.'
 
 pdf:
     title: 'Audit Report'

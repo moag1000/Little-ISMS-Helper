@@ -78,9 +78,38 @@ class SeedNis2Iso27001MappingsCommand extends Command
 
         $io->info(sprintf('Seeding %s ↔ %s mappings (dry-run=%s)', self::SOURCE_FRAMEWORK, self::TARGET_FRAMEWORK, $dryRun ? 'yes' : 'no'));
 
+        $result = $this->seed($source, $target, $dryRun);
+        $seeded = $result['seeded'];
+        $warnings = $result['warnings'];
+
+        $io->table(
+            ['Seeded', 'Skipped (existing)', 'Skipped (missing req)', 'Total rows'],
+            [[$seeded, $result['existing'], count($warnings), count($this->mappings())]]
+        );
+
+        if ($warnings !== []) {
+            $io->warning(sprintf('%d mapping row(s) skipped — missing source/target requirement:', count($warnings)));
+            foreach (array_slice($warnings, 0, 15) as $w) {
+                $io->text('  - ' . $w);
+            }
+            if (count($warnings) > 15) {
+                $io->text(sprintf('  … %d more', count($warnings) - 15));
+            }
+        }
+
+        $io->success(sprintf('NIS2 ↔ ISO 27001 seed complete. %d mapping(s) %s.', $seeded, $dryRun ? 'would be created' : 'created'));
+        return Command::SUCCESS;
+    }
+
+    /**
+     * Writes the rows that are missing; used by the command and by the post-update run.
+     *
+     * @return array{seeded: int, existing: int, warnings: list<string>}
+     */
+    public function seed(ComplianceFramework $source, ComplianceFramework $target, bool $dryRun = false): array
+    {
         $seeded = 0;
         $skippedExisting = 0;
-        $skippedMissing = 0;
         $warnings = [];
 
         foreach ($this->mappings() as $row) {
@@ -93,7 +122,6 @@ class SeedNis2Iso27001MappingsCommand extends Command
                 'requirementId' => $row['target'],
             ]);
             if (!$src instanceof ComplianceRequirement || !$tgt instanceof ComplianceRequirement) {
-                $skippedMissing++;
                 $warnings[] = sprintf('%s → %s: source=%s target=%s', $row['source'], $row['target'], $src ? 'OK' : 'MISSING', $tgt ? 'OK' : 'MISSING');
                 continue;
             }
@@ -130,23 +158,7 @@ class SeedNis2Iso27001MappingsCommand extends Command
             $this->entityManager->flush();
         }
 
-        $io->table(
-            ['Seeded', 'Skipped (existing)', 'Skipped (missing req)', 'Total rows'],
-            [[$seeded, $skippedExisting, $skippedMissing, count($this->mappings())]]
-        );
-
-        if ($warnings !== []) {
-            $io->warning(sprintf('%d mapping row(s) skipped — missing source/target requirement:', count($warnings)));
-            foreach (array_slice($warnings, 0, 15) as $w) {
-                $io->text('  - ' . $w);
-            }
-            if (count($warnings) > 15) {
-                $io->text(sprintf('  … %d more', count($warnings) - 15));
-            }
-        }
-
-        $io->success(sprintf('NIS2 ↔ ISO 27001 seed complete. %d mapping(s) %s.', $seeded, $dryRun ? 'would be created' : 'created'));
-        return Command::SUCCESS;
+        return ['seeded' => $seeded, 'existing' => $skippedExisting, 'warnings' => $warnings];
     }
 
     /** @return list<array{source: string, target: string, percentage: int, type: string, rationale?: string, confidence?: string}> */

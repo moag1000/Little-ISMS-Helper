@@ -13,6 +13,7 @@ use App\Service\Compliance\CatalogueRefreshes;
 use App\Service\Compliance\DerivedMappingLibraryRefresh;
 use App\Service\Compliance\Iso22301RequirementCatalogueRefresh;
 use App\Service\Compliance\KritisRequirementCatalogueRefresh;
+use App\Service\Compliance\Nis2Iso27001MappingRefresh;
 use App\Service\PolicyWizard\KritisTemplateCatalogueSync;
 use App\Service\Setup\InstallationDefaults;
 use App\Service\Tenant\TenantDefaults;
@@ -42,6 +43,8 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
  * 10. elementary threats of BSI 200-3 (G 0.1 to G 0.47) loaded or aligned ({@see ElementaryThreatCatalogueRefresh}).
  * 11. BSI Grundschutz++ catalogue and official mappings, only where the framework is loaded; runs before step 9
  *     ({@see GsppRequirementCatalogueRefresh}), so the derived mappings find the current numbering.
+ * 12. seeded NIS2 ↔ ISO 27001 mappings: missing (corrected) rows added, only where they were seeded before
+ *     ({@see Nis2Iso27001MappingRefresh}).
  *
  * Triggers (no request parameter chooses anything): the scheduler command `app:update:run` and
  * {@see \App\EventSubscriber\PostUpdateSubscriber} (after the response, for hosts without a worker).
@@ -229,6 +232,7 @@ class PostUpdateRunner
                 $this->step($state, 'gspp_catalogue', $this->gsppCatalogue(...));
                 $this->step($state, 'derived_mappings', $this->derivedMappings(...));
                 $this->step($state, 'elementary_threats', $this->elementaryThreats(...));
+                $this->step($state, 'nis2_mappings', $this->nis2Mappings(...));
             }
         });
 
@@ -392,5 +396,13 @@ class PostUpdateRunner
         $written = $this->catalogues->elementaryThreats->refresh();
 
         return $written > 0 ? ['ok', $written . ' elementary threats (BSI 200-3) aligned'] : ['skipped', 'elementary threats already up to date'];
+    }
+
+    /** @return array{0: 'ok'|'skipped', 1: string} */
+    protected function nis2Mappings(): array
+    {
+        $added = $this->catalogues->nis2Mappings->refresh();
+
+        return $added > 0 ? ['ok', $added . ' NIS2 ↔ ISO 27001 mappings added'] : ['skipped', 'NIS2 ↔ ISO 27001 mappings not seeded or up to date'];
     }
 }
