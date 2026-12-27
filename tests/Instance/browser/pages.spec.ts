@@ -16,7 +16,12 @@ import { resolve } from 'node:path';
  */
 
 const OUT = resolve(__dirname, '..', '..', '..', 'var', 'instance');
-const RESULT = resolve(OUT, 'results', 'browser.json');
+// PAGES_SHARD="k/n": this process walks the accounts with index % n === k-1 (and the anonymous pages only in shard 1) and
+// writes browser.<k>.json; bin/merge-browser.php adds the parts up. Without it: all accounts, browser.json (unchanged).
+const SHARD = /^(\d+)\/(\d+)$/.exec(process.env.PAGES_SHARD ?? '');
+const SHARD_INDEX = SHARD ? Number(SHARD[1]) - 1 : 0;
+const SHARD_COUNT = SHARD ? Number(SHARD[2]) : 1;
+const RESULT = resolve(OUT, 'results', SHARD ? `browser.${SHARD_INDEX + 1}.json` : 'browser.json');
 const accounts: Array<{ tenant: string; slug: string; role: string; email: string; password: string }> = JSON.parse(
     readFileSync(resolve(OUT, 'accounts.json'), 'utf8'),
 );
@@ -45,13 +50,13 @@ function resolvePath(path: string): string | null {
     return missing ? null : out;
 }
 
-const holding = accounts.filter((a) => a.tenant === 'holding');
+const holding = accounts.filter((a) => a.tenant === 'holding').filter((_a, i) => i % SHARD_COUNT === SHARD_INDEX);
 const wants = (page: PageSpec, slug: string): boolean => page.roles === 'all' || page.roles.includes(slug);
 /** What a complete run visits: every (role, page) pair of the list whose path resolves, plus the anonymous pages. */
 const EXPECTED = {
     pages:
         PAGES.filter((p) => !p.anonymous && resolvePath(p.path) !== null).reduce((n, p) => n + holding.filter((a) => wants(p, a.slug)).length, 0) +
-        PAGES.filter((p) => p.anonymous).length,
+        (SHARD_INDEX === 0 ? PAGES.filter((p) => p.anonymous).length : 0),
     skipped: PAGES.filter((p) => !p.anonymous && resolvePath(p.path) === null).length,
 };
 /** Ratchet file: statements per page and the axe findings already known (tests/Instance/budgets.json). */
@@ -329,6 +334,7 @@ for (const account of holding) {
 }
 
 test('pages without a login', async ({ page }) => {
+    test.skip(SHARD_INDEX !== 0, 'anonymous pages run in shard 1 only');
     for (const target of PAGES.filter((p) => p.anonymous)) {
         await visit(page, target, target.path, 'anonymous');
     }

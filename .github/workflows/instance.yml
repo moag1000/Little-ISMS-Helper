@@ -118,7 +118,20 @@ jobs:
         if: steps.gate.outputs.run == 'true'
         continue-on-error: true
         timeout-minutes: 50
-        run: npx playwright test -c tests/Instance/browser/playwright.instance.config.ts
+        # Two processes walk the roles side by side (PAGES_SHARD, pages.spec.ts): the walk was 50 of 50 minutes alone. Shard 1
+        # also runs the policy flow, the dialogs and the anonymous pages; merge-browser.php adds the two results up.
+        run: |
+          cfg=tests/Instance/browser/playwright.instance.config.ts
+          PAGES_SHARD=1/2 npx playwright test -c $cfg > var/instance/shard1.log 2>&1 &
+          p1=$!
+          PAGES_SHARD=2/2 npx playwright test -c $cfg pages.spec.ts > var/instance/shard2.log 2>&1 &
+          p2=$!
+          r1=0; r2=0
+          wait $p1 || r1=$?
+          wait $p2 || r2=$?
+          cat var/instance/shard1.log var/instance/shard2.log
+          php tests/Instance/bin/merge-browser.php 2
+          exit $(( r1 | r2 ))
 
       # After the browser probe: it rewrites the organisation "tochter1" (restore scenario) and runs every scheduled command.
       - name: Runtime probe (scheduler, mail via queue, webhook, import, MFA, restore)
