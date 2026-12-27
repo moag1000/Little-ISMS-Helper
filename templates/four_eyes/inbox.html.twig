@@ -73,7 +73,7 @@
                 {% set r = row.request %}
                 {% set v = row.view %}
                 <div class="list-group-item">
-                    <span class="fa-status-pill fa-status-pill--info">{{ ('four_eyes.action.' ~ r.actionType)|trans({}, 'four_eyes') }}</span>
+                    <span class="fa-status-pill fa-status-pill--neutral">{{ ('four_eyes.action.' ~ r.actionType)|trans({}, 'four_eyes') }}</span>
                     {% if v and v.record != '' %}
                         {% if v.link %}<a href="{{ v.link }}"><strong>{{ v.record }}</strong></a>{% else %}<strong>{{ v.record }}</strong>{% endif %}
                         {% if v.from and v.to %}<span class="small"> · {{ v.from }} → {{ v.to }}</span>{% endif %}
