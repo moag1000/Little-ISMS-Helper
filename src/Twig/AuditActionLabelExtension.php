@@ -13,6 +13,9 @@ use Twig\Attribute\AsTwigFunction;
  * their own, `schema.migrate.failed`, `admin.queue.process_now`); the well-known ones have a text in the
  * `audit_log` domain (`audit_log.action_label.<code with dots as underscores>`), every other code is made readable
  * (`Schema · migrate · failed`) instead of shown raw.
+ *
+ * `audit_entity_label(type)`: the same for the record type of an entry (`CrisisTeam` → „Krisenteam“); every type the
+ * subscriber audits has a text (contract test), any other type is split into words.
  */
 final class AuditActionLabelExtension
 {
@@ -34,5 +37,20 @@ final class AuditActionLabelExtension
         $words = str_replace(['_', '-'], ' ', $code);
 
         return ucfirst(str_replace('.', ' · ', $words));
+    }
+
+    #[AsTwigFunction('audit_entity_label')]
+    public function entityLabel(?string $type): string
+    {
+        if ($type === null || $type === '') {
+            return '';
+        }
+        $snake = strtolower((string) preg_replace('/(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])/', '_', $type));
+        $id = 'audit_log.entity_label.' . $snake;
+        if ($this->translator instanceof TranslatorBagInterface && $this->translator->getCatalogue()->has($id, 'audit_log')) {
+            return $this->translator->trans($id, [], 'audit_log');
+        }
+
+        return str_replace('_', ' ', ucfirst($snake));
     }
 }
