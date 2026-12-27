@@ -141,12 +141,12 @@ class EvidenceController extends AbstractController
 
         $document = $this->documentRepository->find($documentId);
         if (!$document) {
-            return new JsonResponse(['error' => 'Document not found'], Response::HTTP_NOT_FOUND);
+            return new JsonResponse(['error' => $this->translator->trans('json_response.document_not_found', [], 'messages')], Response::HTTP_NOT_FOUND);
         }
 
         try {
             $this->evidenceService->unlinkFromEntity($document, $entityType, $entityId);
-            return new JsonResponse(['success' => true, 'message' => 'Evidence unlinked']);
+            return new JsonResponse(['success' => true, 'message' => $this->translator->trans('json_response.evidence_unlinked', [], 'messages')]);
         } catch (AppException $e) {
             return new JsonResponse(['error' => $e->getMessage()], Response::HTTP_BAD_REQUEST);
         }

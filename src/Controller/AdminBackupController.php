@@ -119,7 +119,7 @@ class AdminBackupController extends AbstractController
     public function createBackup(Request $request): Response
     {
         if (!$this->isCsrfTokenValid('data_backup_create', $request->request->getString('_token'))) {
-            return new JsonResponse(['error' => 'Invalid CSRF token'], Response::HTTP_FORBIDDEN);
+            return new JsonResponse(['error' => $this->translator->trans('common.csrf_invalid', [], 'messages')], Response::HTTP_FORBIDDEN);
         }
 
         // Resolve tenant scope BEFORE dispatch so cross-tenant attempts
@@ -259,7 +259,7 @@ class AdminBackupController extends AbstractController
     public function uploadBackup(Request $request): Response
     {
         if (!$this->isCsrfTokenValid('data_backup_upload', $request->request->getString('_token'))) {
-            return new JsonResponse(['error' => 'Invalid CSRF token'], Response::HTTP_FORBIDDEN);
+            return new JsonResponse(['error' => $this->translator->trans('common.csrf_invalid', [], 'messages')], Response::HTTP_FORBIDDEN);
         }
 
         $isXhr = $request->isXmlHttpRequest();
@@ -277,7 +277,7 @@ class AdminBackupController extends AbstractController
 
                 return new JsonResponse([
                     'success' => false,
-                    'message' => 'Keine Datei hochgeladen',
+                    'message' => $this->translator->trans('json_response.backup_no_file', [], 'messages'),
                 ], Response::HTTP_BAD_REQUEST);
             }
 
@@ -299,7 +299,7 @@ class AdminBackupController extends AbstractController
 
                 return new JsonResponse([
                     'success' => false,
-                    'message' => 'Ungültiges Dateiformat. Nur .json, .gz oder .zip Dateien sind erlaubt. ' . $validation['error'],
+                    'message' => $this->translator->trans('json_response.backup_invalid_format', ['%error%' => $validation['error']], 'messages'),
                 ], Response::HTTP_BAD_REQUEST);
             }
 
@@ -326,7 +326,7 @@ class AdminBackupController extends AbstractController
 
             return new JsonResponse([
                 'success' => true,
-                'message' => 'Backup-Datei erfolgreich hochgeladen',
+                'message' => $this->translator->trans('json_response.backup_uploaded', [], 'messages'),
                 'filename' => $filename,
             ]);
         } catch (\Throwable $e) {
@@ -342,7 +342,7 @@ class AdminBackupController extends AbstractController
 
             return new JsonResponse([
                 'success' => false,
-                'message' => 'Fehler beim Hochladen der Datei: ' . $e->getMessage(),
+                'message' => $this->translator->trans('json_response.backup_upload_failed', ['%error%' => $e->getMessage()], 'messages'),
             ], Response::HTTP_INTERNAL_SERVER_ERROR);
         }
     }
@@ -352,12 +352,12 @@ class AdminBackupController extends AbstractController
     public function validateBackup(string $filename, Request $request): JsonResponse
     {
         if (!$this->isCsrfTokenValid('data_backup_validate', $request->request->getString('_token'))) {
-            return new JsonResponse(['error' => 'Invalid CSRF token'], Response::HTTP_FORBIDDEN);
+            return new JsonResponse(['error' => $this->translator->trans('common.csrf_invalid', [], 'messages')], Response::HTTP_FORBIDDEN);
         }
 
         // 404 for invisible backups (same rule as listing) before any other check
         if (!$this->backupService->isBackupVisibleTo($filename, $this->backupVisibilityScope())) {
-            return new JsonResponse(['success' => false, 'message' => 'Backup file not found'], Response::HTTP_NOT_FOUND);
+            return new JsonResponse(['success' => false, 'message' => $this->translator->trans('json_response.backup_not_found', [], 'messages')], Response::HTTP_NOT_FOUND);
         }
 
         // Resolve caller scope so validateBackup() can reject cross-tenant
@@ -401,7 +401,7 @@ class AdminBackupController extends AbstractController
 
             return new JsonResponse([
                 'success' => false,
-                'message' => 'Fehler bei der Validierung: ' . $e->getMessage(),
+                'message' => $this->translator->trans('json_response.backup_validate_failed', ['%error%' => $e->getMessage()], 'messages'),
             ], Response::HTTP_INTERNAL_SERVER_ERROR);
         }
     }
@@ -418,7 +418,7 @@ class AdminBackupController extends AbstractController
             }
 
             if (!$this->backupService->isBackupVisibleTo($filename, $this->backupVisibilityScope())) {
-                return new JsonResponse(['success' => false, 'message' => 'Backup file not found'], Response::HTTP_NOT_FOUND);
+                return new JsonResponse(['success' => false, 'message' => $this->translator->trans('json_response.backup_not_found', [], 'messages')], Response::HTTP_NOT_FOUND);
             }
 
             $backupDir = \App\Util\Param::string($this->getParameter('kernel.project_dir')) . '/var/backups';
@@ -443,7 +443,7 @@ class AdminBackupController extends AbstractController
 
             return new JsonResponse([
                 'success' => false,
-                'message' => 'Fehler beim Laden der Vorschau: ' . $e->getMessage(),
+                'message' => $this->translator->trans('json_response.backup_preview_failed', ['%error%' => $e->getMessage()], 'messages'),
             ], Response::HTTP_INTERNAL_SERVER_ERROR);
         }
     }
@@ -453,12 +453,12 @@ class AdminBackupController extends AbstractController
     public function restoreBackup(string $filename, Request $request): Response
     {
         if (!$this->isCsrfTokenValid('data_backup_restore', $request->request->getString('_token'))) {
-            return new JsonResponse(['error' => 'Invalid CSRF token'], Response::HTTP_FORBIDDEN);
+            return new JsonResponse(['error' => $this->translator->trans('common.csrf_invalid', [], 'messages')], Response::HTTP_FORBIDDEN);
         }
 
         // 404 for invisible backups (same rule as listing) before any other check
         if (!$this->backupService->isBackupVisibleTo($filename, $this->backupVisibilityScope())) {
-            return new JsonResponse(['success' => false, 'message' => 'Backup file not found'], Response::HTTP_NOT_FOUND);
+            return new JsonResponse(['success' => false, 'message' => $this->translator->trans('json_response.backup_not_found', [], 'messages')], Response::HTTP_NOT_FOUND);
         }
 
         // Resolve tenant scope BEFORE dispatch so a cross-tenant restore
@@ -469,7 +469,7 @@ class AdminBackupController extends AbstractController
         if (!BackupService::isBackupFilename($filename)) {
             return new JsonResponse([
                 'success' => false,
-                'message' => 'Invalid backup filename',
+                'message' => $this->translator->trans('json_response.backup_invalid_filename', [], 'messages'),
             ], Response::HTTP_BAD_REQUEST);
         }
 
@@ -479,7 +479,7 @@ class AdminBackupController extends AbstractController
         if (!file_exists($filepath)) {
             return new JsonResponse([
                 'success' => false,
-                'message' => 'Backup file not found',
+                'message' => $this->translator->trans('json_response.backup_not_found', [], 'messages'),
             ], Response::HTTP_NOT_FOUND);
         }
 
@@ -546,7 +546,7 @@ class AdminBackupController extends AbstractController
     public function deleteBackup(string $filename, Request $request): JsonResponse
     {
         if (!$this->isCsrfTokenValid('data_backup_delete', $request->request->getString('_token'))) {
-            return new JsonResponse(['error' => 'Invalid CSRF token'], Response::HTTP_FORBIDDEN);
+            return new JsonResponse(['error' => $this->translator->trans('common.csrf_invalid', [], 'messages')], Response::HTTP_FORBIDDEN);
         }
 
         try {
@@ -557,7 +557,7 @@ class AdminBackupController extends AbstractController
             }
 
             if (!$this->backupService->isBackupVisibleTo($filename, $this->backupVisibilityScope())) {
-                return new JsonResponse(['success' => false, 'message' => 'Backup file not found'], Response::HTTP_NOT_FOUND);
+                return new JsonResponse(['success' => false, 'message' => $this->translator->trans('json_response.backup_not_found', [], 'messages')], Response::HTTP_NOT_FOUND);
             }
 
             $backupDir = \App\Util\Param::string($this->getParameter('kernel.project_dir')) . '/var/backups';
@@ -573,7 +573,7 @@ class AdminBackupController extends AbstractController
 
             return new JsonResponse([
                 'success' => true,
-                'message' => 'Backup erfolgreich gelöscht',
+                'message' => $this->translator->trans('json_response.backup_deleted', [], 'messages'),
             ]);
         } catch (\Throwable $e) {
             $this->logger->error('Backup deletion failed', [
@@ -583,7 +583,7 @@ class AdminBackupController extends AbstractController
 
             return new JsonResponse([
                 'success' => false,
-                'message' => 'Fehler beim Löschen: ' . $e->getMessage(),
+                'message' => $this->translator->trans('json_response.backup_delete_failed', ['%error%' => $e->getMessage()], 'messages'),
             ], Response::HTTP_INTERNAL_SERVER_ERROR);
         }
     }
