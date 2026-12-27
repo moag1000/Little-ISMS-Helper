@@ -57,6 +57,25 @@ final class PasswordLinkTest extends WebTestCase
     }
 
     #[Test]
+    public function aPasswordResetEndsEveryApiTokenOfThatAccountOnly(): void
+    {
+        $user = $this->user('local');
+        $other = $this->user('local');
+        $manager = self::getContainer()->get(\App\Service\ApiTokenManager::class);
+        $manager->mint($user, 'mine');
+        $manager->mint($user, 'mine write', null, true);
+        $manager->mint($other, 'not mine');
+
+        $this->links->invite($user, 'admin');
+        $this->links->redeem($user, 'Ein-gutes-Passwort-2026');
+
+        $this->em->clear();
+        $repository = $this->em->getRepository(\App\Entity\ApiToken::class);
+        self::assertCount(0, $repository->findBy(['user' => $user->getId(), 'revoked' => false]), 'every token of the account is revoked');
+        self::assertCount(1, $repository->findBy(['user' => $other->getId(), 'revoked' => false]), 'other accounts keep theirs');
+    }
+
+    #[Test]
     public function anExpiredLinkOpensNothing(): void
     {
         $user = $this->user('local');

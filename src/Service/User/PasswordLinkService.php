@@ -8,6 +8,7 @@ use App\Entity\User;
 use App\Http\PublicUrlGenerator;
 use App\Repository\UserRepository;
 use App\Security\Token\PublicLinkToken;
+use App\Service\ApiTokenManager;
 use App\Service\AuditLogger;
 use App\Service\TenantEmailBrandingResolver;
 use Doctrine\ORM\EntityManagerInterface;
@@ -44,6 +45,7 @@ final readonly class PasswordLinkService
         private TranslatorInterface $translator,
         private ClockInterface $clock,
         private TenantEmailBrandingResolver $branding,
+        private ApiTokenManager $apiTokens,
     ) {
     }
 
@@ -136,6 +138,7 @@ final readonly class PasswordLinkService
         $user->setPasswordLink(null, null);
         $user->setIsVerified(true);
         $this->entityManager->flush();
+        $this->apiTokens->revokeAllFor($user);
         $this->log('user.password_link_used', $user, 'self-service');
     }
 

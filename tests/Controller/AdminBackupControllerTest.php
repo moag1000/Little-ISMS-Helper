@@ -412,6 +412,45 @@ class AdminBackupControllerTest extends WebTestCase
         }
     }
 
+    /**
+     * A real backup of the organisation (not a hand-made JSON) goes through the whole chain a person clicks:
+     * upload, then validate. Every file the upload accepts must pass the check that decides on the restore.
+     */
+    #[Test]
+    public function testARealBackupFileIsUploadedAndValidatesWithoutErrors(): void
+    {
+        $this->loginAsUser($this->adminUser);
+        $service = static::getContainer()->get(\App\Service\BackupService::class);
+        $backup = $service->createBackup(false, false, false, $this->testTenant);
+        $saved = $service->saveBackupToFile($backup, 'backup_' . date('Y-m-d_H-i-s') . '_real_' . bin2hex(random_bytes(3)) . '.json');
+        $backupDir = static::getContainer()->getParameter('kernel.project_dir') . '/var/backups';
+        $before = glob($backupDir . '/uploaded_*') ?: [];
+        $extension = pathinfo($saved, PATHINFO_EXTENSION);
+        $copy = sys_get_temp_dir() . '/real_backup_' . uniqid() . '.' . $extension;
+        copy($saved, $copy);
+
+        try {
+            $this->sameOriginRequest('POST', '/en/admin/data/backup/upload', [], [
+                'backup_file' => new UploadedFile($copy, 'real_backup.' . $extension, null, null, true),
+            ]);
+            $this->assertResponseIsSuccessful();
+            $stored = array_values(array_diff(glob($backupDir . '/uploaded_*') ?: [], $before));
+            $this->assertCount(1, $stored);
+
+            $this->sameOriginRequest('POST', '/en/admin/data/backup/validate/' . basename($stored[0]), ['tenant_id' => (string) $this->testTenant->getId()]);
+            $this->assertResponseIsSuccessful();
+            $result = json_decode((string) $this->client->getResponse()->getContent(), true);
+            $this->assertTrue($result['valid'], 'a real backup validates: ' . json_encode($result['errors'] ?? []));
+            $this->assertSame([], $result['errors']);
+        } finally {
+            foreach (array_diff(glob($backupDir . '/uploaded_*') ?: [], $before) as $leftover) {
+                @unlink($leftover);
+            }
+            @unlink($saved);
+            @unlink($copy);
+        }
+    }
+
     // ========== DOWNLOAD BACKUP TESTS ==========
 
     #[Test]

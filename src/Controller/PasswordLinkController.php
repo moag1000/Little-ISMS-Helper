@@ -13,6 +13,8 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\KernelEvents;
+use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsCsrfTokenValid;
@@ -30,6 +32,7 @@ final class PasswordLinkController extends AbstractController
         private readonly PasswordPolicyResolver $policy,
         private readonly TranslatorInterface $translator,
         private readonly RateLimiterFactoryInterface $passwordResetLimiter,
+        private readonly EventDispatcherInterface $dispatcher,
     ) {
     }
 
@@ -42,7 +45,9 @@ final class PasswordLinkController extends AbstractController
             $email = $request->request->getString('email');
             $limit = $this->passwordResetLimiter->create('reset-' . hash('sha256', mb_strtolower(trim($email))))->consume(1);
             if ($limit->isAccepted() && $email !== '') {
-                $this->links->requestReset($email);
+                // After the answer has gone out: neither the account lookup nor a synchronous mail may show in the
+                // response time whether the address exists.
+                $this->dispatcher->addListener(KernelEvents::TERMINATE, fn () => $this->links->requestReset($email));
             }
             $sent = true; // the same answer for every address
         }

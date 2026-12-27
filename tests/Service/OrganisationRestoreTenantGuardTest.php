@@ -251,7 +251,7 @@ final class OrganisationRestoreTenantGuardTest extends KernelTestCase
         $this->em->persist($privilegedRole);
         $this->em->flush();
         // Live values that differ from every default: a restore that resets instead of keeping would show.
-        $own->setSsoEnforced(true)->setApiRateLimitPerMinute(77)->setIsCorporateParent(true);
+        $own->setSsoEnforced(true)->setIsCorporateParent(true);
         $this->em->flush();
         $ownId = (int) $own->getId();
         $holdingId = (int) $holding->getId();
@@ -265,7 +265,7 @@ final class OrganisationRestoreTenantGuardTest extends KernelTestCase
                     'parent_id' => ['id' => $holdingId],
                     'isCorporateParent' => true,
                     'isActive' => false,
-                    'apiRateLimitPerMinute' => 1000000,
+                    'apiRateLimitPerMinute' => 1000000, // column removed in 5.x: an older backup file may still carry it, it is ignored
                     'status' => 'terminated',
                     'ssoEnforced' => true,
                     'azureTenantId' => 'attacker-azure',
@@ -316,7 +316,6 @@ final class OrganisationRestoreTenantGuardTest extends KernelTestCase
         self::assertNull($ownAfter?->getParent(), 'the organisation is not moved under a holding');
         self::assertTrue($ownAfter?->isCorporateParent() ?? false, 'the holding flag is not taken from the file');
         self::assertTrue($ownAfter?->isActive() ?? false, 'the active state is not taken from the file');
-        self::assertSame(77, $ownAfter?->getApiRateLimitPerMinute(), 'the rate limit is not taken from the file');
         self::assertSame('active', $ownAfter?->getStatus(), 'the status is not taken from the file');
         self::assertTrue($ownAfter?->isSsoEnforced() ?? false, 'SSO enforcement is not taken from the file');
         self::assertNull($ownAfter?->getPublicPostureToken(), 'no Trust-Center link from the file (T11)');
