@@ -127,6 +127,19 @@ Mappings gelten instanzweit. Auf einer Instanz mit mehreren Organisationen ände
 - **Data Reuse je Framework:** `/compliance/framework/{id}/data-reuse`.
 - **Data-Reuse-Hub:** Seitenleiste Compliance > **Data-Reuse-Hub** (`/reuse`) zeigt, welche Dokumente und Lieferanten die meisten Frameworks abdecken.
 
+## Kennzahlen: ein Begriff, eine Rechenweise
+
+Jede Zahl auf einer Seite hat genau eine Definition. Wo zwei Werte gewollt sind, tragen sie verschiedene Namen.
+
+| Begriff | Bedeutung | Stelle im Code |
+|---|---|---|
+| Erfüllungsgrad eines Rahmenwerks | erfüllte geteilt durch anwendbare Anforderungen, aus der Ableitung der Erfüllung | `ComplianceAnalyticsService::getFrameworkComparison()` |
+| Compliance gesamt (Startseite, CISO, Leitung, Compliance-Manager) | Durchschnitt der Erfüllungsgrade der aktiven Rahmenwerke | derselbe Aufruf, `summary.average_compliance` |
+| Lücke | oberste Anforderung mit höchstens 75 % Erfüllung | `ComplianceRequirementRepository::GAP_MAX_FULFILLMENT` |
+| Noch nicht erfüllt | anwendbare minus erfüllte Anforderungen, größer als die Lückenzahl | Rahmenwerk-Übersicht |
+| Gefährdet | Rahmenwerk unter 80 % Erfüllungsgrad, Pflicht oder nicht | `ComplianceAnalyticsService::AT_RISK_BELOW` |
+| Maßnahmen umgesetzt | umgesetzte geteilt durch anwendbare Maßnahmen (Kachel „Sicherheitsmaßnahmen“) | `DashboardStatisticsService` |
+
 ## Datenbankgröße
 
 Jedes geladene Framework legt je nach Umfang einige Dutzend bis über tausend Anforderungen an (BSI Grundschutz++ 1014). Laden Sie nur, was die Organisation braucht.

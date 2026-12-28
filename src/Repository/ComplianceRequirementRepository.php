@@ -30,6 +30,13 @@ class ComplianceRequirementRepository extends ServiceEntityRepository
 {
     use ComplianceRequirementBulkReads;
 
+    /**
+     * A gap ("Lücke") is a top-level requirement fulfilled to at most this
+     * percentage. Every gap list, gap export and gap count asks with this value;
+     * "noch nicht erfüllt" (applicable minus fulfilled) is a different, larger number.
+     */
+    public const int GAP_MAX_FULFILLMENT = 75;
+
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, ComplianceRequirement::class);
@@ -268,7 +275,7 @@ class ComplianceRequirementRepository extends ServiceEntityRepository
      * @param int $maxFulfillment Maximum fulfillment percentage to consider as gap (default: 75%)
      * @return ComplianceRequirement[] Array of requirements sorted by priority then fulfillment
      */
-    public function findGapsByFramework(ComplianceFramework $complianceFramework, int $maxFulfillment = 75, ?Tenant $tenant = null): array
+    public function findGapsByFramework(ComplianceFramework $complianceFramework, int $maxFulfillment = self::GAP_MAX_FULFILLMENT, ?Tenant $tenant = null): array
     {
         $qb = $this->createQueryBuilder('cr')
             ->where('cr.framework = :framework')

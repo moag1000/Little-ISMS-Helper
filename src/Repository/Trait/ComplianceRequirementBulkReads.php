@@ -45,7 +45,7 @@ trait ComplianceRequirementBulkReads
      * @param array<ComplianceFramework> $frameworks
      * @return array<int, list<ComplianceRequirement>>
      */
-    public function findGapsByFrameworks(array $frameworks, int $maxFulfillment = 75, ?Tenant $tenant = null): array
+    public function findGapsByFrameworks(array $frameworks, int $maxFulfillment = self::GAP_MAX_FULFILLMENT, ?Tenant $tenant = null): array
     {
         if ($frameworks === []) {
             return [];

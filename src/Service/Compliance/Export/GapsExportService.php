@@ -56,7 +56,7 @@ final class GapsExportService
     public function csv(Request $request, ComplianceFramework $framework): Response
     {
         $tenant = $this->tenantContext->getCurrentTenant();
-        $gaps = $this->complianceRequirementRepository->findGapsByFramework($framework, 75, $tenant);
+        $gaps = $this->complianceRequirementRepository->findGapsByFramework($framework, tenant: $tenant);
         $requirements = $this->complianceRequirementRepository->findTopLevelByFramework($framework);
         $metRequirements = count($requirements) - count($gaps);
         $gapPercentages = $tenant ? $this->complianceRequirementFulfillmentRepository->percentagesFor($tenant, $gaps) : [];
@@ -190,7 +190,7 @@ final class GapsExportService
     public function excel(Request $request, ComplianceFramework $framework): Response
     {
         $tenant = $this->tenantContext->getCurrentTenant();
-        $gaps = $this->complianceRequirementRepository->findGapsByFramework($framework, 75, $tenant);
+        $gaps = $this->complianceRequirementRepository->findGapsByFramework($framework, tenant: $tenant);
         $requirements = $this->complianceRequirementRepository->findTopLevelByFramework($framework);
         $metRequirements = count($requirements) - count($gaps);
         $gapPercentages = $tenant ? $this->complianceRequirementFulfillmentRepository->percentagesFor($tenant, $gaps) : [];
@@ -314,7 +314,7 @@ final class GapsExportService
     public function pdf(Request $request, ComplianceFramework $framework): Response
     {
         $tenant = $this->tenantContext->getCurrentTenant();
-        $gaps = $this->complianceRequirementRepository->findGapsByFramework($framework, 75, $tenant);
+        $gaps = $this->complianceRequirementRepository->findGapsByFramework($framework, tenant: $tenant);
         $requirements = $this->complianceRequirementRepository->findTopLevelByFramework($framework);
         $metRequirements = count($requirements) - count($gaps);
         if (!$tenant && !$this->authorizationChecker->isGranted('ROLE_ADMIN')) {

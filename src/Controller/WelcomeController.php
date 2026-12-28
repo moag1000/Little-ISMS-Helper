@@ -15,6 +15,7 @@ use App\Repository\IncidentRepository;
 use App\Repository\RiskRepository;
 use App\Repository\RiskTreatmentPlanRepository;
 use App\Repository\WorkflowInstanceRepository;
+use App\Service\ComplianceAnalyticsService;
 use App\Service\ComplianceWizardService;
 use App\Service\ModuleConfigurationService;
 use App\Service\RiskReviewService;
@@ -47,6 +48,7 @@ class WelcomeController extends AbstractController
         private readonly EntityManagerInterface $entityManager,
         private readonly WorkflowService $workflowService,
         private readonly PageAccess $pageAccess,
+        private readonly ComplianceAnalyticsService $complianceAnalyticsService,
     ) {
     }
 
@@ -73,13 +75,12 @@ class WelcomeController extends AbstractController
         $complianceWizards = $this->complianceWizardService->getQuickStatus($tenant);
         $incompleteWizards = array_filter($complianceWizards, fn ($w) => $w['score'] < 100);
 
-        // Compute overall compliance score from all wizard scores
-        $overallCompliance = 0;
-        if (!empty($complianceWizards)) {
-            $overallCompliance = (int) round(
-                array_sum(array_column($complianceWizards, 'score')) / count($complianceWizards)
-            );
-        }
+        // The one overall figure: the average coverage of the active frameworks,
+        // the same number the CISO and management dashboards show (not the
+        // wizard scores, which measure how far the setup wizards are).
+        $overallCompliance = $tenant !== null
+            ? (float) ($this->complianceAnalyticsService->getFrameworkComparison()['summary']['average_compliance'] ?? 0)
+            : 0.0;
 
         // Count total risks for the hero status line
         $risksTotal = $tenant ? $this->riskRepository->count(['tenant' => $tenant]) : 0;
