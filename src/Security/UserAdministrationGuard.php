@@ -7,7 +7,6 @@ namespace App\Security;
 use App\Entity\Role;
 use App\Entity\Tenant;
 use App\Entity\User;
-use App\Repository\RoleRepository;
 use App\Repository\TenantRepository;
 use App\Service\AuditLogger;
 use App\Service\TenantContext;
@@ -44,7 +43,6 @@ final class UserAdministrationGuard
         private readonly LoggerInterface $logger,
         private readonly RoleCeiling $roleCeiling,
         private readonly AuditLogger $auditLogger,
-        private readonly RoleRepository $roleRepository,
     ) {
     }
 
@@ -257,7 +255,7 @@ final class UserAdministrationGuard
             }
         }
 
-        $this->followSystemRolePermissionSets($user, $before, $isNew);
+        $this->keepSystemRoleSets($user, $before);
 
         // Compare effective roles plus (normalised) custom role names, so a
         // custom Role named like a reserved role cannot be (un)assigned beyond
@@ -307,37 +305,18 @@ final class UserAdministrationGuard
     }
 
     /**
-     * One role choice (#1745): the permission set of a system role (ROLE_MANAGER,
-     * ROLE_AUDITOR, ...) follows the role chosen in the upper list, so the form
-     * offers system roles once. The set is only touched when the chosen roles
-     * change (or the account is new); a stored account keeps what it has.
-     * System sets the form no longer shows are carried over from $before.
+     * One role choice (#1745): the form no longer offers the system sets, so a
+     * submit would drop the ones the account holds. They are carried over here;
+     * {@see \App\EventListener\SystemRoleSetListener} adds and removes them
+     * when the chosen roles change.
      *
      * @param array{roles: list<string>, storedRoles: list<string>, customRoles: list<Role>, tenant: ?Tenant} $before
      */
-    private function followSystemRolePermissionSets(User $user, array $before, bool $isNew): void
+    private function keepSystemRoleSets(User $user, array $before): void
     {
-        $chosen = $user->getStoredRoles();
-        $changed = $isNew || array_diff($chosen, $before['storedRoles']) !== [] || array_diff($before['storedRoles'], $chosen) !== [];
-
         foreach ($before['customRoles'] as $held) {
-            if ($held->isSystemRole() && !$user->getCustomRoles()->contains($held)
-                && (!$changed || in_array($held->getName(), $chosen, true))) {
+            if ($held->isSystemRole() && !$user->getCustomRoles()->contains($held)) {
                 $user->addCustomRole($held);
-            }
-        }
-        if (!$changed) {
-            return;
-        }
-        foreach ($user->getCustomRoles()->toArray() as $set) {
-            if ($set->isSystemRole() && !in_array($set->getName(), $chosen, true)) {
-                $user->removeCustomRole($set);
-            }
-        }
-        foreach ($chosen as $name) {
-            $set = $this->roleRepository->findByName($name);
-            if ($set instanceof Role && $set->isSystemRole() && !$user->getCustomRoles()->contains($set)) {
-                $user->addCustomRole($set);
             }
         }
     }

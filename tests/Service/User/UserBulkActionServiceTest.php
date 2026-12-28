@@ -59,7 +59,6 @@ final class UserBulkActionServiceTest extends TestCase
                 new NullLogger(),
                 new RoleCeiling(VoterTestHelper::createRoleHierarchy()),
                 $this->createStub(AuditLogger::class),
-                $this->createStub(\App\Repository\RoleRepository::class),
             ),
             $this->erasure,
         );
