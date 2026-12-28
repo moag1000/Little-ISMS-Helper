@@ -10,6 +10,11 @@
     {{ form_row(form.roles) }}
 {% endif %}
 
+{% if form.confirmSoleManagement is defined %}
+    {# #1753: the statement that opens Leitung for the sole person of an organisation. #}
+    {{ form_row(form.confirmSoleManagement) }}
+{% endif %}
+
 {% if form.customRoles is defined %}
     {{ form_row(form.customRoles) }}
 {% endif %}

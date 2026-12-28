@@ -10,6 +10,8 @@ use App\Entity\User;
 use App\Repository\TenantRepository;
 use App\Security\RoleCeiling;
 use App\Security\RoleNames;
+use App\Repository\UserRepository;
+use App\Security\TopManagementSelfGrant;
 use App\Security\UserAdministrationGuard;
 use App\Service\AuditLogger;
 use App\Tests\Security\Voter\VoterTestHelper;
@@ -37,7 +39,7 @@ final class UserAdministrationGuardTest extends TestCase
     /**
      * @param list<string>|null $actorRoles defaults to ROLE_SUPER_ADMIN / ROLE_ADMIN
      */
-    private function guard(bool $superAdmin, ?array $actorRoles = null, ?AuditLogger $auditLogger = null): UserAdministrationGuard
+    private function guard(bool $superAdmin, ?array $actorRoles = null, ?AuditLogger $auditLogger = null, int $colleagues = 1): UserAdministrationGuard
     {
         $security = $this->createMock(Security::class);
         $security->method('isGranted')->willReturnCallback(
@@ -57,9 +59,71 @@ final class UserAdministrationGuardTest extends TestCase
             $tenantContext,
             $this->createMock(TenantRepository::class),
             new NullLogger(),
-            new RoleCeiling(VoterTestHelper::createRoleHierarchy()),
+            $ceiling = new RoleCeiling(VoterTestHelper::createRoleHierarchy()),
             $auditLogger ?? $this->createStub(AuditLogger::class),
+            new TopManagementSelfGrant($this->usersWithColleagues($colleagues), $ceiling),
         );
+    }
+
+    private function usersWithColleagues(int $count): UserRepository
+    {
+        $users = $this->createMock(UserRepository::class);
+        $users->method('countColleaguesIncludingRecentlyChanged')->willReturn($count);
+
+        return $users;
+    }
+
+    /** #1753: the only account of an organisation may give itself Leitung, with the statement. */
+    #[Test]
+    public function theOnlyAccountMayGiveItselfLeitungWithTheStatement(): void
+    {
+        $audit = $this->createMock(AuditLogger::class);
+        $guard = $this->guard(false, null, $audit, 0);
+        $before = ['roles' => ['ROLE_ADMIN'], 'storedRoles' => ['ROLE_ADMIN'], 'customRoles' => [], 'tenant' => $this->own];
+        $this->actor->setRoles(['ROLE_ADMIN', 'ROLE_TOP_MGMT']);
+
+        self::assertSame([], $guard->enforceSubmittedValues($this->actor, $before, false, true));
+        self::assertContains('ROLE_TOP_MGMT', $this->actor->getRoles());
+
+        $actions = [];
+        $audit->method('logCustom')->willReturnCallback(function (string $action) use (&$actions): void {
+            $actions[] = $action;
+        });
+        $guard->auditSensitiveRoleChanges($this->actor, $before);
+        self::assertContains('user.top_management_self_granted', $actions);
+    }
+
+    #[Test]
+    public function leitungOnOnesOwnAccountNeedsTheStatement(): void
+    {
+        $guard = $this->guard(false, null, null, 0);
+        $before = ['roles' => ['ROLE_ADMIN'], 'storedRoles' => ['ROLE_ADMIN'], 'customRoles' => [], 'tenant' => $this->own];
+        $this->actor->setRoles(['ROLE_ADMIN', 'ROLE_TOP_MGMT']);
+
+        self::assertSame(['user.validation.self_grant_not_confirmed'], $guard->enforceSubmittedValues($this->actor, $before, false, false));
+        self::assertNotContains('ROLE_TOP_MGMT', $this->actor->getRoles());
+    }
+
+    #[Test]
+    public function leitungIsRefusedOnOnesOwnAccountWhenAnotherAccountExists(): void
+    {
+        $guard = $this->guard(false, null, null, 1);
+        $before = ['roles' => ['ROLE_ADMIN'], 'storedRoles' => ['ROLE_ADMIN'], 'customRoles' => [], 'tenant' => $this->own];
+        $this->actor->setRoles(['ROLE_ADMIN', 'ROLE_TOP_MGMT']);
+
+        self::assertSame(['user.validation.self_grant_forbidden'], $guard->enforceSubmittedValues($this->actor, $before, false, true));
+        self::assertNotContains('ROLE_TOP_MGMT', $this->actor->getRoles());
+    }
+
+    #[Test]
+    public function leitungIsRefusedOnOnesOwnAccountWithoutAdministrationRight(): void
+    {
+        $guard = $this->guard(false, ['ROLE_MANAGER'], null, 0);
+        $before = ['roles' => ['ROLE_MANAGER'], 'storedRoles' => ['ROLE_MANAGER'], 'customRoles' => [], 'tenant' => $this->own];
+        $this->actor->setRoles(['ROLE_MANAGER', 'ROLE_TOP_MGMT']);
+
+        self::assertNotSame([], $guard->enforceSubmittedValues($this->actor, $before, false, true));
+        self::assertNotContains('ROLE_TOP_MGMT', $this->actor->getRoles());
     }
 
     /** #1745: the form no longer offers system sets, so a submit must not drop the ones held. */

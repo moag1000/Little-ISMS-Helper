@@ -30,6 +30,7 @@ final class UserFormCustomRoleVisibilityTest extends WebTestCase
     private Role $holding;
     private bool $holdingCreated = false;
     private Role $ordinary;
+    private ?Tenant $tenantSolo = null;
 
     protected function setUp(): void
     {
@@ -60,7 +61,7 @@ final class UserFormCustomRoleVisibilityTest extends WebTestCase
     protected function tearDown(): void
     {
         $this->em->clear();
-        foreach (['admina', 'usera', 'super', 'plain'] as $label) {
+        foreach (['admina', 'usera', 'super', 'plain', 'solo'] as $label) {
             $user = $this->em->getRepository(User::class)->findOneBy(['email' => $label . '_' . $this->uid . '@example.com']);
             if ($user !== null) {
                 $this->em->remove($user);
@@ -74,9 +75,11 @@ final class UserFormCustomRoleVisibilityTest extends WebTestCase
             }
         }
         $this->em->flush();
-        if (($tenant = $this->em->find(Tenant::class, $this->tenantA->getId())) !== null) {
-            $this->em->remove($tenant);
-            $this->em->flush();
+        foreach ([$this->tenantA, $this->tenantSolo ?? null] as $t) {
+            if ($t !== null && ($tenant = $this->em->find(Tenant::class, $t->getId())) !== null) {
+                $this->em->remove($tenant);
+                $this->em->flush();
+            }
         }
         parent::tearDown();
     }
@@ -171,7 +174,39 @@ final class UserFormCustomRoleVisibilityTest extends WebTestCase
         $crawler = $this->client->request('GET', '/en/admin/users/' . $this->super->getId() . '/edit');
         self::assertResponseIsSuccessful();
         self::assertCount(0, $crawler->filter($leitung), 'nobody grants Leitung to themselves');
-        self::assertStringContainsString('Nobody can give themselves the role', (string) $this->client->getResponse()->getContent(), 'the page says why it is missing');
+        self::assertStringContainsString('Only another person with administration rights can grant', (string) $this->client->getResponse()->getContent(), 'the page says why it is missing');
+    }
+
+    /** #1753: the only account of an organisation can give itself Leitung, but only with the statement. */
+    #[Test]
+    public function theOnlyAccountOfAnOrganisationMayTakeLeitungWithTheStatement(): void
+    {
+        $this->tenantSolo = (new Tenant())->setName('Solo ' . $this->uid)->setCode('solo_' . $this->uid);
+        $this->em->persist($this->tenantSolo);
+        $solo = $this->user('solo', ['ROLE_ADMIN'])->setTenant($this->tenantSolo);
+        $this->em->flush();
+        $soloId = $solo->getId();
+        $this->client->loginUser($solo);
+
+        $url = '/en/admin/users/' . $soloId . '/edit';
+        $crawler = $this->client->request('GET', $url);
+        self::assertResponseIsSuccessful();
+        self::assertCount(1, $crawler->filter('input[name="user[roles][]"][value="ROLE_TOP_MGMT"]'), 'Leitung is offered to the only account');
+        self::assertCount(1, $crawler->filter('input[name="user[confirmSoleManagement]"]'), 'the statement is asked');
+
+        $values = $crawler->filter('form[name="user"]')->form()->getPhpValues();
+        $values['user']['roles'][] = 'ROLE_TOP_MGMT';
+        $this->client->request('POST', $url, $values);
+        $this->em->clear();
+        self::assertNotContains('ROLE_TOP_MGMT', $this->em->find(User::class, $soloId)->getStoredRoles(), 'without the statement the role is not saved');
+
+        $crawler = $this->client->request('GET', $url);
+        $values = $crawler->filter('form[name="user"]')->form()->getPhpValues();
+        $values['user']['roles'][] = 'ROLE_TOP_MGMT';
+        $values['user']['confirmSoleManagement'] = '1';
+        $this->client->request('POST', $url, $values);
+        $this->em->clear();
+        self::assertContains('ROLE_TOP_MGMT', $this->em->find(User::class, $soloId)->getStoredRoles(), 'with the statement the role is saved');
     }
 
     private function checkbox(Role $role): string

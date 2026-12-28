@@ -57,8 +57,9 @@ final class UserBulkActionServiceTest extends TestCase
                 $this->createMock(TenantContext::class),
                 $this->createMock(TenantRepository::class),
                 new NullLogger(),
-                new RoleCeiling(VoterTestHelper::createRoleHierarchy()),
+                $ceiling = new RoleCeiling(VoterTestHelper::createRoleHierarchy()),
                 $this->createStub(AuditLogger::class),
+                new \App\Security\TopManagementSelfGrant($this->createStub(\App\Repository\UserRepository::class), $ceiling),
             ),
             $this->erasure,
         );

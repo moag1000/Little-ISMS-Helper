@@ -43,6 +43,7 @@ final class UserAdministrationGuard
         private readonly LoggerInterface $logger,
         private readonly RoleCeiling $roleCeiling,
         private readonly AuditLogger $auditLogger,
+        private readonly TopManagementSelfGrant $selfGrant,
     ) {
     }
 
@@ -92,7 +93,34 @@ final class UserAdministrationGuard
             return [];
         }
 
+        // Leitung on one's own account: offered when the one-person rule has no objection
+        // (the statement is then demanded on submit, see enforceSubmittedValues()).
+        $self = $target instanceof User && RoleCeiling::isSameUser($actor, $target);
+        if ($self && $this->selfGrant->refusalFor($actor) === null) {
+            return $this->roleCeiling->grantable($actor, $candidates, null);
+        }
+
         return $this->roleCeiling->grantable($actor, $candidates, $target);
+    }
+
+    /** Did the submitted form carry the confirmed one-person statement (#1753)? */
+    public function statementGiven(\Symfony\Component\Form\FormInterface $form): bool
+    {
+        return $form->has(TopManagementSelfGrant::CONFIRM_FIELD)
+            && $form->get(TopManagementSelfGrant::CONFIRM_FIELD)->getData() === true;
+    }
+
+    /**
+     * Why Leitung is not offered on one's own account, or null when it is (#1753).
+     * The form shows it as the reason instead of leaving the role out silently.
+     */
+    public function selfGrantRefusal(User $target): ?string
+    {
+        $actor = $this->actor();
+
+        return $actor instanceof User && RoleCeiling::isSameUser($actor, $target)
+            ? $this->selfGrant->refusalFor($actor)
+            : 'user.validation.self_grant_forbidden';
     }
 
     /**
@@ -230,7 +258,7 @@ final class UserAdministrationGuard
      * @param array{roles: list<string>, storedRoles: list<string>, customRoles: list<Role>, tenant: ?Tenant} $before
      * @return list<string> translation keys (domain `user`) of the violations
      */
-    public function enforceSubmittedValues(User $user, array $before, bool $isNew): array
+    public function enforceSubmittedValues(User $user, array $before, bool $isNew, bool $selfGrantConfirmed = false): array
     {
         $actor = $this->actor();
         if (!$actor instanceof User) {
@@ -269,7 +297,13 @@ final class UserAdministrationGuard
         $selfGrant = !$isNew && RoleCeiling::isSameUser($actor, $user)
             && array_filter($granted, RoleCeiling::isSelfGrantForbidden(...)) !== [];
 
-        if ($beyondCeiling !== [] || $selfGrant) {
+        $selfGrantRefusal = null;
+        if ($selfGrant) {
+            $selfGrantRefusal = $this->selfGrant->refusalFor($actor)
+                ?? ($selfGrantConfirmed ? null : 'user.validation.self_grant_not_confirmed');
+        }
+
+        if ($beyondCeiling !== [] || $selfGrantRefusal !== null) {
             $user->setRoles($before['storedRoles']);
             foreach ($user->getCustomRoles()->toArray() as $customRole) {
                 $user->removeCustomRole($customRole);
@@ -277,8 +311,8 @@ final class UserAdministrationGuard
             foreach ($before['customRoles'] as $customRole) {
                 $user->addCustomRole($customRole);
             }
-            $violations[] = $selfGrant && $beyondCeiling === []
-                ? 'user.validation.self_grant_forbidden'
+            $violations[] = $selfGrantRefusal !== null && $beyondCeiling === []
+                ? $selfGrantRefusal
                 : 'user.validation.privileged_role_forbidden';
         }
 
@@ -352,6 +386,21 @@ final class UserAdministrationGuard
                     $user->getUserIdentifier(),
                     $this->actor()?->getUserIdentifier() ?? 'system',
                 ),
+            );
+        }
+
+        // #1753: Leitung given to oneself is an event of its own with the statement the person confirmed.
+        $actor = $this->actor();
+        if ($actor instanceof User && RoleCeiling::isSameUser($actor, $user) && $before !== null
+            && !in_array(TopManagementSelfGrant::ROLE, $beforeNames, true)
+            && in_array(TopManagementSelfGrant::ROLE, $afterNames, true)) {
+            $this->auditLogger->logCustom(
+                'user.top_management_self_granted',
+                'User',
+                $user->getId(),
+                null,
+                ['role' => TopManagementSelfGrant::ROLE, 'statement' => TopManagementSelfGrant::STATEMENT],
+                sprintf('%s gave themselves the role %s after confirming to be the sole management of the organisation', $user->getUserIdentifier(), TopManagementSelfGrant::ROLE),
             );
         }
     }

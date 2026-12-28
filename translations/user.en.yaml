@@ -109,6 +109,7 @@ user:
         plain_password: 'New Password'
         roles: Roles
         system_roles: 'System Roles'
+        confirm_sole_management: 'I am the management of this organisation and work here alone.'
         custom_roles: 'Custom Roles'
         is_active: Active
         active: Active
@@ -188,7 +189,8 @@ user:
         import_missing_fields: 'Row skipped: e-mail, first name or last name missing.'
         import_no_organisation: 'Skipped: no organisation can be assigned to %email%.'
         import_role_skipped: 'Role %role% not assigned to %email% (above your own role).'
-        self_grant_forbidden: 'You cannot give yourself the top management role. Another administrator grants it. The change was not saved.'
+        self_grant_forbidden: 'Only another person with administration rights can grant the role Top management. You can give it to yourself only if you are the only person in your organisation. The change was not saved.'
+        self_grant_not_confirmed: 'Please confirm that you are the management and work alone to give yourself the role Top management. The change was not saved.'
         import_password_too_short: 'Skipped: the password for %email% is shorter than %min% characters.'
         import_row_failed: 'Row not imported: %error%'
     auth_provider:
@@ -296,7 +298,8 @@ user:
         system_title: 'System Roles (Symfony Security)'
         system_description: 'System roles define basic access levels and are hardcoded in the application. They control access to areas like /admin and determine the role hierarchy.'
         system_note: 'Every user has at least the role “User”. Higher roles automatically inherit all rights from lower roles.'
-        self_edit_note: 'Every user has at least the role “User”. Higher roles automatically inherit all rights from lower roles. Nobody can give themselves the role “Top management”; another administrator assigns it.'
+        self_edit_note: 'Every user has at least the role “User”. Higher roles automatically inherit all rights from lower roles. Only another person with administration rights can grant the role “Top management”; you can give it to yourself only if you are the only person in the organisation.'
+        self_edit_note_alone: 'Every user has at least the role “User”. Higher roles automatically inherit all rights from lower roles. You are the only person in your organisation: you can give yourself the role “Top management” by confirming below.'
         system_feature_1: 'Control access to application areas (URLs, Controllers)'
         system_feature_2: 'Hierarchical: Higher roles inherit all rights from lower roles'
         system_feature_3: 'Hardcoded in the application (User, Administrator, etc.)'

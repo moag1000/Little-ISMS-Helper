@@ -7,6 +7,7 @@ namespace App\Form;
 use App\Entity\User;
 use App\Entity\Role;
 use App\Entity\Tenant;
+use App\Security\TopManagementSelfGrant;
 use App\Security\UserAdministrationGuard;
 use App\Service\PasswordPolicyResolver;
 use App\Service\TenantContext;
@@ -234,6 +235,20 @@ final class UserType extends AbstractType implements SectionMapInterface
             );
             // Non-SUPER_ADMIN actors may only assign tenants of their own tree.
             $assignableTenantIds = $canManagePrivileged ? null : ($this->userAdministrationGuard->assignableTenantIds() ?: [0]);
+
+            // #1753: on one's own account the reason why Leitung is not offered; where the
+            // one-person rule allows it, the statement the person confirms to take it.
+            if ($options['self_edit'] && $target instanceof User) {
+                $selfRefusal = $this->userAdministrationGuard->selfGrantRefusal($target);
+                $rolesOptions['help'] = $selfRefusal === null ? 'user.roles_info.self_edit_note_alone' : 'user.roles_info.self_edit_note';
+                if ($selfRefusal === null && !in_array(TopManagementSelfGrant::ROLE, $target->getStoredRoles(), true)) {
+                    $builder->add(TopManagementSelfGrant::CONFIRM_FIELD, CheckboxType::class, [
+                        'label' => TopManagementSelfGrant::STATEMENT,
+                        'mapped' => false,
+                        'required' => false,
+                    ]);
+                }
+            }
 
             $builder
                 // Roles & Permissions
