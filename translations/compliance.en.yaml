@@ -528,6 +528,7 @@ compliance:
         no_mapping: 'Not Mapped'
         overdue: 'Overdue'
     framework:
+        priority_distribution: 'Requirements by priority'
         migrate:
             title: 'Migrate framework version'
             description: 'Bridge mappings from %framework% to the new version — transitive coverage without re-linking.'

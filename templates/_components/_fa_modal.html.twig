@@ -62,7 +62,7 @@
 {% macro confirm(props = {}) %}
     {%- set id              = props.id ?? ('fa-modal-' ~ random()) -%}
     {%- set tone            = props.tone ?? 'neutral' -%}
-    {%- set icon            = props.icon ?? (tone == 'danger' ? 'exclamation-triangle-fill' : (tone == 'warning' ? 'exclamation-triangle' : (tone == 'success' ? 'check-circle' : 'info-circle'))) -%}
+    {%- set icon            = props.icon ?? (tone == 'danger' ? 'exclamation-triangle-fill' : (tone == 'warning' ? 'exclamation-triangle' : (tone == 'success' ? 'status-ok' : 'status-info'))) -%}
     {%- set cancelLabel     = props.cancelLabel ?? ('ui.component.cancel'|trans({}, 'ui')) -%}
     {%- set cooldownSeconds = props.cooldownSeconds ?? 0 -%}
     {%- set formMethod      = props.formMethod ?? 'post' -%}
@@ -186,7 +186,7 @@
  #}
 {% macro settings(props = {}) %}
     {%- set id            = props.id ?? ('fa-modal-' ~ random()) -%}
-    {%- set icon          = props.icon ?? 'sliders' -%}
+    {%- set icon          = props.icon ?? 'toggles' -%}
     {%- set cancelLabel   = props.cancelLabel ?? ('ui.component.close'|trans({}, 'ui')) -%}
     {%- set primaryLabel  = props.primaryLabel ?? ('ui.component.save'|trans({}, 'ui')) -%}
     {%- set primaryVariant = props.primaryVariant ?? 'primary' -%}

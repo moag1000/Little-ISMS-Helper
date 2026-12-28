@@ -64,6 +64,12 @@
     }) }}
 
     {{ row.render({
+        status: statusMap[results.session_write.status]|default('idle'),
+        label: 'setup.step1.session_write.title'|trans({}, 'setup'),
+        hint: results.session_write.message
+    }) }}
+
+    {{ row.render({
         status: statusMap[results.memory.status]|default('idle'),
         label: 'setup.step1.memory.title'|trans({}, 'setup'),
         value: results.memory.current,

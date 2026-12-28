@@ -103,7 +103,7 @@
                     <strong>{{ 'risk_treatment_plan.field.risk'|trans({}, 'risk_treatment_plan') }}:</strong>
                     {% if plan.risk %}
                         <a href="{{ path('app_risk_show', {id: plan.risk.id}) }}">{{ plan.risk.title }}</a>
-                        {% include '_components/_badge.html.twig' with { variant: 'danger', class: 'ms-2', content: 'Score: ' ~ plan.risk.riskScore } %}
+                        {% include '_components/_badge.html.twig' with { variant: 'danger', class: 'ms-2', content: 'risk_treatment_plan.field.initial_score'|trans({'%score%': plan.risk.riskScore}, 'risk_treatment_plan') } %}
                     {% else %}
                         <span class="text-muted">—</span>
                     {% endif %}
@@ -200,7 +200,7 @@
                     <td>
                         <a aria-label="{{ (control.isoReference|default(control.controlId|default('')) ~ ' ' ~ control.name|default(''))|trim }}" href="{{ path('app_soa_show', {id: control.id}) }}">{% include '_components/_iso_reference_label.html.twig' with { control: control, show_name: false } only %}</a>
                     </td>
-                    <td>{{ control.title }}</td>
+                    <td>{{ control.name }}</td>
                     <td>
                         {% set ctrl_variant = status_tone('control_implementation', control.implementationStatus) %}
                         {% include '_components/_badge.html.twig' with { variant: ctrl_variant, content: ('control.status.' ~ control.implementationStatus)|trans({}, 'control') } %}

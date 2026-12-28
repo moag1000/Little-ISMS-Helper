@@ -57,7 +57,7 @@ setup:
         title: 'Dauer & Anforderungen'
         duration: 'Ca. 5-10 Minuten'
         database_access: 'Datenbank-Zugangsdaten bereithalten'
-        php_extensions: 'PHP 8.2+ mit Extensions'
+        php_extensions: 'PHP 8.5+ mit Extensions'
         write_permissions: 'Schreibrechte für var/-Verzeichnis'
     available_modules: 'Verfügbare Module'
     modules_selection_hint: 'Sie können Module jederzeit aktivieren oder deaktivieren.'
@@ -106,7 +106,7 @@ setup:
             point3: 'Die Einrichtung dauert nur wenige Minuten.'
         requirements:
             title: 'Voraussetzungen'
-            php: 'PHP 8.2 oder höher'
+            php: 'PHP 8.5 oder höher'
             database: 'MySQL/MariaDB oder PostgreSQL'
             permissions: 'Schreibrechte auf var/-Verzeichnis'
             duration: 'Ca. 5-10 Minuten Zeit'
@@ -148,6 +148,8 @@ setup:
         execution_time:
             title: 'Max Execution Time'
             recommended: 'Empfohlen: %value%s'
+        session_write:
+            title: 'Sitzungsverzeichnis'
         symfony:
             title: 'Symfony Version'
 

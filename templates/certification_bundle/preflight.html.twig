@@ -43,7 +43,7 @@
         </div>
         <div class="col-md-4 mb-3">
             {{ _fa_feature_card.render({
-                icon: readiness.ready ? 'check-circle-fill' : 'x-circle-fill',
+                icon: readiness.ready ? 'status-ok' : 'status-error',
                 label: 'cert_bundle.preflight.status.label'|trans,
                 value: readiness.ready ? 'cert_bundle.preflight.status.ready'|trans : 'cert_bundle.preflight.status.not_ready'|trans,
                 variant: readiness.ready ? 'success' : 'danger',

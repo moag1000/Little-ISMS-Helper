@@ -3758,6 +3758,11 @@ table.table-borderless td {
     margin-top: var(--spacing-lg);
 }
 
+/* In a grid the gap already spaces the cards; the rule above would push all but the first down (#1742) */
+.module-grid > .card + .card {
+    margin-top: 0;
+}
+
 /* Common semantic classes */
 .icon-large {
     font-size: 2.5rem;
@@ -6510,3 +6515,12 @@ html[data-bs-theme="dark"] .alert h6 {
 .tint-box-warning { background-color: var(--warning-tint); border: 1px solid var(--warning); }
 .tint-box-danger { background-color: var(--danger-tint); border: 1px solid var(--danger); }
 .tint-box-info { background-color: var(--info-tint); border: 1px solid var(--info); }
+
+/* A bar too short for its number: the number stands beside the bar (#1742) */
+.progress .fa-progress__outside {
+    align-self: center;
+    padding-inline: var(--spacing-sm, 0.5rem);
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+}

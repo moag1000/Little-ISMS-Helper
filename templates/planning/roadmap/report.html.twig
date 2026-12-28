@@ -45,7 +45,7 @@
         </div>
         <div class="col-sm-4">
             {{ _fa_feature_card.render({
-                icon:    overbooked ? 'exclamation-triangle-fill' : 'speedometer2',
+                icon:    overbooked ? 'exclamation-triangle-fill' : 'nav-speedometer',
                 label:   'planning.report.utilization'|trans({}, 'planning'),
                 value:   utilizationPct is not null ? utilizationPct : '—',
                 unit:    utilizationPct is not null ? '%' : '',
