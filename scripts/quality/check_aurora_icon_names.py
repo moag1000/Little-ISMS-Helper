@@ -39,6 +39,13 @@ RE_DYNAMIC = re.compile(r"fa-icon--\{")  # `fa-icon--{{ var }}` or `fa-icon--{$x
 
 RE_MACRO_ICON = re.compile(r"\b(?:icon|headerIcon|iconName)\s*:\s*'([a-z0-9][a-z0-9-]*)'")
 RE_CLASS_ATTR = re.compile(r'class="([^"]*\bfa-icon\b[^"]*)"')
+# Icon names chosen by an expression (#1741): `icon: ok ? 'a' : 'b'`, `props.icon ?? (… ? 'a' : 'b')`,
+# `fa-icon--{{ cond ? 'a' : 'b' }}`. Only the literals in result position (after `?`, `:` or `??`) are names.
+RE_ICON_EXPR_KEY = re.compile(r"\b(?:icon|headerIcon|iconName)\b(?:\s*:\s*|\s*=\s*|\s*\?\?\s*)((?:[^,}\n]|\n\s*[?:])*)")
+RE_ICON_EXPR_CLASS = re.compile(r"fa-icon--\{\{([^}]*)\}\}")
+# A macro that hands back a bare name for the icon (`{%- if tone == 'x' -%}bi-x-circle-fill`)
+RE_RETURNED_NAME = re.compile(r"-?%\}(?:bi-)?((?:status|ui|nav|util)-[a-z0-9-]+|(?:check|x|info|exclamation)-[a-z0-9-]+)\s*(?:\{%|$)")
+RE_RESULT_LITERAL = re.compile(r"(?:\?\?|\?|:)\s*'([a-z][a-z0-9-]*)'")
 
 
 def load_canon() -> set[str]:
@@ -94,6 +101,23 @@ def scan_file(path: Path, canon: set[str], glyphs: set[str]) -> list[tuple[int, 
         return []
     ext = path.suffix
     out: list[tuple[int, str, str]] = []
+    if ext == ".twig":
+        for line_no, raw_line in enumerate(text.splitlines(), start=1):
+            for m in RE_RETURNED_NAME.finditer(raw_line):
+                name = m.group(1)
+                if name not in glyphs:
+                    out.append((line_no, raw_line.strip()[:160], name))
+        for rx in (RE_ICON_EXPR_KEY, RE_ICON_EXPR_CLASS):
+            for m in rx.finditer(text):
+                expr = m.group(1)
+                if "?" not in expr:
+                    continue
+                for lit in RE_RESULT_LITERAL.finditer(expr):
+                    name = lit.group(1)
+                    name = name[3:] if name.startswith("bi-") else name
+                    if name not in glyphs:
+                        line_no = text.count("\n", 0, m.start(1) + lit.start(1)) + 1
+                        out.append((line_no, text.splitlines()[line_no - 1].strip()[:160], name))
     for idx, raw in enumerate(text.splitlines(), start=1):
         line = strip_comments(raw, ext)
         if not line:

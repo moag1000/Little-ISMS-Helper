@@ -34,6 +34,7 @@ risk_treatment_plan:
         responsibility_resources: 'Responsibility & Resources'
         controls_implementation: 'Controls & Implementation'
     field:
+        initial_score: 'Initial score %score%'
         title: Title
         risk: Risk
         description: Description

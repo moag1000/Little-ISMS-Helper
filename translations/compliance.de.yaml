@@ -528,6 +528,7 @@ compliance:
         no_mapping: 'Nicht zugeordnet'
         overdue: Überfällig
     framework:
+        priority_distribution: 'Anforderungen nach Priorität'
         migrate:
             title: 'Framework-Version migrieren'
             description: 'Bridge-Mappings von %framework% zur neuen Version — transitive Abdeckung ohne Neu-Verknüpfung.'

@@ -197,6 +197,36 @@ class RiskTreatmentPlanControllerTest extends WebTestCase
         $this->assertResponseIsSuccessful();
     }
 
+    /** #1742: the control column shows the name, the risk value says which value it is, and 0 % is written out. */
+    #[Test]
+    public function testShowNamesTheControlAndTheInitialScoreAndWritesZeroPercent(): void
+    {
+        $control = new \App\Entity\Control();
+        $control->setTenant($this->testTenant);
+        $control->setControlId('A.5.1');
+        $control->setName('Richtlinien fuer Informationssicherheit');
+        $control->setDescription('Test');
+        $control->setCategory('organizational');
+        $control->setApplicable(true);
+        $control->setImplementationStatus('planned');
+        $this->entityManager->persist($control);
+        $this->testPlan->addControl($control);
+        $this->entityManager->flush();
+
+        $this->client->loginUser($this->testUser);
+        $this->client->request('GET', '/de/risk-treatment-plan/' . $this->testPlan->getId());
+        $this->assertResponseIsSuccessful();
+        $html = (string) $this->client->getResponse()->getContent();
+        self::assertStringContainsString('Richtlinien fuer Informationssicherheit', $html);
+        self::assertStringContainsString('Ausgangswert 9', $html);
+        self::assertStringNotContainsString('Score: 9', $html);
+        self::assertStringContainsString('fa-progress__outside', $html);
+
+        $this->testPlan->removeControl($control);
+        $this->entityManager->remove($control);
+        $this->entityManager->flush();
+    }
+
     #[Test]
     public function testEditRequiresAuthentication(): void
     {

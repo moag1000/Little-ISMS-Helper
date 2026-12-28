@@ -18,11 +18,11 @@
  #}
 
 {% macro _iconFor(tone) %}
-    {%- if tone == 'success' -%}bi-check-circle-fill
-    {%- elseif tone == 'warning' -%}bi-exclamation-triangle-fill
-    {%- elseif tone == 'danger' -%}bi-x-circle-fill
-    {%- elseif tone == 'info' -%}bi-info-circle-fill
-    {%- else -%}bi-info-circle
+    {%- if tone == 'success' -%}status-ok
+    {%- elseif tone == 'warning' -%}status-warning
+    {%- elseif tone == 'danger' -%}status-error
+    {%- elseif tone == 'info' -%}status-info
+    {%- else -%}status-info
     {%- endif %}
 {% endmacro %}
 
