@@ -296,6 +296,7 @@ user:
         system_title: 'Systemrollen (Symfony Security)'
         system_description: 'Systemrollen definieren die grundlegende Zugriffsebene und sind fest in der Anwendung verankert. Sie steuern den Zugriff auf Bereiche wie /admin und bestimmen die Rollen-Hierarchie.'
         system_note: 'Jeder Benutzer hat mindestens die Rolle „Benutzer“. Höhere Rollen erben automatisch alle Rechte der niedrigeren Rollen.'
+        self_edit_note: 'Jeder Benutzer hat mindestens die Rolle „Benutzer“. Höhere Rollen erben automatisch alle Rechte der niedrigeren Rollen. Die Rolle „Leitung“ kann sich niemand selbst geben; ein anderer Administrator vergibt sie.'
         system_feature_1: 'Steuern Zugriff auf Anwendungsbereiche (URLs, Controller)'
         system_feature_2: 'Hierarchisch: Höhere Rollen erben alle Rechte niedrigerer Rollen'
         system_feature_3: 'Fest in der Anwendung verankert (Benutzer, Administrator usw.)'

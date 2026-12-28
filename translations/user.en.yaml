@@ -296,6 +296,7 @@ user:
         system_title: 'System Roles (Symfony Security)'
         system_description: 'System roles define basic access levels and are hardcoded in the application. They control access to areas like /admin and determine the role hierarchy.'
         system_note: 'Every user has at least the role “User”. Higher roles automatically inherit all rights from lower roles.'
+        self_edit_note: 'Every user has at least the role “User”. Higher roles automatically inherit all rights from lower roles. Nobody can give themselves the role “Top management”; another administrator assigns it.'
         system_feature_1: 'Control access to application areas (URLs, Controllers)'
         system_feature_2: 'Hierarchical: Higher roles inherit all rights from lower roles'
         system_feature_3: 'Hardcoded in the application (User, Administrator, etc.)'

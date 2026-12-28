@@ -75,6 +75,7 @@ final class PostUpdateRunnerTest extends TestCase
             $make(\App\Service\PolicyWizard\KritisTemplateCatalogueSync::class),
             $make(\App\Service\Compliance\CatalogueRefreshes::class),
             $make(\App\Service\Setup\InstallationDefaults::class),
+            $make(\App\Service\Setup\SystemRoleSync::class),
             $failSteps,
             $called,
         ) extends PostUpdateRunner {
@@ -93,10 +94,11 @@ final class PostUpdateRunnerTest extends TestCase
                 \App\Service\PolicyWizard\KritisTemplateCatalogueSync $kritis,
                 \App\Service\Compliance\CatalogueRefreshes $catalogues,
                 \App\Service\Setup\InstallationDefaults $installationDefaults,
+                \App\Service\Setup\SystemRoleSync $systemRoles,
                 private readonly array $failSteps,
                 private array &$called,
             ) {
-                parent::__construct($state, $m, $s, $w, $u, $a, $t, $r, $l, $dir, $defaults, $kritis, $catalogues, $installationDefaults);
+                parent::__construct($state, $m, $s, $w, $u, $a, $t, $r, $l, $dir, $defaults, $kritis, $catalogues, $installationDefaults, $systemRoles);
             }
 
             protected function migrations(): array
@@ -122,6 +124,11 @@ final class PostUpdateRunnerTest extends TestCase
             protected function installationDefaults(): array
             {
                 return $this->fake('installation_defaults');
+            }
+
+            protected function systemRoles(): array
+            {
+                return $this->fake('system_roles');
             }
 
             protected function kritisCatalogue(): array
@@ -180,7 +187,7 @@ final class PostUpdateRunnerTest extends TestCase
 
         $this->assertTrue($runner->isDue());
         $this->assertSame(['ran' => true, 'status' => 'ok'], $runner->run('first_request'));
-        $this->assertSame(['migrations', 'workflows', 'uploads', 'defaults', 'installation_defaults', 'policy_templates', 'kritis_catalogue', 'iso22301_catalogue', 'gspp_catalogue', 'derived_mappings', 'elementary_threats', 'nis2_mappings'], $called);
+        $this->assertSame(['migrations', 'workflows', 'uploads', 'defaults', 'installation_defaults', 'system_roles', 'policy_templates', 'kritis_catalogue', 'iso22301_catalogue', 'gspp_catalogue', 'derived_mappings', 'elementary_threats', 'nis2_mappings'], $called);
         $this->assertFalse($runner->isDue(), 'nothing new: the next request does not run again');
         $this->assertSame(['ran' => false, 'status' => 'not_due'], $runner->run('scheduler'));
     }

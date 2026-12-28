@@ -1,0 +1,298 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Service\Setup;
+
+/**
+ * The one definition of the system permissions and the system roles with their
+ * permission sets. `app:setup-permissions` (first installation) and
+ * {@see SystemRoleSync} (every update) both read it, so an instance set up
+ * before a role or permission existed gets it too (#1751).
+ */
+final class SystemRoleDefinitions
+{
+    /** The permissions of the ISMS manager; ISB and BCM officer hold the same. */
+    public const array MANAGER_SET = [
+        'risk.view', 'risk.create', 'risk.edit', 'risk.approve',
+        'asset.view', 'asset.create', 'asset.edit',
+        'incident.view', 'incident.create', 'incident.edit', 'incident.approve',
+        'control.view', 'control.create', 'control.edit',
+        'audit.view', 'audit.approve',
+        'compliance.view', 'compliance.edit',
+        'report.view', 'report.create', 'report.export'
+    ];
+
+    /**
+     * Each entry: [name, description, category, action, module, frameworkReference].
+     * The module must match a key from config/modules.yaml.
+     *
+     * @return list<array{0: string, 1: string, 2: string, 3: string, 4: ?string, 5: ?string}>
+     */
+    public static function permissions(): array
+    {
+        return [
+            // User permissions
+            ['user.view', 'View users', 'user', 'view', 'authentication', 'ISO 27001 A.5.18'],
+            ['user.view_all', 'View all users', 'user', 'view', 'authentication', 'ISO 27001 A.5.18'],
+            ['user.create', 'Create users', 'user', 'create', 'authentication', 'ISO 27001 A.5.18'],
+            ['user.edit', 'Edit users', 'user', 'edit', 'authentication', 'ISO 27001 A.5.18'],
+            ['user.delete', 'Delete users', 'user', 'delete', 'authentication', 'ISO 27001 A.5.18'],
+            ['user.manage_roles', 'Manage user roles', 'user', 'edit', 'authentication', 'ISO 27001 A.5.15; A.5.18'],
+            ['user.manage_permissions', 'Manage user permissions', 'user', 'edit', 'authentication', 'ISO 27001 A.5.15; A.5.18'],
+
+            // Role permissions
+            ['role.view', 'View roles', 'role', 'view', 'authentication', 'ISO 27001 A.5.15'],
+            ['role.create', 'Create roles', 'role', 'create', 'authentication', 'ISO 27001 A.5.15'],
+            ['role.edit', 'Edit roles', 'role', 'edit', 'authentication', 'ISO 27001 A.5.15'],
+            ['role.delete', 'Delete roles', 'role', 'delete', 'authentication', 'ISO 27001 A.5.15'],
+
+            // Risk permissions
+            ['risk.view', 'View risks', 'risk', 'view', 'risks', 'ISO 27001 Cl. 6.1.2'],
+            ['risk.create', 'Create risks', 'risk', 'create', 'risks', 'ISO 27001 Cl. 6.1.2'],
+            ['risk.edit', 'Edit risks', 'risk', 'edit', 'risks', 'ISO 27001 Cl. 6.1.2'],
+            ['risk.delete', 'Delete risks', 'risk', 'delete', 'risks', 'ISO 27001 Cl. 6.1.2'],
+            ['risk.approve', 'Approve risk assessments', 'risk', 'approve', 'risks', 'ISO 27001 Cl. 6.1.3'],
+            ['risk.export', 'Export risk data', 'risk', 'export', 'risks', 'ISO 27001 Cl. 6.1.2'],
+
+            // Asset permissions
+            ['asset.view', 'View assets', 'asset', 'view', 'assets', 'ISO 27001 A.5.9; A.8.1'],
+            ['asset.create', 'Create assets', 'asset', 'create', 'assets', 'ISO 27001 A.5.9; A.8.1'],
+            ['asset.edit', 'Edit assets', 'asset', 'edit', 'assets', 'ISO 27001 A.5.9; A.8.1'],
+            ['asset.delete', 'Delete assets', 'asset', 'delete', 'assets', 'ISO 27001 A.5.9; A.8.1'],
+            ['asset.export', 'Export asset data', 'asset', 'export', 'assets', 'ISO 27001 A.5.9; A.8.1'],
+
+            // Incident permissions
+            ['incident.view', 'View incidents', 'incident', 'view', 'incidents', 'ISO 27001 A.5.24; A.5.25'],
+            ['incident.create', 'Create incidents', 'incident', 'create', 'incidents', 'ISO 27001 A.5.24; A.5.25'],
+            ['incident.edit', 'Edit incidents', 'incident', 'edit', 'incidents', 'ISO 27001 A.5.26; A.5.27'],
+            ['incident.delete', 'Delete incidents', 'incident', 'delete', 'incidents', 'ISO 27001 A.5.24'],
+            ['incident.approve', 'Approve incident resolutions', 'incident', 'approve', 'incidents', 'ISO 27001 A.5.26; A.5.27'],
+
+            // Control permissions
+            ['control.view', 'View controls', 'control', 'view', 'controls', 'ISO 27001 Annex A'],
+            ['control.create', 'Create controls', 'control', 'create', 'controls', 'ISO 27001 Annex A'],
+            ['control.edit', 'Edit controls', 'control', 'edit', 'controls', 'ISO 27001 Annex A'],
+            ['control.delete', 'Delete controls', 'control', 'delete', 'controls', 'ISO 27001 Annex A'],
+
+            // Audit permissions
+            ['audit.view', 'View audits', 'audit', 'view', 'audits', 'ISO 27001 Cl. 9.2'],
+            ['audit.create', 'Create audits', 'audit', 'create', 'audits', 'ISO 27001 Cl. 9.2'],
+            ['audit.edit', 'Edit audits', 'audit', 'edit', 'audits', 'ISO 27001 Cl. 9.2'],
+            ['audit.delete', 'Delete audits', 'audit', 'delete', 'audits', 'ISO 27001 Cl. 9.2'],
+            ['audit.approve', 'Approve audit findings', 'audit', 'approve', 'audits', 'ISO 27001 Cl. 9.2'],
+
+            // Compliance permissions
+            ['compliance.view', 'View compliance data', 'compliance', 'view', 'compliance', 'ISO 27001 Cl. 9.1.2'],
+            ['compliance.edit', 'Edit compliance data', 'compliance', 'edit', 'compliance', 'ISO 27001 Cl. 9.1.2'],
+            ['compliance.export', 'Export compliance reports', 'compliance', 'export', 'compliance', 'ISO 27001 Cl. 9.1.2'],
+
+            // Report permissions
+            ['report.view', 'View reports', 'report', 'view', 'report_builder', 'ISO 27001 Cl. 9.3'],
+            ['report.create', 'Create reports', 'report', 'create', 'report_builder', 'ISO 27001 Cl. 9.3'],
+            ['report.export', 'Export reports', 'report', 'export', 'report_builder', 'ISO 27001 Cl. 9.3'],
+
+            // Processing Activity permissions (GDPR Art. 30 — Record of Processing Activities)
+            ['processing_activity.view', 'View processing activities', 'privacy', 'view', 'privacy', 'GDPR Art. 30'],
+            ['processing_activity.create', 'Create processing activities', 'privacy', 'create', 'privacy', 'GDPR Art. 30'],
+            ['processing_activity.edit', 'Edit processing activities', 'privacy', 'edit', 'privacy', 'GDPR Art. 30'],
+            ['processing_activity.delete', 'Delete processing activities', 'privacy', 'delete', 'privacy', 'GDPR Art. 30'],
+
+            // DPIA permissions (GDPR Art. 35 — Data Protection Impact Assessment)
+            ['dpia.view', 'View DPIAs', 'privacy', 'view', 'privacy', 'GDPR Art. 35'],
+            ['dpia.create', 'Create DPIAs', 'privacy', 'create', 'privacy', 'GDPR Art. 35'],
+            ['dpia.edit', 'Edit DPIAs', 'privacy', 'edit', 'privacy', 'GDPR Art. 35'],
+            ['dpia.approve', 'Approve DPIAs', 'privacy', 'approve', 'privacy', 'GDPR Art. 35; Art. 36'],
+
+            // Data Breach permissions (GDPR Art. 33/34 — Breach Notification)
+            ['data_breach.view', 'View data breaches', 'privacy', 'view', 'privacy', 'GDPR Art. 33 + 34'],
+            ['data_breach.create', 'Create data breach records', 'privacy', 'create', 'privacy', 'GDPR Art. 33 + 34'],
+            ['data_breach.edit', 'Edit data breach records', 'privacy', 'edit', 'privacy', 'GDPR Art. 33 + 34'],
+            ['data_breach.notify_authority', 'Notify supervisory authority of data breach (Art. 33 GDPR)', 'privacy', 'edit', 'privacy', 'GDPR Art. 33'],
+            ['data_breach.notify_subjects', 'Notify affected data subjects of breach (Art. 34 GDPR)', 'privacy', 'edit', 'privacy', 'GDPR Art. 34'],
+            ['data_breach.close', 'Close / resolve a data breach record', 'privacy', 'edit', 'privacy', 'GDPR Art. 33 + 34'],
+
+            // Data Subject Request permissions (GDPR Art. 15-22 — DSR handling)
+            ['data_subject_request.view', 'View data subject requests', 'privacy', 'view', 'privacy', 'GDPR Art. 15-22'],
+            ['data_subject_request.create', 'Create data subject requests', 'privacy', 'create', 'privacy', 'GDPR Art. 15-22'],
+            ['data_subject_request.edit', 'Edit data subject requests', 'privacy', 'edit', 'privacy', 'GDPR Art. 15-22'],
+            ['data_subject_request.respond', 'Respond to data subject requests', 'privacy', 'edit', 'privacy', 'GDPR Art. 15-22'],
+
+            // Consent permissions (GDPR Art. 6/7 — Consent management)
+            ['consent.view', 'View consent records', 'privacy', 'view', 'privacy', 'GDPR Art. 7'],
+            ['consent.create', 'Create consent records', 'privacy', 'create', 'privacy', 'GDPR Art. 7'],
+            ['consent.edit', 'Edit consent records', 'privacy', 'edit', 'privacy', 'GDPR Art. 7'],
+            ['consent.revoke', 'Revoke consent records', 'privacy', 'edit', 'privacy', 'GDPR Art. 7'],
+
+            // Privacy report export
+            ['privacy.report.export', 'Export privacy / DPO reports', 'privacy', 'export', 'privacy', 'GDPR Art. 5(2) — accountability'],
+
+            // Risk Treatment permissions
+            ['risk.treat', 'Create and manage risk treatment measures', 'risk', 'edit', 'risk_treatment_plans', 'ISO 27001 Cl. 6.1.3'],
+            ['risk_treatment_plan.view', 'View risk treatment plans', 'risk', 'view', 'risk_treatment_plans', 'ISO 27001 Cl. 6.1.3'],
+            ['risk_treatment_plan.create', 'Create risk treatment plans', 'risk', 'create', 'risk_treatment_plans', 'ISO 27001 Cl. 6.1.3'],
+            ['risk_treatment_plan.edit', 'Edit risk treatment plans', 'risk', 'edit', 'risk_treatment_plans', 'ISO 27001 Cl. 6.1.3'],
+            ['risk_treatment_plan.approve', 'Approve risk treatment plans', 'risk', 'approve', 'risk_treatment_plans', 'ISO 27001 Cl. 6.1.3'],
+
+            // KPI permissions
+            ['kpi.view', 'View KPI dashboards and security metrics', 'security', 'view', 'analytics', 'ISO 27001 Cl. 9.1.1'],
+            ['kpi.export', 'Export KPI and security metric reports', 'security', 'export', 'analytics', 'ISO 27001 Cl. 9.1.1'],
+
+            // Security Event permissions
+            ['security_event.view', 'View security events', 'security', 'view', 'incidents', 'ISO 27001 A.5.24; NIS-2 Art. 23'],
+            ['security_event.create', 'Create security event records', 'security', 'create', 'incidents', 'ISO 27001 A.5.24; NIS-2 Art. 23'],
+            ['security_event.respond', 'Respond to and manage security events', 'security', 'edit', 'incidents', 'ISO 27001 A.5.26; NIS-2 Art. 23'],
+
+            // Policy permissions
+            ['policy.approve', 'Approve and publish policies', 'policy', 'approve', 'documents', 'ISO 27001 A.5.1'],
+        ];
+    }
+
+    /**
+     * @return array<string, array{description: string, permissions: list<string>|'*'}>
+     */
+    public static function roles(): array
+    {
+        return [
+            'ROLE_USER' => [
+                'description' => 'Basic user role - read-only access',
+                'permissions' => [
+                    'risk.view', 'asset.view', 'incident.view', 'control.view',
+                    'audit.view', 'compliance.view', 'report.view'
+                ]
+            ],
+            'ROLE_AUDITOR' => [
+                'description' => 'Internal auditor - can create and manage audits',
+                'permissions' => [
+                    'risk.view', 'asset.view', 'incident.view', 'control.view',
+                    'audit.view', 'audit.create', 'audit.edit',
+                    'compliance.view', 'report.view', 'report.create'
+                ]
+            ],
+            'ROLE_MANAGER' => [
+                'description' => 'ISMS Manager - can manage risks, incidents, controls',
+                'permissions' => self::MANAGER_SET
+            ],
+            'ROLE_CISO' => [
+                'description' => 'Chief Information Security Officer — security strategy, ISMS oversight, risk approvals',
+                'permissions' => [
+                    // ROLE_MANAGER base set
+                    'risk.view', 'risk.create', 'risk.edit', 'risk.approve', 'risk.export',
+                    'asset.view', 'asset.create', 'asset.edit',
+                    'incident.view', 'incident.create', 'incident.edit', 'incident.approve',
+                    'control.view', 'control.create', 'control.edit',
+                    'audit.view', 'audit.create', 'audit.approve',
+                    'compliance.view', 'compliance.edit', 'compliance.export',
+                    'report.view', 'report.create', 'report.export',
+                    // CISO-specific security domain
+                    'kpi.view', 'kpi.export',
+                    'security_event.view', 'security_event.create', 'security_event.respond',
+                    'policy.approve',
+                    // Privacy read-access for security oversight
+                    'processing_activity.view', 'dpia.view', 'data_breach.view',
+                ]
+            ],
+            'ROLE_RISK_MANAGER' => [
+                'description' => 'Risk-Manager — risk register, treatment plans, RAR',
+                'permissions' => [
+                    // ROLE_MANAGER base set
+                    'risk.view', 'risk.create', 'risk.edit', 'risk.approve', 'risk.export',
+                    'asset.view', 'asset.create', 'asset.edit',
+                    'incident.view', 'incident.create', 'incident.edit', 'incident.approve',
+                    'control.view', 'control.create', 'control.edit',
+                    'audit.view', 'audit.approve',
+                    'compliance.view', 'compliance.edit',
+                    'report.view', 'report.create', 'report.export',
+                    // RISK_MANAGER-specific treatment domain
+                    'risk.treat',
+                    'risk_treatment_plan.view', 'risk_treatment_plan.create',
+                    'risk_treatment_plan.edit', 'risk_treatment_plan.approve',
+                ]
+            ],
+            'ROLE_DPO' => [
+                'description' => 'Data Protection Officer (Art. 37 GDPR) — DPIA, breaches, processing activities',
+                'permissions' => [
+                    // ROLE_MANAGER base set
+                    'risk.view', 'risk.create', 'risk.edit', 'risk.approve',
+                    'asset.view', 'asset.create', 'asset.edit',
+                    'incident.view', 'incident.create', 'incident.edit', 'incident.approve',
+                    'control.view', 'control.create', 'control.edit',
+                    'audit.view', 'audit.approve',
+                    'compliance.view', 'compliance.edit',
+                    'report.view', 'report.create', 'report.export',
+                    // DPO privacy domain — full ownership
+                    'processing_activity.view', 'processing_activity.create',
+                    'processing_activity.edit', 'processing_activity.delete',
+                    'dpia.view', 'dpia.create', 'dpia.edit', 'dpia.approve',
+                    'data_breach.view', 'data_breach.create', 'data_breach.edit',
+                    'data_breach.notify_authority', 'data_breach.notify_subjects', 'data_breach.close',
+                    'data_subject_request.view', 'data_subject_request.create',
+                    'data_subject_request.edit', 'data_subject_request.respond',
+                    'consent.view', 'consent.create', 'consent.edit', 'consent.revoke',
+                    'privacy.report.export',
+                ]
+            ],
+            'ROLE_COMPLIANCE_MANAGER' => [
+                'description' => 'Compliance-Manager — frameworks, gap analysis, audit oversight',
+                'permissions' => [
+                    // ROLE_MANAGER base set
+                    'risk.view', 'risk.create', 'risk.edit', 'risk.approve',
+                    'asset.view', 'asset.create', 'asset.edit',
+                    'incident.view', 'incident.create', 'incident.edit', 'incident.approve',
+                    'control.view', 'control.create', 'control.edit',
+                    'audit.view', 'audit.approve',
+                    'compliance.view', 'compliance.edit', 'compliance.export',
+                    'report.view', 'report.create', 'report.export',
+                    // Compliance-Manager-specific
+                    'policy.approve',
+                    // Privacy read-access for compliance overview
+                    'processing_activity.view', 'dpia.view', 'data_breach.view', 'consent.view',
+                ]
+            ],
+            'ROLE_GROUP_CISO' => [
+                'description' => 'Group-CISO / Konzern-ISB — read-only cross-tenant view',
+                // NOTE: cross-tenant access enforcement is handled by HoldingTreeAccessTrait in Security voters,
+                // not by the permission model. Permission set is ROLE_AUDITOR-equivalent (read-only).
+                'permissions' => [
+                    'risk.view', 'asset.view', 'incident.view', 'control.view',
+                    'audit.view', 'audit.create', 'audit.edit',
+                    'compliance.view', 'report.view', 'report.create',
+                    // Privacy read-only for group oversight
+                    'data_breach.view', 'processing_activity.view', 'dpia.view',
+                ]
+            ],
+            'ROLE_KONZERN_AUDITOR' => [
+                'description' => 'Konzern-Auditor — read-only cross-tenant audit',
+                // NOTE: cross-tenant access enforcement is handled by HoldingTreeAccessTrait in Security voters,
+                // not by the permission model. Permission set is ROLE_AUDITOR-equivalent (read-only).
+                'permissions' => [
+                    'risk.view', 'asset.view', 'incident.view', 'control.view',
+                    'audit.view', 'audit.create', 'audit.edit',
+                    'compliance.view', 'report.view', 'report.create',
+                    // Privacy read-only for group audit
+                    'data_breach.view', 'processing_activity.view', 'dpia.view',
+                ]
+            ],
+            'ROLE_TOP_MGMT' => [
+                'description' => 'Top management (ISO 27001 5.1, NIS-2 Art. 20) — board dashboard and reports, read-only',
+                'permissions' => [
+                    'risk.view', 'asset.view', 'incident.view', 'control.view',
+                    'audit.view', 'compliance.view', 'report.view', 'kpi.view',
+                ]
+            ],
+            // ISB and BCM officer inherit ROLE_MANAGER in the role hierarchy; their permission set is the manager's.
+            'ROLE_ISB' => [
+                'description' => 'Information security officer (ISB) — operational ISMS work, same permissions as ISMS Manager',
+                'permissions' => self::MANAGER_SET,
+            ],
+            'ROLE_BCM_OFFICER' => [
+                'description' => 'Business continuity officer — BCM work in the organisation, same permissions as ISMS Manager',
+                'permissions' => self::MANAGER_SET,
+            ],
+            'ROLE_ADMIN' => [
+                'description' => 'Administrator - full system access',
+                'permissions' => '*' // Will get all permissions
+            ]
+        ];
+    }
+}

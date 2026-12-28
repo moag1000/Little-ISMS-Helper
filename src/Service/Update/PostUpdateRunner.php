@@ -16,6 +16,7 @@ use App\Service\Compliance\KritisRequirementCatalogueRefresh;
 use App\Service\Compliance\Nis2Iso27001MappingRefresh;
 use App\Service\PolicyWizard\KritisTemplateCatalogueSync;
 use App\Service\Setup\InstallationDefaults;
+use App\Service\Setup\SystemRoleSync;
 use App\Service\Tenant\TenantDefaults;
 use App\Service\TenantContext;
 use App\Service\Upload\ProtectedUploads;
@@ -37,6 +38,7 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
  *     (new organisations get them at creation; no page seeds them on a GET any more),
  *  5. legal anchors of the seeded KRITIS sector templates ({@see KritisTemplateCatalogueSync}),
  *  6. templates and system roles an installation made by the setup wizard never got ({@see InstallationDefaults}),
+ *  6a. missing system permissions and roles (Leitung, ISB, BCM officer …) with their permission sets ({@see SystemRoleSync}),
  *  7. KRITIS requirement catalogue, only where the framework is loaded ({@see KritisRequirementCatalogueRefresh}).
  *  8. ISO 22301 requirement catalogue, only where the framework is loaded ({@see Iso22301RequirementCatalogueRefresh}).
  *  9. derived mapping libraries re-read, so the central review reaches existing rows ({@see DerivedMappingLibraryRefresh}).
@@ -79,6 +81,7 @@ class PostUpdateRunner
         private readonly KritisTemplateCatalogueSync $kritisTemplates,
         private readonly CatalogueRefreshes $catalogues,
         private readonly InstallationDefaults $installationDefaults,
+        private readonly SystemRoleSync $systemRoles,
     ) {
     }
 
@@ -226,6 +229,7 @@ class PostUpdateRunner
                 $this->step($state, 'uploads', $this->protectUploads(...));
                 $this->step($state, 'defaults', $this->tenantDefaults(...));
                 $this->step($state, 'installation_defaults', $this->installationDefaults(...));
+                $this->step($state, 'system_roles', $this->systemRoles(...));
                 $this->step($state, 'policy_templates', $this->policyTemplates(...));
                 $this->step($state, 'kritis_catalogue', $this->kritisCatalogue(...));
                 $this->step($state, 'iso22301_catalogue', $this->iso22301Catalogue(...));
@@ -340,6 +344,16 @@ class PostUpdateRunner
         $written = $this->installationDefaults->seedMissingCatalogues();
 
         return $written === 0 ? ['skipped', 'templates and system roles are present'] : ['ok', sprintf('%d missing default row(s) added', $written)];
+    }
+
+    /** @return array{0: 'ok'|'skipped', 1: string} */
+    protected function systemRoles(): array
+    {
+        $done = $this->systemRoles->syncMissing();
+
+        return $done === ['permissions' => 0, 'roles' => 0, 'links' => 0]
+            ? ['skipped', 'system roles and permissions are present']
+            : ['ok', sprintf('%d permission(s), %d role(s), %d assignment(s) added', $done['permissions'], $done['roles'], $done['links'])];
     }
 
     /** @return array{0: 'ok'|'skipped', 1: string} */

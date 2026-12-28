@@ -204,7 +204,7 @@ final class UserType extends AbstractType implements SectionMapInterface
                 'expanded' => true,
                 'required' => false,
                 'choice_translation_domain' => 'user',
-                'help' => 'user.roles_info.system_note',
+                'help' => $options['self_edit'] ? 'user.roles_info.self_edit_note' : 'user.roles_info.system_note',
                 'help_translation_parameters' => [],
                 'choice_attr' => function (string $choice) use ($roleDescriptions): array {
                     return [

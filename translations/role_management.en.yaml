@@ -16,6 +16,8 @@ role_management:
             ROLE_GROUP_CISO: 'Group CISO – read-only view across all entities'
             ROLE_KONZERN_AUDITOR: 'Group auditor – read-only audit view across all entities'
             ROLE_TOP_MGMT: 'Top management (ISO 27001 5.1, NIS-2 Art. 20) – board overview and reports, read-only'
+            ROLE_ISB: 'Information security officer (ISB) – operational ISMS work, same rights as the ISMS manager'
+            ROLE_BCM_OFFICER: 'Business continuity officer – BCM work of the organisation, same rights as the ISMS manager'
             ROLE_ADMIN: 'Administrator – full system access'
         overview: Define user roles and their permissions for access control
     action:
