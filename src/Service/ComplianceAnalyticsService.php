@@ -22,6 +22,9 @@ use App\Repository\KpiSnapshotRepository;
  */
 class ComplianceAnalyticsService
 {
+    /** A framework below this coverage (percent) is "gefährdet" (at risk), mandatory or not. */
+    public const int AT_RISK_BELOW = 80;
+
     public function __construct(
         private readonly ComplianceFrameworkRepository $frameworkRepository,
         private readonly ComplianceRequirementRepository $requirementRepository,
@@ -255,7 +258,7 @@ class ComplianceAnalyticsService
         $tenant = $this->tenantContext->getCurrentTenant();
 
         // One query each for gaps, fulfilments and mapped controls over all frameworks — not three per framework.
-        $gapsByFramework = $this->requirementRepository->findGapsByFrameworks($frameworks, 75, $tenant);
+        $gapsByFramework = $this->requirementRepository->findGapsByFrameworks($frameworks, tenant: $tenant);
         $this->requirementRepository->preloadMappedControls(array_merge(...array_values($gapsByFramework ?: [[]])));
 
         // Tenant fulfillment map (requirementId => %). This is the SAME source the gap selection uses
@@ -522,12 +525,11 @@ class ComplianceAnalyticsService
             ? round(array_sum(array_column($mandatoryFrameworks, 'compliance_percentage')) / count($mandatoryFrameworks), 1)
             : 0;
 
-        // At-risk = mandatory frameworks with < 80 % coverage.
-        // Mirrors getExecutiveSummary frameworks.at_risk so CM-Dashboard
-        // KPI tile shows non-zero values.
+        // At-risk = frameworks below AT_RISK_BELOW coverage; the one count every
+        // dashboard, the table pills and the executive summary show.
         $atRisk = count(array_filter(
             $comparison,
-            static fn ($f) => ($f['mandatory'] ?? false) && ($f['compliance_percentage'] ?? 0) < 80,
+            static fn ($f) => ($f['compliance_percentage'] ?? 0) < self::AT_RISK_BELOW,
         ));
 
         // Cross-framework mapping coverage = % of frameworks with
@@ -572,7 +574,7 @@ class ComplianceAnalyticsService
             'frameworks' => [
                 'total' => $comparison['summary']['total_frameworks'],
                 'compliant' => count(array_filter($comparison['frameworks'], fn ($f) => $f['compliance_percentage'] >= 100)),
-                'at_risk' => count(array_filter($comparison['frameworks'], fn ($f) => $f['mandatory'] && $f['compliance_percentage'] < 80)),
+                'at_risk' => $comparison['summary']['at_risk'],
             ],
             'gaps' => [
                 'total' => $gapAnalysis['summary']['total_gaps'],

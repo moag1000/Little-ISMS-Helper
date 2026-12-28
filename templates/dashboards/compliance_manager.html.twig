@@ -100,7 +100,8 @@
                     {% import '_components/_fa_progress.html.twig' as _fa_progress %}
                     {% for fw in dashboard.frameworks %}
                         {% set coverage = fw.compliance|default(0) %}
-                        {% set tone = coverage >= 80 ? 'success' : (coverage >= 60 ? 'warning' : 'danger') %}
+                        {% set _atRiskBelow = constant('App\\Service\\ComplianceAnalyticsService::AT_RISK_BELOW') %}
+                        {% set tone = coverage >= _atRiskBelow ? 'success' : (coverage >= 60 ? 'warning' : 'danger') %}
                         {# Coverage bar uses the canonical _fa_progress macro (tone drives the bar colour). #}
                         <tr class="fa-table__row">
                             <td class="fa-table__cell">
@@ -122,7 +123,7 @@
                                 }) }}
                             </td>
                             <td class="fa-table__cell">
-                                {{ pill.render(coverage >= 80 ? 'compliance_manager.status.ok'|trans : (coverage >= 60 ? 'compliance_manager.status.at_risk'|trans : 'compliance_manager.status.gap'|trans), tone, {size: 'sm'}) }}
+                                {{ pill.render(coverage >= _atRiskBelow ? 'compliance_manager.status.ok'|trans : 'compliance_manager.status.at_risk'|trans, tone, {size: 'sm'}) }}
                             </td>
                             <td class="fa-table__cell fa-table__cell--actions">
                                 {# V4-EF-5: Drill-down link to heatmap detail page #}

@@ -836,6 +836,7 @@ compliance:
         compliance: 'Voll erfüllt'
         fulfilled: Erfüllt
         gaps: 'Lücken'
+        not_fulfilled: 'Noch nicht erfüllt'
         requirements: Anforderungen
         time_savings: Zeitersparnis
         days: Tage

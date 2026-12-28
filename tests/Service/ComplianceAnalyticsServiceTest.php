@@ -149,6 +149,36 @@ class ComplianceAnalyticsServiceTest extends TestCase
         $this->assertEquals('Low', $result['frameworks'][1]['name']);
     }
 
+    /** #1744: "gefährdet" is one count — every framework below the threshold, mandatory or not, in the KPI and the summary alike. */
+    #[Test]
+    public function atRiskCountsEveryFrameworkBelowTheThresholdOnce(): void
+    {
+        $tenant = $this->createTenant(1, 'Test');
+        $frameworks = [
+            $this->createFramework(1, 'Mandatory low', 'A', true),
+            $this->createFramework(2, 'Optional low', 'B', false),
+            $this->createFramework(3, 'Optional fine', 'C', false),
+        ];
+        $this->tenantContext->method('getCurrentTenant')->willReturn($tenant);
+        $this->frameworkRepository->method('findActiveFrameworks')->willReturn($frameworks);
+        $this->requirementRepository->method('getFrameworkStatisticsForTenantBulk')
+            ->willReturnCallback(function (array $list): array {
+                $fulfilled = ['A' => 5, 'B' => 7, 'C' => 9];
+                $stats = [];
+                foreach ($list as $fw) {
+                    $stats[(int) $fw->id] = ['total' => 10, 'applicable' => 10, 'fulfilled' => $fulfilled[$fw->getCode()], 'in_progress' => 0];
+                }
+
+                return $stats;
+            });
+
+        $result = $this->service->getFrameworkComparison();
+        $below = count(array_filter($result['frameworks'], static fn (array $f): bool => $f['compliance_percentage'] < ComplianceAnalyticsService::AT_RISK_BELOW));
+
+        $this->assertSame(2, $below);
+        $this->assertSame($below, $result['summary']['at_risk']);
+    }
+
     // getControlCoverageMatrix() runs one SQL query: tests/Service/ReportServicesSqlAggregatesTest.php
 
     // ==================== getFrameworkOverlap() Tests ====================

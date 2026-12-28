@@ -189,7 +189,7 @@ class ComplianceController extends AbstractController
         }
 
         $tenant = $this->tenantContext->getCurrentTenant();
-        $gaps = $this->complianceRequirementRepository->findGapsByFramework($framework, 75, $tenant);
+        $gaps = $this->complianceRequirementRepository->findGapsByFramework($framework, tenant: $tenant);
         $criticalGaps = $this->complianceRequirementRepository->findByFrameworkAndPriority($framework, 'critical');
 
         // Analyze each gap for detailed insights
