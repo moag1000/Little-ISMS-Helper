@@ -450,6 +450,25 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
     }
 
     /**
+     * Other accounts of $tenant that count as colleagues: active ones and ones changed since $since
+     * (a deactivation changes the row). One COUNT query. Accounts without an organisation never count here.
+     */
+    public function countColleaguesIncludingRecentlyChanged(\App\Entity\Tenant $tenant, \App\Entity\User $except, \DateTimeImmutable $since): int
+    {
+        return (int) $this->createQueryBuilder('u')
+            ->select('COUNT(u.id)')
+            ->andWhere('u.tenant = :tenant')
+            ->andWhere('u.id != :except')
+            ->andWhere('u.isActive = :active OR u.updatedAt >= :since')
+            ->setParameter('tenant', $tenant)
+            ->setParameter('except', $except->getId())
+            ->setParameter('active', true)
+            ->setParameter('since', $since)
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
+    /**
      * Count the active users of $tenant that hold any of $roleNames — stored
      * directly or through a custom Role entity that may contribute the name
      * ({@see \App\Security\RoleNames::isGrantedByCustomRole()}, the same rule

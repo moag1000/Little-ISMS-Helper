@@ -467,7 +467,7 @@ class UserManagementController extends AbstractController
 
         // Security hotfix (admin scope): privileged roles + tenant scope.
         $violations = $form->isSubmitted()
-            ? $this->userAdministrationGuard->enforceSubmittedValues($user, $guardSnapshot, false)
+            ? $this->userAdministrationGuard->enforceSubmittedValues($user, $guardSnapshot, false, $this->userAdministrationGuard->statementGiven($form))
             : [];
         foreach ($violations as $violation) {
             $form->addError(new FormError($translator->trans($violation, [], 'user')));

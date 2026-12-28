@@ -109,6 +109,7 @@ user:
         plain_password: 'Neues Passwort'
         roles: Rollen
         system_roles: Systemrollen
+        confirm_sole_management: 'Ich bin Geschäftsführung dieser Organisation und arbeite hier allein.'
         custom_roles: 'Benutzerdefinierte Rollen'
         is_active: Aktiv
         active: Aktiv
@@ -188,7 +189,8 @@ user:
         import_missing_fields: 'Zeile übersprungen: E-Mail, Vorname oder Nachname fehlt.'
         import_no_organisation: 'Übersprungen: Für %email% ist keine Organisation zuweisbar.'
         import_role_skipped: 'Rolle %role% für %email% nicht zugewiesen (über Ihrer eigenen Rolle).'
-        self_grant_forbidden: 'Die Rolle Leitung können Sie sich nicht selbst geben. Eine andere Administratorin oder ein anderer Administrator vergibt sie. Die Änderung wurde nicht gespeichert.'
+        self_grant_forbidden: 'Die Rolle Leitung kann nur eine andere Person mit Administrationsrecht vergeben. Sie können sie sich nur selbst geben, wenn Sie die einzige Person Ihrer Organisation sind. Die Änderung wurde nicht gespeichert.'
+        self_grant_not_confirmed: 'Bitte bestätigen Sie, dass Sie die Geschäftsführung sind und allein arbeiten, um sich die Rolle Leitung zu geben. Die Änderung wurde nicht gespeichert.'
         import_password_too_short: 'Übersprungen: Das Passwort für %email% ist kürzer als %min% Zeichen.'
         import_row_failed: 'Zeile nicht importiert: %error%'
     auth_provider:
@@ -296,7 +298,8 @@ user:
         system_title: 'Systemrollen (Symfony Security)'
         system_description: 'Systemrollen definieren die grundlegende Zugriffsebene und sind fest in der Anwendung verankert. Sie steuern den Zugriff auf Bereiche wie /admin und bestimmen die Rollen-Hierarchie.'
         system_note: 'Jeder Benutzer hat mindestens die Rolle „Benutzer“. Höhere Rollen erben automatisch alle Rechte der niedrigeren Rollen.'
-        self_edit_note: 'Jeder Benutzer hat mindestens die Rolle „Benutzer“. Höhere Rollen erben automatisch alle Rechte der niedrigeren Rollen. Die Rolle „Leitung“ kann sich niemand selbst geben; ein anderer Administrator vergibt sie.'
+        self_edit_note: 'Jeder Benutzer hat mindestens die Rolle „Benutzer“. Höhere Rollen erben automatisch alle Rechte der niedrigeren Rollen. Die Rolle „Leitung“ kann nur eine andere Person mit Administrationsrecht vergeben; sich selbst geben kann sie nur, wer die einzige Person der Organisation ist.'
+        self_edit_note_alone: 'Jeder Benutzer hat mindestens die Rolle „Benutzer“. Höhere Rollen erben automatisch alle Rechte der niedrigeren Rollen. Sie arbeiten als einzige Person in Ihrer Organisation: Die Rolle „Leitung“ können Sie sich geben, wenn Sie unten bestätigen.'
         system_feature_1: 'Steuern Zugriff auf Anwendungsbereiche (URLs, Controller)'
         system_feature_2: 'Hierarchisch: Höhere Rollen erben alle Rechte niedrigerer Rollen'
         system_feature_3: 'Fest in der Anwendung verankert (Benutzer, Administrator usw.)'
