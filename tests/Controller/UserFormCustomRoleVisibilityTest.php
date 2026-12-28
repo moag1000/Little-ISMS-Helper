@@ -157,6 +157,23 @@ final class UserFormCustomRoleVisibilityTest extends WebTestCase
         }
     }
 
+    /** #1751: "Leitung" is offered for other accounts and missing only on one's own (nobody grants it to themselves). */
+    #[Test]
+    public function leitungIsOfferedForOthersAndMissingOnOnesOwnAccount(): void
+    {
+        $this->client->loginUser($this->super);
+        $leitung = 'input[name="user[roles][]"][value="ROLE_TOP_MGMT"]';
+
+        $crawler = $this->client->request('GET', '/en/admin/users/' . $this->userA->getId() . '/edit');
+        self::assertResponseIsSuccessful();
+        self::assertCount(1, $crawler->filter($leitung), 'Leitung is offered for another account');
+
+        $crawler = $this->client->request('GET', '/en/admin/users/' . $this->super->getId() . '/edit');
+        self::assertResponseIsSuccessful();
+        self::assertCount(0, $crawler->filter($leitung), 'nobody grants Leitung to themselves');
+        self::assertStringContainsString('Nobody can give themselves the role', (string) $this->client->getResponse()->getContent(), 'the page says why it is missing');
+    }
+
     private function checkbox(Role $role): string
     {
         return sprintf('input[name="user[customRoles][]"][value="%d"]', $role->getId());

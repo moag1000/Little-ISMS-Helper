@@ -41,7 +41,10 @@ final class SystemRoleSetListenerTest extends KernelTestCase
             $this->em->flush();
         }
         foreach ($this->created as $role) {
-            $this->em->remove($role);
+            $attached = $this->em->find(Role::class, $role->getId());
+            if ($attached instanceof Role) {
+                $this->em->remove($attached);
+            }
         }
         $this->em->flush();
         parent::tearDown();
