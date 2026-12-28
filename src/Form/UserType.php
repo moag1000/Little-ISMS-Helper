@@ -226,6 +226,7 @@ final class UserType extends AbstractType implements SectionMapInterface
             // ROLE_TOP_MGMT to oneself). The controller enforces it server-side
             // and carries hidden roles the account already holds over.
             $canManagePrivileged = $this->userAdministrationGuard->canManagePrivilegedRoles();
+            $upperRoleNames = array_values($rolesOptions['choices']);
             $target = $builder->getData();
             $rolesOptions['choices'] = $this->userAdministrationGuard->grantableRoles(
                 $rolesOptions['choices'],
@@ -246,10 +247,12 @@ final class UserType extends AbstractType implements SectionMapInterface
                 'required' => false,
                 // Security hotfix: hide privileged / reserved-name custom roles
                 // from non-SUPER_ADMIN actors (server rejects them anyway).
-                'choice_filter' => $canManagePrivileged
-                    ? null
-                    : fn (?Role $role): bool => $role instanceof Role
-                        && $this->userAdministrationGuard->mayOfferCustomRole($role),
+                // One role choice (#1745): a system role the list above offers is
+                // chosen there, its permission set follows (see the guard). Holding
+                // roles, which only this list offers, stay.
+                'choice_filter' => fn (?Role $role): bool => $role instanceof Role
+                    && !($role->isSystemRole() && in_array($role->getName(), $upperRoleNames, true))
+                    && ($canManagePrivileged || $this->userAdministrationGuard->mayOfferCustomRole($role)),
             ])
 
             // Tenant Assignment
