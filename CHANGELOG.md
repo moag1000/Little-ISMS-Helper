@@ -3,6 +3,23 @@
 Alle wesentlichen Aenderungen an diesem Projekt werden in dieser Datei dokumentiert.
 Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [5.2.0](https://github.com/moag1000/Little-ISMS-Helper/compare/v5.1.0...v5.2.0) (2026-12-28)
+
+
+### Added
+
+* **users:** Leitung für die einzige Person einer Organisation, eine Prüfstelle ([#1753](https://github.com/moag1000/Little-ISMS-Helper/issues/1753)) ([#1756](https://github.com/moag1000/Little-ISMS-Helper/issues/1756)) ([80bd39d](https://github.com/moag1000/Little-ISMS-Helper/commit/80bd39d3aead5057a07aa1fb1b1249132bd90d64))
+* **users:** one role choice, permission sets of system roles follow it ([#1745](https://github.com/moag1000/Little-ISMS-Helper/issues/1745)) ([#1748](https://github.com/moag1000/Little-ISMS-Helper/issues/1748)) ([10b0c2e](https://github.com/moag1000/Little-ISMS-Helper/commit/10b0c2e0061cc152ded3fe45183afcbedc15f280))
+* **users:** the permission set of a system role follows the stored role on every path ([#1745](https://github.com/moag1000/Little-ISMS-Helper/issues/1745)) ([#1749](https://github.com/moag1000/Little-ISMS-Helper/issues/1749)) ([9f513e6](https://github.com/moag1000/Little-ISMS-Helper/commit/9f513e6bc8de0d5b79e960f8ce3f4b29ce4d31b4))
+
+
+### Fixed
+
+* **compliance:** one definition per figure ([#1744](https://github.com/moag1000/Little-ISMS-Helper/issues/1744)) ([#1750](https://github.com/moag1000/Little-ISMS-Helper/issues/1750)) ([88cba70](https://github.com/moag1000/Little-ISMS-Helper/commit/88cba708eb4ab6b75372efc07b332d56a3b64327))
+* **setup:** message spacing, doubled alert icons, companion panel stays in view ([#1743](https://github.com/moag1000/Little-ISMS-Helper/issues/1743)) ([#1752](https://github.com/moag1000/Little-ISMS-Helper/issues/1752)) ([4b52620](https://github.com/moag1000/Little-ISMS-Helper/commit/4b526209ea66205c9b33c9ac9c2f09c0f40afee0))
+* **ui:** icon names in components, treatment plan page, setup requirements ([#1741](https://github.com/moag1000/Little-ISMS-Helper/issues/1741) [#1742](https://github.com/moag1000/Little-ISMS-Helper/issues/1742) [#1743](https://github.com/moag1000/Little-ISMS-Helper/issues/1743)) ([#1746](https://github.com/moag1000/Little-ISMS-Helper/issues/1746)) ([6884466](https://github.com/moag1000/Little-ISMS-Helper/commit/6884466d10e339478187d5b4c41f7e75dec97d9b))
+* **update:** Update legt fehlende Systemrollen und Berechtigungen an ([#1751](https://github.com/moag1000/Little-ISMS-Helper/issues/1751)) ([#1754](https://github.com/moag1000/Little-ISMS-Helper/issues/1754)) ([1dd0ce0](https://github.com/moag1000/Little-ISMS-Helper/commit/1dd0ce063e8e4887ced41e68b6376e68d4faab5d))
+
 ## [5.1.0](https://github.com/moag1000/Little-ISMS-Helper/compare/v5.0.0...v5.1.0) (2026-12-28)
 
 
