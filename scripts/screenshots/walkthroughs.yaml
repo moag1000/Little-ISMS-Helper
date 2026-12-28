@@ -140,10 +140,10 @@ compliance-manager:
   steps:
     - { name: 01-cm-dashboard, path: /de/dashboards/compliance-manager }
     - { name: 02-rahmenwerke, path: /de/compliance }
-    - { name: 03-nis2, path: /de/compliance/framework, open: '^NIS2 Directive' }
+    - { name: 03-nis2, path: /de/compliance/framework, open: ['^NIS2 Directive', '^Zum Dashboard'] }
     - { name: 04-anforderung, path: '/de/compliance/requirement?q=NIS2-21', open: '^Incident Handling' }
     - { name: 05-mapping, path: /de/compliance/mapping }
-    - { name: 06-tisax-aufbau, path: /de/compliance/framework, open: '^TISAX \(VDA-ISA 6' }
+    - { name: 06-tisax-aufbau, path: /de/compliance/framework, open: ['^TISAX \(VDA-ISA 6', '^Zum Dashboard'] }
     - { name: 07-lieferant, path: /de/supplier, open: 'Mainkontor' }
     - { name: 08-auditfeststellung, path: /de/audit-finding/, open: 'Jahresbewertung' }
     - { name: 09-portfolio, path: /de/reports/management/portfolio, show: 'Abdeckungsmatrix' }

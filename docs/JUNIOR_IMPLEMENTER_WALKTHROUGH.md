@@ -67,7 +67,7 @@ Interessierte Parteien pflegen Sie **strukturiert** im eigenen Modul (Typ, Wicht
 
 Assets > **Neu**. Wichtige Felder:
 
-- **Typ**: Information, Software, Hardware, Service, Personal, Physisch oder KI-Agent. Darunter wählen Sie einen **Untertyp**, den Ihre Organisation unter Administration pflegt.
+- **Asset-Typ**: Information, Software, Hardware, Service, Personal, Physisch oder KI-Agent. Unter „Weitere Felder“ wählen Sie bei Bedarf einen **Sub-Typ**, den Ihre Organisation unter Administration pflegt.
 - **Eigentümer**: ein Benutzer oder eine Person, vorbelegt mit Ihnen. Eine Abteilung ist kein Eigentümer; wählen Sie die verantwortliche Person.
 - **Standort**: muss zuvor unter Standorte angelegt sein (Administration > Organisation > Standorte oder Assets & Risiken > Standorte).
 - **Vertraulichkeit, Integrität, Verfügbarkeit**: je 1 bis 5. Bei Vertraulichkeit heißt das 1 öffentlich, 2 intern, 3 vertraulich, 4 streng vertraulich, 5 geheim. Zu jedem Feld gibt es einen Tooltip mit Beispielen.
@@ -82,10 +82,10 @@ Lieferanten bewertet das Tool wie die Lieferantenbewertung in ISO 9001 Kapitel 8
 
 ### Risiken
 
-Risiken > **Neu**. Das Formular führt durch Risikogegenstand, Beschreibung, Bewertung, Behandlung und Akzeptanz.
+Risiken > **Neu**. Das Formular führt durch Grundinformationen, inhärentes Risiko, Restrisiko, Behandlung und Akzeptanz.
 
 - **Betroffenes Asset**: Legen Sie Assets vorher an, sonst bleibt die Auswahl leer.
-- **Gefährdung** (Bedrohung, z. B. Feuer) und **Schwachstelle** (z. B. keine Brandmelder) sind zwei Felder; das Risiko entsteht aus beiden.
+- **Gefährdung** (Bedrohung, z. B. Feuer) und **Schwachstelle** (z. B. keine Brandmelder) sind zwei Felder; das Risiko entsteht aus beiden. Mit dem Modul „Vulnerability & Threat Intelligence“ wählen Sie stattdessen einen erfassten Eintrag aus (**Verknüpfte Threat Intelligence**, **Verknüpfte Schwachstelle (CVE)**).
 - **Elementare Gefährdung (BSI 200-3)**: nur mit dem Modul BSI IT-Grundschutz; die Seite Compliance > **Elementare Gefährdungen** zeigt je Asset die 47 Gefährdungen und legt daraus Risiken an, siehe [BSI](BSI.md).
 - **Inhärentes Risiko** (Brutto): Eintrittswahrscheinlichkeit und Schadensauswirkung, je 1 bis 5, **vor** Maßnahmen. Eine Mini-Heatmap zeigt das Band live. Die Bandgrenzen legt Ihre Organisation unter Administration > Audit & Compliance > **Risikokriterien** fest.
 - **Restrisiko** (Netto): dieselben Skalen **nach** umgesetzten Maßnahmen. Solange nichts umgesetzt ist, lassen Sie die Felder leer.

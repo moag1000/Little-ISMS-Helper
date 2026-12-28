@@ -32,11 +32,12 @@ Pflicht, damit der CISO weiß, woran es lag.
 
 ## 4. Muss ich wirklich selbst in eine Schulung?
 
-![Schulung „Führungskräfte-Briefing: NIS2“, geplant, Pflichtschulung](img/top-management/04-schulung.png)
+![Schulung „Führungskräfte-Briefing: NIS2 und CISO-Reporting-Pflichten“, geplant, Pflichtschulung](img/top-management/04-schulung.png)
 
 Ja. NIS-2 (Art. 20, in Deutschland § 38 BSIG) verlangt von Leitungsorganen, dass sie die Maßnahmen billigen, ihre Umsetzung
 überwachen und selbst an Schulungen teilnehmen. Das Briefing für Geschäftsführung und Bereichsleitung ist angesetzt und
-behandelt Anforderungen, Haftung und Berichtswege.
+behandelt Anforderungen, Haftung und Berichtswege. Zugeordnet ist noch niemand: Claudia Brandt lässt sich eintragen, sonst
+fehlt später der Nachweis.
 
 ## 5. Was haben wir zuletzt besprochen?
 

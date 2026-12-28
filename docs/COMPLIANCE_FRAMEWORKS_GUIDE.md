@@ -114,8 +114,8 @@ Seitenleiste **Compliance** > **Mapping-Hub** (`/compliance/mapping/hub`) ist de
 1. **Seed-Kataloge** laden fertige Mapping-Pakete (z. B. BSI ↔ ISO, SOC 2 ↔ ISO, C5 ↔ ISO) in einem Klick. Maschinell erstellte Mappings erscheinen in der **Seed-Review-Queue** zur Prüfung.
 2. **Neues Mapping (Wizard)** führt in vier Schritten durch ein einzelnes Mapping.
 3. **CSV-Import** lädt Mapping-Tabellen mit Vorschau.
-4. **Transitive Abdeckung** zeigt, was über Zwischenframeworks mit erfüllt wird (A erfüllt B, B erfüllt C).
-5. **Frameworks vergleichen** und **Framework-Mappings** (`/compliance/cross-framework`) sind die Sichten des Reiters „Vergleich“.
+4. **Transitiv** zeigt, was über Zwischenframeworks mit erfüllt wird (A erfüllt B, B erfüllt C).
+5. Der Reiter **Vergleich** hat vier Sichten: **Framework-Vergleich**, **Cross-Framework** (`/compliance/cross-framework`, im Bild), **Transitiv** und **Abdeckung**.
 
 Mappings gelten instanzweit. Auf einer Instanz mit mehreren Organisationen ändert nur der Super-Admin die globalen Mappings; eine Organisation kann eigene Mappings zu eigenen Anforderungen führen.
 

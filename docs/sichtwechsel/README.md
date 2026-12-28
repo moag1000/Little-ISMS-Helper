@@ -68,7 +68,8 @@ Sie halten den Stand vor dem beschriebenen Klick fest.
 Es braucht eine **leere Datenbank nur für die Bilder**. Ihr Name muss `shots` enthalten; jede andere und jede nicht leere
 Datenbank lehnt das Ladeskript ab. Alle Daten in den Demo-Organisationen rechnen vom heutigen Tag aus. Der Vorfall liegt immer 20
 Stunden zurück: Zwischen 9 und 12 Uhr geladen und aufgenommen, ist das der Nachmittag des Vortags. Abends passt die
-Uhrzeit nicht mehr zur Geschichte.
+Uhrzeit nicht mehr zur Geschichte. Die Datenbank muss dieselbe Zeitzone haben wie der Rechner (Container: `-e TZ=Europe/Berlin`), sonst
+verschieben sich alle Restzeiten.
 
 ```bash
 # 1. Datenbank in .env.local eintragen, z. B. DATABASE_URL="mysql://…/shots?…", dazu APP_ENV=dev und APP_DEBUG=0

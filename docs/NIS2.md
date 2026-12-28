@@ -180,8 +180,7 @@ Zusaetzlich liefert `src/Command/SeedC52026Iso27001MappingsCommand.php` C5:2026 
 
 Quelle: `fixtures/library/mappings/nis2-art21_to_iso27001-2022_v1.0.yaml` (59 Paare, Kennungen `Art.21.2.a` usw.), Import mit
 `app:mapping:library:import`. Der Seed-Befehl `src/Command/SeedNis2Iso27001MappingsCommand.php` legt zusaetzlich Zuordnungen
-an den thematischen Basiszeilen (`NIS2-21.x`) an; vier seiner Buchstaben (d, f, g, h) sind falsch zugeordnet, bis
-#1711 behoben ist, gilt die Mapping-Datei.
+an den thematischen Basiszeilen (`NIS2-21.x`) an.
 
 ---
 

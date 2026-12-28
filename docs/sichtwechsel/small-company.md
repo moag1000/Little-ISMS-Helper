@@ -79,8 +79,10 @@ Maßnahmen. Ein internes Audit und die begründeten Ausschlüsse aus Schritt 4 k
 ## Ergebnis
 
 - **Heute erledigt:** drei Antworten an den Kunden, die Leitlinie liegt bei der Geschäftsführung.
-- **Diese Woche:** Wiederherstellung probieren, Protokoll ablegen, die vierte Antwort anpassen und schicken.
-- **Als Nächstes:** Wiebke Johannsen entscheidet über die Leitlinie, danach geht die fünfte Antwort hinaus.
+- **Diese Woche:** Wiederherstellung probieren, Protokoll ablegen, die Antwort zur Sicherung anpassen und
+  schicken.
+- **Als Nächstes:** Wiebke Johannsen entscheidet über die Leitlinie, danach geht die Antwort zu den Regeln
+  hinaus.
 - **Später:** Ausschlüsse begründen, Lieferanten erfassen, Verzeichnis zum Datenschutz, erste Managementbewertung.
 
 ## Konten und Rechte in einer kleinen Firma

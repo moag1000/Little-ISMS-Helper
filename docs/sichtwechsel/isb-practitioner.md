@@ -12,8 +12,8 @@ nicht liegen bleiben?
 ![Mein Tag mit vier Meldepflichten, die erste in drei Stunden fällig](img/isb-practitioner/01-mein-tag.png)
 
 Die Frühwarnung nach NIS-2, drei Stunden bleiben. In 51 Stunden sind zwei weitere Meldungen fällig, die ausführliche nach
-NIS-2 und die nach DSGVO an die Datenschutzaufsicht. Der Abschlussbericht folgt in gut einem Monat. Alles andere, eine
-Änderung zur Freigabe, zwei wiederkehrende Pflichten und fünf Vorschläge, wartet bis zum Nachmittag.
+NIS-2 und die nach DSGVO an die Datenschutzaufsicht. Der Abschlussbericht folgt in gut einem Monat. Alles andere, das Audit,
+eine Änderung zur Freigabe, zwei wiederkehrende Pflichten und fünf Vorschläge, wartet bis zum Nachmittag.
 
 ## 2. Was muss in die Frühwarnung?
 
@@ -22,8 +22,8 @@ NIS-2 und die nach DSGVO an die Datenschutzaufsicht. Der Abschlussbericht folgt 
 Als meldepflichtig ist der Vorfall schon eingestuft: Rund 310 Kundenkontakte waren für Fremde erreichbar. In die Frühwarnung
 gehört weniger, als viele denken: dass etwas passiert ist, ob eine rechtswidrige oder böswillige Handlung vermutet wird
 (hier: ja) und ob es andere Länder betrifft (hier: nein). Beides steht unter dem Zeitplan schon beantwortet. Die Meldung
-selbst gibt Sabine Wagner im Portal der Behörde ab. Danach kommen Zeitpunkt und Portal-Referenz hier hinein, und „Als
-gemeldet markieren“ stoppt die Uhr dieser Stufe. Erst wenn das erledigt ist, geht es mit dem Audit weiter.
+selbst gibt Sabine Wagner im Portal der Behörde ab. Danach stoppt „Als gemeldet markieren“ die Uhr dieser
+Stufe. Wer das erst später nachträgt, gibt Meldezeitpunkt und Portal-Referenz an. Erst wenn das erledigt ist, geht es mit dem Audit weiter.
 
 ## 3. Stimmt, was ich melde?
 
