@@ -339,7 +339,11 @@ final class OrganisationRestoreTenantGuardTest extends KernelTestCase
             foreach ($switcher->getRoles() as $role) {
                 self::assertFalse(\App\Security\RoleNames::isPrivileged($role), 'no privileged role: ' . $role);
             }
-            self::assertCount(0, $switcher->getCustomRoles(), 'no privileged custom role');
+            // The permission set of a role the account keeps (ROLE_ADMIN) follows it (#1745); the crafted privileged role does not arrive.
+            foreach ($switcher->getCustomRoles() as $customRole) {
+                self::assertFalse(\App\Security\RoleNames::isPrivileged((string) $customRole->getName()), 'no privileged custom role: ' . $customRole->getName());
+                self::assertNotSame($privilegedRole->getId(), $customRole->getId(), 'the crafted custom role is not restored');
+            }
         }
 
         self::assertNull(
