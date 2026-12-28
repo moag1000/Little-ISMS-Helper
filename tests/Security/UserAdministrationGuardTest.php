@@ -24,6 +24,8 @@ use Symfony\Bundle\SecurityBundle\Security;
 final class UserAdministrationGuardTest extends TestCase
 {
     private Tenant $own;
+    /** @var array<string, Role> */
+    private array $sets = [];
     private Tenant $foreign;
 
     protected function setUp(): void
@@ -59,7 +61,57 @@ final class UserAdministrationGuardTest extends TestCase
             new NullLogger(),
             new RoleCeiling(VoterTestHelper::createRoleHierarchy()),
             $auditLogger ?? $this->createStub(AuditLogger::class),
+            $this->roleRepository(),
         );
+    }
+
+    private function roleRepository(): \App\Repository\RoleRepository
+    {
+        $repository = $this->createMock(\App\Repository\RoleRepository::class);
+        $repository->method('findByName')->willReturnCallback(
+            fn (string $name): ?Role => $this->sets[$name] ?? null,
+        );
+
+        return $repository;
+    }
+
+    private function systemSet(string $name): Role
+    {
+        $role = (new Role())->setName($name);
+        (new \ReflectionProperty(Role::class, 'isSystemRole'))->setValue($role, true);
+
+        return $this->sets[$name] = $role;
+    }
+
+    /** #1745: the permission set of a system role follows the role chosen once. */
+    #[Test]
+    public function aSystemRoleSetFollowsTheChosenRole(): void
+    {
+        $manager = $this->systemSet('ROLE_MANAGER');
+        $guard = $this->guard(true);
+
+        $new = (new User())->setEmail('n@example.com')->setRoles(['ROLE_MANAGER']);
+        $guard->enforceSubmittedValues($new, ['roles' => [], 'storedRoles' => [], 'customRoles' => [], 'tenant' => null], true);
+        self::assertTrue($new->getCustomRoles()->contains($manager));
+
+        // Changing the choice swaps the set; the hidden list does not drop it meanwhile.
+        $auditor = $this->systemSet('ROLE_AUDITOR');
+        $new->setRoles(['ROLE_AUDITOR']);
+        $guard->enforceSubmittedValues($new, ['roles' => ['ROLE_MANAGER'], 'storedRoles' => ['ROLE_MANAGER'], 'customRoles' => [$manager], 'tenant' => $new->getTenant()], false);
+        self::assertTrue($new->getCustomRoles()->contains($auditor));
+        self::assertFalse($new->getCustomRoles()->contains($manager));
+    }
+
+    /** #1745: an account saved without touching its roles keeps its sets as they are. */
+    #[Test]
+    public function anUntouchedAccountKeepsItsSets(): void
+    {
+        $manager = $this->systemSet('ROLE_MANAGER');
+        $guard = $this->guard(true);
+        $user = (new User())->setEmail('o@example.com')->setRoles(['ROLE_MANAGER']);
+
+        $guard->enforceSubmittedValues($user, ['roles' => ['ROLE_MANAGER'], 'storedRoles' => ['ROLE_MANAGER'], 'customRoles' => [], 'tenant' => $user->getTenant()], false);
+        self::assertFalse($user->getCustomRoles()->contains($manager));
     }
 
     #[Test]

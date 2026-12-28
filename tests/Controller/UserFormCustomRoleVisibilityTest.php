@@ -130,6 +130,33 @@ final class UserFormCustomRoleVisibilityTest extends WebTestCase
         self::assertCount(1, $crawler->filter($this->checkbox($this->holding)));
     }
 
+    /** #1745: a system role is chosen once; its permission set is not offered a second time. */
+    #[Test]
+    public function aSystemRoleIsOfferedOnlyInTheUpperList(): void
+    {
+        $manager = $this->em->getRepository(Role::class)->findOneBy(['name' => 'ROLE_MANAGER']);
+        $created = false;
+        if (!$manager instanceof Role) {
+            $manager = (new Role())->setName('ROLE_MANAGER')->setDescription('probe')->setIsSystemRole(true);
+            $this->em->persist($manager);
+            $this->em->flush();
+            $created = true;
+        }
+        $plain = $this->user('plain', ['ROLE_USER']);
+        $this->em->flush();
+
+        $this->client->loginUser($this->super);
+        $crawler = $this->client->request('GET', '/en/admin/users/' . $plain->getId() . '/edit');
+        self::assertResponseIsSuccessful();
+        self::assertCount(0, $crawler->filter($this->checkbox($manager)), 'system role set must not be a second choice');
+        self::assertCount(1, $crawler->filter('input[name="user[roles][]"][value="ROLE_MANAGER"]'));
+
+        if ($created) {
+            $this->em->remove($this->em->find(Role::class, $manager->getId()));
+            $this->em->flush();
+        }
+    }
+
     private function checkbox(Role $role): string
     {
         return sprintf('input[name="user[customRoles][]"][value="%d"]', $role->getId());

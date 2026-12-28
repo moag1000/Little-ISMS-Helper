@@ -74,11 +74,9 @@
             } %}
                 {% block table_head %}
                     <tr>
-                        <th scope="col" style="width: 60px;"></th>
                         <th scope="col">{{ 'user.table.name'|trans({}, 'user') }}</th>
                         <th scope="col">{{ 'user.table.email'|trans({}, 'user') }}</th>
                         <th scope="col">{{ 'user.table.roles'|trans({}, 'user') }}</th>
-                        <th scope="col">{{ 'user.table.auth_provider'|trans({}, 'user') }}</th>
                         <th scope="col">{{ 'user.table.status'|trans({}, 'user') }}</th>
                         <th scope="col">{{ 'user.table.last_login'|trans({}, 'user') }}</th>
                         <th scope="col">{{ 'user.table.actions'|trans({}, 'user') }}</th>
@@ -89,25 +87,36 @@
                     {% for user in page %}
                         <tr id="user-{{ user.id }}">
                             <td>
+                                <div class="d-flex align-items-center gap-2">
                                 {% if user.profilePicture %}
                                     <img src="{{ asset(user.profilePicture) }}"
                                          alt="{{ user.firstName }} {{ user.lastName }}"
                                          class="rounded-circle"
-                                         style="width: 40px; height: 40px; object-fit: cover;">
+                                         style="width: 32px; height: 32px; object-fit: cover;">
                                 {% else %}
                                     <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center"
-                                         style="width: 40px; height: 40px; font-weight: 600;">
+                                         style="width: 32px; height: 32px; font-weight: 600; font-size: .8rem; flex: none;">
                                         {{ user.firstName|slice(0, 1)|upper }}{{ user.lastName|slice(0, 1)|upper }}
                                     </div>
                                 {% endif %}
+                                    <a href="{{ path('user_management_show', {'id': user.id}) }}"
+                                       data-turbo-frame="_top">
+                                        {{ user.firstName }} {{ user.lastName }}
+                                    </a>
+                                </div>
                             </td>
                             <td>
-                                <a href="{{ path('user_management_show', {'id': user.id}) }}"
-                                   data-turbo-frame="_top">
-                                    {{ user.firstName }} {{ user.lastName }}
-                                </a>
+                                {{ user.email }}
+                                <div class="small text-muted">
+                                {% if user.authProvider == 'azure_oauth' %}
+                                    <i class="fa-icon fa-icon--asset-application" aria-hidden="true"></i> {{ 'user.auth.azure_oauth'|trans({}, 'user') }}
+                                {% elseif user.authProvider == 'azure_saml' %}
+                                    <i class="fa-icon fa-icon--asset-application" aria-hidden="true"></i> {{ 'user.auth.azure_saml'|trans({}, 'user') }}
+                                {% else %}
+                                    <i class="fa-icon fa-icon--ui-person" aria-hidden="true"></i> {{ 'user.auth.local'|trans({}, 'user') }}
+                                {% endif %}
+                                </div>
                             </td>
-                            <td>{{ user.email }}</td>
                             <td>
                                 {# Everyone holds ROLE_USER; it only says something when it is the only role. Codes become names. #}
                                 {% for role in user.roles %}
@@ -118,17 +127,11 @@
                                     {% endif %}
                                 {% endfor %}
                                 {% for customRole in user.customRoles %}
-                                    {% include '_components/_badge.html.twig' with { variant: 'info', content: customRole.name } %}
+                                    {# A system role's set is already shown as the role itself. #}
+                                    {% if customRole.name not in user.storedRoles %}
+                                        {% include '_components/_badge.html.twig' with { variant: 'info', content: customRole.name } %}
+                                    {% endif %}
                                 {% endfor %}
-                            </td>
-                            <td>
-                                {% if user.authProvider == 'azure_oauth' %}
-                                    <i class="fa-icon fa-icon--asset-application" aria-hidden="true"></i> {{ 'user.auth.azure_oauth'|trans({}, 'user') }}
-                                {% elseif user.authProvider == 'azure_saml' %}
-                                    <i class="fa-icon fa-icon--asset-application" aria-hidden="true"></i> {{ 'user.auth.azure_saml'|trans({}, 'user') }}
-                                {% else %}
-                                    <i class="fa-icon fa-icon--ui-person" aria-hidden="true"></i> {{ 'user.auth.local'|trans({}, 'user') }}
-                                {% endif %}
                             </td>
                             <td>
                                 {% if user.isActive %}
