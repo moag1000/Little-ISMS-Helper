@@ -1722,6 +1722,19 @@ select.fa-cyber-input__field {
 .fa-setup-right__body { flex: 1; display: flex; flex-direction: column; }
 .fa-setup-right__content { flex: 1; }
 
+/* A message above the step header keeps its distance from the title (#1743). */
+.fa-setup-right__content .fa-alert:not([class*="mb-"]) { margin-bottom: 16px; }
+
+/* Desktop: the companion panel stays in view while a long step scrolls (#1743). */
+@media (min-width: 1024px) {
+    .fa-setup-left {
+        position: sticky;
+        top: 0;
+        align-self: flex-start;
+        height: 100vh;
+    }
+}
+
 /* Mobile < lg: Left-Panel → Top-Strip */
 @media (max-width: 1023.98px) {
     .fa-setup-shell { flex-direction: column; }
