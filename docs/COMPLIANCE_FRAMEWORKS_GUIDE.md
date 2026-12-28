@@ -59,6 +59,7 @@ Die Liste ist der Katalog in `ComplianceFrameworkLoaderService`. Der Code steht 
 | `ISO42001` | KI-Managementsystem |
 | `BSI_GRUNDSCHUTZ` | BSI IT-Grundschutz |
 | `BSI-GSPP` | BSI Grundschutz++ (BSI-Standard 300-1) |
+| `BSI-RRM` | BSI Anforderungen zum Risikomanagement (41 Anforderungen; Befehl `app:load-bsi-risk-management`) |
 | `BSI-C5` / `BSI-C5-2026` | BSI C5:2020 / C5:2026 |
 | `BSI-AIC4` | BSI AIC4 (Januar 2021), KI-Erweiterung von C5: 41 Kriterien, Quelle und Ausgabe in `fixtures/library/catalogues/bsi-aic4-2021-en/catalogue.json` |
 | `TISAX` / `TISAX-2027` | TISAX (VDA ISA 6 / ISA 2027), siehe [TISAX-Onboarding](user-guide/TISAX_ONBOARDING.md) |
@@ -113,8 +114,8 @@ Seitenleiste **Compliance** > **Mapping-Hub** (`/compliance/mapping/hub`) ist de
 1. **Seed-Kataloge** laden fertige Mapping-Pakete (z. B. BSI ↔ ISO, SOC 2 ↔ ISO, C5 ↔ ISO) in einem Klick. Maschinell erstellte Mappings erscheinen in der **Seed-Review-Queue** zur Prüfung.
 2. **Neues Mapping (Wizard)** führt in vier Schritten durch ein einzelnes Mapping.
 3. **CSV-Import** lädt Mapping-Tabellen mit Vorschau.
-4. **Transitive Abdeckung** zeigt, was über Zwischenframeworks mit erfüllt wird (A erfüllt B, B erfüllt C).
-5. **Frameworks vergleichen** und **Framework-Mappings** (`/compliance/cross-framework`) sind die Sichten des Reiters „Vergleich“.
+4. **Transitiv** zeigt, was über Zwischenframeworks mit erfüllt wird (A erfüllt B, B erfüllt C).
+5. Der Reiter **Vergleich** hat vier Sichten: **Framework-Vergleich**, **Cross-Framework** (`/compliance/cross-framework`, im Bild), **Transitiv** und **Abdeckung**.
 
 Mappings gelten instanzweit. Auf einer Instanz mit mehreren Organisationen ändert nur der Super-Admin die globalen Mappings; eine Organisation kann eigene Mappings zu eigenen Anforderungen führen.
 
@@ -128,7 +129,7 @@ Mappings gelten instanzweit. Auf einer Instanz mit mehreren Organisationen ände
 
 ## Datenbankgröße
 
-Jedes geladene Framework legt je nach Umfang einige Dutzend bis über tausend Anforderungen an (BSI Grundschutz++ etwa 1000). Laden Sie nur, was die Organisation braucht.
+Jedes geladene Framework legt je nach Umfang einige Dutzend bis über tausend Anforderungen an (BSI Grundschutz++ 1014). Laden Sie nur, was die Organisation braucht.
 
 ## Fehlersuche
 
@@ -151,4 +152,4 @@ Jedes geladene Framework legt je nach Umfang einige Dutzend bis über tausend An
 
 ---
 
-**Aktualisiert:** Dezember 2026 · **Version:** 4.2.1
+**Aktualisiert:** Dezember 2026

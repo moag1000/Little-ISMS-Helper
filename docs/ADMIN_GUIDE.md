@@ -60,6 +60,10 @@ The sidebar category **Administration** (for `ROLE_ADMIN`) holds two entries:
 - **Admin Panel** (`/admin/hub`): all admin pages as cards in eight groups, with search
 - **Admin Dashboard** (`/admin`): overview of the instance
 
+At the top of the Admin Panel the list **Noch einzurichten (n)** names what a new organisation still lacks: further
+users, a person with the role Leitung, an active framework, a first backup and (super admin only) a second-factor duty.
+It is read from the existing data, so a done step disappears by itself.
+
 ---
 
 ## Admin Features Overview
@@ -256,12 +260,19 @@ grants `ROLE_SUPER_ADMIN`, `ROLE_GROUP_CISO`, `ROLE_KONZERN_AUDITOR` and `ROLE_A
 #### User Operations
 
 1. **Create User** (`/admin/users/new`)
-   - Name, e-mail, password, organisation
+   - Name, e-mail, password (optional), organisation
+   - Without a typed password the person gets an e-mail with a one-time link to set it (valid 7 days). The user
+     page has **Einladung senden** to send a new link (it replaces the old one). Accounts with external sign-in
+     (Azure, OIDC, SAML) never get one. Needs working mail delivery (`MAILER_DSN`).
+   - The sign-in page offers **Passwort vergessen?** (link valid 2 hours, one link per 5 minutes)
    - Assign roles (persona roles such as CISO, ISB, DPO, … are set here)
    - Local accounts: second factor, see below
 
 2. **Edit User**
    - Update user information and role assignments
+   - **Zugang befristet bis**: from that moment the account can no longer sign in; open sessions and API/MCP access end
+     with it (meant for external auditors). A new date reopens it
+   - Every new password ends all API tokens, assistant tokens and connected apps of the account
    - Activate/deactivate the account (a deactivated account cannot log in; its API tokens are revoked)
 
 3. **Bulk Actions** (list page, select users)
@@ -282,13 +293,14 @@ count per action.
 #### SSO link
 
 The user page has an **SSO-Verknüpfung** card to bind, change or remove an account's SSO identity by hand. SSO
-providers are configured under **SSO** (`/admin/sso`); details of the linking rules in
+providers are configured under **SSO** (`/admin/sso`; SAML in the page itself under `/admin/sso/saml`, super admin only,
+see [setup/AUTHENTICATION_SETUP.md](setup/AUTHENTICATION_SETUP.md)); details of the linking rules in
 [admin/TENANT_SYSTEM.md](admin/TENANT_SYSTEM.md).
 
 #### MFA Token Management
 
 - **MFA-Tokens** (`/admin/mfa`): all tokens of the users the admin may edit; show, disable, delete
-- Per user: `/admin/users/{id}/mfa` lists the tokens (types TOTP, WebAuthn, SMS, hardware, backup codes)
+- Per user: `/admin/users/{id}/mfa` lists the tokens (new ones are authenticator app TOTP and backup codes; there is no sign-in path for security keys, SMS or hardware tokens, older records of those types are still shown)
 - Resetting a token of a locked-out user from the user page is `ROLE_SUPER_ADMIN` only
 
 #### User Impersonation

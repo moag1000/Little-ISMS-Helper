@@ -12,7 +12,7 @@ wird bis zum Audit von mir erwartet?
 ![Mein Tag mit Einweisung für Neu-Nutzer, einer Richtlinie zum Bestätigen und einer Schulung](img/quality-manager/01-mein-tag.png)
 
 Zwei Dinge: eine Richtlinie bestätigen und in sechs Tagen die Einstiegsschulung besuchen. Oben bietet ein Banner eine
-Einweisung an, zehn Schritte in etwa fünf Minuten. Jonas Keller startet sie; wer lieber gleich loslegt, überspringt sie.
+Einweisung an, sechs Schritte in etwa drei Minuten. Jonas Keller startet sie; wer lieber gleich loslegt, überspringt sie.
 
 ## 2. Was kenne ich schon aus ISO 9001?
 

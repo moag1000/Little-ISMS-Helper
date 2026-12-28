@@ -36,8 +36,8 @@ falsch, denn das entfernt den Namen, und frühere Einträge sollen zuzuordnen bl
 
 Die Spalte „Benutzer“ zeigt, wo sich das Nachsehen lohnt: zwei Konten mit voller Administration, zwei als Auditor. Volle
 Administration haben Mira Lindner und das Betriebskonto „System Verwaltung“, das passt. Eines der beiden Auditorenkonten
-gehört der externen Auditorin und wird nach dem Audit wieder gesperrt; das kommt in den Kalender. Neue Aufgaben im Haus
-bekommen eine der 13 vorhandenen Rollen; eigene Rollen sind selten nötig.
+gehört der externen Auditorin und soll mit dem Audit enden: Mira Lindner trägt am Konto unter „Zugang befristet bis“ den
+letzten Tag ein. Neue Aufgaben im Haus bekommen eine der 13 vorhandenen Rollen; eigene Rollen sind selten nötig.
 
 ## 5. Reicht ein Passwort?
 

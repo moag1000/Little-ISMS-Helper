@@ -46,7 +46,7 @@
 | `var/cache/` | Nein | Regenerierbar via `php bin/console cache:clear` |
 | `var/log/` | Nein | Operational Logs, kein Restore-Bedarf |
 | Benutzerpasswörter | Nein | Sicherheitsfeature — Felder `password`, `salt`, `mfaSecret` werden explizit ausgeschlossen |
-| `resetToken`, `resetTokenExpiresAt` | Nein | Nicht persistent relevant |
+| `resetToken`, `resetTokenExpiresAt`, `passwordLinkHash`, `passwordLinkExpiresAt` | Nein | Einmal-Links (Einladung, „Passwort vergessen?“) gelten nicht über einen Restore hinaus; Betroffene fordern einen neuen an |
 
 > **Hinweis zu Passwörtern:** Benutzer, die in der Ziel-Datenbank schon existieren, behalten ihr Passwort. Benutzer, die der Restore neu anlegt, erhalten das Passwort aus dem Restore-Formular ("Admin-Passwort"). Der CLI-Restore setzt es mit `--admin-password` (Eingabe am Terminal, ohne Terminal aus der Umgebungsvariable `ISMS_RESTORE_ADMIN_PASSWORD`).
 

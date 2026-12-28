@@ -43,16 +43,19 @@ Commands stehen in `Schedule::COMMAND_TASKS`, Messages in `addBuiltInTasks()`.
 | `0 2 * * *` | `app:backup:create` | Instanzweites Backup nach `var/backups/` |
 | `30 2 * * *` | `app:backup:prune` | Backups älter als 30 Tage löschen, die letzten 10 bleiben |
 | `45 2 * * *` | `app:audit-log:cleanup --force` | Audit-Log nach Aufbewahrungsfrist bereinigen |
+| `20 3 * * *` | `app:audit-log:verify` | Kette des Audit-Logs prüfen; ein Bruch erscheint als Hinweis für die Administratoren |
 | `0 3 * * *` | `app:four-eyes:cleanup-expired` | Abgelaufene Vier-Augen-Anfragen markieren |
 | `0 3 * * *` | `CleanupExpiredSessionsMessage` | Abgelaufene Sessions löschen |
 | `15 3 * * *` | `app:policy-wizard:purge-sandboxes` | Sandbox-Läufe des Policy-Wizards löschen (> 7 Tage) |
 | `35 3 * * *` | `app:import:purge-abandoned` | Upload-Dateien nie festgeschriebener Bulk-Importe löschen (> 30 Tage); festgeschriebene bleiben als Nachweis |
-| `*/15 * * * *` | `app:update:run` | Nach einem Deploy: ausstehende Migrationen, Workflow-Abgleich, Upload-Schutz (nur bei geändertem Code-Fingerabdruck) |
+| `*/15 * * * *` | `app:update:run` | Nach einem Deploy: ausstehende Migrationen, Workflow-Abgleich, Upload-Schutz, Voreinstellungen und Kataloge (nur bei geändertem Code-Fingerabdruck; Schritte siehe [QUICK_FIX.md](user-guide/QUICK_FIX.md)) |
 | `10 4 * * *` | `app:uploads:protect` | Nachweisdateien aus `public/uploads/` nach `var/uploads/` verschieben |
+| `20 4 * * *` | `app:generate-regulatory-workflows` | Zeilen der regulatorischen Freigabeketten nach dem Deploy mit der YAML abgleichen |
 | `25 3 * * *` | `app:snapshots:purge` | Datenbank-Snapshots vor Updates nach 7 Tagen löschen (S40) |
 | `0 4 * * 0` | `EnforceRetentionMessage` | Aufbewahrungsrichtlinien durchsetzen (DSGVO Art. 5(1)(e)) |
 | `15 2 * * 0` | `app:tisax:purge-old-ip-addresses` | IP-Adressen alter TISAX-Bestätigungen entfernen |
 | `10 5 * * *` | `app:evidence:expire` | Abgelaufene Nachweise und Zertifikate markieren |
+| `50 5 1 * *` | `app:evidence:entra-fetch` | MFA-Registrierung aus Microsoft Entra ID abrufen (einmal im Monat, nur für Organisationen, die den Abruf eingeschaltet haben) |
 | `0 5 * * *` | `SyncEuvdFeedMessage` | ENISA-EUVD-Feed abgleichen |
 | `30 5 * * *` | `app:suggestions:generate` | Vorschlags-Warteschlange füllen |
 | `20 5 * * *` | `app:risk:schedule-reviews` | Review-Termine für Risiken ohne Termin setzen |

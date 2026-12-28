@@ -60,7 +60,7 @@ wenn sie „Für Konzern-Krisenstab sichtbar" sind (Standard: ein).
 ### ✅ Feature 2: Granulare Governance
 
 - **Scopes**: `default`, `control`, `isms_context`, `risk`, `asset`, `process`, `document`, `supplier`, `compliance`
-  (die Oberfläche bietet Maßnahme, ISMS Context, Risiko, Asset und Process an; Dokument, Lieferant und Compliance
+  (die Oberfläche bietet Maßnahme, ISMS-Kontext, Risiko, Asset und Prozess an; Dokument, Lieferant und Compliance
   nur über die API; ausgewertet werden `control`, `isms_context`, `risk`, `asset`, `document`, `supplier`, `compliance`)
 - **Pro Scope**: Individuelles Governance-Modell definierbar
 - **Fallback-Chain**: ScopeID → Scope → Default
@@ -278,9 +278,9 @@ POST /api/corporate-structure/propagate-context/{id}
 - Effektiver ISMS-Kontext (eigen oder geerbt von …)
 - Button „An Tochtergesellschaften vererben" (nur Holding-Organisationen)
 
-#### 3. Granulare Governance-Regeln (nur bei Organisationen mit Muttergesellschaft)
+#### 3. Regeln für einzelne Bereiche (granulare Governance; nur bei Organisationen mit Muttergesellschaft)
 - Regelliste je Geltungsbereich
-- Button „Add Rule" (Dialog: Geltungsbereich, Geltungsbereich ID, Governance-Modell)
+- Button „Regel hinzufügen“ (Dialog: Geltungsbereich, Geltungsbereich ID, Governance-Modell)
 - Löschen pro Regel (die Standard-Regel kann nicht gelöscht werden)
 
 Reiter **ISMS Kontext** zeigt den Kontext der Organisation; die Konzernfelder (Muttergesellschaft, Holding,
@@ -378,8 +378,8 @@ WHERE t1.id = t1.parent_id
 
 #### Test 2: Granulare Governance
 1. Öffne die Organisations-Detailseite einer Tochter
-2. Scrolle zu den granularen Governance-Regeln
-3. Klicke "Add Rule"
+2. Scrolle zum Abschnitt „Regeln für einzelne Bereiche“
+3. Klicke „Regel hinzufügen“
 4. Wähle Geltungsbereich Maßnahme (`control`), ID `A.5.1`, Modell Hierarchisch
 5. Speichern
 6. **Erwartung:** Regel erscheint in Liste mit Badge

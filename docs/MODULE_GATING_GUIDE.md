@@ -21,20 +21,15 @@ The system has three layers:
 ## Module keys
 
 The authoritative list is `config/modules.yaml` (45 keys). Required (always active, cannot be
-switched off): `core`, `authentication`, `audit_logging`, `notifications`, `documents`, `objectives`, `workflows`.
+switched off): `core`, `assets`, `risks`, `controls`, `incidents`, `audits`, `reviews`, `authentication`,
+`audit_logging`, `notifications`, `documents`, `objectives`, `workflows`.
 
 Optional modules:
 
 | Key | Name | Depends on |
 |---|---|---|
-| `assets` | Asset Management | — |
-| `risks` | Risk Management | `assets` |
-| `controls` | Control Management (SoA) | — |
-| `incidents` | Incident Management | `controls` |
-| `audits` | Audit Management | `controls` |
 | `training` | Training & Awareness | — |
 | `access_review` | Zugriffsrezertifizierung (UAR) | `authentication`, `audit_logging` |
-| `reviews` | Management Review | `audits` |
 | `bcm` | Business Continuity Management | `assets` |
 | `compliance` | Multi-Framework Compliance | `controls` |
 | `privacy` | Privacy & Datenschutz (GDPR + ISO 27701) | `assets` |

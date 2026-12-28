@@ -150,8 +150,11 @@ systemctl start isms-worker
   auskommentieren oder nach dem Cache-Neubau 1 Minute abwarten, bevor Fehler im Worker-Log als Problem gelten.
 - **Docker:** Ein neues Image startet den Container samt Worker neu; nichts zu tun.
 - **Automatische Update-Schritte** (`app:update:run`, Einstellungen im Admin-Hub unter System > Quick-Fix-Settings, Oberfläche `/quick-fix`) bauen den Cache nicht neu und führen nur
-  Migrationen und Datenschritte aus; sie brauchen keinen Worker-Stopp.
-- **Fehlende Mails** werden nach drei Versuchen nicht mehr still verworfen, siehe nächster Abschnitt.
+  Migrationen und Datenschritte aus; sie brauchen keinen Worker-Stopp. Der erste Seitenaufruf nach einem Deploy startet sie erst,
+  wenn sich zehn Minuten lang keine Rollout-Datei mehr geändert hat; Näheres und `POST_UPDATE_ON_REQUEST=0` für eigene
+  Rollout-Skripte: [DEPLOYMENT_PLESK.md](../deployment/DEPLOYMENT_PLESK.md#update).
+- **Fehlende Mails** werden nach drei Versuchen nicht mehr still verworfen: der Queue-Status listet sie mit Empfänger, Betreff und Grund (siehe nächster Abschnitt).
+- **Benachrichtigungen** (Kanäle und Regeln) laufen ohne `async` direkt im Aufruf. Scheitert eine Zustellung aus einem Grund, der vergehen kann (Mailserver nicht erreichbar, Empfänger antwortet mit 5xx), sendet der Scheduler sie über `app:notification:retry` bis zu viermal erneut (nach 15 Minuten, 1, 4 und 12 Stunden); danach gilt sie als endgültig fehlgeschlagen.
 
 ## Prüfen, ob er läuft
 
@@ -162,6 +165,7 @@ Admin-Hub, Gruppe System > **Queue-Status** (`/admin/queue-status`, Route `admin
 - Heartbeat-Ampel: grün (< 60 s), gelb (60–300 s), rot (> 300 s)
 - Warteschlangen-Tiefe, letzte 20 Jobs
 - „Geplante Läufe“ (nur Instanz-Betreiber): letztes Ergebnis jeder geplanten Aufgabe (Erinnerungen, Backup, Fristen …). Erfolgreiche Läufe stehen sonst nirgends im Log; „Noch nicht gelaufen“ ist direkt nach einem Update normal
+- „Nicht zugestellte E-Mails“ (nur Instanz-Betreiber): Mails, die nach allen Versuchen nicht zugestellt wurden, mit Empfänger, Betreff und Grund; „Als gesehen entfernen“ räumt die Liste
 - Button "Queue jetzt verarbeiten" (nur `ROLE_SUPER_ADMIN`: die Warteschlange enthält Jobs und Mails aller Organisationen)
 
 Jeder Worker-Lauf setzt den Heartbeat, auch bei leerer Warteschlange. Nach jeder Aufgabe setzt der

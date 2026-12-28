@@ -63,7 +63,7 @@ Widerrufe werden vollständig dokumentiert. Validierungsregel: Wenn `withdrawnAt
 `withdrawalReason` und `withdrawalChannel` Pflichtfelder (`Consent::validateWithdrawalCompleteness()`).
 
 `Consent::recordWithdrawal()` ist der eine Weg, einen Widerruf zu setzen; er füllt Widerrufs- und
-Withdrawal-Felder gemeinsam. `isWithdrawn()` prüft `withdrawnAt !== null`; `isValid()` ist nur wahr, wenn
+Withdrawal-Felder gemeinsam. Der Knopf „Widerrufen“ verlangt einen Grund und setzt Status und Widerrufsfelder in einem Schritt. `isWithdrawn()` prüft `withdrawnAt !== null`; `isValid()` ist nur wahr, wenn
 nicht widerrufen, nicht zurückgezogen, Status `active` und nicht abgelaufen.
 
 ---
@@ -88,6 +88,12 @@ Datei: `src/Entity/DataSubjectRequest.php` — Menü: Datenschutz & DSGVO → **
 
 Status (Lifecycle `data_subject_request`): `received`, `identity_verification`, `in_progress`, `extended`,
 `completed`, `rejected`. Die Identitätsprüfung steht in `identityVerified` / `identityVerificationMethod`.
+
+„Ablehnen“ ist nur aus „Identitätsprüfung“, „In Bearbeitung“ und „Fristverlängert“ möglich, nicht aus „Eingegangen“:
+Ist der Schritt nicht erlaubt, nennt die Seite den Status und sagt, dass die Anfrage zuerst in Bearbeitung genommen
+werden muss. Das Ablehnen verlangt eine Begründung und eine Gegenzeichnung (Vier-Augen-Eingang), sobald eine zweite
+berechtigte Person vorhanden ist (`config/workflows/data_subject_request.yaml`, Schritt `reject`). „Abschließen“
+setzt die geprüfte Identität voraus (Art. 12 Abs. 6).
 
 ### 3.2 Frist-Tracking (Art. 12 Abs. 3 DSGVO)
 
@@ -158,6 +164,10 @@ Datei: `src/Entity/DataBreach.php` — Menü: Datenschutz & DSGVO → **Datensch
 | `dataSubjectsNotifiedAt` | ?DateTimeInterface | Art. 34 |
 
 Status (Lifecycle `data_breach`): `draft` → `under_assessment` → `authority_notified` → `subjects_notified` → `closed`.
+„Aufsichtsbehörde benachrichtigen“ (`ROLE_DPO` oder `ROLE_CISO`, mit Begründung) braucht keine Gegenzeichnung: Der Schritt hält
+eine schon erfolgte Meldung fest, und die 72-Stunden-Frist darf nicht auf eine zweite Person warten. Eine neue Datenpanne
+legt ein Assistent in mehreren Schritten an; sie ist mit der Datenschutzbeauftragten (sofern es genau eine gibt) und der
+erfassenden Person vorbelegt.
 Die Entität ist mit `Incident` verknüpft für Datenwiederverwertung (Incident-Data-Reuse-Muster).
 PDF-Bericht je Datenpanne: `/data-breach/{id}/export/pdf`.
 
@@ -202,15 +212,15 @@ schließt die Uhr.
 
 ### 5.3 BSI-MUS Export (Art. 33 DSGVO / Art. 23 NIS2-Cross-Reporting)
 
-Datenpannen mit NIS2-Relevanz (z.B. bei kritischen Infrastrukturen) können
-über den BSI-MUS-Export nach Art. 23 NIS2 gemeldet werden (`ROLE_MANAGER`):
+Der BSI-MUS-Export nach Art. 23 NIS2 (`ROLE_MANAGER`, Modul `nis2_dora`) hängt am Vorfall (`Incident`). Eine Datenpanne mit
+NIS2-Relevanz nutzt ihn über den verknüpften Vorfall:
 
 ```
 src/Controller/Nis2MusExportController.php
 src/Service/Nis2MusExportService.php
 ```
 
-Cross-Reporting-Pfad: `DataBreach` → `Incident` → NIS2-MUS-Meldung.
+Cross-Reporting-Pfad: `DataBreach` → verknüpfter `Incident` → NIS2-MUS-Meldung. Ohne verknüpften Vorfall gibt es keinen Export.
 
 ---
 
@@ -222,6 +232,9 @@ Datei: `src/Entity/DataProtectionImpactAssessment.php` — Menü: Datenschutz & 
 **DSFA – Datenschutz-Folgenabschätzung (Art. 35)**
 
 Status (Lifecycle `dpia`): `draft`, `in_review`, `approved`, `rejected`, `requires_revision`.
+„Genehmigen“ ist `ROLE_CISO` vorbehalten und verlangt eine Gegenzeichnung, sobald eine zweite berechtigte Person vorhanden
+ist; die Anfrage landet im Vier-Augen-Eingang. Vorher muss die Anhörung der DSB festgehalten sein (Art. 35 Abs. 2), und bei
+hohem oder kritischem Restrisiko die Konsultation der Aufsichtsbehörde (Art. 36).
 PDF je DSFA: `/dpia/{id}/export/pdf`.
 
 ### 6.2 SDM 3.1 Schutzziele-Mapping

@@ -37,6 +37,15 @@ Verzeichnis der Dokumente zum Little ISMS Helper. Was das Tool ist und wie man e
 | [TISAX-Einstieg](user-guide/TISAX_ONBOARDING.md) | Eigenes VDA-ISA-Workbook importieren |
 | [GSTOOL-Import](features/GSTOOL_IMPORT.md) | Grundschutz-Altbestände übernehmen |
 
+## Normen im Einzelnen
+
+| Dokument | Inhalt |
+|---|---|
+| [NIS2](NIS2.md) | Katalog, Meldefristen, Betroffenheitsprüfung (BSIG § 28), KRITIS-Schwellenprüfung |
+| [DORA](DORA.md) | Katalog, Einordnung schwerer IKT-Vorfälle, Informationsregister als xBRL-CSV-Paket |
+| [BSI](BSI.md) | IT-Grundschutz, Grundschutz++, C5 |
+| [DSGVO](GDPR.md) | Datenschutz-Funktionen und Fristen |
+
 ## Administrieren und betreiben
 
 | Dokument | Inhalt |
@@ -66,13 +75,15 @@ Verzeichnis der Dokumente zum Little ISMS Helper. Was das Tool ist und wie man e
 | [REST-API](setup/API_SETUP.md) | Endpunkte, Tokens, Swagger UI |
 | [UI-Muster](ui-patterns/README.md), [Design-System](design_system/DESIGN_SYSTEM.md) | Oberfläche |
 | [Skripte und Gates](../scripts/README.md) | Qualitätsprüfungen |
-| [Roadmap](../ROADMAP.md) | Phasen und Pläne |
+| [Roadmap](../ROADMAP.md) | Was als Nächstes kommt und was bewusst nicht |
 
 ## Verzeichnisse ohne eigenen Eintrag
 
 | Verzeichnis | Inhalt |
 |---|---|
 | `compliance/`, `tisax/` | Rechtstexte, Katalog- und Mapping-Analysen |
+| `admin/` | Verwaltung von Organisationen ([TENANT_SYSTEM.md](admin/TENANT_SYSTEM.md)), verlinkt aus dem Admin Guide |
+| `testing/`, `ui-ux/` | Browser-Testabläufe und Notizen zur Oberfläche |
 | `reports/` | Lizenz- und Sicherheitsbericht (mit Datum, nicht laufend gepflegt) |
 | `superpowers/`, `plans/` | Design-Specs und Arbeitspläne |
 | `archive/` | Historische Dokumente, nicht gepflegt ([Hinweis](archive/README.md)) |

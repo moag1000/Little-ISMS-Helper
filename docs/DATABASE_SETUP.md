@@ -1,7 +1,7 @@
 # Database Setup Guide
 
-Supported databases: MySQL 8 and MariaDB 10.6+ (CI runs MariaDB 11.4). The migrations use MySQL DDL;
-other engines are not supported. Set `DATABASE_URL` in `.env.local` first.
+Supported databases: MySQL 8 and MariaDB 10.6+ (CI runs MariaDB 11, the Docker image 11.4). The migrations use MySQL DDL;
+other engines are not supported (the PostgreSQL and SQLite lines in `.env` are commented-out leftovers). Set `DB_USER`, `DB_PASS`, `DB_HOST`, `DB_PORT` and `DB_NAME` (or `DATABASE_URL` itself, including `serverVersion`) in `.env.local` first.
 
 > **Warning:** every `doctrine:database:drop --force` below deletes the whole database. Run it only
 > against a database you can lose, never against a live installation. Take a backup first

@@ -28,8 +28,8 @@ Nach einem Deploy muss niemand `/quick-fix` öffnen: `App\Service\Update\PostUpd
 Fingerabdruck des Codes (Version, neueste Migration, Freigabeketten-YAML) mit dem des letzten Laufs
 (`var/post-update-state.json`) und führt bei Abweichung einmalig, gesperrt (`var/post-update.lock`) und
 idempotent aus: ausstehende Migrationen (mit Snapshot, danach nicht-destruktiver Schema-Abgleich),
-Workflow-Definitionen abgleichen, Upload-Schutz. Auslöser ist der Scheduler (`app:update:run`, alle 15 Minuten);
-ohne Worker/Cron startet der erste Seitenaufruf den Lauf nach der Antwort. Der Abschnitt „Automatisches Update“
+Workflow-Definitionen abgleichen, Upload-Schutz, Voreinstellungen von Installation und Organisationen, Richtlinienvorlagen, die Kataloge KRITIS, Grundschutz++ und ISO 22301, abgeleitete Zuordnungen und elementare Gefährdungen (die Schritte stehen im Abschnitt „Automatisches Update“). Auslöser ist der Scheduler (`app:update:run`, alle 15 Minuten);
+ohne Worker/Cron startet der erste Seitenaufruf den Lauf nach der Antwort, aber erst, wenn sich zehn Minuten lang keine Datei des Rollouts (Checkout, `composer.lock`, `vendor/composer/installed.json`, `migrations/`) mehr geändert hat; sonst könnte er mitten in einem laufenden Deploy migrieren. Eigene Rollout-Skripte siehe [DEPLOYMENT_PLESK.md](../deployment/DEPLOYMENT_PLESK.md#update). Der Abschnitt „Automatisches Update“
 auf dieser Seite zeigt Stand und Schritte; ein Fehler (Migration schlägt fehl) stoppt den Lauf, wird im
 Audit-Log (`system.auto_update.failed`) festgehalten und nicht von selbst wiederholt — Ursache beheben, dann
 „Update-Schritte jetzt ausführen“ (Super-Admin oder Installer-Token). Abschaltbar unter Administration → System →
@@ -138,7 +138,7 @@ Zuordnungen nach beiden Schreibweisen. Kein Bericht und kein Filter der
 Anwendung wertet `orphan_reassigned` nach Typnamen aus.
 
 **Freitext-Verantwortliche** gibt es seit 2026-11 nicht mehr. Die Migration
-`Version20261108100000` (hier unter *Pending-Migrations anwenden*) traegt jeden
+`Version20261108100000` (hier unter *Ausstehende Migrationen anwenden*) traegt jeden
 alten Freitext als Benutzer oder Person ein: genau ein passender Benutzer der
 Organisation (E-Mail, „Vorname Nachname“, „Nachname, Vorname“), sonst genau eine
 passende Person, sonst eine neue Person mit Vermerk „Aus Freitext übernommen“

@@ -15,15 +15,15 @@ Das Tool implementiert drei BSI-Produkte:
 
 | Produkt | Version | Scope |
 |---|---|---|
-| **BSI IT-Grundschutz-Kompendium** | Edition 2023 | 10 Schichten, 117 Bausteine, ~360 Anforderungen |
+| **BSI IT-Grundschutz-Kompendium** | Edition 2023 | 10 Schichten, 111 Bausteine, 1834 Anforderungen |
 | **BSI Grundschutz++ (BSI-Standard 300-1)** | Anwenderkatalog, Stand 2026-12-18 | 1014 Anforderungen (Methodik, Risikomanagement, Stand-der-Technik-Kernel), siehe § 14 |
-| **BSI C5 Cloud Computing Compliance Criteria Catalogue** | 2020 + 2026 | Cloud-Sicherheit, 17 Domanen |
+| **BSI C5 Cloud Computing Compliance Criteria Catalogue** | 2020 + 2026 | Cloud-Sicherheit, 17 Domaenen (2020), 18 Domaenen (2026) |
 
 ---
 
 ## 2. BSI IT-Grundschutz-Kompendium 2023
 
-### 2.1 Canonical Catalogue Tree — 10 Schichten, 117 Bausteine
+### 2.1 Canonical Catalogue Tree — 10 Schichten, 111 Bausteine, 1834 Anforderungen
 
 Ladebefehl (einheitlicher Command, ersetzt alle frueheren einzelnen Loader):
 
@@ -61,12 +61,9 @@ Jeder Baustein gliedert sich in drei Stufen:
 | Standardabsicherung | S | Standardanforderungen (SOLL) |
 | Erhoehter Schutzbedarf | H | Anforderungen bei erhoehtem Schutzbedarf (SOLLTE) |
 
-### 2.3 IND-Schicht — Erweiterung auf 117 Bausteine
+### 2.3 IND-Schicht
 
-Mit v3.5 wurde die Coverage von 42 auf 106 Bausteine erweitert. Mit der
-Praktiker-Audit-Erweiterung 2026-05 wurde die Coverage auf 117 Bausteine
-ausgebaut (CON.4/CON.5, OPS.1.1.7/1.2.1/1.2.3/3.1/3.2, DER.2.3, APP.3.3,
-SYS.3.3, INF.11). Die IND-Schicht (Industrielle IT) ist vollstaendig abgebildet:
+Die IND-Schicht (Industrielle IT) ist mit 7 Bausteinen abgebildet:
 
 | Baustein | Titel |
 |---|---|
@@ -103,7 +100,8 @@ src/Service/BsiGrundschutzCheckService.php
 
 ## 4. BSI Grundschutz — Policy-Templates
 
-8 Policy-Koerper (policy bodies) sind in v3.5 verfasst und seeded.
+29 BSI-Richtlinienvorlagen (Schluessel `bsi.<thema>`) liefert `fixtures/installation_defaults.json`; die Texte stehen in
+`translations/policy_bsi_batch1` bis `batch4`. Die Tabelle nennt acht Beispiele.
 
 Der Seeder `app:policy-wizard:seed-bsi` ist entfallen; die BSI-Abschnitte kommen zur Laufzeit aus den verwobenen
 ISO-Richtlinien (`config/policy_norm_map.yaml`). Bereits angelegte Vorlagen bleiben gültig.
@@ -146,17 +144,16 @@ php bin/console app:load-c5-2026-full-catalogue
 
 Datei: `src/Command/LoadC52026FullCatalogueCommand.php`
 
-C5:2026 erweitert C5:2020 insbesondere um:
-- KI/ML-Sicherheit (Confidential Computing, Container-Security)
-- Software Supply Chain Security (SCS)
-- Aktualisierte Kryptographie-Anforderungen
+C5:2026 hat 18 Domaenen und 168 Kriterien (Quelle: `fixtures/library/catalogues/bsi-c5-2026-en/`, verbatim vom BSI). Gegenueber
+C5:2020 heisst IDM jetzt IAM, neu ist die Domaene GC (Angaben fuer Kunden); Themen wie Confidential Computing, Container
+und Software-Lieferkette erscheinen u. a. in OPS, SP, DEV und PSS.
 
 ### 6.1 Cross-Mapping C5:2020 ↔ C5:2026
 
-Als Pilotimplementierung unterstuetzt das Tool ein direktes Cross-Mapping zwischen
-C5:2020 und C5:2026, um Migrationsluecken sichtbar zu machen.
+Das Tool bringt ein direktes Cross-Mapping zwischen C5:2020 und C5:2026 mit, um Migrationsluecken sichtbar zu machen.
 
-Datei: `src/Command/LoadC52026RequirementsCommand.php`
+Dateien: `fixtures/library/mappings/bsi-c5-2020_to_bsi-c5-2026_v1.0.yaml` und `bsi-c5-2026_to_bsi-c5-2020_v1.0.yaml`
+(Import: `app:mapping:library:import`). `LoadC52026RequirementsCommand` ist veraltet und laedt nur eine Auswahl neuer Kriterien.
 
 ---
 
@@ -168,31 +165,35 @@ Seed-Befehl: `php bin/console app:seed-c52026-iso27001-mappings`
 
 Datei: `src/Command/SeedC52026Iso27001MappingsCommand.php`
 
-C5:2026 ist weitgehend cloud-nativ. Mappings referenzieren ISO/IEC 27001:2022 Annex A
-direkt (C5-Controls die bereits ISO-Referenzen tragen) sowie thematisch verwandte Controls.
-
-Beispiele:
+Die vollstaendige Zuordnung steht in `fixtures/library/mappings/bsi-c5-2026_to_iso27001-2022_v1.0.yaml` (165 Paare, mit
+Gegenrichtung). Beispiele:
 
 | C5:2026 | ISO 27001:2022 Annex A | Bemerkung |
 |---|---|---|
-| OPS-09 (Sicherheitsvorfaelle) | A.5.24–A.5.28 | Incident-Management |
-| COS-01..09 (Kryptographie) | A.8.24 | Kryptographiepolitik |
-| SCS-01..06 (Supply Chain) | A.5.19–A.5.22 | ICT-Lieferkettenmanagement |
-| DEV-01..10 (Entwicklung) | A.8.25–A.8.32 | Sichere Entwicklung |
+| SIM-01 (Sicherheitsvorfaelle) | A.5.24 | Incident-Management |
+| CRY-01 (Kryptografie) | A.8.24 | Kryptographiepolitik |
+| SSO-01 (Dienstleister) | A.5.19 | Lieferantenbeziehungen |
+| DEV-01 (Entwicklung) | A.8.25 | Sichere Entwicklung |
+| BCM-01 (Notfallmanagement) | A.5.29, A.5.30 | Kontinuitaet |
+| OPS-18 (Schwachstellen) | A.8.8 | Technische Schwachstellen |
 
 ### 7.2 BSI C5:2026 ↔ NIS2 Art. 21
 
-| C5:2026 Domane | NIS2 Art. 21 Abs. 2 | Thema |
-|---|---|---|
-| OPS-01 | lit. a | Policies und Verantwortung |
-| OPS-09 | lit. b | Incident Handling |
-| OPS-18 | lit. c | BCM |
-| PSS-01..08 | lit. d | Supply Chain |
-| DEV-01..10 | lit. e | Security in Acquisition |
-| OPS-14 | lit. f | Schwachstellenmanagement |
-| COS-01..09 | lit. h | Kryptographie |
+Die Zuordnung steht in `fixtures/library/mappings/bsi-c5-2026_to_nis2-art21_v1.0.yaml` (88 Paare, mit Gegenrichtung).
+Domaenen mit den meisten Paaren je Absatz:
 
-Cross-Mapping ableitbar aus: `SeedC52026Iso27001MappingsCommand` + `SeedNis2Iso27001MappingsCommand` (gemeinsamer ISO-27001-Pivot).
+| C5:2026 Domaene | NIS2 Art. 21 Abs. 2 | Thema |
+|---|---|---|
+| OIS, SP | lit. a | Policies und ISMS |
+| SIM | lit. b | Incident Handling |
+| BCM | lit. c | BCM |
+| SSO | lit. d | Supply Chain |
+| DEV | lit. e | Beschaffung, Entwicklung, Wartung |
+| OPS, IAM | lit. f | Wirksamkeitsbewertung |
+| HR, OPS | lit. g | Hygiene, Schulung |
+| CRY | lit. h | Kryptographie |
+| HR, IAM, AM | lit. i | Personal, Zugriff, Assets |
+| IAM, COS | lit. j | MFA, Kommunikation |
 
 ---
 
@@ -212,13 +213,15 @@ Datei: `src/Command/SeedBsiExtraBausteineCommand.php`
 Das Tool implementiert das Maximumprinzip der Schutzbedarfsvererbung gemaess
 BSI-Standard 200-2, Kapitel 3.6.
 
-Abhaengigkeitsbeziehungen: `Asset.dependsOn` (ManyToMany, inverse: `Asset.dependents`)
+Abhaengigkeitsbeziehungen: `Asset.dependsOn` (ManyToMany, inverse: `Asset.dependentAssets`)
 
 Service: `src/Service/AssetDependencyService.php`
 
-Aenderungen am Schutzbedarf eines Assets propagieren automatisch auf abhaengige Assets,
-wenn der neue Schutzbedarf hoeher ist. Dies triggert auch eine DPIA-Pruefung
-(Art. 35 DSGVO) wenn der Asset personenbezogene Daten verarbeitet.
+`AssetDependencyService::calculateInheritedProtectionNeed()` laeuft ueber die Abhaengigkeiten (zyklenfest) und liefert je Schutzziel
+(Vertraulichkeit, Integritaet, Verfuegbarkeit) den hoechsten Wert samt dem Asset, das ihn bestimmt. Die Assetseite zeigt den
+vererbten Wert. Es wird nichts still ueberschrieben: Liegt der vererbte Wert ueber dem eingetragenen, entsteht ein Vorschlag
+(`AssetProtectionNeedKind`, Vorschlags-Queue; entscheiden ISB, Risikomanager oder Manager), der den Schutzbedarf nur anhebt;
+Absenken bleibt Sache einer Person. Eine automatische DSFA-Pruefung hat dieser Weg nicht.
 
 ---
 
@@ -249,7 +252,7 @@ Dateiverzeichnis: `src/Service/ComplianceWizard/Check/PolicyWizard/Bsi/`
 
 | Check-Klasse | Pruefung |
 |---|---|
-| `BsiTierConsistencyCheck` | Konsistenz der Absicherungsstufe (Kern/Standard/Erhoehter Schutzbedarf) |
+| `BsiTierConsistencyCheck` | Konsistenz der Absicherungsstufe (Basis/Standard/Kern) mit der Einstellung `bsi.tier_filter` |
 | `BsiBaselineCoverageCheck` | Abdeckung aller B-Anforderungen des gewaehlten Profils |
 | `BsiSchutzbedarfMethodPresentCheck` | Schutzbedarfsfeststellung dokumentiert |
 | `BsiIsmsConceptPresentCheck` | ISMS-Konzept vorhanden |
@@ -514,5 +517,5 @@ Paar von beiden benannt ist und die Kennungen existieren. Der ISO-Teil nennt nur
 | BSI-Standard 200-3 | — | Risikoanalyse (Schutzbedarfsfelder) |
 | BSI C5:2020 | — | `LoadC52020FullCatalogueCommand` |
 | BSI C5:2026 | — | `LoadC52026FullCatalogueCommand`, `SeedC52026Iso27001MappingsCommand` |
-| ISO 27001:2022 | Annex A | Gemeinsamer Pivot fuer C5-und-NIS2-Cross-Mappings |
-| NIS2 (EU) 2022/2555 | Art. 21 | Cross-Mapping via ISO-Pivot |
+| ISO 27001:2022 | Annex A | Mapping-Dateien C5:2026 ↔ ISO und NIS2 ↔ ISO unter `fixtures/library/mappings/` |
+| NIS2 (EU) 2022/2555 | Art. 21 | `bsi-c5-2026_to_nis2-art21_v1.0.yaml` |

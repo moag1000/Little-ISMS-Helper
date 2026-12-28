@@ -100,7 +100,8 @@ nicht: Zertifizierungsstellen dürfen nicht beraten (ISO/IEC 17021-1).
   Rolle nicht. Feststellungen könnte sie erfassen; das ist für interne Audits gedacht, die Zertifizierungsstelle führt ihre
   eigenen Unterlagen.
 - Akten über Personen (Datenpannen, Betroffenenanfragen) sind nur für Verantwortliche und Manager sichtbar.
-- Das Konto wird nur für die Dauer des Audits gebraucht. Danach deaktiviert es die [Administration](administration.md).
+- Das Konto wird nur für die Dauer des Audits gebraucht. Es endet mit dem Datum, das die
+  [Administration](administration.md) unter „Zugang befristet bis“ einträgt.
 
 ## Weiter
 

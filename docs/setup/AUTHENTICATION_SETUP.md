@@ -10,7 +10,8 @@ Das Little ISMS Helper Framework implementiert ein ausgefeiltes Benutzer-, Rolle
 
 1. **Lokale Authentifizierung**: Klassisches E-Mail/Passwort-Login
 2. **Azure OAuth2**: Single Sign-On über Microsoft Azure AD mit OAuth 2.0
-3. **Azure SAML**: SAML 2.0 basierte Authentifizierung über Microsoft Azure AD
+3. **Azure SAML**: SAML 2.0 basierte Authentifizierung über Microsoft Azure AD (Umgebungsvariablen oder Einrichtung in der Oberfläche, siehe Abschnitt 3)
+4. **Eigene Identity Provider (OIDC)**: unter Administration > Single Sign-On
 
 ### Berechtigungssystem
 
@@ -162,6 +163,14 @@ Admin-Benutzer können auf die Benutzerverwaltung unter `/admin/users` zugreifen
 - Benutzer aktivieren/deaktivieren
 - Benutzerstatistiken einsehen
 
+Zugang ohne Passwort-Weitergabe: Legt ein Administrator ein Konto ohne Passwort an, bekommt die Person per E-Mail einen
+Link zum Festlegen (7 Tage, einmal benutzbar); auf der Benutzerseite sendet „Einladung senden“ einen neuen. Die
+Anmeldeseite bietet „Passwort vergessen?“ (Link 2 Stunden gültig). Konten mit externer Anmeldung (Azure, OIDC, SAML)
+bekommen nie einen Link. Voraussetzung ist ein funktionierender Mail-Versand (`MAILER_DSN`). Jedes neue Passwort beendet
+alle API-Token des Kontos. Für externe Auditoren gibt es in der Benutzerbearbeitung „Zugang befristet bis“: ab dann ist
+keine Anmeldung mehr möglich, offene Sitzungen und API/MCP-Zugang enden mit. Ein Sicherheitsschlüssel (WebAuthn) ist
+kein Anmeldeweg; zweiter Faktor ist die Authenticator-App (TOTP) mit Backup-Codes.
+
 ### Rollenverwaltung
 
 Admin-Benutzer können die Rollenverwaltung unter `/admin/roles` einsehen.
@@ -201,8 +210,9 @@ erstellen, bearbeiten und löschen darf sie deshalb nur `ROLE_SUPER_ADMIN`
   - Berichte exportieren
 
 #### ROLE_ADMIN
-- **Beschreibung**: Administrator mit vollem Systemzugriff
-- **Berechtigungen**: Alle Berechtigungen
+- **Beschreibung**: Administrator der eigenen Organisation und ihrer Töchter
+- **Berechtigungen**: Alle Berechtigungen dieses Bereichs. ROLE_ADMIN erbt weder die Leitung (`ROLE_TOP_MGMT`) noch die
+  Datenschutzbeauftragte (`ROLE_DPO`); beide werden den zuständigen Personen eigens zugewiesen
 
 #### ROLE_SUPER_ADMIN
 - **Beschreibung**: Super-Administrator

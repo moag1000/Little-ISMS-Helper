@@ -12,22 +12,23 @@ annimmt. Jede Entscheidung steht mit Person, Zeit und Begründung im Audit-Log
 | Art | Herkunft | Was beim Annehmen passiert | Entscheidet |
 |---|---|---|---|
 | Schutzbedarf erhöhen | Regel: Abhängigkeiten (Maximumprinzip) und BIA (RTO) | C/I/A des Assets werden angehoben, nie gesenkt | ISB, Risikomanager, Manager |
-| Restrisiko einschätzen | Regel: umgesetzte und wirksame Maßnahmen des Risikos | Restwahrscheinlichkeit/-auswirkung werden eingetragen | Risikomanager, Manager |
-| Behandlung abschließen | Regel: alle Maßnahmen des Plans umgesetzt | Risiko wechselt über den Lebenszyklus auf „behandelt“ | Risikomanager, Manager |
+| Restrisiko einschätzen | Regel: umgesetzte und wirksame Maßnahmen des Risikos | Restwahrscheinlichkeit/-auswirkung werden eingetragen | Risikomanager |
+| Behandlung abschließen | Regel: alle Maßnahmen des Plans umgesetzt | Risiko wechselt über den Lebenszyklus auf „behandelt“ | Risikomanager |
 | Fortschritt Behandlungsplan | Regel: Anteil umgesetzter Maßnahmen | Fortschritt in Prozent wird gesetzt | Risikomanager, Manager |
 | Wirksamkeit bewerten | Regel: Test, Vorfälle seit dem Test, geschützte Werte, Vorfälle, die das Control als „versagt“ nennen (einer: höchstens teilweise wirksam, ab zwei: unwirksam) | Wirksamkeit wird gesetzt (nur Erstbewertung oder Abwertung) | ISB, Manager |
 | Control herabstufen | Regel: offene Abweichung aus einem Audit gegen ein Control, das als umgesetzt gilt (ISO 27001 10.2) | Hauptabweichung: Umsetzung „in Arbeit“ (50 %); Nebenabweichung: „verifiziert“ wird zu „umgesetzt“. Die Erfüllung der Anforderungen dahinter rechnet sofort neu | ISB, Manager |
-| Risiko nach Vorfall | Regel: Vorfall als eingetretenes Risiko geschlossen (90 Tage) | Wahrscheinlichkeit +1 (ISO 27001 6.1.2) | Risikomanager, Manager |
-| Risiko aus Schwachstelle | Regel: offene Schwachstelle ab CVSS 7 ohne Risiko | Risiko wird angelegt und verknüpft | Risikomanager, Manager |
+| Risiko nach Vorfall | Regel: Vorfall als eingetretenes Risiko geschlossen (90 Tage) | Wahrscheinlichkeit +1 (ISO 27001 6.1.2) | Risikomanager |
+| Risiko aus Schwachstelle | Regel: offene Schwachstelle ab CVSS 7 ohne Risiko | Risiko wird angelegt und verknüpft | Risikomanager |
 | Register: Thema, rechtliche Anforderung, Schnittstelle, Rolle, Kompetenz, Chance, Verbesserung, überwachte Quelle, Kryptoobjekt | Import: Kontext-Freitexte, Frameworks, interessierte Parteien, kritische Lieferanten, Persona-Rollen, letzte Managementbewertung, Vorfälle und Übungen, Cloud-Dienste, Schlüsseloperationen | Registereintrag wird angelegt (siehe [Register](REGISTER.md)) | ISB; rechtliche Anforderungen Compliance-Manager, Chancen Risikomanager; Manager |
 | Richtlinie überarbeiten | Regel: Ein Wert, den eine erzeugte Richtlinie nennt (Intervall im Pflichtenkalender, Parameter des Sicherheitsprofils), hat sich geändert (ISO 27001 5.2, 7.5.2, A.5.1) | Die Richtlinie wird neu erzeugt: ein Entwurf wird aktualisiert, eine freigegebene Richtlinie bekommt einen neuen Entwurf, der sie erst nach der Freigabe ersetzt | CISO, ISB |
 | Richtlinie zusammengelegt | Regel: Das Thema einer Richtlinie gehört jetzt zu einer anderen (ISO 27001 7.5.3, A.5.1) | Zwei Schritte, je von einer Person entschieden: zuerst die aufnehmende Richtlinie erzeugen, nach deren Freigabe die zusammengelegte archivieren | CISO, ISB |
 | Statuswechsel (Assistent) | Der eigene KI-Assistent über MCP (`propose_draft`), kein Knopf in der Oberfläche und kein nächtlicher Lauf | Der Statuswechsel läuft über den Lebenszyklus; Rollen, Begründung und Audit-Log gelten unverändert. Schritte mit Vier-Augen-Prinzip bleiben in der Anwendung | Manager |
-| Erfüllung übernehmen | Vererbung über Framework-Mappings | Erfüllungsgrad wird übernommen, Kommentar anpassbar | Compliance-Manager, ISB |
-| Anforderung zuordnen | Textähnlichkeit auf der SoA-Seite | Maßnahme wird der Anforderung zugeordnet | Compliance-Manager, ISB |
-| Risiko aus Vorfall (KI) | Sprachmodell, Vorfälle ohne Risiko | Risiko wird angelegt und mit dem Vorfall verknüpft | Risikomanager, Manager |
-| SoA-Begründung (KI) | Sprachmodell, anwendbare Maßnahmen ohne Begründung (6.1.3 d) | Begründung wird eingetragen, vorher anpassbar | ISB, Compliance-Manager |
-| Korrekturmaßnahme (KI) | Sprachmodell, offene Feststellungen ohne Maßnahme (10.2) | Korrekturmaßnahme wird angelegt | ISB, Auditverantwortliche |
+| Nachweis-Lieferung | Der eigene KI-Assistent über MCP (`propose_draft`, [Anleitung](KI_ASSISTENT_MCP.md)) oder der monatliche Abruf aus Microsoft Entra ID (nach Einrichtung unter Administration > System > Microsoft Entra ID); Herkunft „Lieferung“, kein Knopf in der Oberfläche | Die Aussage („MFA ist erzwungen, Stand 2026-12-01“) wird als Nachweisdokument gespeichert und mit der Maßnahme oder der Erfüllungszeile einer Anforderung verknüpft. Status, Umsetzung, Wirksamkeit und Erfüllung ändern sich nie. Nach 13 Monaten, bei einer Abweichung sofort, steht der Nachweis in „Mein Tag“ zur erneuten Prüfung | ISB, CISO; Zuständige des Datensatzes |
+| Erfüllung übernehmen | Vererbung über Framework-Mappings | Erfüllungsgrad wird übernommen, Kommentar anpassbar | Compliance-Manager, Manager |
+| Anforderung zuordnen | Textähnlichkeit auf der SoA-Seite | Maßnahme wird der Anforderung zugeordnet | Compliance-Manager, ISB, Manager |
+| Risiko aus Vorfall (KI) | Sprachmodell, Vorfälle ohne Risiko | Risiko wird angelegt und mit dem Vorfall verknüpft | Risikomanager |
+| SoA-Begründung (KI) | Sprachmodell, anwendbare Maßnahmen ohne Begründung (6.1.3 d) | Begründung wird eingetragen, vorher anpassbar | ISB, Manager |
+| Korrekturmaßnahme (KI) | Sprachmodell, offene Feststellungen ohne Maßnahme (10.2) | Korrekturmaßnahme wird angelegt | ISB, Manager |
 | SoA-Begründung aus Verknüpfungen | Regel: behandelte Risiken, Anforderungen anderer aktiver Frameworks, Umsetzungsstand (6.1.3 d); nachts nur, solange die KI-Variante aus ist | Begründung wird eingetragen, vorher anpassbar | ISB, Manager |
 | Meldetext Vorfall (KI) | Sprachmodell, Vorfall mit offener NIS-2- oder DORA-Meldung ohne Meldetext (NIS-2 Art. 23 Abs. 4, DORA Art. 19) | Text steht als „Meldetext an die Behörde“ am Vorfall und geht in den MUS-Export; „Als gemeldet markieren“ bleibt bei Ihnen | ISB, CISO |
 | Meldung Datenpanne Art. 33 (KI) | Sprachmodell, meldepflichtige Datenpanne, noch nicht gemeldet | Leere Felder Art, Folgen, Maßnahmen (Art. 33 Abs. 3 a, c, d) werden gefüllt, im Dialog als ein Text mit drei Abschnitten anpassbar | DSB |

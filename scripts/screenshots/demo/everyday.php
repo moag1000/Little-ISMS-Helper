@@ -80,7 +80,7 @@ $services->get(TenantContext::class)->runAs($tenant, static function () use ($se
         $one(AuditFinding::class, ['findingNumber' => 'F-02'])->setEvidence('Lieferantenregister, Stichprobe 5. Fragebogen am Montag versendet.');
     });
     $as('t.becker', static function () use ($one): void {
-        $one(RiskTreatmentPlan::class, ['title' => 'Netz zwischen Büro und Fertigung trennen'])->setImplementationNotes('Linien 1 und 2 umgestellt, Linie 3 vorbereitet. Linie 4 folgt in den Werksferien.');
+        $one(RiskTreatmentPlan::class, ['title' => 'Netz zwischen Büro und Fertigung trennen'])->setImplementationNotes('Linien 1 und 2 umgestellt und abgenommen. Für die Linien 3 und 4 fehlen die Firewalls, Bestellung nach Freigabe des Budgets.');
     });
     $as('s.wagner', static function (User $user) use ($services, $tenant): void {
         $services->get(AuditFreezeService::class)->create(

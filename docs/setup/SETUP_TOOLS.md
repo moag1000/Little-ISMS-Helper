@@ -87,7 +87,7 @@ It asks for one of two modes and then for confirmation (`Continue? (y/N)`):
 
 Afterwards it runs the migrations and asks, step by step, whether to run `app:setup-permissions`
 (with optional admin, generated password as above), load the Annex A controls and load German
-frameworks (BSI C5:2020 and C5:2026, KRITIS, KRITIS-Health, DiGAV, TKG-2024, GxP; each with its own
+frameworks (BSI C5:2020 and C5:2026 (the script still calls the old name `app:load-c5-2025-requirements`, an alias), KRITIS, KRITIS-Health, DiGAV, TKG-2024, GxP; each with its own
 `app:load-…-requirements` command).
 
 Use it for development and after failed migrations on a database you can lose. On a production

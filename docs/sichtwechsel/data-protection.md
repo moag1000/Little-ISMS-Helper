@@ -55,7 +55,7 @@ Dritter enthalten sind (Art. 20 Abs. 4). Das wird diese Woche erledigt, nicht he
 
 ## 6. Was wartet auf eine Einschätzung?
 
-![DSFA zum Bewerber-Screening, in Prüfung, Ausgangsrisiko hoch, Restrisiko mittel](img/data-protection/06-dsfa.png)
+![DSFA zum Bewerber-Screening, in Prüfung, initiales Risiko hoch, Restrisiko mittel](img/data-protection/06-dsfa.png)
 
 Die Personalabteilung möchte Bewerbungen mit KI vorsortieren. Die Folgenabschätzung ist in Prüfung, die Stellungnahme der
 Datenschutzbeauftragten eingetragen. Der Hinweis oben stimmt nachdenklich: Die sieben Gewährleistungsziele des

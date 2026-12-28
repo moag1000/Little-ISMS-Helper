@@ -36,7 +36,7 @@ EOF
 ```
 
 `docker compose` liest diese Datei nur mit `--env-file`. `docker-compose.prod.yml` reicht
-`MYSQL_*`, `MAILER_DSN`, `DEFAULT_URI` und `SYMFONY_TRUSTED_HOSTS` an den Container weiter. Die
+`MYSQL_*`, `MAILER_DSN`, `DEFAULT_URI`, `SYMFONY_TRUSTED_HOSTS` und `SYMFONY_TRUSTED_PROXIES` an den Container weiter. Die
 öffentliche Adresse schreibt der Start nach `var/.env.local` — nur wenn gesetzt; eine unter
 Überwachung > Health übernommene Adresse bleibt sonst stehen. `.env.local` im Container ist ein Link
 auf diese Datei im Volume: was Setup-Assistent und Admin-Seiten dort schreiben, übersteht Updates.

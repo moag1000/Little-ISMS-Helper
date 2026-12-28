@@ -73,8 +73,8 @@ herunterladen“ macht daraus die Unterlage für die Geschäftsführung.
 
 - **Freigegeben:** Sofortreaktion zum Vorfall.
 - **Bei der Leitung:** 48.000 € für die Netztrennung, Entscheidung bis zur Frist in einer Woche.
-- **Im Blick bis zum Audit in zwölf Tagen:** die Feststellungen zu Konten und Lieferanten, beide mit Termin bei der ISB und bei
-  Compliance.
+- **Im Blick bis zum Audit in zwölf Tagen:** die Feststellungen zu Konten und Lieferanten, die eine mit Termin bei der IT, die
+  andere bei Compliance.
 - **Zu erklären:** warum die Quote abgeschlossener Pläne gefallen ist.
 
 ## Rechte dieser Rolle

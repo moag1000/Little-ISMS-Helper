@@ -68,7 +68,8 @@ Sie halten den Stand vor dem beschriebenen Klick fest.
 Es braucht eine **leere Datenbank nur für die Bilder**. Ihr Name muss `shots` enthalten; jede andere und jede nicht leere
 Datenbank lehnt das Ladeskript ab. Alle Daten in den Demo-Organisationen rechnen vom heutigen Tag aus. Der Vorfall liegt immer 20
 Stunden zurück: Zwischen 9 und 12 Uhr geladen und aufgenommen, ist das der Nachmittag des Vortags. Abends passt die
-Uhrzeit nicht mehr zur Geschichte.
+Uhrzeit nicht mehr zur Geschichte. Die Datenbank muss dieselbe Zeitzone haben wie der Rechner (Container: `-e TZ=Europe/Berlin`), sonst
+verschieben sich alle Restzeiten.
 
 ```bash
 # 1. Datenbank in .env.local eintragen, z. B. DATABASE_URL="mysql://…/shots?…", dazu APP_ENV=dev und APP_DEBUG=0
@@ -90,12 +91,12 @@ npm run screenshots -- --docs --persona=ciso-executive --screen=05-risikomatrix
 find docs/sichtwechsel/img -name '*.png' -print0 | xargs -0 pngquant --quality 70-90 --skip-if-larger --force --ext .png
 ```
 
-Das Bild im Installationsdialog der App (`public/icons/screenshot-wide.png`, 1280 × 720) ist der obere Ausschnitt von
+Das Bild im Installationsdialog der App (`public/app-icons/screenshot-wide.png`, 1280 × 720) ist der obere Ausschnitt von
 `img/ciso-executive/01-ciso-dashboard.png` und wird mit erneuert.
 
 ```bash
 ffmpeg -y -i docs/sichtwechsel/img/ciso-executive/01-ciso-dashboard.png -pix_fmt rgb24 -frames:v 1 -update 1 \
-  -vf "format=rgb24,crop=1440:810:0:0,scale=1280:720:flags=lanczos" public/icons/screenshot-wide.png
+  -vf "format=rgb24,crop=1440:810:0:0,scale=1280:720:flags=lanczos" public/app-icons/screenshot-wide.png
 ```
 
 `public/assets/` nach dem Lauf wieder löschen, sonst liefert die Entwicklungsumgebung veraltete Skripte aus.

@@ -10,7 +10,7 @@ How to keep credentials out of the compose file for the production image
 | `APP_SECRET` | yes | Generated on first start and kept in `var/app_secret` (volume). Set it only to take over a value from another host. Changing it makes encrypted backup fields and MFA secrets (without `MFA_ENCRYPTION_KEY`) unreadable |
 | `MYSQL_PASSWORD` | no | Empty = generated, stored in `var/mysql_credentials.txt` |
 | `MAILER_DSN` | for mail | Contains the SMTP password |
-| `APP_AUDIT_HMAC_KEY` | recommended | ≥ 32 random bytes; signs the audit log |
+| `APP_AUDIT_HMAC_KEY` | recommended | ≥ 32 random bytes; signs the audit log. Without it the key is derived from `APP_SECRET`, so the log is signed either way; an own key survives a rotation of `APP_SECRET` |
 | `MFA_ENCRYPTION_KEY` | optional | Own key for TOTP secrets (fallback `APP_SECRET`) |
 | `AZURE_CLIENT_SECRET`, `SAML_SP_PRIVATE_KEY` | with SSO | See [AUTHENTICATION_SETUP.md](../setup/AUTHENTICATION_SETUP.md) |
 
@@ -66,10 +66,10 @@ Restoring on another host: [DISASTER_RECOVERY.md §4](../operations/DISASTER_REC
 |---|---|
 | SMTP / SSO credentials | Change in the env file, `docker compose up -d` |
 | `MYSQL_PASSWORD` | Change the MariaDB user's password inside the container, then the variable, then restart |
-| `APP_SECRET` | Avoid. Sessions end; encrypted backup fields of older backups and MFA secrets without own key become unreadable |
-| `APP_AUDIT_HMAC_KEY` | Avoid. Rows signed with the old key no longer verify |
+| `APP_SECRET` | Avoid. Sessions end; encrypted backup fields of older backups and MFA secrets without own key become unreadable; without an own `APP_AUDIT_HMAC_KEY` the audit-log signatures break too |
+| `APP_AUDIT_HMAC_KEY` | Avoid. Rows signed with the old key no longer verify until `php bin/console app:audit-log:resign --accept-breaks` signs them again |
 | `MFA_ENCRYPTION_KEY` | Set the new key and re-encrypt with `php bin/console app:encrypt-mfa-secrets` |
-| API tokens | Profile → API tokens (`/profile/api-tokens`): revoke and re-create |
+| API tokens | Profile → API tokens (`/profile/api-tokens`): revoke and re-create. A new password of the account ends all its tokens |
 
 ## Checklist
 

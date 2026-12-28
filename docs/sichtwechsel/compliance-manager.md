@@ -10,15 +10,15 @@ vorhandene Nachweise abgedeckt, was fehlt wirklich, und was muss vor dem Audit i
 
 ![Compliance-Dashboard mit fünf Rahmenwerken und ihrer Abdeckung](img/compliance-manager/01-cm-dashboard.png)
 
-Bei TISAX, mit Abstand. 36 % der Anforderungen sind ganz erfüllt, die vier anderen Normen liegen zwischen 67 und 76 %. Vier
+Bei TISAX, mit Abstand. 37,5 % der Anforderungen sind ganz erfüllt, die vier anderen Normen liegen zwischen 67 und 76 %. Vier
 Feststellungen sind offen, drei Audits stehen in den nächsten 90 Tagen an.
 
 ## 2. Welche Zahl nenne ich, wenn jemand fragt?
 
 ![Reifegrad-Portfolio mit Erfüllungsgrad und Zahl der Verknüpfungen je Rahmenwerk](img/compliance-manager/02-rahmenwerke.png)
 
-Die kleinere. Für TISAX stehen hier 77 %, auf dem Dashboard 36 %. Beides stimmt: 77 % ist der mittlere Fortschritt über alle
-Anforderungen, 36 % der Anteil, der ganz fertig ist. Ein Prüfer fragt nach fertig. Der Unterschied ist eine gute Nachricht:
+Die kleinere. Für TISAX stehen hier 78 %, auf dem Dashboard 37,5 %. Beides stimmt: 78 % ist der mittlere Fortschritt über alle
+Anforderungen, 37,5 % der Anteil, der ganz fertig ist. Ein Prüfer fragt nach fertig. Der Unterschied ist eine gute Nachricht:
 Vieles ist angefangen, wenig fehlt ganz.
 
 ## 3. Was hat ISO 27001 für NIS-2 gebracht?
@@ -34,22 +34,22 @@ mitzählen. Für die Arbeit zählen die 23 Lücken, nicht alle 116 Punkte. „23
 
 Aus nachprüfbaren Teilen. Die Anforderung zur Bewältigung von Vorfällen passt zum Fall von gestern. Vier Maßnahmen aus ISO
 27001 tragen sie, drei davon zu 100 %, dazu eine Verfahrensanweisung. Trotzdem stehen dort nur 48 %, weil auch die echten
-Vorfälle geprüft werden. Auf dem Papier ist der Prozess fertig, im Alltag noch nicht. Welche Prüfung fehlschlägt, steht in
-der Herleitung rechts.
+Vorfälle geprüft werden. Auf dem Papier ist der Prozess fertig, im Alltag noch nicht. Welche Prüfung fehlschlägt, steht
+rechts in der Karte „Erfüllung“.
 
 ## 5. Wie zählt ein Nachweis zweimal?
 
-![Zuordnungen von ISO 27001 zu TISAX mit Art, Prozent und Herkunft](img/compliance-manager/05-mapping.png)
+![Zuordnungen von ISO 27001 zu TISAX mit Typ, Prozent und Herkunft](img/compliance-manager/05-mapping.png)
 
-Über Zuordnungen. 132 gehen von ISO 27001 aus, 14 davon zu TISAX. Die Liste zeigt, welche Maßnahme welche Anforderung
+Über Zuordnungen. 139 verbinden ISO 27001 mit NIS-2, DSGVO und TISAX, 14 davon führen zu TISAX. Die Liste zeigt, welche Maßnahme welche Anforderung
 abdeckt und ob ganz oder nur teilweise. Die Herkunft steht daneben, hier der Katalog VDA ISA 6.0. Kommt vom Prüfer die Frage
 „Wer sagt das?“, ist das die Antwort.
 
 ## 6. Wie viel bleibt für TISAX?
 
-![TISAX mit 80 Anforderungen, 29 erfüllt, 29 Lücken](img/compliance-manager/06-tisax-aufbau.png)
+![TISAX mit 80 Anforderungen, 30 erfüllt, 28 Lücken](img/compliance-manager/06-tisax-aufbau.png)
 
-29 von 80 Anforderungen sind fertig, 29 gelten als Lücke, 22 liegen dazwischen. Nina Albrecht beginnt mit den 22, denn dort
+30 von 80 Anforderungen sind fertig, 28 gelten als Lücke, 22 liegen dazwischen. Nina Albrecht beginnt mit den 22, denn dort
 fehlt am wenigsten. Eine Zeitersparnis weist das Programm für TISAX noch nicht aus. Erst 14 Zuordnungen führen dorthin.
 Weitere Zuordnungen zu prüfen lohnt sich also, bevor jemand neue Dokumente schreibt.
 
@@ -89,7 +89,8 @@ schwächsten ist das Wiederherstellen, bei ISO 27001 mit 55 %. TISAX braucht Auf
 
 - Nina Albrecht arbeitet mit `ROLE_COMPLIANCE_MANAGER`: Anforderungen bewerten, Zuordnungen vorbereiten, Feststellungen
   bearbeiten.
-- Rahmenwerke laden und Zuordnungen veröffentlichen verlangt `ROLE_ADMIN`.
+- Zuordnungen veröffentlichen verlangt `ROLE_ADMIN`. Rahmenwerke laden darf die Rolle, solange nur eine Organisation in der
+  Instanz liegt; bei mehreren lädt sie der Super-Admin, weil alle denselben Katalog nutzen.
 - Mittlere Häuser haben selten eine eigene Stelle dafür. Dann übernimmt es die [ISB](isb-practitioner.md), mit denselben Seiten.
 
 ## Weiter

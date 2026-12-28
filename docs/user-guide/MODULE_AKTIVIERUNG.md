@@ -14,7 +14,7 @@ BSI-C5-Felder; eine Bank sieht MaRisk-Felder, eine IT-Firma ohne KI-Systeme sieh
 keine EU-AI-Act-Felder.
 
 Module gelten je Organisation. Ausgewählt werden sie im Setup-Wizard im Schritt
-**Module** (`/setup/step7-modules`, mit Empfehlungen nach Branche und Größe aus
+„Module auswählen“ (Schritt 7, `/setup/step7-modules`, mit Empfehlungen nach Branche und Größe aus
 Schritt „Organisation“; ein Branchen-Preset belegt Module und Frameworks vor)
 und später unter **Administration → System → Module** (`/admin/modules`).
 Eine Organisation ohne eigene Auswahl erbt die Vorgabe der Instanz
@@ -40,6 +40,8 @@ eingeschaltet.
 - Regulatorische Meldepflicht bei Incidents (24h/72h Deadline)
 - NIS2 Art. 23 Meldung
 - DORA ICT-Risikokategorisierung in Risiken
+- NIS-2-Betroffenheitsprüfung (BSIG § 28) und KRITIS-Schwellenprüfung (BSI-KritisV), beide als Vorschlag, siehe [NIS2.md](../NIS2.md)
+- DORA-Register der Informationen (xBRL-CSV-Export), siehe [DORA.md](../DORA.md)
 
 ---
 
@@ -78,8 +80,8 @@ eingeschaltet.
 ---
 
 ### Automobilindustrie-Lieferkette — `tisax`
-- TISAX Assessment-Labels
-- VDA ISA Anforderungsreferenzen
+- TISAX Assessment-Labels: Register „TISAX-Labels“ (Geltungsbereich, Prüfziel, Gültigkeit), siehe [TISAX_ONBOARDING.md](TISAX_ONBOARDING.md)
+- VDA ISA Anforderungsreferenzen und Import-Assistent für die VDA-ISA-Selbstauskunft
 
 ---
 
@@ -104,7 +106,7 @@ Alle anderen Module sind abschaltbar.
 |---|---|
 | `bcm` | Business-Continuity-Pläne, Krisenteam, BC-Übungen (ISO 22301) |
 | `compliance` | Multi-Framework-Compliance-Import, Framework-Bibliothek |
-| `bsi_grundschutz` | BSI IT-Grundschutz-Bausteine und Maßnahmen |
+| `bsi_grundschutz` | BSI IT-Grundschutz-Bausteine und Maßnahmen, elementare Gefährdungen je Zielobjekt (BSI 200-3), siehe [BSI.md](../BSI.md) |
 | `training` | Schulungen und Sensibilisierung |
 | `ocr_processing` | Server-seitige OCR für Compliance-Zertifikate — extrahiert Felder automatisch aus hochgeladenen PDFs/Scans (pdftotext + Tesseract) |
 
@@ -141,11 +143,12 @@ Cloud-OCR-Dienste genutzt.
 | Voraussetzung | Details |
 |---|---|
 | Modul aktiv | `ocr_processing` muss unter Administration → System → Module (`/admin/modules`) aktiviert sein |
-| `pdftotext` | Aus dem Paket `poppler-utils` (Debian/Ubuntu) — wandelt PDF in Klartext um |
-| `tesseract` | Aus dem Paket `tesseract-ocr` + Sprachpaket `tesseract-ocr-deu` (Deutsch) + `tesseract-ocr-eng` (Englisch) — Bilderkennung für eingescannte Zertifikate |
-| `ghostscript` | Aus dem Paket `ghostscript` — PDF-Vorverarbeitung für Scan-Qualität |
+| `pdftotext` | Aus dem Paket `poppler-utils` (Debian/Ubuntu) — wandelt PDF in Klartext um; dasselbe Paket liefert `pdftoppm`, das Scan-PDFs für die Bilderkennung in Bilder wandelt (höchstens 10 Seiten) |
+| `tesseract` | Aus dem Paket `tesseract-ocr` + Sprachpaket `tesseract-ocr-deu` (Deutsch; Englisch bringt `tesseract-ocr` mit) — Bilderkennung für eingescannte Zertifikate (Sprachen `deu+eng`) |
 
-**Docker-Installation (offizielles Image):** Alle vier Pakete sind im
+Ob OCR bereitsteht, entscheidet die Instanz allein an `pdftotext` und `tesseract` im Suchpfad; `ghostscript` braucht die Zertifikats-OCR nicht.
+
+**Docker-Installation (offizielles Image):** Alle Pakete sind im
 offiziellen Docker-Image vorinstalliert. Sobald das Modul aktiviert ist,
 steht OCR sofort zur Verfügung — kein weiterer Einrichtungsaufwand.
 
@@ -227,8 +230,8 @@ werden ausgeblendet. Eine spätere Reaktivierung stellt alle Daten wieder dar.
 
 ### "Kann ich TISAX ohne `tisax`-Modul nachweisen?"
 
-Nein — ohne aktives TISAX-Modul fehlen die VDA ISA-Referenzfelder. Aktivieren
-Sie das Modul vor der Assessment-Vorbereitung.
+Nein — ohne aktives TISAX-Modul fehlen der Import-Assistent für die VDA-ISA-Selbstauskunft
+und das Register „TISAX-Labels“. Aktivieren Sie das Modul vor der Assessment-Vorbereitung.
 
 ### "Welche Felder sind auch ohne optionale Module immer vorhanden?"
 

@@ -123,7 +123,7 @@ $services->get(TenantContext::class)->runAs($tenant, static function () use ($se
     foreach ([
         ['Haben Sie Regeln zur Informationssicherheit, und wer hat sie freigegeben?', 'Ja. Die Leitlinie zur Informationssicherheit ist von der Geschäftsführung gebilligt und wird jährlich überprüft.', AnswerLibraryEntry::CATEGORY_GENERAL, 0, null],
         ['Ist der Zugang zu Systemen mit unseren Daten durch einen zweiten Faktor geschützt?', 'Ja, für alle Beschäftigten und alle Systeme mit Kundendaten, mit Authenticator-App oder Sicherheitsschlüssel.', AnswerLibraryEntry::CATEGORY_ACCESS_CONTROL, 3, 'now'],
-        ['Wie oft sichern Sie Daten, und haben Sie die Wiederherstellung getestet?', 'Tägliche Sicherung in ein zweites Rechenzentrum, 30 Tage unveränderbar. Der erste dokumentierte Wiederherstellungstest ist für diesen Monat geplant.', AnswerLibraryEntry::CATEGORY_BCM, 0, null],
+        ['Wie oft sichern Sie Daten, und haben Sie die Wiederherstellung getestet?', 'Tägliche Sicherung in ein zweites Rechenzentrum, 30 Tage unveränderbar. Der erste dokumentierte Wiederherstellungstest ist für die nächsten Tage geplant.', AnswerLibraryEntry::CATEGORY_BCM, 0, null],
         ['Wie schnell melden Sie uns einen Sicherheitsvorfall?', 'Binnen 24 Stunden nach Feststellung an die von Ihnen benannte Kontaktstelle.', AnswerLibraryEntry::CATEGORY_INCIDENT, 1, 'now'],
         ['Welche Unterauftragnehmer verarbeiten unsere Daten?', 'Ein Hosting-Dienstleister mit Standort Deutschland und Zertifikat nach ISO 27001. Vertrag zur Auftragsverarbeitung liegt vor.', AnswerLibraryEntry::CATEGORY_SUPPLIER, 1, 'now'],
     ] as [$question, $answer, $category, $uses, $last]) {

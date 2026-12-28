@@ -25,7 +25,7 @@ im Menue "Mein Cockpit" erscheinen und welche Berichte jemand selbst laden darf.
 | Leitung | `ROLE_TOP_MGMT` | Leitungs-Dashboard | Leitung | One-Pager, Managementbewertung, Quartalstrend, Zertifizierungsreife |
 | Administrator ohne Persona-Rolle | `ROLE_ADMIN` | Standard-Dashboard | CISO | alle |
 | Konzern-ISB | `ROLE_GROUP_CISO` | Standard-Dashboard | Leitung | Audit- und Leitungsberichte |
-| Konzern-Auditor | `ROLE_KONZERN_AUDITOR` | Auditor-Dashboard | Auditor | Audit-Paket, Zertifizierungsbuendel, Zertifizierungsreife, Nachweispaket, Managementbewertung |
+| Konzern-Auditor | `ROLE_KONZERN_AUDITOR` | Auditor-Dashboard | Auditor | Audit-Paket, Zertifizierungspaket, Zertifizierungsreife, Nachweispaket, Managementbewertung |
 | Manager | `ROLE_MANAGER` | Standard-Dashboard | ISB | alle |
 | Auditor | `ROLE_AUDITOR` | My Day | Auditor | wie Konzern-Auditor |
 | Fachbereichsleitung / Risk-Owner | `ROLE_FUNCTION_OWNER` | My Day | Risk-Owner | keine |
@@ -42,8 +42,9 @@ Regeln:
 - **Zugewiesene Rolle vor Rollenhierarchie.** Wer `ROLE_ADMIN` und `ROLE_DPO`
   hat, landet als DSB. Ein Administrator ohne Persona-Rolle landet nicht auf dem
   CISO-Dashboard, darf es aber oeffnen (die Hierarchie gibt Admins jede
-  operative Persona). **Ausnahme Leitung:** `ROLE_ADMIN` erbt `ROLE_TOP_MGMT`
-  nicht. Billigungen der Leitung (Leitungsentscheidungen,
+  operative Persona). **Ausnahmen Leitung und DSB:** `ROLE_ADMIN` erbt weder
+  `ROLE_TOP_MGMT` noch `ROLE_DPO`; das DSB-Dashboard und die Schritte der DSB
+  brauchen die zugewiesene Rolle (Art. 37–39 DSGVO). Billigungen der Leitung (Leitungsentscheidungen,
   Risikoakzeptanz über der Schwelle, Abschluss der Managementbewertung,
   Workflow-Schritte mit `approver_role: ROLE_TOP_MGMT`) gehen nur mit der
   zugewiesenen Rolle Leitung — ISO 27001 5.1 verlangt die oberste Leitung.
@@ -56,16 +57,20 @@ Regeln:
 - **Leitung liest, aendert nichts operativ** (`ROLE_TOP_MGMT` erbt `ROLE_AUDITOR`).
   Freigaben, die der Leitung zustehen, pruefen `ROLE_TOP_MGMT` ausdruecklich.
 - **Leitungs-Dashboard** sehen Leitung, CISO, Compliance-Manager und Konzern-ISB.
-- **Auditoren laden Audit-Paket und Zertifizierungsbuendel selbst**, nur lesend
+- **Auditoren laden Audit-Paket und Zertifizierungspaket selbst**, nur lesend
   (`ReportAccessVoter`). Das Audit-Paket je Framework steht auf der Seite
-  Zertifizierungsbuendel (Menue Berichte, Suche "Audit-Paket").
+  Zertifizierungs-Dokumentenpaket (Seitenleiste Compliance → Reports & Exporte →
+  „Audit-Paket (Framework-Export)“, Suche „Audit-Paket“).
 - Die Persona-Vorschau des Compliance-Managers (Schalter "Persona-Vorschau" in
   der Seitenleiste: CISO, Risk, DPO, ISB, BCM) oeffnet das jeweilige Dashboard
   fuer die Dauer der Sitzung; "Eigene Sicht" kehrt zurueck. Jeder Wechsel steht im
   Audit-Log.
 
 Rollen vergibt der Administrator unter Administration → Zugriff & Identität →
-Benutzer → Bearbeiten → Systemrollen.
+Benutzer → Bearbeiten → Systemrollen. Dort steht auch „Zugang befristet bis“ (für
+externe Auditoren: ab dem Datum kein Login mehr, Sitzung und API-Zugang enden); neue
+Konten erhalten per „Einladung senden“ einen Einmal-Link statt eines Passworts, siehe
+[ADMIN_GUIDE.md](../ADMIN_GUIDE.md) und [AUTHENTICATION_SETUP.md](../setup/AUTHENTICATION_SETUP.md).
 
 **Wer welche Rolle vergeben darf (Rollen-Obergrenze, S14, `App\Security\RoleCeiling`):**
 
@@ -76,10 +81,11 @@ Benutzer → Bearbeiten → Systemrollen.
   `ROLE_GROUP_BCM_OFFICER`, `ROLE_SUPER_ADMIN`, Benutzerwechsel) vergibt nur der
   Super-Admin. Konten mit einer solchen Rolle sieht der Organisations-Admin, ändert
   aber weder Passwort noch E-Mail noch zweiten Faktor.
-- Leitung (`ROLE_TOP_MGMT`) und Fachbereichsleitung (`ROLE_FUNCTION_OWNER`)
-  vergibt der Admin, obwohl er sie nicht erbt — **aber nie sich selbst**. Eine
-  andere Administratorin oder ein anderer Administrator gibt sie.
-- Vergabe und Entzug von Leitung, Admin, Super-Admin und Konzernrollen stehen als
+- Leitung (`ROLE_TOP_MGMT`), DSB (`ROLE_DPO`) und Fachbereichsleitung
+  (`ROLE_FUNCTION_OWNER`) vergibt der Admin, obwohl er sie nicht erbt. **Die Rolle
+  Leitung vergibt er nie sich selbst**; eine andere Administratorin oder ein anderer
+  Administrator gibt sie.
+- Vergabe und Entzug von Leitung, DSB, Admin, Super-Admin und Konzernrollen stehen als
   eigenes Ereignis im Audit-Log (`user.sensitive_role_changed`).
 - Ändern sich die Rollen eines Kontos, werden seine API-Tokens widerrufen; die
   Sitzung meldet sich neu an.
@@ -110,8 +116,9 @@ Zielgruppe: Sicherheitsverantwortliche mit Management-Aufgaben.
 
 Inhalt: Kennzahlen Gesamtkonformität und Risikotrend, Framework-Konformität,
 Risikoappetit-Status, kritische Risiken, Wirksamkeit der Maßnahmen, Risiko in Euro
-(Modul Quantitative Risikoanalyse), Standortkachel (Modul Standorte) und
-DORA-Konformität (Modul NIS-2/DORA).
+(Modul Quantitative Risikoanalyse), Standortkachel (Modul Standorte),
+DORA-Konformität (Modul NIS-2/DORA, nur für DORA-pflichtige Organisationen) und
+die TISAX-Reifegradübersicht (Modul TISAX, sobald VDA-ISA-Anforderungen geladen sind).
 
 ---
 
@@ -157,7 +164,7 @@ Inhalt: Kennzahlen offene Datenpannen, DSFAs in Bearbeitung, Verfahren ohne DSFA
 Verfahren zur Überprüfung, Drittlandsübermittlungen; Abschnitte offene Datenpannen
 (Art. 33 DSGVO), DSFAs in Bearbeitung (Art. 35), Verfahren ohne DSFA, offene
 Betroffenenanfragen (Art. 12 Abs. 3), ausstehende Freigaben, überfällige Lifecycles,
-Schnellzugriff und DORA-Verpflichtungsstatus (Modul NIS-2/DORA).
+Schnellzugriff und DORA-Verpflichtungsstatus (Modul NIS-2/DORA, nur für DORA-pflichtige Organisationen).
 
 ---
 
@@ -172,22 +179,25 @@ Feststellungen, Audits in 90 Tagen, Dokument-Freigaben; Coverage-Heatmap je
 Framework (Klick öffnet den Drill-Down `/dashboards/cm-heatmap-drill`), die drei
 Frameworks mit niedrigster Coverage, Feststellungen nach Schweregrad, Audit-Plan
 der nächsten 90 Tage, Dokument-Freigabe-Queue, ausstehende Freigaben, überfällige
-Lifecycles, Quick-Actions, Standortkachel und DORA-RoI-Status.
+Lifecycles, Quick-Actions, Standortkachel und DORA-RoI-Status (Modul NIS-2/DORA, nur für DORA-pflichtige Organisationen).
 
 ### Wann CM-Heatmap-Drill nutzen
 
-- **Vor einem Audit:** Identifiziere Controls mit Score < 70 % gezielt.
+- **Vor einem Audit:** Der Drill-Down zeigt je Abschnitt die Anforderungen ohne
+  umgesetzte Maßnahme (Lücken) und die offenen Feststellungen.
 - **Nach Framework-Update:** Pruefe, welche Bereiche durch neue Anforderungen
   (z. B. BSI C5:2026) absanken.
-- **Quartals-Reporting:** Exportiere Drill-Down-Ansicht als PDF fuer das Management.
+- **Quartals-Reporting:** Abgedeckte Anforderungen, Lücken und offene Feststellungen
+  je Abschnitt als Grundlage fuer den Bericht an das Management.
 
 ### Wann den Pre-Audit-Check nutzen
 
 Der Pre-Audit-Check (Zertifizierungsbereitschaft, `/certification-bundle/preflight`)
-gehoert zum Zertifizierungsbuendel.
+gehoert zum Zertifizierungspaket.
 
-- **4-8 Wochen vor Zertifizierungsaudit:** Der Check zeigt offene Pflichtdokumente,
-  abgelaufene Nachweise und fehlende Unterschriften.
+- **4-8 Wochen vor Zertifizierungsaudit:** Der Check zeigt nicht genehmigte Dokumente,
+  ausstehende Richtlinien-Bestätigungen, offene Major-Abweichungen und eine fehlende
+  oder über zwölf Monate alte Risikobeurteilung bzw. Managementbewertung.
 - **Nach Rezertifizierungszyklus:** Fuehre den Check erneut aus, um
   die neue Ausgangslage zu dokumentieren.
 
@@ -232,10 +242,10 @@ Alle Dashboards, die Startseite, Management-Reports, geplante Reports und die
 monatlichen KPI-Snapshots lesen dieselben Kennzahlen aus dem KPI-Katalog. Eine
 Kennzahl hat überall denselben Wert und dieselbe Ampel.
 
-- **Ampel-Schwellen:** Administration → KPI-Schwellwerte. Die Werte gelten sofort für alle
+- **Ampel-Schwellen:** Administration → System → KPI-Schwellen. Die Werte gelten sofort für alle
   Seiten; im Konzern erbt eine Tochter die Werte der Holding, solange sie keine
   eigenen setzt. Ohne Eintrag gelten 80/60 % (Compliance, Readiness, Health Score)
-  bzw. 90/70 % (Behandlungs-, Klassifizierungs-, Schulungs-, Lieferanten-, BIA-Quote).
+  bzw. 90/70 % (Behandlungs-, Klassifizierungs-, Schulungs-, Lieferanten-, BIA-Quote, erfüllte Standort-Prüfungen).
 - **Risiko in Euro** (Modul „Quantitative Risikoanalyse“, sichtbar ab Rolle Manager):
   erwarteter Jahresschaden über alle offenen Risiken (SLE × ARO, akzeptierte Risiken
   zählen mit) und die fünf größten Einzelrisiken. Der Hinweis „x von y offenen
@@ -367,7 +377,7 @@ Kopfzeile öffnen dasselbe Fenster:
 Pfeiltasten wählen über alle Gruppen, **Enter** öffnet, **Esc** schließt. **?** zeigt alle Tastenkürzel.
 
 Datum und Uhrzeit erscheinen überall im Format und in der Zeitzone aus
-*Administration → Einstellungen → Anwendung*; ein leeres Datum wird als „—“ angezeigt.
+*Administration → System → Systemeinstellungen → Anwendungseinstellungen* (Super-Admin); ein leeres Datum wird als „—“ angezeigt.
 
 ## Verwandte Dokumente
 
