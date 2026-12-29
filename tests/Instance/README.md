@@ -59,7 +59,7 @@ sonst bleiben Abfragen je Anforderung unsichtbar. Dieselbe Frage mehrfach pro Se
 Die Zeilen `slowestCommands` (drei langsamste Befehle der Laufzeitprobe) und `mailQueueLeft` stehen in der Job-Summary.
 
 Die REST-Matrix (Operation × Rolle → Status) liegt im Ergebnis; `report.php` zeigt, welche Zellen sich gegenüber dem
-letzten Lauf geändert haben. Ein rotes Ergebnis erzeugt **ein** Sammel-Issue (Label `instance-nightly`) und hängt
+letzten Lauf geändert haben. Der geplante Lauf ist wöchentlich (Sonntag 02:30 UTC, vor dem Montags-Release; ein Lauf ≈ 60 Min.), weitere Läufe per `workflow_dispatch`. Ein rotes Ergebnis erzeugt **ein** Sammel-Issue (Label `instance-nightly`) und hängt
 weitere rote Läufe daran.
 
 ## Die Probe prüft sich selbst (W14)

@@ -4,12 +4,12 @@ name: Test instance (nightly)
 # and runs the probes: REST x roles, MCP x roles x organisation, valid writes per role (read back, sibling organisation),
 # axe + contrast in light and dark over the page list tests/Instance/browser/pages.json, statements per page, runtime
 # scenarios (scheduler, mail through the queue, webhook, import, MFA, restore with a foreign tenant_id), UX night report.
-# Every probe states what a complete run reaches; fewer is red (W14). NOT per pull request (Actions cost money): nightly on main, and only when code that can
+# Every probe states what a complete run reaches; fewer is red (W14). NOT per pull request (Actions cost money): weekly on main (Sunday 02:30 UTC, before the Monday release; one run is ~60 min), and only when code that can
 # change the answers moved since the last run; workflow_dispatch always runs. A red result opens or extends ONE
 # collective issue.
 on:
   schedule:
-    - cron: '30 2 * * *'
+    - cron: '30 2 * * 0'
   workflow_dispatch:
     inputs:
       scale:
