@@ -13,6 +13,7 @@ use App\Attribute\ApiReadOnlyEvidence;
 use App\Entity\Trait\VersionedTrait;
 use App\Enum\RegisterType;
 use App\Repository\IsmsRegisterEntryRepository;
+use App\Service\Crypto\CryptoAlgorithmCatalogue;
 use App\Service\OwnerResolver;
 use App\Validator\Constraint\SameTenantOwner;
 use DateTimeImmutable;
@@ -329,6 +330,20 @@ class IsmsRegisterEntry
     public function getEffectiveOwner(): ?string
     {
         return OwnerResolver::resolveEffective($this->ownerUser, $this->ownerPerson);
+    }
+
+    /**
+     * Crypto inventory only: how the method of this entry stands against a quantum computer
+     * (`classical`, `hybrid`, `pqc`, `unaffected`, `obsolete`, `unknown`), read by the same classifier as the register
+     * pages, so REST and MCP show what the user sees. Null for the other registers.
+     */
+    #[Groups(['isms_register:read'])]
+    #[SerializedName('quantumFamily')]
+    public function getQuantumFamily(): ?string
+    {
+        return $this->type === RegisterType::CRYPTO_OBJECT
+            ? (new CryptoAlgorithmCatalogue())->classify($this->reference)->family->value
+            : null;
     }
 
     public function getNextReviewDate(): ?DateTimeImmutable
