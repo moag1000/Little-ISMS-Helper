@@ -45,6 +45,19 @@ final class CryptoAlgorithmCatalogueTest extends TestCase
         yield 'SHA-1 is obsolete, not unaffected' => ['SHA-1', CryptoFamily::Obsolete, CryptoUse::None, null];
         yield '3DES' => ['3DES', CryptoFamily::Obsolete, CryptoUse::None, null];
         yield 'MD5' => ['MD5', CryptoFamily::Obsolete, CryptoUse::None, null];
+        // realistic entries: spellings, several methods in one entry, protocols, certificates
+        yield 'spelling with spaces and case' => ['Rsa 4096 Bit', CryptoFamily::Classical, CryptoUse::Both, 'standard'];
+        yield 'German free text around the method' => ['Signatur mit ECDSA (P-384), Hash SHA-384', CryptoFamily::Classical, CryptoUse::Signature, 'standard'];
+        yield 'several methods, one classical' => ['AES-256-GCM, RSA-3072', CryptoFamily::Classical, CryptoUse::Both, 'standard'];
+        yield 'several methods, all unaffected' => ['AES-256-GCM, SHA-384, HMAC', CryptoFamily::Unaffected, CryptoUse::None, null];
+        yield 'certificate with key and signature' => ['X.509, RSA-2048, SHA-256', CryptoFamily::Classical, CryptoUse::Both, 'standard'];
+        yield 'protocol with named methods' => ['TLS 1.3, X25519, ECDSA P-256', CryptoFamily::Classical, CryptoUse::Both, 'small_curve'];
+        yield 'protocol with hybrid group' => ['TLS 1.3 mit X25519MLKEM768', CryptoFamily::Hybrid, CryptoUse::None, null];
+        yield 'TLS 1.3 alone is not a method' => ['TLS 1.3', CryptoFamily::Unknown, CryptoUse::None, null];
+        yield 'TLS with symmetric cipher only is not unaffected' => ['TLS 1.3 AES-256-GCM', CryptoFamily::Unknown, CryptoUse::None, null];
+        yield 'SSH alone' => ['SSH', CryptoFamily::Unknown, CryptoUse::None, null];
+        yield 'certificate alone' => ['Server-Zertifikat', CryptoFamily::Unknown, CryptoUse::None, null];
+        yield 'IPsec IKEv2 alone' => ['IPsec IKEv2', CryptoFamily::Unknown, CryptoUse::None, null];
         yield 'TLS version alone says nothing' => ['TLS 1.2', CryptoFamily::Unknown, CryptoUse::None, null];
         yield 'free text' => ['Hersteller-Verfahren', CryptoFamily::Unknown, CryptoUse::None, null];
         yield 'empty' => ['', CryptoFamily::Unknown, CryptoUse::None, null];
@@ -93,5 +106,31 @@ final class CryptoAlgorithmCatalogueTest extends TestCase
         self::assertSame('classical', $crypto->getQuantumFamily());
         self::assertNull($other->getQuantumFamily());
         self::assertSame('unknown', (new \App\Entity\IsmsRegisterEntry(\App\Enum\RegisterType::CRYPTO_OBJECT))->getQuantumFamily());
+    }
+
+    #[Test]
+    public function aProtocolWithoutMethodCarriesTheHint(): void
+    {
+        $catalogue = new CryptoAlgorithmCatalogue();
+
+        self::assertSame('protocol', $catalogue->classify('TLS 1.3')->hint);
+        self::assertNull($catalogue->classify('RSA-2048')->hint);
+        self::assertNull($catalogue->classify('Hersteller-Verfahren')->hint);
+    }
+
+    /** Makes a stale method list noticeable: the sources move (TR-02102-1 yearly, NIST and US texts at will). */
+    #[Test]
+    public function theMethodListIsReviewedRegularly(): void
+    {
+        $reviewed = new \DateTimeImmutable(CryptoAlgorithmCatalogue::REVIEWED);
+        $limit = $reviewed->modify('+' . CryptoAlgorithmCatalogue::REVIEW_MAX_AGE_MONTHS . ' months');
+
+        self::assertLessThanOrEqual(
+            $limit,
+            new \DateTimeImmutable('today'),
+            'The method list of CryptoAlgorithmCatalogue was last checked on ' . CryptoAlgorithmCatalogue::REVIEWED
+            . '. Re-read BSI TR-02102-1, the NIST transitions page and the US statement, adjust patterns, tests and '
+            . 'REVIEWED (see the class comment).',
+        );
     }
 }

@@ -331,6 +331,7 @@ register:
             low: low
         basis:
             priority: from the migration priority
+            retention: from confidentiality and retention of the linked assets
             asset: from the confidentiality of the linked assets
         section:
             title: Post-quantum migration
@@ -338,7 +339,13 @@ register:
             level: Risk level
             deadline: Deadline as benchmark
             none: no migration needed
+        summary:
+            empty: The crypto inventory is empty. Without entries the tool says nothing about the quantum risk; that is not an all-clear. The BSI expects a first inventory by the end of 2026.
+            unsorted: 'None of the %total% entries could be sorted. That is not an all-clear. The method, not only the name of the system, has to be in "Algorithms and parameters".'
+            partial: '%unknown% of %total% entries are not sorted and do not count towards the deadlines. The others are sorted; classical methods: %classical%.'
+            complete: 'All %total% entries are sorted; classical methods: %classical%. This line does not say whether the inventory is complete.'
         note:
+            protocol: 'This is a protocol or a certificate. Key exchange and signature are not in its name. Please add them to "Algorithms and parameters", for example "TLS 1.3, X25519, ECDSA P-256". The server settings or the vendor statement hold the answer.'
             level_unknown: Neither a migration priority nor a linked asset with a confidentiality value is given. The latest date applies. For high risk it would be the end of 2030.
             use_both: The entry does not say whether the method is used for key agreement or for signatures. The stricter date for key agreement applies. Signatures alone with medium or low risk have until the end of 2035.
             immediate: 'US statement of 30 December 2026: replace this method immediately.'
@@ -348,6 +355,9 @@ register:
             title: Which methods are classical, hybrid or quantum-safe?
             intro: 'The crypto inventory classifies each entry by the text under "Algorithm and parameters". The benchmark for the dates are the BSI recommendations (TR-02102-1, edition 2026-01, and the guideline on the transition to post-quantum cryptography of 11 September 2026): high-risk methods by the end of 2030, medium risk by the end of 2035, classical key agreement alone only until the end of 2031. These are recommendations, not law. The risk comes from the entry''s migration priority or, without one, from the confidentiality of the linked assets.'
             examples: 'Examples of entries:'
+            action_title: What to do
+            action: 'You do not have to choose methods yourself. Ask every vendor and service when it offers hybrid or quantum-safe methods and how the update arrives. The BSI recommends hybrid operation: a classical and a quantum-safe method together. Plan so that a method can be replaced without rebuilding the system (crypto agility). Assign owners and check the entries with the nearest deadline first.'
+            retention: 'Retention: data that must stay confidential for ten years or more can be recorded today and decrypted later. A linked asset with medium protection need and a processing activity kept ten years or more counts as high risk.'
             more: An entry that is not classified stays visible and does not drop out of sight.
     rating:
         '1': 1 – very low
@@ -427,7 +437,7 @@ register:
         incident: Lessons learned from an incident
         exercise: Lessons learned from a BC exercise
         crypto_log: Key-operation log
-        crypto_supplier: Cloud service, request the supplier statement on cryptography
+        crypto_supplier: Cloud service, request the supplier statement on cryptography (methods and timetable for post-quantum methods)
     persona_role:
         top_management: Top management
         ciso: Chief Information Security Officer (CISO)
@@ -474,6 +484,8 @@ register:
         owner: Responsible
         next_review: Next review
         last_reviewed: Last reviewed
+        quantum_family: Quantum risk
+        quantum_deadline: Migration deadline (BSI benchmark)
     references:
         title: In registers
     context:

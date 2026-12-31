@@ -20,6 +20,16 @@ namespace App\Service\Crypto;
  */
 final class CryptoAlgorithmCatalogue
 {
+    /**
+     * Date the method lists below were last checked against the sources above. Maintenance: when BSI TR-02102-1,
+     * the NIST transitions page or the US statement change, re-read them, adjust the patterns and the tests, then
+     * set this date. `CryptoAlgorithmCatalogueTest::theMethodListIsReviewedRegularly` fails when it is too old.
+     */
+    public const string REVIEWED = '2026-12-31';
+
+    /** Months after which the review is overdue (the BSI revises its technical guideline about once a year). */
+    public const int REVIEW_MAX_AGE_MONTHS = 15;
+
     /** Quantum-safe on their own (FIPS 203/204/205, stateful hash signatures, TR-02102-1 chapter 2.4 and 5.3.4). */
     private const string PQC = '/mlkem|kyber|mldsa|dilithium|slhdsa|sphincs|frodokem|mceliece|(?<![a-z])hqc|fndsa|falcon|xmss|(?<![a-z])(lms|hss)(?![a-z])|postquantum|pqc/';
 
@@ -34,11 +44,19 @@ final class CryptoAlgorithmCatalogue
 
     private const string UNAFFECTED = '/(?<![a-z])aes|chacha|camellia|sha2|sha3|sha256|sha384|sha512|hmac|cmac|gcm|argon2|pbkdf2|scrypt|bcrypt|blake2|poly1305|(?<![a-z])ascon/';
 
-    private const string OBSOLETE = '/(?<![a-z])(3des|tdea|des|rc4|rc2|md5|sha1|md4)(?![a-z])/';
+    private const string OBSOLETE = '/(?<![a-z])(3des|tdea|rc4|rc2|md5|sha1|md4)(?![a-z])/';
+
+    /** "DES" alone only in the joined text: in the word text it would match the German article "des". */
+    private const string OBSOLETE_DES = '/(?<![a-z])des(?![a-z])/';
+
+    /** Protocols and certificates: their key exchange and signature are not in the name, so the text must name them. */
+    private const string PROTOCOL = '/(?<![a-z])(tls|ssl|ssh|ipsec|ikev?[12]?|vpn|wireguard|openvpn|https|smime|pgp|gpg|x509|zertifikat|certificate|cert)(?![a-z])|ssltls/';
 
     public function classify(?string $reference): CryptoClassification
     {
-        $text = self::normalise((string) $reference);
+        $joined = self::normalise((string) $reference);
+        // the joined text finds "ecdsap256", the word text keeps the boundary in "AES-256-GCM, RSA-3072"
+        $text = $joined === '' ? '' : $joined . ' ' . self::words((string) $reference);
         if ($text === '') {
             return new CryptoClassification(CryptoFamily::Unknown);
         }
@@ -58,8 +76,12 @@ final class CryptoAlgorithmCatalogue
         if ($classical) {
             return new CryptoClassification(CryptoFamily::Classical, self::useOf($key, $signature, $text), self::nistOf($text));
         }
+        // "TLS 1.3 with AES-256-GCM" says nothing about the key exchange: not "unaffected", but to be named
+        if (preg_match(self::PROTOCOL, $text) === 1) {
+            return new CryptoClassification(CryptoFamily::Unknown, hint: 'protocol');
+        }
         // "SHA-1" must not be read as the unaffected hash family
-        if (preg_match(self::OBSOLETE, $text) === 1) {
+        if (preg_match(self::OBSOLETE, $text) === 1 || preg_match(self::OBSOLETE_DES, $joined) === 1) {
             return new CryptoClassification(CryptoFamily::Obsolete);
         }
         if (preg_match(self::UNAFFECTED, $text) === 1) {
@@ -79,6 +101,15 @@ final class CryptoAlgorithmCatalogue
             CryptoFamily::Unaffected->value => ['AES-256-GCM', 'ChaCha20-Poly1305', 'SHA-256', 'HMAC-SHA-256'],
             CryptoFamily::Obsolete->value => ['3DES', 'RC4', 'MD5', 'SHA-1'],
         ];
+    }
+
+    /** Lower case with the separators turned into word gaps ("TLS 1.3" and "aes-256-gcm, rsa" keep their boundaries). */
+    private static function words(string $reference): string
+    {
+        $words = (string) preg_replace('/[\s_\-.\/+,;:()]+/u', ' ', mb_strtolower($reference));
+
+        // "ML-DSA" and "SLH-DSA" must stay one word, or the "DSA" in them reads as the classical signature
+        return (string) preg_replace('/(?<![a-z])(ml|slh|fn|ml) (dsa|kem)/', '$1$2', $words);
     }
 
     /** Lower case, without separators: "ECDSA P-256" and "ecdsa_p256" read the same. */

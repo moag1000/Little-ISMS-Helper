@@ -63,6 +63,7 @@
                 {% block table_head %}
                     <tr>
                         <th scope="col">{{ ('register.type.' ~ type.value ~ '.field.title')|trans({}, 'register') }}</th>
+                        {% if type.value == 'crypto_object' %}<th scope="col">{{ 'register.crypto.column'|trans({}, 'register') }}</th>{% endif %}
                         {% if type.uses('category') %}<th scope="col">{{ type.labelKey('category')|trans({}, 'register') }}</th>{% endif %}
                         {% if type.uses('rating') %}<th scope="col">{{ type.labelKey('rating')|trans({}, 'register') }}</th>{% endif %}
                         {% if type.uses('reference') %}<th scope="col">{{ type.labelKey('reference')|trans({}, 'register') }}</th>{% endif %}
@@ -70,7 +71,6 @@
                         <th scope="col">{{ ('register.type.' ~ type.value ~ '.field.owner')|trans({}, 'register') }}</th>
                         <th scope="col">{{ (type.value == 'communication' ? 'register.field.next_date' : 'register.field.next_review_date')|trans({}, 'register') }}</th>
                         {% if type.value == 'role' %}<th scope="col">{{ 'register.gaps.column'|trans({}, 'register') }}</th>{% endif %}
-                        {% if type.value == 'crypto_object' %}<th scope="col">{{ 'register.crypto.column'|trans({}, 'register') }}</th>{% endif %}
                     </tr>
                 {% endblock %}
                 {% block table_body %}
@@ -80,6 +80,13 @@
                             <td>
                                 <a href="{{ path('app_register_entry_show', {id: entry.id}) }}" data-turbo-action="advance">{{ entry.title }}</a>
                             </td>
+                            {% if type.value == 'crypto_object' %}
+                                {% set _q = crypto_assessment(entry) %}
+                                <td>
+                                    {{ _pill.render(('register.crypto.family.' ~ _q.family)|trans({}, 'register'), _q.tone, { size: 'sm' }) }}
+                                    {% if _q.year %}<span class="small text-muted">{{ 'register.crypto.deadline'|trans({'%year%': _q.year}, 'register') }}</span>{% endif %}
+                                </td>
+                            {% endif %}
                             {% if type.uses('category') %}
                                 <td>{{ entry.category ? ('register.type.' ~ type.value ~ '.category.' ~ entry.category)|trans({}, 'register') : '—' }}</td>
                             {% endif %}
@@ -96,13 +103,6 @@
                                 {% if entry.incomplete %}{{ _pill.render('register.badge.incomplete'|trans({}, 'register'), 'warning', { size: 'sm' }) }}{% endif %}
                                 {% if entry.reviewOverdue %}{{ _pill.render('register.badge.overdue'|trans({}, 'register'), 'danger', { size: 'sm' }) }}{% endif %}
                             </td>
-                            {% if type.value == 'crypto_object' %}
-                                {% set _q = crypto_assessment(entry) %}
-                                <td>
-                                    {{ _pill.render(('register.crypto.family.' ~ _q.family)|trans({}, 'register'), _q.tone, { size: 'sm' }) }}
-                                    {% if _q.year %}<span class="small text-muted">{{ 'register.crypto.deadline'|trans({'%year%': _q.year}, 'register') }}</span>{% endif %}
-                                </td>
-                            {% endif %}
                             {% if type.value == 'role' %}
                                 <td>
                                     {% set _g = gaps[entry.id] ?? 0 %}
@@ -116,6 +116,12 @@
         {% endblock %}
     {% endembed %}
 
+    {% if type.value == 'crypto_object' and cryptoSummary is not null and not archived %}
+        <p class="small mt-3 mb-0" role="status" data-crypto-state="{{ cryptoSummary.state }}">
+            {{ ('register.crypto.summary.' ~ cryptoSummary.state)|trans({'%total%': cryptoSummary.total, '%unknown%': cryptoSummary.unknown, '%classical%': cryptoSummary.classical, '%year%': cryptoSummary.earliestYear}, 'register') }}
+        </p>
+    {% endif %}
+
     {% if type.value == 'crypto_object' %}
         <section class="fa-show-section mt-4" aria-labelledby="register-crypto-help">
             <h2 id="register-crypto-help" class="h5 mb-1">{{ 'register.crypto.help.title'|trans({}, 'register') }}</h2>
@@ -126,7 +132,9 @@
                     <dd class="col-sm-9">{{ ('register.crypto.family_help.' ~ _family)|trans({}, 'register') }} <span class="text-muted">{{ 'register.crypto.help.examples'|trans({}, 'register') }} {{ _examples|join(', ') }}</span></dd>
                 {% endfor %}
             </dl>
-            <p class="small text-muted mb-0">{{ 'register.crypto.help.more'|trans({}, 'register') }}</p>
+            <p class="small text-muted mb-2">{{ 'register.crypto.help.more'|trans({}, 'register') }}</p>
+            <p class="small mb-1"><strong>{{ 'register.crypto.help.action_title'|trans({}, 'register') }}</strong> {{ 'register.crypto.help.action'|trans({}, 'register') }}</p>
+            <p class="small text-muted mb-0">{{ 'register.crypto.help.retention'|trans({}, 'register') }}</p>
         </section>
     {% endif %}
 

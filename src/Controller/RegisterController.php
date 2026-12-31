@@ -13,6 +13,8 @@ use App\Repository\InterestedPartyRepository;
 use App\Repository\IsmsRegisterEntryRepository;
 use App\Security\Voter\RecordResponsibleVoter;
 use App\Service\ModuleConfigurationService;
+use App\Service\Crypto\CryptoInventorySummary;
+use App\Service\Crypto\CryptoMigrationAssessor;
 use App\Service\Register\CompetenceGapAnalysis;
 use App\Service\Register\IsmsScopeSummary;
 use App\Service\Register\RegisterCatalog;
@@ -49,6 +51,8 @@ final class RegisterController extends AbstractController
 
     public function __construct(
         private readonly IsmsRegisterEntryRepository $entries,
+        private readonly CryptoInventorySummary $cryptoSummary,
+        private readonly CryptoMigrationAssessor $cryptoAssessor,
         private readonly RegisterCatalog $catalog,
         private readonly RegisterLinkTypes $linkTypes,
         private readonly RegisterProposalProvider $proposals,
@@ -97,6 +101,7 @@ final class RegisterController extends AbstractController
                 ? $this->partySchedule($tenant)
                 : [],
             'scope' => $registerType === RegisterType::SCOPE_INTERFACE ? $this->scopeSummary->summarize($tenant) : [],
+            'cryptoSummary' => $registerType === RegisterType::CRYPTO_OBJECT ? $this->cryptoSummary->summarize($tenant) : null,
         ]);
     }
 
@@ -246,6 +251,7 @@ final class RegisterController extends AbstractController
                 $t('register.csv.register'), $t('register.csv.norm'), $t('register.csv.title'),
                 $t('register.csv.description'), $t('register.csv.category'), $t('register.csv.reference'),
                 $t('register.csv.owner'), $t('register.csv.next_review'), $t('register.csv.last_reviewed'),
+                $t('register.csv.quantum_family'), $t('register.csv.quantum_deadline'),
             ], ';', '"', '');
             foreach ($rows as $entry) {
                 $type = $entry->getType();
@@ -259,6 +265,7 @@ final class RegisterController extends AbstractController
                     $entry->getEffectiveOwner(),
                     $entry->getNextReviewDate()?->format('Y-m-d'),
                     $entry->getLastReviewedAt()?->format('Y-m-d'),
+                    ...$this->cryptoColumns($entry, $t),
                 ]), ';', '"', '');
             }
             fclose($out);
@@ -267,6 +274,21 @@ final class RegisterController extends AbstractController
         $response->headers->set('Content-Disposition', 'attachment; filename="isms-register.csv"');
 
         return $response;
+    }
+
+    /**
+     * The migration plan as an extract: family and deadline of a crypto inventory entry (empty for the other registers).
+     *
+     * @return array{0: string, 1: string}
+     */
+    private function cryptoColumns(IsmsRegisterEntry $entry, callable $t): array
+    {
+        if ($entry->getType() !== RegisterType::CRYPTO_OBJECT) {
+            return ['', ''];
+        }
+        $assessment = $this->cryptoAssessor->assess($entry);
+
+        return [$t('register.crypto.family.' . $assessment->family()->value), $assessment->deadline?->format('Y-m-d') ?? ''];
     }
 
     private function renderForm(IsmsRegisterEntry $entry, FormInterface $form): Response

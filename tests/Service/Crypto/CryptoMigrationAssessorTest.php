@@ -6,6 +6,7 @@ namespace App\Tests\Service\Crypto;
 
 use App\Entity\Asset;
 use App\Entity\IsmsRegisterEntry;
+use App\Entity\ProcessingActivity;
 use App\Entity\Tenant;
 use App\Enum\RegisterType;
 use App\Service\Crypto\CryptoAlgorithmCatalogue;
@@ -68,6 +69,27 @@ final class CryptoMigrationAssessorTest extends TestCase
     }
 
     #[Test]
+    public function mediumNeedWithLongRetentionIsHighRisk(): void
+    {
+        $assessment = $this->assessor([7 => 3], 3650)->assess($this->entry('RSA-2048', null, [7]));
+
+        self::assertSame(QuantumLevel::High, $assessment->level);
+        self::assertSame('retention', $assessment->basis);
+        self::assertSame('2030-12-31', $assessment->deadline?->format('Y-m-d'));
+    }
+
+    #[Test]
+    public function shortRetentionOrLowNeedDoesNotRaiseTheLevel(): void
+    {
+        $short = $this->assessor([7 => 3], 365)->assess($this->entry('RSA-2048', null, [7]));
+        $low = $this->assessor([7 => 2], 7300)->assess($this->entry('RSA-2048', null, [7]));
+
+        self::assertSame(QuantumLevel::Medium, $short->level);
+        self::assertSame('asset', $short->basis);
+        self::assertSame(QuantumLevel::Low, $low->level);
+    }
+
+    #[Test]
     public function theEnteredPriorityWinsOverTheAssets(): void
     {
         $assessment = $this->assessor([7 => 5])->assess($this->entry('ECDSA P-384', 2, [7]));
@@ -106,11 +128,15 @@ final class CryptoMigrationAssessorTest extends TestCase
     }
 
     /** @param array<int, int> $confidentiality asset id => confidentiality value */
-    private function assessor(array $confidentiality): CryptoMigrationAssessor
+    private function assessor(array $confidentiality, ?int $retentionDays = null): CryptoMigrationAssessor
     {
         $assets = [];
         foreach ($confidentiality as $id => $value) {
-            $assets[] = (new Asset())->setConfidentialityValue($value);
+            $asset = (new Asset())->setConfidentialityValue($value);
+            if ($retentionDays !== null) {
+                $asset->addProcessingActivity((new ProcessingActivity())->setRetentionPeriodDays($retentionDays));
+            }
+            $assets[] = $asset;
         }
         $repository = $this->createStub(EntityRepository::class);
         $repository->method('findBy')->willReturn($assets);

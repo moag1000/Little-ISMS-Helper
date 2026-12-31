@@ -138,6 +138,7 @@
                 <dd class="col-sm-8">
                     {{ ('register.crypto.family.' ~ _q.family)|trans({}, 'register') }}
                     <span class="d-block small text-muted">{{ ('register.crypto.family_help.' ~ _q.family)|trans({}, 'register') }}</span>
+                    {% if _q.hint %}<span class="d-block small text-muted">{{ ('register.crypto.note.' ~ _q.hint)|trans({}, 'register') }}</span>{% endif %}
                 </dd>
                 {% if _q.migrate %}
                     <dt class="col-sm-4">{{ 'register.crypto.section.level'|trans({}, 'register') }}</dt>

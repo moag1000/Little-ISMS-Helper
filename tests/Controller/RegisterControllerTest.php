@@ -138,6 +138,9 @@ final class RegisterControllerTest extends WebTestCase
         self::assertStringContainsString('Hybrid', $list);
         self::assertStringContainsString('Nicht eingeordnet', $list, 'an unknown method stays visible');
         self::assertStringContainsString('Welche Verfahren sind klassisch, hybrid oder quantensicher?', $list);
+        self::assertStringContainsString('data-crypto-state="partial"', $list);
+        self::assertStringContainsString('1 von 3 Einträgen sind nicht eingeordnet', $list);
+        self::assertStringContainsString('Was ist zu tun?', $list);
 
         $this->client->request('GET', '/de/register/entry/' . $classical->getId());
         self::assertResponseIsSuccessful();
@@ -148,6 +151,27 @@ final class RegisterControllerTest extends WebTestCase
         $this->client->request('GET', '/de/register/entry/' . $hybrid->getId());
         self::assertResponseIsSuccessful();
         self::assertStringNotContainsString('Frist als Maßstab', (string) $this->client->getResponse()->getContent(), 'a hybrid method owes no migration');
+
+        // the plan as an extract: family and deadline per entry
+        $this->client->request('GET', '/de/register/export.csv');
+        self::assertResponseIsSuccessful();
+        $csv = (string) $this->client->getInternalResponse()->getContent();
+        self::assertStringContainsString('Quantenrisiko', $csv);
+        self::assertMatchesRegularExpression('/Kundenportal TLS.*Klassisch;2030-12-31/', $csv);
+    }
+
+    #[Test]
+    public function anEmptyCryptoInventoryIsNoAllClear(): void
+    {
+        $user = $this->user($this->tenant(), ['ROLE_USER']);
+        $this->em->flush();
+        $this->client->loginUser($user);
+
+        $this->client->request('GET', '/de/register/crypto_object');
+        self::assertResponseIsSuccessful();
+        $list = (string) $this->client->getResponse()->getContent();
+        self::assertStringContainsString('data-crypto-state="empty"', $list);
+        self::assertStringContainsString('keine Entwarnung', $list);
     }
 
     #[Test]

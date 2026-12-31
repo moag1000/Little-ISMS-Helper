@@ -332,13 +332,20 @@ register:
         basis:
             priority: aus der Migrationspriorität
             asset: aus der Vertraulichkeit der verknüpften Assets
+            retention: aus Vertraulichkeit und Aufbewahrung der verknüpften Assets
         section:
             title: Post-Quanten-Umstellung
             family: Einordnung des Verfahrens
             level: Risikostufe
             deadline: Frist als Maßstab
             none: keine Umstellung nötig
+        summary:
+            empty: Das Kryptoinventar ist leer. Ohne Einträge sagt das Werkzeug nichts über das Quantenrisiko, das ist keine Entwarnung. Das BSI erwartet bis Ende 2026 ein erstes Inventar.
+            unsorted: 'Von %total% Einträgen konnte keiner eingeordnet werden. Das ist keine Entwarnung. Unter „Verfahren und Parameter“ muss das Verfahren stehen, nicht nur der Name des Systems.'
+            partial: '%unknown% von %total% Einträgen sind nicht eingeordnet und zählen nicht in die Fristen. Die übrigen haben eine Einordnung; klassische Verfahren: %classical%.'
+            complete: 'Alle %total% Einträge sind eingeordnet; klassische Verfahren: %classical%. Ob das Inventar vollständig ist, sagt diese Zeile nicht.'
         note:
+            protocol: 'Das ist ein Protokoll oder ein Zertifikat. Schlüsselaustausch und Signatur stehen nicht im Namen. Bitte unter „Verfahren und Parameter“ dazuschreiben, zum Beispiel „TLS 1.3, X25519, ECDSA P-256“. Die Angabe steht in der Einstellung des Servers oder in der Herstellerauskunft.'
             level_unknown: Weder Migrationspriorität noch ein verknüpftes Asset mit Vertraulichkeit sind angegeben. Es gilt das späteste Datum. Bei hohem Risiko wäre es Ende 2030.
             use_both: Ob das Verfahren für Schlüsselaustausch oder für Signaturen dient, steht nicht im Eintrag. Es gilt das strengere Datum für den Schlüsselaustausch. Reine Signaturen mit mittlerem oder niedrigem Risiko haben bis Ende 2035 Zeit.
             immediate: 'US-Erklärung vom 30.12.2026: dieses Verfahren sofort ablösen.'
@@ -349,6 +356,9 @@ register:
             intro: 'Das Kryptoinventar ordnet jeden Eintrag nach dem Text unter „Verfahren und Parameter“ ein. Maßstab für die Fristen sind die Empfehlungen des BSI (TR-02102-1, Ausgabe 2026-01, und die Leitlinie zur Umstellung auf Post-Quanten-Kryptografie vom 11.09.2026): Verfahren mit hohem Risiko bis Ende 2030, mittlerem Risiko bis Ende 2035, klassischer Schlüsselaustausch allein nur bis Ende 2031. Das sind Empfehlungen, kein Gesetz. Das Risiko kommt aus der Migrationspriorität des Eintrags oder, ohne diese, aus der Vertraulichkeit der verknüpften Assets.'
             examples: 'Beispiele für Einträge:'
             more: Ein Eintrag, der nicht eingeordnet wird, bleibt sichtbar und fällt nicht unter den Tisch.
+            action_title: Was ist zu tun?
+            action: 'Eigene Verfahren müssen Sie nicht auswählen. Fragen Sie bei jedem Hersteller und Dienst nach, ab wann er hybride oder quantensichere Verfahren anbietet und wie das Update kommt. Das BSI empfiehlt den hybriden Betrieb: klassisches und quantensicheres Verfahren zusammen. Planen Sie so, dass sich ein Verfahren austauschen lässt, ohne das System umzubauen (Kryptoagilität). Tragen Sie dafür Verantwortliche ein und prüfen Sie die Einträge mit der nächsten Frist zuerst.'
+            retention: 'Aufbewahrung: Daten, die zehn Jahre oder länger vertraulich bleiben müssen, können heute mitgeschnitten und später entschlüsselt werden. Hat ein verknüpftes Asset mittleren Schutzbedarf und eine Verarbeitungstätigkeit mit zehn Jahren Aufbewahrung oder mehr, gilt das Risiko als hoch.'
     rating:
         '1': 1 – sehr gering
         '2': 2 – gering
@@ -427,7 +437,7 @@ register:
         incident: Erkenntnisse aus einem Vorfall
         exercise: Erkenntnisse aus einer Notfallübung
         crypto_log: Protokoll der Schlüsseloperationen
-        crypto_supplier: Cloud-Dienst, Herstellerauskunft zur Kryptografie einholen
+        crypto_supplier: Cloud-Dienst, Herstellerauskunft zur Kryptografie einholen (Verfahren und Zeitplan für Post-Quanten-Verfahren)
     persona_role:
         top_management: Oberste Leitung
         ciso: Chief Information Security Officer (CISO)
@@ -474,6 +484,8 @@ register:
         owner: Verantwortlich
         next_review: Nächste Prüfung
         last_reviewed: Zuletzt geprüft
+        quantum_family: Quantenrisiko
+        quantum_deadline: Frist Umstellung (Maßstab BSI)
     references:
         title: In Registern
     context:

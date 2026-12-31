@@ -26,6 +26,9 @@ use DateTimeImmutable;
  */
 class CryptoMigrationAssessor
 {
+    /** Retention of ten years or more counts as long-term confidentiality (own decision, see the register help). */
+    public const int LONG_RETENTION_DAYS = 3650;
+
     public function __construct(
         private readonly CryptoAlgorithmCatalogue $catalogue,
         private readonly EntityManagerInterface $entityManager,
@@ -62,6 +65,19 @@ class CryptoMigrationAssessor
         return new DateTimeImmutable($year . '-12-31');
     }
 
+    /** @param list<Asset> $assets */
+    private static function longestRetentionDays(array $assets): int
+    {
+        $longest = 0;
+        foreach ($assets as $asset) {
+            foreach ($asset->getProcessingActivities() as $activity) {
+                $longest = max($longest, (int) $activity->getRetentionPeriodDays());
+            }
+        }
+
+        return $longest;
+    }
+
     /** @return array{0: ?QuantumLevel, 1: ?string} */
     private function level(IsmsRegisterEntry $entry): array
     {
@@ -84,6 +100,16 @@ class CryptoMigrationAssessor
             }
         }
 
-        return $values === [] ? [null, null] : [QuantumLevel::fromScale(max($values)), 'asset'];
+        if ($values === []) {
+            return [null, null];
+        }
+        $level = QuantumLevel::fromScale(max($values));
+        // "store now, decrypt later": medium protection need plus data kept for ten years or more is high risk,
+        // the retention period of the processing activities of the linked assets is data the organisation keeps anyway
+        if ($level === QuantumLevel::Medium && self::longestRetentionDays($assets) >= self::LONG_RETENTION_DAYS) {
+            return [QuantumLevel::High, 'retention'];
+        }
+
+        return [$level, 'asset'];
     }
 }

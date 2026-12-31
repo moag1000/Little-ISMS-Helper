@@ -118,3 +118,13 @@ ohne neue Modul-Insel ab:
   nennt (zum Beispiel X25519MLKEM768 oder ML-KEM-768). Die Einordnung ist eine Textprüfung auf bekannte Verfahrensnamen
   (`CryptoAlgorithmCatalogue`); unbekannte Namen bleiben sichtbar als „Nicht eingeordnet“. Die Fristen sind
   Empfehlungen und Maßstäbe, kein Gesetz. US-Vorgaben (NIST, Stand 30.12.2026) stehen nur als Hinweis an der Seite.
+  Unter der Liste steht der Stand der Einordnung (leer, nichts eingeordnet, teilweise, alles eingeordnet); ein leeres
+  oder nicht eingeordnetes Inventar ist keine Entwarnung. Protokolle und Zertifikate (TLS, SSH, VPN) werden erst
+  eingeordnet, wenn Schlüsselaustausch und Signatur im Text stehen, zum Beispiel „TLS 1.3, X25519, ECDSA P-256“.
+  Mittlerer Schutzbedarf plus Aufbewahrung von zehn Jahren oder mehr (Verarbeitungstätigkeit des verknüpften Assets)
+  zählt als hohes Risiko, weil verschlüsselte Daten heute mitgeschnitten und später entschlüsselt werden können.
+  Cloud-Dienste kommen als Vorschlag ins Inventar; die Herstellerauskunft zu Verfahren und Zeitplan wird als Text unter
+  „Verfahren und Parameter“ eingetragen, ein eigener Fragebogen ist dafür nicht nötig. Der CSV-Auszug enthält
+  Quantenrisiko und Frist je Eintrag und dient als Umstellungsplan für den Nachweis zu A.8.24; die Fristen beschließt
+  die Leitung mit der Kryptografie-Richtlinie, einzelne Einträge brauchen keine eigene Freigabe. Wartung: Die
+  Verfahrensliste trägt ein Prüfdatum (`CryptoAlgorithmCatalogue::REVIEWED`); nach 15 Monaten schlägt ein Test an.

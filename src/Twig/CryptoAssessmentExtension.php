@@ -17,7 +17,7 @@ use Twig\Attribute\AsTwigFunction;
  */
 final class CryptoAssessmentExtension
 {
-    /** @var array<int, array{family: string, level: ?string, year: ?int, levelKnown: bool, basis: ?string, nist: ?string, useBoth: bool, migrate: bool, tone: string}> */
+    /** @var array<int, array{family: string, level: ?string, year: ?int, levelKnown: bool, basis: ?string, nist: ?string, useBoth: bool, migrate: bool, tone: string, hint: ?string}> */
     private array $memo = [];
 
     public function __construct(
@@ -26,7 +26,7 @@ final class CryptoAssessmentExtension
     }
 
     /**
-     * @return array{family: string, level: ?string, year: ?int, levelKnown: bool, basis: ?string, nist: ?string, useBoth: bool, migrate: bool, tone: string}
+     * @return array{family: string, level: ?string, year: ?int, levelKnown: bool, basis: ?string, nist: ?string, useBoth: bool, migrate: bool, tone: string, hint: ?string}
      */
     #[AsTwigFunction('crypto_assessment')]
     public function assessment(IsmsRegisterEntry $entry): array
@@ -45,6 +45,7 @@ final class CryptoAssessmentExtension
             'nist' => $assessment->classification->nist,
             'useBoth' => $assessment->classification->use === CryptoUse::Both,
             'migrate' => $assessment->needsMigration(),
+            'hint' => $assessment->classification->hint,
             'tone' => match ($assessment->family()) {
                 CryptoFamily::Obsolete => 'danger',
                 CryptoFamily::Classical => 'warning',
