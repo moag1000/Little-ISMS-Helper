@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Service;
 
+use App\Util\MonthSeries;
+use Symfony\Component\Clock\Clock;
 use App\Entity\Risk;
 use App\Entity\Incident;
 use App\Entity\Asset;
@@ -60,13 +62,10 @@ class RiskForecastService
     private function getHistoricalRiskData(int $months): array
     {
         $data = [];
-        $now = new \DateTime();
         $risks = $this->riskRepository->findAll();
 
-        for ($i = $months - 1; $i >= 0; $i--) {
-            $date = (clone $now)->modify("-{$i} months");
-            $monthStart = (clone $date)->modify('first day of this month')->setTime(0, 0, 0);
-            $monthEnd = (clone $date)->modify('last day of this month')->setTime(23, 59, 59);
+        foreach (MonthSeries::startsBack(Clock::get()->now(), $months) as $date) {
+            $monthEnd = $date->modify('last day of this month')->setTime(23, 59, 59);
 
             // Count risks that existed at that point
             $monthRisks = array_filter($risks, fn (Risk $risk) => $risk->getCreatedAt() <= $monthEnd);
@@ -83,7 +82,7 @@ class RiskForecastService
 
             $data[] = [
                 'month' => $date->format('Y-m'),
-                'label' => $date->format('M Y'),
+                'label' => MonthSeries::label($date),
                 'total' => count($monthRisks),
                 'low' => $low,
                 'medium' => $medium,
@@ -121,11 +120,10 @@ class RiskForecastService
 
         // Generate forecast
         $forecast = [];
-        $now = new \DateTime();
         $n = count($historicalData);
 
-        for ($i = 1; $i <= $forecastMonths; $i++) {
-            $date = (clone $now)->modify("+{$i} months");
+        foreach (MonthSeries::startsAhead(Clock::get()->now(), $forecastMonths) as $i0 => $date) {
+            $i = $i0 + 1;
             $x = $n + $i - 1;
 
             // Forecast values (ensure non-negative)
@@ -137,7 +135,7 @@ class RiskForecastService
 
             $forecast[] = [
                 'month' => $date->format('Y-m'),
-                'label' => $date->format('M Y'),
+                'label' => MonthSeries::label($date),
                 'total' => $forecastedTotal,
                 'high_critical' => $forecastedHighCritical,
                 'low' => (int) round($forecastedTotal * $distribution['low']),
