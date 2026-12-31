@@ -161,7 +161,7 @@
                         </td>
                         <td class="text-center">
                             {% if mapping.textualSimilarity is not null %}
-                                {{ (mapping.textualSimilarity * 100)|round }}%
+                                {{ (mapping.textualSimilarity * 100)|fa_percent(0) }}
                             {% else %}
                                 -
                             {% endif %}

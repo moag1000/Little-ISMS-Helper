@@ -143,14 +143,14 @@
             {% if tier == 'information_security' %}
             {{ _fa_feature_card.render({
                 label: 'compliance.framework.tisax.tier_is_label'|trans({}, 'compliance'),
-                value: 'compliance.framework.tisax.tier_is_value'|trans({'%avg%': tierData.average, '%target%': 3, '%gap%': (3 - tierData.average)|round(1)}, 'compliance'),
+                value: 'compliance.framework.tisax.tier_is_value'|trans({'%avg%': tierData.average|fa_number(1), '%target%': 3, '%gap%': (3 - tierData.average)|fa_number(1)}, 'compliance'),
                 variant: tierData.average >= 3 ? 'success' : (tierData.average >= 2 ? 'warning' : 'danger'),
                 icon: 'nav-speedometer'
             }) }}
             {% elseif tier == 'prototype_protection' %}
             {{ _fa_feature_card.render({
                 label: 'compliance.framework.tisax.tier_pp_label'|trans({}, 'compliance'),
-                value: 'compliance.framework.tisax.tier_is_value'|trans({'%avg%': tierData.average, '%target%': 3, '%gap%': (3 - tierData.average)|round(1)}, 'compliance'),
+                value: 'compliance.framework.tisax.tier_is_value'|trans({'%avg%': tierData.average|fa_number(1), '%target%': 3, '%gap%': (3 - tierData.average)|fa_number(1)}, 'compliance'),
                 variant: tierData.average >= 3 ? 'success' : (tierData.average >= 2 ? 'warning' : 'danger'),
                 icon: 'status-ok'
             }) }}

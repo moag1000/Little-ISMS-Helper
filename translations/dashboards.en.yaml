@@ -237,6 +237,11 @@ board:
     title: 'Board Dashboard'
     subtitle: 'Executive Information Security Overview'
     badge: 'Board'
+    rag_detail:
+        security: '%percent% implemented'
+        compliance: '%percent% compliant'
+        risk: '%percent% within risk appetite'
+        operations: '%count% open incident|%count% open incidents'
     rag:
         security: 'Security'
         compliance: 'Compliance'

@@ -505,6 +505,7 @@ class HomeController extends AbstractController
         }
 
         $recentLogs = $this->auditLogRepository->findAllOrdered(10);
+        $labels = new \App\Twig\AuditActionLabelExtension($this->translator);
 
         $activities = [];
         foreach ($recentLogs as $log) {
@@ -526,9 +527,9 @@ class HomeController extends AbstractController
             $activities[] = [
                 'icon' => $icon,
                 'color' => $color,
-                'title' => $log->getEntityType() . ': ' . $action,
-                'description' => $log->getDescription()
-                    ?? ($log->getEntityType() . ' #' . $log->getEntityId()),
+                // Words of the page's language; the stored description is the English wording of the record.
+                'title' => $labels->entityLabel($log->getEntityType()) . ': ' . $labels->label($action),
+                'description' => trim($labels->entityLabel($log->getEntityType()) . ($log->getEntityId() !== null ? ' #' . $log->getEntityId() : '')),
                 'time' => $timeAgo,
                 'timestamp' => $createdAt ? $createdAt->getTimestamp() : 0,
                 'user' => $log->getUserName() ?? $this->translator->trans('dashboard.activity.system', [], 'dashboard'),

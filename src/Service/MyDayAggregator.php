@@ -21,7 +21,9 @@ use App\Service\Deadline\ObligationInbox;
 use App\Service\PolicyWizard\PolicyAcknowledgementService;
 use App\Service\Risk\RiskAcceptanceRequest;
 use DateTimeImmutable;
+use App\Twig\NumberFormatExtension;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * Mein Tag — the one inbox.
@@ -68,6 +70,8 @@ final class MyDayAggregator
         private readonly PersonaResolver $personaResolver,
         private readonly ObligationInbox $inbox,
         private readonly \App\Lifecycle\FourEyes\CountersignDecisions $countersign,
+        private readonly TranslatorInterface $translator,
+        private readonly NumberFormatExtension $numbers = new NumberFormatExtension(),
     ) {
     }
 
@@ -345,7 +349,7 @@ final class MyDayAggregator
                 'entity_type' => 'framework_gap',
                 'tone'        => 'danger',
                 'title'       => sprintf('%s — %s', $f['code'] ?? '?', $f['name'] ?? '—'),
-                'subtitle'    => sprintf('%.1f%% compliant', $f['compliance_percentage']),
+                'subtitle'    => $this->translator->trans('item.framework_coverage', ['%percent%' => $this->numbers->percent($f['compliance_percentage'], 1, $this->translator->getLocale())], 'my_day'),
                 'badge'       => $f['mandatory'] ? 'mandatory' : 'optional',
             ];
         }

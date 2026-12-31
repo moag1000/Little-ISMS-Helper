@@ -153,7 +153,7 @@
                     </div>
                     <div class="workflow-info-item">
                         <span class="label">{{ 'workflow.field.current_step'|trans({}, 'workflows') }}:</span>
-                        <span class="value">{{ workflowStatus.current_step ?? '—' }}</span>
+                        <span class="value">{{ workflowStatus.current_step ? workflowStatus.current_step|workflow_step_label : '—' }}</span>
                     </div>
                     {% if workflowStatus.due_date %}
                         <div class="workflow-info-item">
