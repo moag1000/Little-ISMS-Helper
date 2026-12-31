@@ -440,4 +440,5 @@ audit_log:
         tia_updated: 'Transfer-Folgenabschätzung geändert'
         user_top_management_self_granted: 'Leitung selbst vergeben (einzige Person der Organisation)'
         user_top_management_split_confirmed: 'Aufteilung von Leitung und Benutzerkonto bestätigt'
+        system_roles_repaired: 'Systemrollen ergänzt'
         field_access_denied: 'Zugriff auf ein Feld verweigert'

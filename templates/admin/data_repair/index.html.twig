@@ -303,6 +303,18 @@
                 href: path('admin_data_repair_health_index'),
             }) }}
         </div>
+
+        {# System roles tile (#1755) #}
+        <div class="col-md-6 col-lg-3">
+            {{ _fa_feature_card.render({
+                variant: 'primary',
+                icon: 'nav-tools',
+                label: 'admin.system_roles.title'|trans({}, 'admin'),
+                value: '—',
+                hint: 'admin.system_roles.card_hint'|trans({}, 'admin'),
+                href: path('admin_data_repair_system_roles'),
+            }) }}
+        </div>
     </div>
 
     {# ====================================================================

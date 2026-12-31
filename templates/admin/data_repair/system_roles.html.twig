@@ -1,0 +1,74 @@
+{% extends 'admin/layout.html.twig' %}
+{% trans_default_domain 'admin' %}
+{% import '_components/_fa_alert.html.twig' as _fa_alert %}
+{% import '_components/_fa_page_header.html.twig' as _fa_page_header %}
+
+{% block title %}{{ 'admin.system_roles.title'|trans({}, 'admin') }} — {{ 'admin.data_repair.title'|trans({}, 'admin') }}{% endblock %}
+
+{% block admin_title %}
+    <i class="fa-icon fa-icon--nav-tools" aria-hidden="true"></i> {{ 'admin.system_roles.title'|trans({}, 'admin') }}
+{% endblock %}
+
+{% block admin_content %}
+<div class="container-fluid">
+    {% include '_components/_breadcrumb.html.twig' with {
+        breadcrumbs: [
+            { label: 'nav.admin'|trans({}, 'nav'), url: path('admin_dashboard') },
+            { label: 'admin.data_repair.title'|trans({}, 'admin'), url: path('admin_data_repair_index') },
+            { label: 'admin.system_roles.title'|trans({}, 'admin') }
+        ]
+    } %}
+
+    {{ _fa_page_header.render({
+        title: 'admin.system_roles.title'|trans({}, 'admin'),
+        subtitle: 'admin.system_roles.subtitle'|trans({}, 'admin'),
+    }) }}
+
+    {% set open = report|filter(r => not r.exists or r.missingPermissions|length > 0 or r.accounts > 0) %}
+
+    {% if open|length == 0 %}
+        {{ _fa_alert.render({ variant: 'success', body: 'admin.system_roles.nothing_missing'|trans({}, 'admin') }) }}
+    {% else %}
+        {{ _fa_alert.render({ variant: 'warning', body: 'admin.system_roles.warning'|trans({}, 'admin') }) }}
+
+        <form method="post" action="{{ path('admin_data_repair_system_roles_apply') }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('system_roles_repair') }}">
+            {% for row in open %}
+                <section class="fa-section mb-4 border-warning">
+                    <div class="fa-section__header">
+                        <h2 class="mb-0 fs-5">{{ row.name }}
+                            {% if not row.exists %}<span class="fa-status-pill fa-status-pill--warning ms-2">{{ 'admin.system_roles.role_missing'|trans({}, 'admin') }}</span>{% endif %}
+                        </h2>
+                    </div>
+                    <div class="fa-section__body">
+                        {% if row.missingPermissions|length > 0 %}
+                            <h3 class="fs-6">{{ 'admin.system_roles.missing_permissions'|trans({}, 'admin') }} <span class="fa-status-pill fa-status-pill--warning">{{ row.missingPermissions|length }}</span></h3>
+                            <p class="small mb-2">{{ row.missingPermissions|join(', ') }}</p>
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="checkbox" name="permissions[]" value="{{ row.name }}" id="perm_{{ row.name }}">
+                                <label class="form-check-label" for="perm_{{ row.name }}">{{ 'admin.system_roles.select_permissions'|trans({}, 'admin') }}</label>
+                            </div>
+                        {% endif %}
+                        {% if row.accounts > 0 %}
+                            <h3 class="fs-6">{{ 'admin.system_roles.accounts_lacking'|trans({}, 'admin') }} <span class="fa-status-pill fa-status-pill--warning">{{ row.accounts }}</span></h3>
+                            <p class="small mb-2">{{ row.sample|join(', ') }}{% if row.accounts > sample %}, … {{ row.accounts - sample }} {{ 'admin.system_roles.more'|trans({}, 'admin') }}{% endif %}</p>
+                            <div class="form-check mb-1">
+                                <input class="form-check-input" type="checkbox" name="accounts[]" value="{{ row.name }}" id="acc_{{ row.name }}">
+                                <label class="form-check-label" for="acc_{{ row.name }}">{{ 'admin.system_roles.select_accounts'|trans({}, 'admin') }}</label>
+                            </div>
+                        {% endif %}
+                    </div>
+                </section>
+            {% endfor %}
+            <button type="submit" class="fa-cyber-btn fa-cyber-btn--primary">{{ 'admin.system_roles.apply'|trans({}, 'admin') }}</button>
+        </form>
+    {% endif %}
+
+    <div class="mt-4">
+        <a href="{{ path('admin_data_repair_index') }}" class="fa-cyber-btn fa-cyber-btn--ghost">
+            <i class="fa-icon fa-icon--util-arrow-left" aria-hidden="true"></i>
+            {{ 'admin.data_repair.section.back_to_index'|trans({}, 'admin') }}
+        </a>
+    </div>
+</div>
+{% endblock %}

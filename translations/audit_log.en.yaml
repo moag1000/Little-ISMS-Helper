@@ -440,4 +440,5 @@ audit_log:
         tia_updated: 'Transfer impact assessment updated'
         user_top_management_self_granted: 'Top management self-granted (sole person of the organisation)'
         user_top_management_split_confirmed: 'Split of top management and user account confirmed'
+        system_roles_repaired: 'System roles completed'
         field_access_denied: 'Field access denied'
