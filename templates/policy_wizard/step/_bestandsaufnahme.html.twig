@@ -246,7 +246,7 @@
                                     {% for sug in suggested_topic_list|slice(0, 3) %}
                                         {% if sug.topic != 'sammelpolitik' %}
                                             <span class="fa-filter-chip" style="margin-right: 4px;">
-                                                {{ ('policy_wizard.topic.' ~ sug.topic)|trans({}, 'policy_wizard') }} ({{ (sug.confidence * 100)|round }}%)
+                                                {{ ('policy_wizard.topic.' ~ sug.topic)|trans({}, 'policy_wizard') }} ({{ (sug.confidence * 100)|fa_percent(0) }})
                                             </span>
                                         {% endif %}
                                     {% endfor %}

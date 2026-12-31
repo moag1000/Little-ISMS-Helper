@@ -97,11 +97,11 @@
     {% set analysis = item.analysis %}
     {% set _reuse_badge = '' %}
     {% if value.reuse_percentage >= 80 %}
-        {% set _reuse_badge %}<span class="badge badge-success">{{ value.reuse_percentage|round }}%</span>{% endset %}
+        {% set _reuse_badge %}<span class="badge badge-success">{{ value.reuse_percentage|fa_percent(0) }}</span>{% endset %}
     {% elseif value.reuse_percentage >= 50 %}
-        {% set _reuse_badge %}<span class="badge badge-warning">{{ value.reuse_percentage|round }}%</span>{% endset %}
+        {% set _reuse_badge %}<span class="badge badge-warning">{{ value.reuse_percentage|fa_percent(0) }}</span>{% endset %}
     {% else %}
-        {% set _reuse_badge = value.reuse_percentage|round ~ '%' %}
+        {% set _reuse_badge = value.reuse_percentage|fa_percent(0) %}
     {% endif %}
     {% set _cell_html2 %}<span class="badge badge-info">{{ (req.category ?? '—') }}</span>{% endset %}
     {% set _cell_html1 %}<strong>{{ req.requirementId }}</strong>{% endset %}
@@ -129,7 +129,7 @@
         {% endfor %}
     {% endif %}
     {% set _cell_html5 %}<strong>{{ value.estimated_hours_saved|fa_number(1) }}</strong>{% endset %}
-    {% set _cell_html4 %}<span class="badge badge-success">{{ value.reuse_percentage|round }}%</span>{% endset %}
+    {% set _cell_html4 %}<span class="badge badge-success">{{ value.reuse_percentage|fa_percent(0) }}</span>{% endset %}
     {% set _cell_html3 %}<strong>{{ req.requirementId }}</strong>{% endset %}
     {% set _qw_rows = _qw_rows|merge([[
         _cell_html3,
@@ -236,7 +236,7 @@
     { label: 'compliance.export_pdf.reuse.k_analyzed'|trans({}, 'compliance'),     value: total_requirements,                                tone: 'neutral' },
     { label: 'compliance.export_pdf.reuse.k_hours'|trans({}, 'compliance'),  value: total_time_savings|round(1),                       tone: 'success' },
     { label: 'compliance.export_pdf.reuse.k_days'|trans({}, 'compliance'),  value: total_days_savings|round(1),                       tone: 'success' },
-    { label: 'compliance.export_pdf.reuse.k_reuse'|trans({}, 'compliance'),     value: avg_reuse_percentage|round(1) ~ '%',
+    { label: 'compliance.export_pdf.reuse.k_reuse'|trans({}, 'compliance'),     value: avg_reuse_percentage|fa_percent,
       tone: avg_reuse_percentage >= 50 ? 'success' : (avg_reuse_percentage >= 30 ? 'warning' : 'danger') },
 ] %}
 {% set _sources = [

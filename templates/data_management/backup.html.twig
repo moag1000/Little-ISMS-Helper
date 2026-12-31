@@ -146,7 +146,7 @@
                                             {{ backup.filename }}
                                         </td>
                                         <td>{{ backup.created_at }}</td>
-                                        <td>{{ (backup.size / 1024 / 1024)|number_format(2) }} MB</td>
+                                        <td>{{ (backup.size / 1024 / 1024)|fa_number(2) }} MB</td>
                                         <td>
                                             <div class="btn-group btn-group-sm" role="group">
                                                 <button type="button" class="fa-cyber-btn fa-cyber-btn--ghost validate-backup" data-filename="{{ backup.filename }}" data-token="{{ csrf_token('data_backup_validate') }}">

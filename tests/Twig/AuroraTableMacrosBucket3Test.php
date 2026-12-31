@@ -95,7 +95,7 @@ final class AuroraTableMacrosBucket3Test extends KernelTestCase
         $output = $this->renderMatrixRag();
 
         // 92% → green cell
-        self::assertStringContainsString('92%', $output);
+        self::assertMatchesRegularExpression('/92[\x{a0} ]?%/u', $output);
         self::assertStringContainsString('fa-matrix-table__rate', $output);
     }
 

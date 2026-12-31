@@ -83,10 +83,10 @@
                     <tr class="fa-table__row">
                         <td class="fa-table__cell">{{ ('fte_tracking.source.' ~ source)|trans({}, 'fte_tracking') }}</td>
                         <td class="fa-table__cell fa-table__cell--num">{{ minutes }}</td>
-                        <td class="fa-table__cell fa-table__cell--num">{{ (minutes / 60)|number_format(1) }}</td>
+                        <td class="fa-table__cell fa-table__cell--num">{{ (minutes / 60)|fa_number(1) }}</td>
                         <td class="fa-table__cell fa-table__cell--num">
                             {% if total > 0 %}
-                                {{ ((minutes / total) * 100)|number_format(1) }}%
+                                {{ ((minutes / total) * 100)|fa_percent }}
                             {% else %}—{% endif %}
                         </td>
                     </tr>
@@ -128,7 +128,7 @@
                     <tr class="fa-table__row">
                         <td class="fa-table__cell">{{ monthKey }}</td>
                         <td class="fa-table__cell fa-table__cell--num">{{ minutes }}</td>
-                        <td class="fa-table__cell fa-table__cell--num">{{ (minutes / 60)|number_format(1) }}</td>
+                        <td class="fa-table__cell fa-table__cell--num">{{ (minutes / 60)|fa_number(1) }}</td>
                     </tr>
                     {% endfor %}
                 {% endblock %}

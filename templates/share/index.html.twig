@@ -63,7 +63,7 @@
                                 <li>
                                     <i class="fa-icon me-1 fa-icon--nav-document" aria-hidden="true"></i>
                                     {{ file.name }}
-                                    <small class="text-muted">({{ (file.size / 1024)|number_format(1) }} KB)</small>
+                                    <small class="text-muted">({{ (file.size / 1024)|fa_number(1) }} KB)</small>
                                 </li>
                                 {% endfor %}
                             </ul>

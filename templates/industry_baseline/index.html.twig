@@ -93,7 +93,7 @@
                                 <dt class="col-sm-5">{{ 'industry_baseline.field.preset_controls'|trans({}, 'industry_baseline') }}:</dt>
                                 <dd class="col-sm-7">{{ baseline.presetApplicableControls|length }}</dd>
                                 <dt class="col-sm-5">{{ 'industry_baseline.field.fte_saved'|trans({}, 'industry_baseline') }}:</dt>
-                                <dd class="col-sm-7"><strong class="text-success">{{ baseline.fteDaysSavedEstimate|number_format(1) }}</strong></dd>
+                                <dd class="col-sm-7"><strong class="text-success">{{ baseline.fteDaysSavedEstimate|fa_number(1) }}</strong></dd>
                             </dl>
                         {% endblock %}
                         {% block card_footer %}
