@@ -646,6 +646,23 @@ admin:
         note_title: 'Hinweis'
         note_message: 'Beispieldaten werden gezielt mit der aktuellen Organisation verknüpft und lassen sich später nur hier wieder entfernen (Ausnahme: command-basierte Imports wie TISAX/DORA, die über die CLI rückgängig gemacht werden müssen).'
 
+    system_roles:
+        title: 'Systemrollen prüfen'
+        subtitle: 'Zeigt, welche Standardrechte einer Systemrolle fehlen und welche Konten ihre Rolle tragen, ohne deren Rechtesatz zu haben. Ergänzt wird nur, was Sie ausdrücklich ankreuzen.'
+        card_hint: 'Fehlende Rechte und Rechtesätze'
+        warning: 'Ergänzen erweitert Zugriffe. Ein Recht, das früher bewusst entzogen wurde, kommt dabei zurück. Prüfen Sie die Liste, bevor Sie ankreuzen. Jede Ergänzung steht im Audit-Log.'
+        role: 'Rolle'
+        role_missing: 'Rolle fehlt, wird beim Ergänzen mit angelegt'
+        missing_permissions: 'Fehlende Standardrechte'
+        accounts_lacking: 'Konten ohne den Rechtesatz dieser Rolle'
+        complete: 'Vollständig'
+        nothing_missing: 'Alle Systemrollen haben ihre Standardrechte, alle Konten ihren Rechtesatz.'
+        select_permissions: 'Fehlende Rechte ergänzen'
+        select_accounts: 'Rechtesatz an die Konten geben'
+        apply: 'Ausgewählte ergänzen'
+        more: 'weitere'
+        nothing_selected: 'Nichts ausgewählt. Es wurde nichts geändert.'
+        done: 'Ergänzt: %permissions% Rechte an Rollen, %accounts% Konten mit Rechtesatz.'
     data_repair:
         title: 'Daten-Reparatur & Integrität'
         description: 'Datenintegritätsprobleme, Organisationszuweisungen und defekte Referenzen erkennen und beheben'

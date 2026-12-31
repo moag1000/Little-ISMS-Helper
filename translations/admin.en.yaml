@@ -630,6 +630,23 @@ admin:
         note_title: 'Note'
         note_message: 'Sample data is linked to the current organization and can only be removed here (exception: command-based imports like TISAX/DORA, which need CLI rollback).'
 
+    system_roles:
+        title: 'Check system roles'
+        subtitle: 'Shows which standard permissions a system role lacks and which accounts hold the role without its permission set. Only what you tick is added.'
+        card_hint: 'Missing permissions and permission sets'
+        warning: 'Adding widens access. A permission that was removed on purpose earlier comes back. Review the list before you tick. Every addition is written to the audit log.'
+        role: 'Role'
+        role_missing: 'Role is missing and is created when you add'
+        missing_permissions: 'Missing standard permissions'
+        accounts_lacking: 'Accounts without the permission set of this role'
+        complete: 'Complete'
+        nothing_missing: 'Every system role has its standard permissions and every account its permission set.'
+        select_permissions: 'Add missing permissions'
+        select_accounts: 'Give the permission set to the accounts'
+        apply: 'Add selected'
+        more: 'more'
+        nothing_selected: 'Nothing selected. Nothing was changed.'
+        done: 'Added: %permissions% permissions to roles, %accounts% accounts given their permission set.'
     data_repair:
         title: 'Data Repair & Integrity'
         description: 'Detect and fix data integrity issues, tenant assignment problems, and broken references'
