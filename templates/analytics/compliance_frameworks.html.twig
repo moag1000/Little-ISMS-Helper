@@ -81,7 +81,7 @@
                                         {% if framework.compliance_percentage >= 80 %}text-success
                                         {% elseif framework.compliance_percentage >= 50 %}text-warning
                                         {% else %}text-danger{% endif %}
-                                    ">{{ framework.compliance_percentage }}%</h4>
+                                    ">{{ framework.compliance_percentage|fa_percent }}</h4>
                                     <small class="text-muted">{{ framework.fulfilled }}/{{ framework.applicable }}</small>
                                 </div>
                             </div>

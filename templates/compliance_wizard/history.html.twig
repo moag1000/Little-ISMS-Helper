@@ -91,7 +91,7 @@
                             {% for session in sessions %}
                                 <option value="{{ session.id }}">
                                     {{ session.completedAt|fa_datetime }}
-                                    — {{ session.overallScore }}%
+                                    — {{ session.overallScore|fa_percent }}
                                     {% if session.user %}({{ session.user.email }}){% endif %}
                                 </option>
                             {% endfor %}
@@ -109,7 +109,7 @@
                                 <option value="{{ session.id }}"
                                     {% if loop.first %}selected{% endif %}>
                                     {{ session.completedAt|fa_datetime }}
-                                    — {{ session.overallScore }}%
+                                    — {{ session.overallScore|fa_percent }}
                                     {% if session.user %}({{ session.user.email }}){% endif %}
                                 </option>
                             {% endfor %}
@@ -155,7 +155,7 @@
                                 </td>
                                 <td class="fa-table__cell fa-table__cell--num">
                                     <span class="fw-bold {% if session.overallScore >= 80 %}text-success{% elseif session.overallScore >= 60 %}text-warning{% else %}text-danger{% endif %}">
-                                        {{ session.overallScore }}%
+                                        {{ session.overallScore|fa_percent }}
                                     </span>
                                 </td>
                                 <td class="fa-table__cell">

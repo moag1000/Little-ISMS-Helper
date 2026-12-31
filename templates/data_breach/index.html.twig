@@ -56,22 +56,22 @@
                 {% if score >= 80 %}text-success
                 {% elseif score >= 60 %}text-warning
                 {% else %}text-danger{% endif %}">
-                {{ score }}%
+                {{ score|fa_percent }}
             </div>
             <div class="row mt-4">
                 <div class="col-md-4">
                     <small class="text-muted">{{ 'privacy.data_breach.score.notification_compliance'|trans({}, 'privacy') }}</small>
-                    <h4>{{ compliance_score.notification_compliance }}%</h4>
+                    <h4>{{ compliance_score.notification_compliance|fa_percent }}</h4>
                 </div>
                 <div class="col-md-4">
                     <small class="text-muted">{{ 'privacy.data_breach.score.timeliness'|trans({}, 'privacy') }}</small>
                     <h4 class="{% if compliance_score.timeliness_score < 80 %}text-danger{% else %}text-success{% endif %}">
-                        {{ compliance_score.timeliness_score }}%
+                        {{ compliance_score.timeliness_score|fa_percent }}
                     </h4>
                 </div>
                 <div class="col-md-4">
                     <small class="text-muted">{{ 'privacy.data_breach.score.completeness'|trans({}, 'privacy') }}</small>
-                    <h4>{{ compliance_score.completeness_score }}%</h4>
+                    <h4>{{ compliance_score.completeness_score|fa_percent }}</h4>
                 </div>
             </div>
             <p class="text-muted mt-3">

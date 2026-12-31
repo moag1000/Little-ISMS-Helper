@@ -13,7 +13,7 @@
                 <div class="small">{{ source.title }}</div>
             </div>
             <div class="text-end">
-                <div><strong>{{ mapping.mappingPercentage }}%</strong> {{ 'compliance_inheritance.source.mapping'|trans({}, 'compliance_inheritance') }}</div>
+                <div><strong>{{ mapping.mappingPercentage|fa_percent }}</strong> {{ 'compliance_inheritance.source.mapping'|trans({}, 'compliance_inheritance') }}</div>
                 <div class="small text-muted">
                     {{ ('compliance_inheritance.confidence.' ~ mapping.confidence)|trans({}, 'compliance_inheritance') }}
                 </div>

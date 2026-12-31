@@ -1837,7 +1837,7 @@ asset:
         updated: Asset aktualisiert
         deleted: Asset gelöscht
     bulk_delete:
-        success: '%count% Assets gelöscht'
+        success: '%count% Asset gelöscht|%count% Assets gelöscht'
         no_items: 'Keine Assets zum Löschen ausgewählt'
 interested_party:
     success:

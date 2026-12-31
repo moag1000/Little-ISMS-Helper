@@ -112,7 +112,7 @@
 {% endfor %}
 
 {# Controls table #}
-{% set _cell_html5 %}<strong>{{ control_percentage }}%</strong>{% endset %}
+{% set _cell_html5 %}<strong>{{ control_percentage|fa_percent }}</strong>{% endset %}
 {% set _cell_html4 %}<strong style="color:var(--danger);">{{ control_stats.not_started }}</strong>{% endset %}
 {% set _cell_html3 %}<strong style="color:var(--warning);">{{ control_stats.in_progress }}</strong>{% endset %}
 {% set _cell_html2 %}<strong style="color:var(--success);">{{ control_stats.implemented }}</strong>{% endset %}

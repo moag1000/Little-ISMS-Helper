@@ -385,7 +385,7 @@ class RoleDashboardService
                 'security' => $compliance . '% implementiert',
                 'compliance' => $compliance . '% konform',
                 'risk' => $riskAppetite['compliance_score'] . '% Appetit',
-                'operations' => ($stats['incidents_open'] ?? 0) . ' offene Vorfälle',
+                'operations' => ($stats['incidents_open'] ?? 0) . (($stats['incidents_open'] ?? 0) === 1 ? ' offener Vorfall' : ' offene Vorfälle'),
             ],
         ];
     }

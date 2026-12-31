@@ -60,7 +60,7 @@
                                 {% if category.score >= 80 %}text-success
                                 {% elseif category.score >= 60 %}text-warning
                                 {% else %}text-danger{% endif %}">
-                                {{ category.score }}%
+                                {{ category.score|fa_percent }}
                             </div>
                             {% import '_components/_status_vocabulary.html.twig' as _status %}
                             {{ _status.pill('compliance_result', category.status, ('wizard.status.' ~ category.status)|trans({}, 'wizard')) }}

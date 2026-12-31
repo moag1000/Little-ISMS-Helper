@@ -5,7 +5,7 @@ business_process:
   new: Neuer Geschäftsprozess
   edit: Geschäftsprozess bearbeiten
   bia:
-    title: Business Impact Analysis
+    title: Business-Impact-Analyse
     section:
       financial_impact: Finanzielle Auswirkungen
       impact_assessment: Impact-Bewertung

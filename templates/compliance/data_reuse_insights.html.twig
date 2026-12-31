@@ -114,7 +114,7 @@
                         {% endfor %}
                     </td>
                     <td class="text-center">
-                        <span class="{{ badge_score(element.qualityScore, 80, 60) }}">{{ element.qualityScore }}%</span>
+                        <span class="{{ badge_score(element.qualityScore, 80, 60) }}">{{ element.qualityScore|fa_percent }}</span>
                     </td>
                 </tr>
                 {% else %}

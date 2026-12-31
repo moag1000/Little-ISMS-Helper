@@ -41,10 +41,10 @@
                     {% set delta = diff.score_delta %}
                     <div class="display-6 fw-bold
                         {% if delta > 0 %}text-success{% elseif delta < 0 %}text-danger{% else %}text-secondary{% endif %}">
-                        {{ delta > 0 ? '+' : '' }}{{ delta }}%
+                        {{ delta > 0 ? '+' : '' }}{{ delta|fa_percent }}
                     </div>
                     <div class="text-muted small mt-1">
-                        {{ diff.from_score }}% → {{ diff.to_score }}%
+                        {{ diff.from_score|fa_percent }} → {{ diff.to_score|fa_percent }}
                     </div>
                 </div>
             </div>
@@ -92,7 +92,7 @@
                         <dt class="col-5">{{ 'wizard.history.field.user'|trans({}, 'wizard') }}</dt>
                         <dd class="col-7">{{ from_session.user ? from_session.user.email : '—' }}</dd>
                         <dt class="col-5">{{ 'wizard.history.field.score'|trans({}, 'wizard') }}</dt>
-                        <dd class="col-7">{{ from_session.overallScore }}%</dd>
+                        <dd class="col-7">{{ from_session.overallScore|fa_percent }}</dd>
                     </dl>
                 </div>
             </div>
@@ -110,7 +110,7 @@
                         <dt class="col-5">{{ 'wizard.history.field.user'|trans({}, 'wizard') }}</dt>
                         <dd class="col-7">{{ to_session.user ? to_session.user.email : '—' }}</dd>
                         <dt class="col-5">{{ 'wizard.history.field.score'|trans({}, 'wizard') }}</dt>
-                        <dd class="col-7">{{ to_session.overallScore }}%</dd>
+                        <dd class="col-7">{{ to_session.overallScore|fa_percent }}</dd>
                     </dl>
                 </div>
             </div>

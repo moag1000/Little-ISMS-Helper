@@ -82,7 +82,7 @@
     <div class="stats-bar">
         <div class="stat-item">
             <div class="stat-label">{{ 'compliance.label.compliance'|trans({}, 'compliance') }}</div>
-            <div class="stat-value">{{ dashboard.compliance_percentage }}%</div>
+            <div class="stat-value">{{ dashboard.compliance_percentage|fa_percent }}</div>
         </div>
         <div class="stat-item">
             <div class="stat-label">{{ 'compliance.label.requirements'|trans({}, 'compliance') }}</div>
@@ -421,7 +421,7 @@
                                         size: 'sm',
                                         class: 'progress-mini',
                                     }) }}
-                                    <span class="percentage">{{ fulfillment.fulfillmentPercentage }}%</span>
+                                    <span class="percentage">{{ fulfillment.fulfillmentPercentage|fa_percent }}</span>
                                     {% if requirement.hasDetailedRequirements() %}
                                         <span class="expand-icon" data-toggle-target="expandIcon">▼</span>
                                     {% endif %}
@@ -447,7 +447,7 @@
                                                         size: 'sm',
                                                         class: 'progress-mini',
                                                     }) }}
-                                                    <span class="percentage-small">{{ detailedFulfillment.fulfillmentPercentage }}%</span>
+                                                    <span class="percentage-small">{{ detailedFulfillment.fulfillmentPercentage|fa_percent }}</span>
                                                 </div>
                                             </div>
                                         {% endfor %}

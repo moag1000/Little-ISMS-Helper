@@ -185,7 +185,7 @@ scheduled_report:
         summary:
             metric: 'Kennzahl'
             value: 'Wert'
-            items: '%count% Einträge'
+            items: '%count% Eintrag|%count% Einträge'
         asset:
             id: 'ID'
             name: 'Name'

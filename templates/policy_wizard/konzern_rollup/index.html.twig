@@ -203,9 +203,9 @@
                                             <td class="fa-table__cell">
                                                 {% if action.due_in_seconds is not null %}
                                                     {% if action.due_in_seconds < 0 %}
-                                                        <span class="text-danger fw-bold">{{ ((-action.due_in_seconds) / 3600)|round(1) }}h overdue</span>
+                                                        <span class="text-danger fw-bold">{{ ((-action.due_in_seconds) / 3600)|fa_number(1) }}h overdue</span>
                                                     {% else %}
-                                                        <span>{{ (action.due_in_seconds / 3600)|round(1) }}h</span>
+                                                        <span>{{ (action.due_in_seconds / 3600)|fa_number(1) }}h</span>
                                                     {% endif %}
                                                 {% else %}
                                                     <span class="text-muted">—</span>
@@ -343,7 +343,7 @@
                                                     </svg>
                                                 </td>
                                                 <td class="fa-table__cell fa-table__cell--num">
-                                                    <span class="fw-bold">{{ row.latest_score }}%</span>
+                                                    <span class="fw-bold">{{ row.latest_score|fa_percent }}</span>
                                                 </td>
                                                 <td class="fa-table__cell">
                                                     {% if row.direction == 'up' %}

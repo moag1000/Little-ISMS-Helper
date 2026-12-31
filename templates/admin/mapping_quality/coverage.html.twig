@@ -53,7 +53,7 @@
                                     <div class="small text-muted">{{ r.source_total }} {{ 'admin.mapping_quality.coverage.items'|trans({}, 'admin') }}</div>
                                 </td>
                                 <td class="fa-table__cell fa-table__cell--num">
-                                    <span class="fw-bold text-{{ covClass }}">{{ r.coverage_pct }}%</span>
+                                    <span class="fw-bold text-{{ covClass }}">{{ r.coverage_pct|fa_percent }}</span>
                                     <div class="small text-muted">{{ r.covered }} / {{ r.source_total }}</div>
                                     {% if r.in_review > 0 %}
                                         <div class="small text-muted">{{ 'admin.mapping_quality.col.in_review'|trans({'%count%': r.in_review}, 'admin') }}</div>

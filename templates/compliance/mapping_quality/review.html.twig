@@ -181,7 +181,7 @@
         {% block card_body %}
             {% import '_components/_fa_alert.html.twig' as _fa_alert %}
             {% if gap_summary %}
-                {% set _body_html %}<strong>{{ 'mapping_review.gap.total_impact'|trans({}, 'compliance') }}:</strong> {{ gap_summary.total_impact }}% | <strong>{{ 'mapping_review.gap.total_effort'|trans({}, 'compliance') }}:</strong> {{ gap_summary.total_effort }}h | <strong>{{ 'mapping_review.gap.high_confidence'|trans({}, 'compliance') }}:</strong> {{ gap_summary.high_confidence_gaps }}/{{ gap_summary.total_gaps }}{% endset %}
+                {% set _body_html %}<strong>{{ 'mapping_review.gap.total_impact'|trans({}, 'compliance') }}:</strong> {{ gap_summary.total_impact|fa_percent }} | <strong>{{ 'mapping_review.gap.total_effort'|trans({}, 'compliance') }}:</strong> {{ gap_summary.total_effort }}h | <strong>{{ 'mapping_review.gap.high_confidence'|trans({}, 'compliance') }}:</strong> {{ gap_summary.high_confidence_gaps }}/{{ gap_summary.total_gaps }}{% endset %}
                 {{ _fa_alert.render({ variant: 'warning', body: _body_html }) }}
             {% endif %}
 
@@ -230,7 +230,7 @@
                     <div class="mt-2">
                         <small class="text-muted">
                             {{ 'mapping_review.gap.effort'|trans({}, 'compliance') }}: {{ gap.estimatedEffort }}h |
-                            {{ 'mapping_review.gap.confidence'|trans({}, 'compliance') }}: {{ gap.confidence }}% |
+                            {{ 'mapping_review.gap.confidence'|trans({}, 'compliance') }}: {{ gap.confidence|fa_percent }} |
                             {{ 'mapping_review.gap.source'|trans({}, 'compliance') }}: {{ gap.identificationSource }}
                         </small>
                     </div>

@@ -75,7 +75,7 @@
                             {% if result.overall_score >= 80 %}text-success
                             {% elseif result.overall_score >= 60 %}text-warning
                             {% else %}text-danger{% endif %}">
-                            {{ result.overall_score }}%
+                            {{ result.overall_score|fa_percent }}
                         </div>
                         {% import '_components/_status_vocabulary.html.twig' as _status %}
                         {{ _status.pill('compliance_result', result.status, ('wizard.status.' ~ result.status)|trans({}, 'wizard')) }}
@@ -137,7 +137,7 @@
                                 {% set score = result.categories[cat_key].score %}
                                 <div class="d-flex align-items-center justify-content-center">
                                     {{ _fa_progress.render({ value: score, tone: score >= 80 ? 'success' : (score >= 60 ? 'warning' : 'danger'), size: 'sm', class: 'me-2' }) }}
-                                    <span class="{% if score >= 80 %}text-success{% elseif score >= 60 %}text-warning{% else %}text-danger{% endif %} fw-semibold">{{ score }}%</span>
+                                    <span class="{% if score >= 80 %}text-success{% elseif score >= 60 %}text-warning{% else %}text-danger{% endif %} fw-semibold">{{ score|fa_percent }}</span>
                                 </div>
                             {% else %}
                                 <span class="text-muted">—</span>
@@ -153,7 +153,7 @@
                         {% for key, result in results %}
                         <th scope="col" class="fa-table__cell fa-table__cell--center">
                             <span class="fs-5 fw-bold {% if result.overall_score >= 80 %}text-success{% elseif result.overall_score >= 60 %}text-warning{% else %}text-danger{% endif %}">
-                                {{ result.overall_score }}%
+                                {{ result.overall_score|fa_percent }}
                             </span>
                         </th>
                         {% endfor %}
@@ -196,15 +196,15 @@
 
             <div class="row">
                 <div class="col-md-4 text-center mb-3">
-                    <div class="display-5 fw-bold text-primary">{{ avg_score }}%</div>
+                    <div class="display-5 fw-bold text-primary">{{ avg_score|fa_percent }}</div>
                     <p class="text-muted mb-0">{{ 'wizard.average_compliance'|trans({}, 'wizard') }}</p>
                 </div>
                 <div class="col-md-4 text-center mb-3">
-                    <div class="display-5 fw-bold text-success">{{ best_score }}%</div>
+                    <div class="display-5 fw-bold text-success">{{ best_score|fa_percent }}</div>
                     <p class="text-muted mb-0">{{ 'wizard.best_framework'|trans({}, 'wizard') }}: {{ best_framework }}</p>
                 </div>
                 <div class="col-md-4 text-center mb-3">
-                    <div class="display-5 fw-bold text-danger">{{ worst_score }}%</div>
+                    <div class="display-5 fw-bold text-danger">{{ worst_score|fa_percent }}</div>
                     <p class="text-muted mb-0">{{ 'wizard.needs_attention'|trans({}, 'wizard') }}: {{ worst_framework }}</p>
                 </div>
             </div>

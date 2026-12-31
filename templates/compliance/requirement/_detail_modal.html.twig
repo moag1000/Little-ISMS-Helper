@@ -49,7 +49,7 @@
         {% if fulfillment %}
             <div class="fa-drawer__kv">
                 <span class="label">{{ 'compliance.requirement.col.fulfillment'|trans({}, 'compliance') }}</span>
-                <span>{{ fulfillment.fulfillmentPercentage }}% · {{ ('compliance.fulfillment_rule.status.' ~ fulfillment.status)|trans({}, 'compliance') }}</span>
+                <span>{{ fulfillment.fulfillmentPercentage|fa_percent }} · {{ ('compliance.fulfillment_rule.status.' ~ fulfillment.status)|trans({}, 'compliance') }}</span>
             </div>
         {% endif %}
         {% if maturity.current is not null or maturity.target is not null %}

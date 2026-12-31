@@ -154,7 +154,7 @@
                             </td>
                             {# Type badge #}
                             <td>
-                                {% include '_components/_badge.html.twig' with { variant: mapping.mappingBadgeClass, content: mapping.mappingType } %}
+                                {% include '_components/_badge.html.twig' with { variant: mapping.mappingBadgeClass, content: ('compliance.mapping.help.types.' ~ mapping.mappingType)|trans({}, 'compliance') } %}
                             </td>
                             {# Percentage progress bar #}
                             <td>
@@ -162,7 +162,7 @@
                             </td>
                             {# Confidence badge #}
                             <td>
-                                {% include '_components/_badge.html.twig' with { variant: 'secondary', content: mapping.confidence } %}
+                                {% include '_components/_badge.html.twig' with { variant: 'secondary', content: ('compliance.mapping.help.confidence.' ~ mapping.confidence)|trans({}, 'compliance') } %}
                             </td>
                             {# Relationship badge + tooltip #}
                             <td>

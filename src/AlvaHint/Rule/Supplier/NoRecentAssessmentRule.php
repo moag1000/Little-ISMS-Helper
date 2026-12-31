@@ -78,8 +78,8 @@ final class NoRecentAssessmentRule extends AbstractAlvaHintRule
                 ? 'supplier.no_recent_assessment.body_with_last'
                 : 'supplier.no_recent_assessment.body_never',
             bodyTranslationParams: $monthsAgo !== null
-                ? ['%months%' => $monthsAgo, '%criticality%' => (string) $entity->getCriticality()]
-                : ['%criticality%' => (string) $entity->getCriticality()],
+                ? ['%months%' => $monthsAgo, '%criticality%' => new \Symfony\Component\Translation\TranslatableMessage('supplier.criticality.' . (string) $entity->getCriticality(), [], 'suppliers')]
+                : ['%criticality%' => new \Symfony\Component\Translation\TranslatableMessage('supplier.criticality.' . (string) $entity->getCriticality(), [], 'suppliers')],
             translationDomain: 'alva',
             variant: 'warning',
             priorityTier: 2,

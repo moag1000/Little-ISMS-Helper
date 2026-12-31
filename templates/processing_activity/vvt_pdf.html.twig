@@ -455,7 +455,7 @@
                 <tr>
                     <td>{{ 'processing_activity.pdf.completeness'|trans({}, 'privacy') }}</td>
                     <td>
-                        {{ pa.completeness_percentage }}%
+                        {{ pa.completeness_percentage|fa_percent }}
                         {% if pa.is_complete %}
                             <span class="badge badge-success">{{ 'processing_activity.pdf.complete'|trans({}, 'privacy') }}</span>
                         {% else %}

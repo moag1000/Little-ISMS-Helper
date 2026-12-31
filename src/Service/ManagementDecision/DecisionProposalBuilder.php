@@ -305,7 +305,7 @@ class DecisionProposalBuilder
             $this->t('proposal.supplier_risk.body', [
                 '%name%' => (string) $supplier->getName(),
                 '%classification%' => $supplier->getOutsourcingClassification() ?? $none,
-                '%criticality%' => $supplier->getCriticality() ?? $none,
+                '%criticality%' => $supplier->getCriticality() !== null ? $this->translator->trans('supplier.criticality.' . $supplier->getCriticality(), [], 'suppliers', $locale) : $none,
                 '%impact%' => $supplier->getRiskBearingCapacityImpact() ?? $none,
             ], $locale),
             'Supplier',

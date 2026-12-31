@@ -76,7 +76,7 @@
                                     </p>
                                     {{ _fa_progress.render({ value: framework.coverage_percent, tone: bar_variant, size: 'sm', label: framework.label }) }}
                                     <p class="small mb-0 mt-2">
-                                        <strong>{{ framework.coverage_percent }}%</strong>
+                                        <strong>{{ framework.coverage_percent|fa_percent }}</strong>
                                         {{ 'policy_wizard.result.cross_coverage.coverage_percent'|trans }}
                                     </p>
                                     {% if framework.covered_refs|length > 0 %}

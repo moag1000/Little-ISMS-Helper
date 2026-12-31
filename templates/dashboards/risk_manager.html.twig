@@ -125,7 +125,7 @@
                 {% block card_body %}
                     <div class="text-center mb-3">
                         <div class="display-5 {% if dashboard.risk_appetite.compliance_score >= 80 %}text-success{% elseif dashboard.risk_appetite.compliance_score >= 60 %}text-warning{% else %}text-danger{% endif %}">
-                            {{ dashboard.risk_appetite.compliance_score }}%
+                            {{ dashboard.risk_appetite.compliance_score|fa_percent }}
                         </div>
                         <small class="text-muted">{{ 'risk_manager.appetite_score'|trans({}, 'dashboards') }}</small>
                     </div>

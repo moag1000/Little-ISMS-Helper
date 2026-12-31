@@ -200,7 +200,7 @@
 
     {# Overall Score #}
     <div class="score-box {{ result.status }}">
-        <div class="score">{{ result.overall_score }}%</div>
+        <div class="score">{{ result.overall_score|fa_percent }}</div>
         <div class="status">
             {{ ('wizard.status.' ~ result.status)|trans({}, 'wizard') }}
         </div>
@@ -210,7 +210,7 @@
     <h2>{{ 'pdf.report.summary_heading'|trans({}, 'compliance_wizard') }}</h2>
     <p>
         {{ 'pdf.report.summary_scope'|trans({'%count%': result.categories|length, '%framework%': config.name}, 'compliance_wizard') }}
-        {{ 'pdf.report.summary_score'|trans({}, 'compliance_wizard') }} <strong>{{ result.overall_score }}%</strong>.
+        {{ 'pdf.report.summary_score'|trans({}, 'compliance_wizard') }} <strong>{{ result.overall_score|fa_percent }}</strong>.
         {% if result.critical_gap_count > 0 %}
         <strong style="color: var(--danger);">{{ result.critical_gap_count }}</strong> {{ 'pdf.report.summary_critical_gaps'|trans({}, 'compliance_wizard') }}
         {% else %}
@@ -234,7 +234,7 @@
             {% for key, category in result.categories %}
             <tr>
                 <td><strong>{{ category.name|trans({}, 'wizard') }}</strong></td>
-                <td>{{ category.score }}%</td>
+                <td>{{ category.score|fa_percent }}</td>
                 <td>
                     <div class="progress-bar">
                         <div class="fill {% if category.score >= 80 %}success{% elseif category.score >= 60 %}warning{% else %}danger{% endif %}"
@@ -275,7 +275,7 @@
     <h2>{{ 'pdf.report.detailed_heading'|trans({}, 'compliance_wizard') }}</h2>
 
     {% for key, category in result.categories %}
-    <h3>{{ category.name|trans({}, 'wizard') }} - {{ category.score }}%</h3>
+    <h3>{{ category.name|trans({}, 'wizard') }} - {{ category.score|fa_percent }}</h3>
 
     <table class="data-table">
         <thead>
@@ -294,7 +294,7 @@
                     <br><small style="color: var(--danger);">{{ 'pdf.report.gap'|trans({}, 'compliance_wizard') }}: {{ item.gap.title|trans({}, item.gap.translation_domain|default(item.translation_domain|default(_wd))) }}</small>
                     {% endif %}
                 </td>
-                <td>{{ item.score }}%</td>
+                <td>{{ item.score|fa_percent }}</td>
                 <td>
                     <span class="badge {% if item.score >= 80 %}success{% elseif item.score >= 50 %}warning{% else %}danger{% endif %}">
                         {{ ('wizard.status.' ~ item.status)|trans({}, 'wizard') }}

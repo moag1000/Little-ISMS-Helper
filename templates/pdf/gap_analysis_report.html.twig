@@ -102,8 +102,8 @@
 {# ── Compliance Scores Comparison rows ────────────────────────────────── #}
 {% set _comp_diff = weighted_compliance_score - compliance_score %}
 {% set _diff_color = _comp_diff < 0 ? 'var(--danger-strong)' : (_comp_diff > 0 ? 'var(--success-strong)' : 'var(--fg-2)') %}
-{% set _cell_html2 %}<span style="color:{{ _diff_color }};font-weight:700;">{{ (_comp_diff > 0 ? '+' : '') }}{{ _comp_diff }}%</span>{% endset %}
-{% set _cell_html1 %}<strong>{{ weighted_compliance_score }}%</strong>{% endset %}
+{% set _cell_html2 %}<span style="color:{{ _diff_color }};font-weight:700;">{{ (_comp_diff > 0 ? '+' : '') }}{{ _comp_diff|fa_percent }}</span>{% endset %}
+{% set _cell_html1 %}<strong>{{ weighted_compliance_score|fa_percent }}</strong>{% endset %}
 {% set _comp_rows = [
     [
         'compliance.export_pdf.gap.compliance_score'|trans({}, 'compliance'),
@@ -326,7 +326,7 @@
     {% set fulfillmentPct = gapFulfillment ? gapFulfillment.fulfillmentPercentage : 0 %}
     {% set _prio = requirement.priority|default('medium') %}
     {% set _ful_color = fulfillmentPct >= 80 ? 'var(--success-strong)' : (fulfillmentPct >= 50 ? 'var(--warning-strong)' : 'var(--danger-strong)') %}
-    {% set _cell_html32 %}<strong style="color:{{ _ful_color }};">{{ fulfillmentPct }}%</strong>{% endset %}
+    {% set _cell_html32 %}<strong style="color:{{ _ful_color }};">{{ fulfillmentPct|fa_percent }}</strong>{% endset %}
     {% set _cell_html31 %}<span class="badge badge-{{ _prio }}">{{ ('compliance.export_pdf.common.priority.' ~ _prio)|trans({}, 'compliance') }}</span>{% endset %}
     {% set _cell_html30 %}<strong>{{ requirement.requirementId }}</strong>{% endset %}
     {% set _gap_rows = _gap_rows|merge([[

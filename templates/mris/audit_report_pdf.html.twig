@@ -271,7 +271,7 @@
                         <td><strong>{{ key }}</strong></td>
                         <td class="small">{{ dim.source }}</td>
                         <td class="num">{{ dim.value }}</td>
-                        <td class="num">{{ dim.weight }} %</td>
+                        <td class="num">{{ dim.weight|fa_percent }}</td>
                         <td class="num"><strong>{{ dim.contribution }}</strong></td>
                     </tr>
                 {% endfor %}
@@ -299,7 +299,7 @@
             <tr>
                 <td>{{ row.label }}</td>
                 <td class="num">{{ row.count }}</td>
-                <td class="num">{{ row.share }} %</td>
+                <td class="num">{{ row.share|fa_percent }}</td>
             </tr>
         {% endfor %}
         <tr>
@@ -440,7 +440,7 @@
         </tr>
         <tr>
             <td><strong>{{ 'mris.audit_report.ai_col.avg_completeness'|trans({}, 'mris') }}</strong></td>
-            <td class="num"><strong>{{ ai_inventory.avg_completeness }} %</strong></td>
+            <td class="num"><strong>{{ ai_inventory.avg_completeness|fa_percent }}</strong></td>
         </tr>
     </tbody>
 </table>

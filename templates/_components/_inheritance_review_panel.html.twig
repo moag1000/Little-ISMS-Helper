@@ -13,7 +13,7 @@
 
     {{ include('_components/_inheritance_source_card.html.twig', { log: log }) }}
 
-    {% set _body_html %}<strong>{{ 'compliance_inheritance.panel.suggested'|trans({}, 'compliance_inheritance') }}:</strong> {{ log.suggestedPercentage }}%{% endset %}
+    {% set _body_html %}<strong>{{ 'compliance_inheritance.panel.suggested'|trans({}, 'compliance_inheritance') }}:</strong> {{ log.suggestedPercentage|fa_percent }}{% endset %}
     {{ _fa_alert.render({ variant: 'info', body: _body_html }) }}
 
     {% if is_granted('ROLE_MANAGER') and log.isPendingReview() %}

@@ -126,7 +126,7 @@
                                                 </div>
                                                 {{ _fa_progress.render({ value: wizard.score, tone: wizard.color, class: 'mb-2' }) }}
                                                 <div class="d-flex justify-content-between align-items-center">
-                                                    <small class="text-muted">{{ wizard.score }}% {{ 'welcome.wizards.complete'|trans({}, 'welcome') }}</small>
+                                                    <small class="text-muted">{{ wizard.score|fa_percent }} {{ 'welcome.wizards.complete'|trans({}, 'welcome') }}</small>
                                                     {% if wizard.critical_gaps > 0 %}
                                                         {% include '_components/_badge.html.twig' with {
                                                             variant: 'danger',

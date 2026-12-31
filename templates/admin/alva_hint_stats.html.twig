@@ -60,7 +60,7 @@
                                 <td class="fa-table__cell fa-table__cell--num">{{ row.total }}</td>
                                 <td class="fa-table__cell fa-table__cell--num">{{ row.snoozed }}</td>
                                 <td class="fa-table__cell fa-table__cell--num">{{ row.distinctUsers }}</td>
-                                <td class="fa-table__cell fa-table__cell--num">{{ row.dismissRate }} %</td>
+                                <td class="fa-table__cell fa-table__cell--num">{{ row.dismissRate|fa_percent }}</td>
                             </tr>
                         {% endfor %}
                     {% endblock %}

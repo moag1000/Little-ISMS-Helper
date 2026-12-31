@@ -16,6 +16,8 @@ use Twig\TwigFilter;
  *   {{ 3.5|fa_number(1) }}      → "3,5" (de)        "3.5" (en)
  *   {{ x|fa_money(2, 'de') }}   → a report that is German whatever the reader's language (authority reports)
  *
+ *   {{ 65.43|fa_percent }}      → "65,4 %" (de)     "65.4 %" (en); {{ 65|fa_percent }} → "65 %"
+ *
  * `number_format(…, '.', ',')` in a template is always one language's separators: on a German page it printed "3.5" days.
  */
 final class NumberFormatExtension extends AbstractExtension
@@ -29,6 +31,7 @@ final class NumberFormatExtension extends AbstractExtension
         return [
             new TwigFilter('fa_money', $this->money(...)),
             new TwigFilter('fa_number', $this->number(...)),
+            new TwigFilter('fa_percent', $this->percent(...)),
         ];
     }
 
@@ -53,6 +56,19 @@ final class NumberFormatExtension extends AbstractExtension
         $formatter->setAttribute(\NumberFormatter::MAX_FRACTION_DIGITS, $decimals);
 
         return (string) $formatter->format((float) $value);
+    }
+
+    /** A percentage in the notation of the page: "65,4 %" (de), "65.4 %" (en); a whole value has no decimals ("65 %"). */
+    public function percent(mixed $value, int $maxDecimals = 1, ?string $locale = null): string
+    {
+        if (!is_numeric($value)) {
+            return '';
+        }
+        $formatter = new \NumberFormatter($this->locale($locale), \NumberFormatter::DECIMAL);
+        $formatter->setAttribute(\NumberFormatter::MIN_FRACTION_DIGITS, 0);
+        $formatter->setAttribute(\NumberFormatter::MAX_FRACTION_DIGITS, $maxDecimals);
+
+        return $formatter->format((float) $value) . "\u{a0}%";
     }
 
     private function locale(?string $explicit): string

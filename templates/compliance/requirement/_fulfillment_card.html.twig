@@ -77,16 +77,16 @@
                         <span class="text-nowrap">{{ row.applicable ? (row.value ~ ' %') : 'compliance.fulfillment_rule.why.excluded'|trans({}, 'compliance') }}</span>
                     {% elseif row.type == 'mapping' %}
                         <a href="{{ path('app_compliance_requirement_show', {id: row.id}) }}"><code>{{ row.framework }} {{ row.ref }}</code> {{ row.label }}</a>
-                        <span class="text-nowrap" title="{{ 'compliance.fulfillment_rule.why.mapping_formula'|trans({'%source%': row.source_value, '%mapping%': row.mapping_percentage}, 'compliance') }}">{{ row.value }} %</span>
+                        <span class="text-nowrap" title="{{ 'compliance.fulfillment_rule.why.mapping_formula'|trans({'%source%': row.source_value, '%mapping%': row.mapping_percentage}, 'compliance') }}">{{ row.value|fa_percent }}</span>
                     {% elseif row.type == 'record' %}
                         {% if row.route %}<a href="{{ path(row.route) }}">{% else %}<span>{% endif %}<code>{{ row.ref }}</code> {{ row.label|trans({}, row.domain) }}{% if row.route %}</a>{% else %}</span>{% endif %}
-                        <span class="text-nowrap">{{ row.value }} %</span>
+                        <span class="text-nowrap">{{ row.value|fa_percent }}</span>
                     {% elseif row.type == 'audit' %}
                         <a href="{{ path('app_audit_checklist', {id: row.id}) }}"><code>{{ row.ref }}</code> {{ 'compliance.fulfillment_rule.why.audit_row'|trans({'%status%': ('verification_status.' ~ row.status)|trans({}, 'audits'), '%date%': row.verified_at|fa_date}, 'compliance') }}</a>
-                        <span class="text-nowrap">≤ {{ row.value }} %</span>
+                        <span class="text-nowrap">≤ {{ row.value|fa_percent }}</span>
                     {% elseif row.type == 'maturity' %}
                         <span>{{ 'compliance.fulfillment_rule.why.maturity_level'|trans({'%level%': row.level}, 'compliance') }}</span>
-                        <span class="text-nowrap">{{ row.value }} %</span>
+                        <span class="text-nowrap">{{ row.value|fa_percent }}</span>
                     {% endif %}
                 </li>
             {% endfor %}
@@ -137,7 +137,7 @@
             <div class="mb-3">
                 <label for="fulfillmentSlider" class="form-label d-flex justify-content-between">
                     <strong>{{ 'compliance.fulfillment_rule.field.manual_percentage'|trans({}, 'compliance') }}</strong>
-                    <span data-fulfillment-target="display" class="fa-status-pill fa-status-pill--primary">{{ fp }}%</span>
+                    <span data-fulfillment-target="display" class="fa-status-pill fa-status-pill--primary">{{ fp|fa_percent }}</span>
                 </label>
                 <input type="range" class="form-range" id="fulfillmentSlider" name="fulfillmentPercentage"
                        data-fulfillment-target="slider" data-action="input->fulfillment#update"
@@ -145,7 +145,7 @@
                 <div class="d-flex gap-1 mt-2">
                     {% for v in [0, 25, 50, 75, 100] %}
                         <button type="button" class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm flex-fill"
-                                data-action="click->fulfillment#set" data-fulfillment-value-param="{{ v }}">{{ v }}%</button>
+                                data-action="click->fulfillment#set" data-fulfillment-value-param="{{ v }}">{{ v|fa_percent }}</button>
                     {% endfor %}
                 </div>
             </div>

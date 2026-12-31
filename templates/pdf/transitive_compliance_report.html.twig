@@ -89,7 +89,7 @@
 
 {# ── Mapping Quality Distribution ─────────────────────────────────────── #}
 {% if total_mappings > 0 %}
-    {% set _cell_html10 %}<strong>{{ avg_mapping_quality }}%</strong> ({{ 'compliance.export_pdf.transitive.across'|trans({'%n%': total_mappings}, 'compliance') }}){% endset %}
+    {% set _cell_html10 %}<strong>{{ avg_mapping_quality|fa_percent }}</strong> ({{ 'compliance.export_pdf.transitive.across'|trans({'%n%': total_mappings}, 'compliance') }}){% endset %}
     {% set _cell_html9 %}<strong>{{ 'compliance.export_pdf.common.avg_quality'|trans({}, 'compliance') }}</strong>{% endset %}
     {% set _cell_html8 %}<strong>{{ quality_distribution.weak }}</strong>{% endset %}
     {% set _cell_html7 %}<span class="badge badge-danger">{{ 'compliance.export_pdf.common.q_weak'|trans({}, 'compliance') }}</span>{% endset %}
@@ -162,7 +162,7 @@
         {% set _assessment = rel.roi >= 5 ? 'compliance.export_pdf.transitive.assess_top'|trans({}, 'compliance') : 'compliance.export_pdf.transitive.assess_good'|trans({}, 'compliance') %}
         {% set _cell_html16 %}<strong style="color:var(--success-strong);">{{ rel.roi }}</strong>{% endset %}
         {% set _cell_html15 %}<strong style="color:var(--primary-strong);">{{ rel.impact_score }}</strong>{% endset %}
-        {% set _cell_html14 %}<strong style="color:var(--success-strong);">{{ rel.coverage }}%</strong>{% endset %}
+        {% set _cell_html14 %}<strong style="color:var(--success-strong);">{{ rel.coverage|fa_percent }}</strong>{% endset %}
         {% set _cell_html13 %}<strong>{{ rel.target.code }}</strong>{% endset %}
         {% set _cell_html12 %}<strong>{{ rel.source.code }}</strong>{% endset %}
         {% set _qw_rows = _qw_rows|merge([[
@@ -221,7 +221,7 @@
 
     {% set _cell_html22 %}<strong{{ (rel.roi >= 3 ? ' style="color:var(--success-strong);"' : '') }}>{{ rel.roi }}</strong>{% endset %}
     {% set _cell_html21 %}<strong{{ (rel.impact_score >= 50 ? ' style="color:var(--primary-strong);"' : '') }}>{{ rel.impact_score }}</strong>{% endset %}
-    {% set _cell_html20 %}<strong style="color:{{ _cov_color }};">{{ rel.coverage }}%</strong>{% endset %}
+    {% set _cell_html20 %}<strong style="color:{{ _cov_color }};">{{ rel.coverage|fa_percent }}</strong>{% endset %}
     {% set _cell_html19 %}<strong>{{ rel.target.code }}</strong>{% endset %}
     {% set _cell_html18 %}<strong>{{ rel.source.code }}</strong>{% endset %}
     {% set _rel_rows = _rel_rows|merge([[
@@ -255,7 +255,7 @@
 {% if high_coverage|length > 0 %}
     {% set _hc_body %}<div style="border-left:3pt solid var(--primary);padding:8pt 10pt;margin:0 0 8pt;background:var(--surface-2);font-size:9pt;"><strong>{{ 'compliance.export_pdf.transitive.hc_identified'|trans({'%n%': high_coverage|length}, 'compliance') }}</strong> {{ 'compliance.export_pdf.transitive.hc_text'|trans({}, 'compliance') }}</div>{% endset %}
     {% for rel in high_coverage|slice(0, 10) %}
-        {% set _hc_body %}{{ _hc_body }}<div style="border-left:3pt solid var(--success);padding:6pt 10pt;margin:4pt 0;background:var(--success-tint);font-size:9pt;"><strong>{{ rel.source.code }} → {{ rel.target.code }}</strong>: {{ 'compliance.export_pdf.common.coverage'|trans({}, 'compliance') }} <strong>{{ rel.coverage }}%</strong> ({{ 'compliance.export_pdf.transitive.hc_of'|trans({'%mapped%': rel.mapped, '%total%': rel.total}, 'compliance') }}). {{ 'compliance.export_pdf.transitive.hc_savings'|trans({'%hours%': (rel.mapped * 1.5)|round}, 'compliance') }}</div>{% endset %}
+        {% set _hc_body %}{{ _hc_body }}<div style="border-left:3pt solid var(--success);padding:6pt 10pt;margin:4pt 0;background:var(--success-tint);font-size:9pt;"><strong>{{ rel.source.code }} → {{ rel.target.code }}</strong>: {{ 'compliance.export_pdf.common.coverage'|trans({}, 'compliance') }} <strong>{{ rel.coverage|fa_percent }}</strong> ({{ 'compliance.export_pdf.transitive.hc_of'|trans({'%mapped%': rel.mapped, '%total%': rel.total}, 'compliance') }}). {{ 'compliance.export_pdf.transitive.hc_savings'|trans({'%hours%': (rel.mapped * 1.5)|round}, 'compliance') }}</div>{% endset %}
     {% endfor %}
 
     {% set _sections = _sections|merge([{

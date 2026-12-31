@@ -21,7 +21,7 @@
     <td><span class="{{ badge_status(exercise.status) }}">{{ ('bc_exercises.status.' ~ exercise.status)|trans({}, 'bc_exercises') }}</span></td>
     <td>
         {% if exercise.status == 'completed' %}
-            {{ exercise.getEffectivenessScore() }}%
+            {{ exercise.getEffectivenessScore()|fa_percent }}
         {% else %}
             {{ 'bc_exercises.message.na'|trans({}, 'bc_exercises') }}
         {% endif %}

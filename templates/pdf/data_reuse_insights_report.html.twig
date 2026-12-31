@@ -128,7 +128,7 @@
             {% set sources = sources|merge([data.source ?? '—']) %}
         {% endfor %}
     {% endif %}
-    {% set _cell_html5 %}<strong>{{ value.estimated_hours_saved|round(1) }}</strong>{% endset %}
+    {% set _cell_html5 %}<strong>{{ value.estimated_hours_saved|fa_number(1) }}</strong>{% endset %}
     {% set _cell_html4 %}<span class="badge badge-success">{{ value.reuse_percentage|round }}%</span>{% endset %}
     {% set _cell_html3 %}<strong>{{ req.requirementId }}</strong>{% endset %}
     {% set _qw_rows = _qw_rows|merge([[
@@ -145,10 +145,10 @@
 {% set _cell_html8 %}<strong>{{ 'compliance.export_pdf.reuse.sav_long'|trans({}, 'compliance') }}</strong>{% endset %}
 {% set _cell_html7 %}<strong>{{ 'compliance.export_pdf.reuse.tf_months'|trans({}, 'compliance') }}</strong>{% endset %}
 {% set _cell_html6 %}<span class="badge badge-warning">{{ 'compliance.export_pdf.reuse.st_planning'|trans({}, 'compliance') }}</span>{% endset %}
-{% set _cell_html5 %}<strong>{{ medium_reuse|reduce((carry, item) => carry + item.value.estimated_hours_saved, 0)|round(1) }}h</strong>{% endset %}
+{% set _cell_html5 %}<strong>{{ medium_reuse|reduce((carry, item) => carry + item.value.estimated_hours_saved, 0)|fa_number(1) }}h</strong>{% endset %}
 {% set _cell_html4 %}<strong>{{ 'compliance.export_pdf.reuse.tf_weeks_3_8'|trans({}, 'compliance') }}</strong>{% endset %}
 {% set _cell_html3 %}<span class="badge badge-success">{{ 'compliance.export_pdf.reuse.st_start_now'|trans({}, 'compliance') }}</span>{% endset %}
-{% set _cell_html2 %}<strong>{{ quick_wins|reduce((carry, item) => carry + item.value.estimated_hours_saved, 0)|round(1) }}h</strong>{% endset %}
+{% set _cell_html2 %}<strong>{{ quick_wins|reduce((carry, item) => carry + item.value.estimated_hours_saved, 0)|fa_number(1) }}h</strong>{% endset %}
 {% set _cell_html1 %}<strong>{{ 'compliance.export_pdf.reuse.tf_weeks_1_2'|trans({}, 'compliance') }}</strong>{% endset %}
 {% set _plan_rows = [
     [

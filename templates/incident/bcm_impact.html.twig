@@ -156,7 +156,7 @@
                                 <td>{{ _pill.render(('incident.severity.' ~ process.impact_severity)|trans({}, 'incident'), pill_tone_severity(process.impact_severity|default(''))) }}</td>
                                 <td>
                                     {% if process.rto_violated %}
-                                        <span class="text-danger"><i class="fa-icon fa-icon--status-critical" aria-hidden="true"></i> {{ process.rto_compliance.compliance_percentage }} %</span>
+                                        <span class="text-danger"><i class="fa-icon fa-icon--status-critical" aria-hidden="true"></i> {{ process.rto_compliance.compliance_percentage|fa_percent }}</span>
                                     {% else %}
                                         <span class="text-success"><i class="fa-icon fa-icon--status-ok" aria-hidden="true"></i> 100 %</span>
                                     {% endif %}

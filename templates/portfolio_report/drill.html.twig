@@ -27,7 +27,7 @@
     {# Build drill table rows #}
     {% set _drill_rows = [] %}
     {% for row in rows %}
-        {% set _fulf %}{% if row.fulfillment is null %}<span class="text-fg-3">—</span>{% else %}<strong>{{ row.pct }}%</strong>{% endif %}{% endset %}
+        {% set _fulf %}{% if row.fulfillment is null %}<span class="text-fg-3">—</span>{% else %}<strong>{{ row.pct|fa_percent }}</strong>{% endif %}{% endset %}
         {% set _appl %}{% if row.applicable %}<span style="color:var(--success);">✓</span>{% else %}<span class="text-fg-3">n/a</span>{% endif %}{% endset %}
         {% set _link %}<a href="{{ path('app_compliance_requirement_show', {id: row.requirement.id, _locale: app.request.locale}) }}" class="fa-cyber-btn fa-cyber-btn--sm fa-cyber-btn--ghost">{{ ('portfolio_report.drill.table.link'|trans({}, 'portfolio_report')) }}</a>{% endset %}
         {% set _cell_html1 %}<code>{{ row.requirement.requirementId }}</code>{% endset %}

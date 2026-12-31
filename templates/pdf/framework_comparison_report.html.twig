@@ -85,12 +85,12 @@
 {% import '_components/_fa_report_doc.html.twig' as _fa_report_doc %}
 
 {# ── Bidirectional Coverage rows ──────────────────────────────────────── #}
-{% set _cell_html6 %}<strong>{{ symmetric_coverage }}%</strong>{% endset %}
+{% set _cell_html6 %}<strong>{{ symmetric_coverage|fa_percent }}</strong>{% endset %}
 {% set _cell_html5 %}<strong>{{ 'compliance.export_pdf.comparison.symmetric_min'|trans({}, 'compliance') }}</strong>{% endset %}
-{% set _cell_html4 %}<strong>{{ bidirectional_overlap }}%</strong>{% endset %}
+{% set _cell_html4 %}<strong>{{ bidirectional_overlap|fa_percent }}</strong>{% endset %}
 {% set _cell_html3 %}<strong>{{ 'compliance.export_pdf.comparison.bidi_avg'|trans({}, 'compliance') }}</strong>{% endset %}
-{% set _cell_html2 %}<strong style="color:{{ (coverage_f2_to_f1 >= 70 ? 'var(--success-strong)' : (coverage_f2_to_f1 >= 50 ? 'var(--warning-strong)' : 'var(--danger-strong)')) }};">{{ coverage_f2_to_f1 }}%</strong>{% endset %}
-{% set _cell_html1 %}<strong style="color:{{ (coverage_f1_to_f2 >= 70 ? 'var(--success-strong)' : (coverage_f1_to_f2 >= 50 ? 'var(--warning-strong)' : 'var(--danger-strong)')) }};">{{ coverage_f1_to_f2 }}%</strong>{% endset %}
+{% set _cell_html2 %}<strong style="color:{{ (coverage_f2_to_f1 >= 70 ? 'var(--success-strong)' : (coverage_f2_to_f1 >= 50 ? 'var(--warning-strong)' : 'var(--danger-strong)')) }};">{{ coverage_f2_to_f1|fa_percent }}</strong>{% endset %}
+{% set _cell_html1 %}<strong style="color:{{ (coverage_f1_to_f2 >= 70 ? 'var(--success-strong)' : (coverage_f1_to_f2 >= 50 ? 'var(--warning-strong)' : 'var(--danger-strong)')) }};">{{ coverage_f1_to_f2|fa_percent }}</strong>{% endset %}
 {% set _bidi_rows = [
     [
         'compliance.export_pdf.comparison.row_total'|trans({}, 'compliance'),
@@ -129,7 +129,7 @@
 {% endif %}
 
 {# ── Mapping Quality Distribution rows ────────────────────────────────── #}
-{% set _cell_html16 %}<strong>{{ avg_mapping_quality }}%</strong>{% endset %}
+{% set _cell_html16 %}<strong>{{ avg_mapping_quality|fa_percent }}</strong>{% endset %}
 {% set _cell_html15 %}<strong>{{ 'compliance.export_pdf.common.avg_mapping_quality'|trans({}, 'compliance') }}</strong>{% endset %}
 {% set _cell_html14 %}<strong>{{ quality_distribution.weak }}</strong>{% endset %}
 {% set _cell_html13 %}<span class="badge badge-danger">{{ 'compliance.export_pdf.common.q_weak'|trans({}, 'compliance') }}</span>{% endset %}
@@ -187,7 +187,7 @@
 {% set _cat_f1_rows = [] %}
 {% for category, stats in category_coverage_f1_to_f2 %}
     {% set _cov_color = stats.coverage >= 70 ? 'var(--success-strong)' : (stats.coverage >= 50 ? 'var(--warning-strong)' : 'var(--danger-strong)') %}
-    {% set _cell_html18 %}<strong style="color:{{ _cov_color }};">{{ stats.coverage }}%</strong>{% endset %}
+    {% set _cell_html18 %}<strong style="color:{{ _cov_color }};">{{ stats.coverage|fa_percent }}</strong>{% endset %}
     {% set _cell_html17 %}<strong>{{ category }}</strong>{% endset %}
     {% set _cat_f1_rows = _cat_f1_rows|merge([[
         _cell_html17,
@@ -201,7 +201,7 @@
 {% set _cat_f2_rows = [] %}
 {% for category, stats in category_coverage_f2_to_f1 %}
     {% set _cov_color = stats.coverage >= 70 ? 'var(--success-strong)' : (stats.coverage >= 50 ? 'var(--warning-strong)' : 'var(--danger-strong)') %}
-    {% set _cell_html20 %}<strong style="color:{{ _cov_color }};">{{ stats.coverage }}%</strong>{% endset %}
+    {% set _cell_html20 %}<strong style="color:{{ _cov_color }};">{{ stats.coverage|fa_percent }}</strong>{% endset %}
     {% set _cell_html19 %}<strong>{{ category }}</strong>{% endset %}
     {% set _cat_f2_rows = _cat_f2_rows|merge([[
         _cell_html19,
@@ -220,7 +220,7 @@
     {% set _qual_cell = '-' %}
     {% if detail.matchQuality is not null %}
         {% set _qual_color = detail.matchQuality >= 90 ? 'var(--success-strong)' : (detail.matchQuality >= 70 ? 'var(--warning-strong)' : 'var(--danger-strong)') %}
-        {% set _qual_cell %}<strong style="color:{{ _qual_color }};">{{ detail.matchQuality }}%</strong>{% endset %}
+        {% set _qual_cell %}<strong style="color:{{ _qual_color }};">{{ detail.matchQuality|fa_percent }}</strong>{% endset %}
     {% endif %}
 
     {% set _f2_desc = '' %}

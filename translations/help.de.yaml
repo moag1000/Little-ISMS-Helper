@@ -666,7 +666,7 @@ help:
                 name: "Korrelierte Risiken (Risikokonzentration)"
                 definition: "Risiken die dasselbe Asset betreffen und sich gegenseitig verstärken können. Fällt ein Asset aus, materialisieren sich alle verknüpften Risiken gleichzeitig. Das Tool erkennt Korrelationen automatisch und berechnet einen kombinierten Score."
             appetite_exceedance:
-                name: "Schwellenwertuberschreitung"
+                name: "Schwellenwertüberschreitung"
                 definition: "Wenn das Residualrisiko den Risk-Appetite-Schwellenwert übersteigt. Das Tool berechnet Überschreitung in Punkten/Prozent und blockiert die formale Risikoakzeptanz automatisch — weitere Maßnahmen erforderlich."
             risk_prioritization:
                 name: "Risikopriorisierung"

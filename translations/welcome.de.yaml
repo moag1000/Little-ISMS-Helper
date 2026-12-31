@@ -10,17 +10,17 @@ welcome:
 
     action:
         dashboard: "Zum Dashboard"
-        urgent_tasks: "%count% dringende Aufgaben"
+        urgent_tasks: "%count% dringende Aufgabe|%count% dringende Aufgaben"
 
     urgent_tasks:
         title: "Dringende Aufgaben"
         click_to_view: "Klicken zum Anzeigen"
 
     tasks:
-        overdue_reviews: "%count% überfällige Risiko-Reviews"
-        overdue_treatment_plans: "%count% überfällige Maßnahmenpläne"
+        overdue_reviews: "%count% überfälliges Risiko-Review|%count% überfällige Risiko-Reviews"
+        overdue_treatment_plans: "%count% überfälliger Maßnahmenplan|%count% überfällige Maßnahmenpläne"
         approaching_deadlines: "%count% Deadlines in den nächsten 7 Tagen"
-        pending_workflows: "%count% ausstehende Genehmigungen"
+        pending_workflows: "%count% ausstehende Genehmigung|%count% ausstehende Genehmigungen"
         overdue_workflows: "%count% überfällige Lifecycles"
 
     module:

@@ -129,9 +129,10 @@ bcm:
         flexible: Flexibel
 business_process:
     bia:
-        rto_long: 'Recovery Time Objective'
-        rpo_long: 'Recovery Point Objective'
-        mtpd_long: 'Maximum Tolerable Period of Disruption'
+        rto_long: 'Maximal tolerierbare Wiederherstellungszeit (RTO)'
+        recovery_objectives: 'Wiederherstellungsziele'
+        rpo_long: 'Maximal tolerierbarer Datenverlust (RPO)'
+        mtpd_long: 'Maximal tolerierbare Ausfallzeit (MTPD)'
     confirm:
         delete: 'Möchten Sie diesen Geschäftsprozess wirklich löschen?'
     action:

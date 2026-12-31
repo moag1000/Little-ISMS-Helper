@@ -29,7 +29,7 @@
                 {% if score >= 80 %}text-success
                 {% elseif score >= 60 %}text-warning
                 {% else %}text-danger{% endif %}">
-                {{ score }}%
+                {{ score|fa_percent }}
             </div>
             <p class="text-muted mt-2">
                 {{ 'processing_activity.dashboard.activities_complete'|trans({
@@ -75,7 +75,7 @@
                 {% block card_body %}
     {% import '_components/_fa_progress.html.twig' as _fa_progress %}
                     <div class="text-muted fw-semibold">{{ 'processing_activity.dashboard.kpi.completeness_rate'|trans({}, 'privacy') }}</div>
-                    <div class="fs-2 fw-bold">{{ statistics.completeness_rate }}%</div>
+                    <div class="fs-2 fw-bold">{{ statistics.completeness_rate|fa_percent }}</div>
                     {{ _fa_progress.render({ value: statistics.completeness_rate, tone: 'success', class: 'mt-2' }) }}
                 {% endblock %}
             {% endembed %}

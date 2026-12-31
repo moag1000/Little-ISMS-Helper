@@ -79,7 +79,7 @@
             <div class="card text-center h-100">
                 <div class="card-body">
                     {% set pct = all_requirements|length > 0 ? ((covered|length / all_requirements|length) * 100)|round(0) : 0 %}
-                    <div class="display-6 fw-bold {% if pct >= 80 %}text-success{% elseif pct >= 60 %}text-warning{% else %}text-danger{% endif %}">{{ pct }}%</div>
+                    <div class="display-6 fw-bold {% if pct >= 80 %}text-success{% elseif pct >= 60 %}text-warning{% else %}text-danger{% endif %}">{{ pct|fa_percent }}</div>
                     <div class="small text-muted">{{ 'compliance_manager.heatmap.drill.coverage_rate'|trans }}</div>
                 </div>
             </div>

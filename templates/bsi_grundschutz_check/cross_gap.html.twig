@@ -264,7 +264,7 @@
                                         {%- set stateLabel = ('bsi.cross_gap.state.' ~ item.state)|trans({}, 'compliance') -%}
                                         <span class="fa-status-pill fa-status-pill--{{ _status.tone('bsi_gap_state', item.state)|trim }}">{{ stateLabel }}</span>
                                         {% if item.delta > 0 %}
-                                            <small class="text-muted ms-1">−{{ item.delta }}%</small>
+                                            <small class="text-muted ms-1">−{{ item.delta|fa_percent }}</small>
                                         {% endif %}
                                     </td>
                                     <td class="fa-table__cell">

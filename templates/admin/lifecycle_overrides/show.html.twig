@@ -3,18 +3,19 @@
 {% import '_components/_fa_page_header.html.twig' as _fa_page_header %}
 {% import '_components/_fa_alert.html.twig' as _fa_alert %}
 
-{% block admin_title %}{{ 'admin.lifecycle_overrides.show.title'|trans({ '%workflow%': workflowName }, 'admin') }}{% endblock %}
+{% set _wfk = 'admin.workflows.names.lifecycle.' ~ workflowName %}{% set _wfl = _wfk|trans %}{% set workflowLabel = _wfl == _wfk ? workflowName : _wfl %}
+{% block admin_title %}{{ 'admin.lifecycle_overrides.show.title'|trans({ '%workflow%': workflowLabel }, 'admin') }}{% endblock %}
 
 {% block breadcrumb_items %}
     <li class="breadcrumb-item">
         <a href="{{ path('admin_lifecycle_overrides_index') }}">{{ 'admin.lifecycle_overrides.title'|trans }}</a>
     </li>
-    <li class="breadcrumb-item active" aria-current="page">{{ workflowName }}</li>
+    <li class="breadcrumb-item active" aria-current="page">{{ workflowLabel }}</li>
 {% endblock %}
 
 {% block admin_content %}
     {{ _fa_page_header.render({
-        title: workflowName,
+        title: workflowLabel,
         subtitle: 'admin.lifecycle_overrides.show.subtitle'|trans,
         actions: [
             {

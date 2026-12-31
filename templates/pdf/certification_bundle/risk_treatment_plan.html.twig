@@ -92,7 +92,7 @@
                 </span>
             </td>
             <td>{{ ('risk_treatment_plan.status.' ~ plan.status)|trans({}, 'risk_treatment_plan') }}</td>
-            <td>{{ plan.completionPercentage }}%</td>
+            <td>{{ plan.completionPercentage|fa_percent }}</td>
             <td>{{ plan.responsiblePersonName ?? '—' }}</td>
             <td>{{ plan.targetCompletionDate|fa_date }}</td>
             <td>{{ plan.budget ?? '—' }}</td>

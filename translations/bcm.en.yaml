@@ -130,6 +130,7 @@ bcm:
 business_process:
     bia:
         rto_long: 'Recovery Time Objective'
+        recovery_objectives: 'Recovery objectives'
         rpo_long: 'Recovery Point Objective'
         mtpd_long: 'Maximum Tolerable Period of Disruption'
     confirm:

@@ -109,7 +109,7 @@
         {% block card_body %}
             <div class="row">
                 <div class="col-md-6">
-                    <p><strong>{{ 'privacy.data_breach.field.completeness'|trans({}, 'privacy') }}:</strong> {{ breach.completenessPercentage }}%</p>
+                    <p><strong>{{ 'privacy.data_breach.field.completeness'|trans({}, 'privacy') }}:</strong> {{ breach.completenessPercentage|fa_percent }}</p>
                     {% if breach.assessor %}
                         <p><strong>{{ 'privacy.data_breach.field.assessor'|trans({}, 'privacy') }}:</strong> {{ breach.assessor.firstName }} {{ breach.assessor.lastName }}</p>
                     {% endif %}
@@ -435,7 +435,7 @@
                 <header class="fa-modal__header">
                     <span class="fa-modal__icon" aria-hidden="true"><i class="fa-icon fa-icon--nav-building"></i></span>
                     <div class="fa-modal__heading">
-                        <h2 id="authorityModalLabel" class="fa-modal__title">{{ 'privacy.data_breach.action.notify_authority'|trans({}, 'privacy') }} (Art. 33 GDPR)</h2>
+                        <h2 id="authorityModalLabel" class="fa-modal__title">{{ 'privacy.data_breach.action.notify_authority'|trans({}, 'privacy') }} {{ 'privacy.ui_text.authority_art33'|trans({}, 'privacy') }}</h2>
                     </div>
                     <button type="button" class="fa-modal__close" data-action="fa-modal#cancel" aria-label="{{ 'action.close'|trans({}, 'messages') }}"><i class="fa-icon fa-icon--ui-close" aria-hidden="true"></i></button>
                 </header>
@@ -443,11 +443,11 @@
                     <div class="mb-3">
                         <label class="form-label">{{ 'privacy.data_breach.field.authority'|trans({}, 'privacy') }} *</label>
                         <select name="authority_name" class="form-select fa-cyber-input__field" required>
-                            <option value="">Select authority...</option>
+                            <option value="">{{ 'privacy.ui_text.authority_select'|trans({}, 'privacy') }}</option>
                             {% for _key, _a in (breach.tenant.supervisoryAuthorities ?? []) %}
                                 <option value="{{ _a.name|default(_key) }}">{{ _a.name|default(_key) }}</option>
                             {% endfor %}
-                            <option value="BfDI">BfDI (Federal Commissioner)</option>
+                            <option value="BfDI">{{ 'privacy.ui_text.authority_bfdi'|trans({}, 'privacy') }}</option>
                             <option value="LfDI Baden-Württemberg">LfDI Baden-Württemberg</option>
                             <option value="LfDI Bayern">LfDI Bayern</option>
                             <option value="BlnBDI">BlnBDI (Berlin)</option>
@@ -460,7 +460,7 @@
                             <option value="LDI NRW">LDI NRW</option>
                             <option value="LfDI Rheinland-Pfalz">LfDI Rheinland-Pfalz</option>
                             <option value="ULD Schleswig-Holstein">ULD Schleswig-Holstein</option>
-                            <option value="Other">Other</option>
+                            <option value="Other">{{ 'privacy.ui_text.option_other'|trans({}, 'privacy') }}</option>
                         </select>
                     </div>
                     <div class="mb-3">
@@ -480,10 +480,10 @@
                     </div>
                     {% if breach.hoursUntilAuthorityDeadline < 0 %}
                         <div class="mb-3">
-                            <label class="form-label">{{ 'privacy.data_breach.field.delay_reason'|trans({}, 'privacy') }} * (required for overdue notifications)</label>
+                            <label class="form-label">{{ 'privacy.data_breach.field.delay_reason'|trans({}, 'privacy') }} * {{ 'privacy.ui_text.delay_required'|trans({}, 'privacy') }}</label>
                             <textarea name="delay_reason" class="form-control fa-cyber-input__field" rows="3" required
                                       placeholder="{{ 'common.placeholder.explain_deadline_exceeded'|trans({}, 'messages') }}"></textarea>
-                            <small class="text-muted">Art. 33(1) GDPR requires justification for delays.</small>
+                            <small class="text-muted">{{ 'privacy.ui_text.delay_help'|trans({}, 'privacy') }}</small>
                         </div>
                     {% endif %}
                 </div>
@@ -506,7 +506,7 @@
                 <header class="fa-modal__header">
                     <span class="fa-modal__icon" aria-hidden="true"><i class="fa-icon fa-icon--group"></i></span>
                     <div class="fa-modal__heading">
-                        <h2 id="subjectsModalLabel" class="fa-modal__title">{{ 'privacy.data_breach.action.notify_subjects'|trans({}, 'privacy') }} (Art. 34 GDPR)</h2>
+                        <h2 id="subjectsModalLabel" class="fa-modal__title">{{ 'privacy.data_breach.action.notify_subjects'|trans({}, 'privacy') }} {{ 'privacy.ui_text.subjects_art34'|trans({}, 'privacy') }}</h2>
                     </div>
                     <button type="button" class="fa-modal__close" data-action="fa-modal#cancel" aria-label="{{ 'action.close'|trans({}, 'messages') }}"><i class="fa-icon fa-icon--ui-close" aria-hidden="true"></i></button>
                 </header>
@@ -514,11 +514,11 @@
                     <div class="mb-3">
                         <label class="form-label">{{ 'privacy.data_breach.field.method'|trans({}, 'privacy') }} *</label>
                         <select name="notification_method" class="form-select fa-cyber-input__field" required>
-                            <option value="email">Direct Email</option>
+                            <option value="email">{{ 'privacy.ui_text.subjects_method_email'|trans({}, 'privacy') }}</option>
                             <option value="letter">{{ 'privacy.ui_text.notify_method_letter'|trans({}, 'privacy') }}</option>
-                            <option value="website">Website Notice</option>
-                            <option value="press">Press Release</option>
-                            <option value="other">Other</option>
+                            <option value="website">{{ 'privacy.ui_text.subjects_method_website'|trans({}, 'privacy') }}</option>
+                            <option value="press">{{ 'privacy.ui_text.subjects_method_press'|trans({}, 'privacy') }}</option>
+                            <option value="other">{{ 'privacy.ui_text.option_other'|trans({}, 'privacy') }}</option>
                         </select>
                     </div>
                     <div class="mb-3">
@@ -557,10 +557,10 @@
                     <div class="mb-3">
                         <label class="form-label">{{ 'privacy.data_breach.field.exemption_reason'|trans({}, 'privacy') }} *</label>
                         <select name="exemption_reason" class="form-select fa-cyber-input__field" required>
-                            <option value="">Select reason...</option>
-                            <option value="art_34_3_a">Art. 34(3)(a) - Technical/organizational protection measures applied</option>
-                            <option value="art_34_3_b">Art. 34(3)(b) - Subsequent measures ensure high risk no longer likely</option>
-                            <option value="art_34_3_c">Art. 34(3)(c) - Disproportionate effort (public communication instead)</option>
+                            <option value="">{{ 'privacy.ui_text.exemption_select'|trans({}, 'privacy') }}</option>
+                            <option value="art_34_3_a">{{ 'privacy.ui_text.exemption_art_34_3_a'|trans({}, 'privacy') }}</option>
+                            <option value="art_34_3_b">{{ 'privacy.ui_text.exemption_art_34_3_b'|trans({}, 'privacy') }}</option>
+                            <option value="art_34_3_c">{{ 'privacy.ui_text.exemption_art_34_3_c'|trans({}, 'privacy') }}</option>
                         </select>
                     </div>
                 </div>

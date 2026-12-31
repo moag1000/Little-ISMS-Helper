@@ -42,7 +42,7 @@
     {{ _fa_status_band.render({
         status: _status,
         facts: [
-            { label: 'show.status.priority'|trans({}, 'messages'), value: requirement.priority },
+            { label: 'show.status.priority'|trans({}, 'messages'), value: ((('compliance_requirement.priority.' ~ requirement.priority)|trans({}, 'compliance')) ?: requirement.priority) },
             { label: 'show.status.progress'|trans({}, 'messages'), value: fulfillment ? fulfillment.fulfillmentPercentage ~ ' %' : null },
             { label: 'show.status.owner'|trans({}, 'messages'), value: fulfillment ? fulfillment.effectiveResponsiblePerson : null },
             { label: 'show.status.next_review'|trans({}, 'messages'), value: fulfillment and fulfillment.nextReviewDate ? fulfillment.nextReviewDate|fa_date : null },
@@ -307,7 +307,7 @@
                                                class="fa-status-pill fa-status-pill--{{ badgeVariant }} text-decoration-none"
                                                title="{{ otherReq.title }}{% if entry.direction == 'reverse' %} ({{ 'compliance.requirement.equivalents.reverse'|trans({}, 'compliance') }}){% endif %}">
                                                 <code>{{ otherReq.requirementId }}</code>
-                                                <span class="ms-1">{{ mappingPct }}%</span>
+                                                <span class="ms-1">{{ mappingPct|fa_percent }}</span>
                                                 {% if entry.direction == 'reverse' %}
                                                     <i class="fa-icon fa-icon--ui-arrow-left ms-1" aria-hidden="true"></i>
                                                 {% endif %}
@@ -343,7 +343,7 @@
                                     </div>
                                     <div>
                                         <span class="{{ badge_completion(subPct) }} rounded-pill">
-                                            {{ subPct }}%
+                                            {{ subPct|fa_percent }}
                                         </span>
                                     </div>
                                 </li>

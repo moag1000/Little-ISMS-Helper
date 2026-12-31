@@ -78,7 +78,7 @@
             {% embed '_components/_card.html.twig' with { 'class': 'border-info h-100' } %}
                 {% block card_body %}
                     <div class="text-center">
-                        <h2 class="stat-tone-info">{{ incident_probability.summary.average_probability }}%</h2>
+                        <h2 class="stat-tone-info">{{ incident_probability.summary.average_probability|fa_percent }}</h2>
                         <p class="text-muted mb-0">{{ 'analytics.assets.kpi.avg_probability'|trans({}, 'analytics') }}</p>
                     </div>
                 {% endblock %}
@@ -249,7 +249,7 @@
                         <td class="fa-table__cell"><small>{{ asset.asset_type }}</small></td>
                         <td class="fa-table__cell fa-table__cell--center">{{ asset.criticality|status_label }}</td>
                         <td class="fa-table__cell fa-table__cell--center">{{ asset.historical_incidents }}</td>
-                        <td class="fa-table__cell fa-table__cell--center">{{ asset.incident_probability }}%</td>
+                        <td class="fa-table__cell fa-table__cell--center">{{ asset.incident_probability|fa_percent }}</td>
                         <td class="fa-table__cell">
                             {% include '_components/_badge.html.twig' with { variant: pill_tone_severity(asset.criticality_level), content: asset.criticality_level|title } %}
                         </td>

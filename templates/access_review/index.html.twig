@@ -62,7 +62,7 @@
                 <div style="min-width:90px">
                     <div class="d-flex justify-content-between mb-1 small">
                         <span>{{ decidedCount }}/{{ c.totalCount }}</span>
-                        <span>{{ pct }}%</span>
+                        <span>{{ pct|fa_percent }}</span>
                     </div>
                     {{ _fa_progress.render({ value: pct, tone: pct == 100 ? 'success' : 'primary', showText: false }) }}
                 </div>

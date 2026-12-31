@@ -38,7 +38,7 @@
                 {% if score >= 80 %}text-success
                 {% elseif score >= 60 %}text-warning
                 {% else %}text-danger{% endif %}">
-                {{ score }}%
+                {{ score|fa_percent }}
             </div>
             <p class="text-muted mt-2">
                 {{ compliance_score.approved_dpias }} {{ 'dpia.index.of'|trans({}, 'privacy') }} {{ compliance_score.total_dpias }} {{ 'dpia.index.dpias_approved'|trans({}, 'privacy') }}

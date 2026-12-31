@@ -161,7 +161,7 @@
                                     <div class="h6 text-{{ meta.variant }}">
                                         {{ ('compliance.' ~ meta.label)|trans({}, 'compliance') }}
                                     </div>
-                                    <div class="display-6">{{ meta.pct }}%</div>
+                                    <div class="display-6">{{ meta.pct|fa_percent }}</div>
                                     <div class="small text-muted">{{ ('compliance.' ~ meta.desc)|trans({}, 'compliance') }}</div>
                                 </div>
                             </label>

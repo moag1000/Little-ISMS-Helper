@@ -184,7 +184,7 @@ admin:
             monitoring_errors: { label: 'Fehler-Monitoring', desc: 'Application-Errors, Stacktraces, Häufigkeiten' }
             api_doc: { label: 'API-Dokumentation', desc: 'Schnittstellen-Beschreibung (OpenAPI) für Integrationen' }
             setup_wizard: { label: 'Setup-Wizard', desc: 'Erst-Einrichtung erneut durchlaufen' }
-            lifecycle_overrides: { label: 'Lifecycle-Overrides', desc: 'Statusübergänge pro Organisation anpassen' }
+            lifecycle_overrides: { label: 'Statusübergänge der Organisation', desc: 'Statusübergänge pro Organisation anpassen' }
             workflow_overlay: { label: 'Freigabeketten', desc: 'Schritte, Rollen und Fristen der regulatorischen Freigaben ansehen' }
             supplier_criticality: { label: 'Lieferanten-Kritikalitäten', desc: 'Eigene Levels für Supplier-Klassifikation' }
             tour_content: { label: 'Guided-Tour-Inhalte', desc: 'Schritt-Texte und Reihenfolge bearbeiten' }
@@ -438,7 +438,7 @@ admin:
             mfa_policy_hint: 'MFA-Pflicht je Rolle: unten festlegen, wer einen zweiten Faktor einrichten muss (NIS2 Art. 21 Abs. 2 lit. j).'
             mfa_roles: 'Rollen mit MFA-Pflicht'
             mfa_roles_help: 'Wer eine der gewählten Rollen hat (auch über die Rollenhierarchie), muss einen zweiten Faktor einrichten. Die Pflicht gilt sofort nach dem Speichern, auch in laufenden Sitzungen: Beim nächsten Seitenaufruf werden Betroffene ohne zweiten Faktor zur Einrichtung geleitet und können erst danach weiterarbeiten. Die Zahlen hinter den Rollen zeigen, wen es trifft. Prüfen Sie vorher, dass Sie selbst einen eingerichtet haben, und geben Sie den Betroffenen Bescheid (NIS2 Art. 21 Abs. 2 lit. j, ISO 27001 A.8.5). Leer lassen schaltet die Pflicht aus.'
-            mfa_role_count: '%role% (%count% aktive Konten ohne zweiten Faktor)'
+            mfa_role_count: '%role% (%count% aktives Konto ohne zweiten Faktor|%count% aktive Konten ohne zweiten Faktor)'
             mfa_self_missing: 'Sie haben selbst noch keinen zweiten Faktor eingerichtet. Wählen Sie eine Ihrer Rollen, werden Sie nach dem Speichern sofort zur Einrichtung geleitet, und diese Einstellung ist erst danach wieder erreichbar.'
             mfa_role:
                 ROLE_SUPER_ADMIN: 'Super-Admin'
@@ -1545,8 +1545,8 @@ admin:
             appendix_a: 'Empfehlungen aus Reviews'
             appendix_b: 'KPI-Detail-Tabellen'
     lifecycle_overrides:
-        title: 'Lifecycle-Konfiguration'
-        subtitle: 'Workflow-Transition-Metadaten organisationsspezifisch überschreiben'
+        title: 'Statusübergänge der Organisation'
+        subtitle: 'Rollen, Vier-Augen und Begründung der Statusübergänge für die Organisation anpassen'
         no_tenant: 'Kein Organisations-Kontext gefunden. Bitte Organisation wechseln.'
         no_workflows: 'Keine Workflow-Konfigurationsdateien gefunden.'
         no_transitions: 'Keine Transitionen in diesem Workflow gefunden.'
@@ -1659,16 +1659,67 @@ admin:
         show:
             title: 'Workflow: %workflow%'
             subtitle: 'Schritte der Freigabekette'
+        names:
+            lifecycle:
+                access_review_campaign_lifecycle: 'Zugriffsprüfung'
+                asset_lifecycle: 'Asset'
+                audit_finding_lifecycle: 'Audit-Feststellung'
+                audit_program_lifecycle: 'Auditprogramm'
+                bc_exercise_lifecycle: 'BCM-Übung'
+                business_continuity_plan_lifecycle: 'Notfallplan'
+                change_request_lifecycle: 'Änderungsantrag'
+                consent_lifecycle: 'Einwilligung'
+                corrective_action_lifecycle: 'Korrekturmaßnahme'
+                data_breach_lifecycle: 'Datenpanne'
+                data_subject_request_lifecycle: 'Betroffenenanfrage'
+                document_lifecycle: 'Dokument'
+                dpia_lifecycle: 'Datenschutz-Folgenabschätzung'
+                incident_lifecycle: 'Vorfall'
+                interested_party_lifecycle: 'Interessierte Partei'
+                internal_audit_lifecycle: 'Internes Audit'
+                isms_objective_lifecycle: 'ISMS-Ziel'
+                management_decision_lifecycle: 'Leitungsentscheidung'
+                management_review_lifecycle: 'Managementbewertung'
+                notification_delivery_lifecycle: 'Benachrichtigungszustellung'
+                patch_lifecycle: 'Patch'
+                processing_activity_lifecycle: 'Verarbeitungstätigkeit'
+                prototype_protection_assessment_lifecycle: 'Prototypenschutz-Bewertung'
+                risk_lifecycle: 'Risiko'
+                risk_treatment_plan_lifecycle: 'Risikobehandlungsplan'
+                supplier_lifecycle: 'Lieferant'
+                supplier_questionnaire_lifecycle: 'Lieferantenfragebogen'
+                threat_intelligence_lifecycle: 'Bedrohungsinformation'
+                threat_led_penetration_test_lifecycle: 'Bedrohungsorientierter Penetrationstest'
+                training_lifecycle: 'Schulung'
+                transfer_impact_assessment_lifecycle: 'Transfer-Folgenabschätzung'
+                vulnerability_lifecycle: 'Schwachstelle'
+                workflow_instance_lifecycle: 'Freigabeverfahren'
+            regulatory:
+                bc_plan_activation: 'Aktivierung des Notfallplans'
+                capa: 'Korrektur- und Vorbeugemaßnahme'
+                change_request: 'Änderungsfreigabe'
+                control_verification: 'Wirksamkeitsprüfung einer Maßnahme'
+                document_review: 'Dokumentenprüfung'
+                dpia: 'Datenschutz-Folgenabschätzung'
+                dsr: 'Betroffenenanfrage'
+                gdpr_data_breach: 'Meldung einer Datenpanne'
+                incident_high_severity: 'Vorfall mit hohem Schweregrad'
+                incident_low_severity: 'Vorfall mit geringem Schweregrad'
+                incident_post_mortem: 'Nachbereitung eines Vorfalls'
+                management_review: 'Managementbewertung'
+                risk_treatment: 'Risikobehandlung'
+                supplier_assessment: 'Lieferantenbewertung'
+                training_verification: 'Schulungsnachweis'
         action:
             show: 'Schritte anzeigen'
             back: 'Zurück'
-            transition_overrides: 'Transitions-Overrides'
-            edit_transitions: 'Transitions-Overrides bearbeiten'
-            lifecycle_overrides: 'Lifecycle-Overrides'
+            transition_overrides: 'Statusübergänge anpassen'
+            edit_transitions: 'Statusübergänge bearbeiten'
+            lifecycle_overrides: 'Statusübergänge der Organisation'
         hint:
             who_approves: 'Freigeben dürfen die Personen, die in Ihrer Organisation die genannte Rolle haben (Benutzerverwaltung). Wer die Rolle trägt, legen Sie dort fest; Schritte und Fristen selbst sind für alle Organisationen gleich.'
-            lifecycle_redirect: 'Rollen, Vier-Augen und Begründung der Status-Übergänge legen Sie unter Transitions-Overrides fest.'
-            lifecycle_has_transitions: 'Dies ist eine Lifecycle-Konfiguration. Ihre Übergänge passen Sie unter Lifecycle-Overrides an.'
+            lifecycle_redirect: 'Rollen, Vier-Augen und Begründung der Status-Übergänge legen Sie unter „Statusübergänge anpassen“ fest.'
+            lifecycle_has_transitions: 'Dies ist eine Lifecycle-Konfiguration. Ihre Übergänge passen Sie unter „Statusübergänge der Organisation“ an.'
     queue:
         job_name:
             backup_create: 'Sicherung erstellen'

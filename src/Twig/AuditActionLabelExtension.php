@@ -39,12 +39,27 @@ final class AuditActionLabelExtension
         return ucfirst(str_replace('.', ' · ', $words));
     }
 
+    /** The name of a changed field in the old/new values of an entry (`is_active` → „Aktiv“); an unknown one is split into words. */
+    #[AsTwigFunction('audit_field_label')]
+    public function fieldLabel(string $key): string
+    {
+        $snake = strtolower((string) preg_replace('/(?<=[a-z0-9])(?=[A-Z])/', '_', $key));
+        $id = 'audit_log.field_label.' . $snake;
+        if ($this->translator instanceof TranslatorBagInterface && $this->translator->getCatalogue()->has($id, 'audit_log')) {
+            return $this->translator->trans($id, [], 'audit_log');
+        }
+
+        return ucfirst(str_replace('_', ' ', $snake));
+    }
+
     #[AsTwigFunction('audit_entity_label')]
     public function entityLabel(?string $type): string
     {
         if ($type === null || $type === '') {
             return '';
         }
+        // Some entries carry the class name (`App\Entity\AuditFreeze`): the record type is its last segment.
+        $type = substr($type, (int) strrpos('\\' . $type, '\\'));
         $snake = strtolower((string) preg_replace('/(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])/', '_', $type));
         $id = 'audit_log.entity_label.' . $snake;
         if ($this->translator instanceof TranslatorBagInterface && $this->translator->getCatalogue()->has($id, 'audit_log')) {

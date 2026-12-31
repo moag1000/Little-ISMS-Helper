@@ -48,23 +48,20 @@
                 <div class="timeline-content">
                     <div class="timeline-header">
                         <span class="timeline-action badge-{{ log.action }}">
-                            {{ log.action|capitalize }}
+                            {{ audit_action_label(log.action) }}
                         </span>
                         <span class="timeline-time">
                             <i class="fa-icon fa-icon--ui-clock" aria-hidden="true"></i> {{ log.createdAt|fa_time(true) }}
                         </span>
                     </div>
                     <div class="timeline-title">
-                        {{ log.entityType }}
+                        {{ audit_entity_label(log.entityType) }}
                         {% if log.entityId %}
                             <a href="{{ path('app_audit_log_entity', {entityType: log.entityType, entityId: log.entityId}) }}"
                                class="entity-link">
                                 #{{ log.entityId }}
                             </a>
                         {% endif %}
-                    </div>
-                    <div class="timeline-description">
-                        {{ log.description|default('Keine Beschreibung') }}
                     </div>
                     <div class="timeline-footer">
                         <span class="timeline-user">

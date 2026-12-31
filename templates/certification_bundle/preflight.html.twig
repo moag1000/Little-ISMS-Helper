@@ -66,7 +66,7 @@
         {% set scoreVariant = readiness.score >= 80 ? 'success' : (readiness.score >= 60 ? 'warning' : 'danger') %}
         <div class="d-flex justify-content-between mb-1">
             <span class="small fw-semibold">{{ 'cert_bundle.preflight.score.label'|trans }}</span>
-            <span class="small fw-bold">{{ readiness.score }}%</span>
+            <span class="small fw-bold">{{ readiness.score|fa_percent }}</span>
         </div>
         {{ _fa_progress.render({ value: readiness.score, tone: scoreVariant }) }}
     </div>

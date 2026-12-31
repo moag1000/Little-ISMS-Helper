@@ -37,7 +37,7 @@
                 {% block card_body %}
                     {% import '_components/_status_pill.html.twig' as pill %}
                     <h3 class="display-4 fw-bold {% if recommendation == 'READY' %}text-success{% elseif recommendation == 'CONDITIONAL' %}text-warning{% else %}text-danger{% endif %}">
-                        {{ overall_score }}%
+                        {{ overall_score|fa_percent }}
                     </h3>
                     <p class="text-muted mb-2">{{ 'cert_readiness.overall_score'|trans({}, 'management_reports') }}</p>
                     {{ pill.render(('cert_readiness.recommendation.' ~ recommendation|lower)|trans({}, 'management_reports'), status_tone('readiness', recommendation)) }}

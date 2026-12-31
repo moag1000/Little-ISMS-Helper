@@ -282,7 +282,7 @@
                                                             <code class="small">{{ row.target_requirement.requirementId }}</code>
                                                             <span class="text-muted">— {{ row.target_requirement.title|u.truncate(60, '…', false) }}</span>
                                                         </td>
-                                                        <td class="fa-table__cell fa-table__cell--num">{{ row.mapping_percentage }}%</td>
+                                                        <td class="fa-table__cell fa-table__cell--num">{{ row.mapping_percentage|fa_percent }}</td>
                                                     </tr>
                                                 {% endfor %}
                                             </tbody>

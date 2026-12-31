@@ -63,14 +63,17 @@ final class AuditLogSystemEntriesTest extends WebTestCase
         $super = $this->user($tenant, ['ROLE_SUPER_ADMIN']);
         $admin = $this->user($tenant, ['ROLE_ADMIN']);
 
+        // The list names no wording any more, so the row is recognised by the link to its detail page.
+        $detail = static::getContainer()->get('router')->generate('app_audit_log_detail', ['id' => $row->getId(), '_locale' => 'en']);
+
         $this->client->loginUser($super);
         $this->client->request('GET', '/en/admin/audit-log/entity/' . $type . '/4242');
         self::assertResponseIsSuccessful();
-        self::assertStringContainsString($type . ' created', $this->client->getResponse()->getContent());
+        self::assertStringContainsString($detail, $this->client->getResponse()->getContent());
 
         $this->client->loginUser($admin);
         $this->client->request('GET', '/en/admin/audit-log/entity/' . $type . '/4242');
-        self::assertStringNotContainsString($type . ' created', (string) $this->client->getResponse()->getContent());
+        self::assertStringNotContainsString($detail, (string) $this->client->getResponse()->getContent());
     }
 
     /** @param list<string> $roles */
