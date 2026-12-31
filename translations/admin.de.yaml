@@ -648,6 +648,7 @@ admin:
 
     system_roles:
         title: 'Systemrollen prüfen'
+        without_set: 'Die Rolle Super-Administrator hat bewusst keinen Rechtesatz und wird hier nicht geprüft: Sie darf überall, ein Satz würde nichts hinzufügen.'
         subtitle: 'Zeigt, welche Standardrechte einer Systemrolle fehlen und welche Konten ihre Rolle tragen, ohne deren Rechtesatz zu haben. Ergänzt wird nur, was Sie ausdrücklich ankreuzen.'
         card_hint: 'Fehlende Rechte und Rechtesätze'
         warning: 'Ergänzen erweitert Zugriffe. Ein Recht, das früher bewusst entzogen wurde, kommt dabei zurück. Prüfen Sie die Liste, bevor Sie ankreuzen. Jede Ergänzung steht im Audit-Log.'

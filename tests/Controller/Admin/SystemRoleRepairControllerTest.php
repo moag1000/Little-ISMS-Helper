@@ -64,6 +64,7 @@ final class SystemRoleRepairControllerTest extends WebTestCase
         $this->client->loginUser($this->account('ROLE_SUPER_ADMIN'));
         $this->client->request('GET', '/de/admin/data-repair/system-roles');
         self::assertResponseIsSuccessful();
+        self::assertStringContainsString('Super-Administrator hat bewusst keinen Rechtesatz', $this->client->getResponse()->getContent());
         $this->em->clear();
         self::assertFalse($this->role('ROLE_AUDITOR')->getPermissions()->contains($removed), 'viewing adds nothing');
     }

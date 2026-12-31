@@ -12,6 +12,13 @@ namespace App\Service\Setup;
  */
 final class SystemRoleDefinitions
 {
+    /**
+     * Stored roles that deliberately have no permission set: the permission check lets the Super-Administrator
+     * through everywhere (PermissionVoter), so a set would add nothing. The repair page says so instead of
+     * leaving the role out silently (#1776).
+     */
+    public const array ROLES_WITHOUT_SET = ['ROLE_SUPER_ADMIN'];
+
     /** The permissions of the ISMS manager; ISB and BCM officer hold the same. */
     public const array MANAGER_SET = [
         'risk.view', 'risk.create', 'risk.edit', 'risk.approve',
