@@ -101,7 +101,8 @@ Maßnahmen. Ein internes Audit und die begründeten Ausschlüsse aus Schritt 4 k
 sonst niemand selbst geben. Für diesen Fall gilt eine enge Ausnahme: Wer Administrationsrecht hat und das einzige aktive
 Konto der Organisation ist (Konten, die in den letzten 30 Tagen deaktiviert wurden, zählen mit), setzt unter „Benutzer
 bearbeiten“ das Häkchen „Ich bin Geschäftsführung dieser Organisation und arbeite hier allein.“ und wählt Leitung. Das
-Protokoll hält die Selbstvergabe fest. Sonst vergibt eine andere Person mit Administrationsrecht die Rolle. Wo das Programm eine zweite Person
+Protokoll hält die Selbstvergabe fest. Das Betreiberkonto aus der Einrichtung gehört zu keiner Organisation und kann sich Leitung nicht geben;
+legen Sie für die tägliche Arbeit ein persönliches Konto in Ihrer Organisation an und geben Sie ihm dort die Rolle Leitung. Sonst vergibt eine andere Person mit Administrationsrecht die Rolle. Wo das Programm eine zweite Person
 verlangt, hilft eine Gegenzeichnung von außen, etwa durch Steuerberatung oder Beratungsbüro, mit Vermerk in der Begründung.
 Auch das interne Audit braucht dann praktisch jemanden von außen: ISO 27001 9.2.2 verlangt Unparteilichkeit.
 

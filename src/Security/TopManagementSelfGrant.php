@@ -17,9 +17,9 @@ use App\Repository\UserRepository;
  *  1. the actor may grant the role within their ceiling (administrator),
  *  2. the actor holds the only account of their organisation that is active or
  *     changed in the last {@see self::RECENT_DAYS} days (a freshly deactivated
- *     account still counts, so deactivating colleagues does not open the way;
- *     accounts without an organisation, such as the operator account from the
- *     setup, do not count),
+ *     account still counts, so deactivating colleagues does not open the way);
+ *     an account without an organisation, such as the operator account from the
+ *     setup, never qualifies and is told so,
  *  3. and the actor states it explicitly ({@see self::STATEMENT}); the caller
  *     passes whether the form carried that statement.
  * Form, guard and every other path ask this class; the form shows
@@ -47,7 +47,11 @@ final class TopManagementSelfGrant
             return 'user.validation.self_grant_forbidden';
         }
         $tenant = $actor->getTenant();
-        if ($tenant === null || $actor->getId() === null || !$actor->isActive()) {
+        if ($tenant === null) {
+            // The operator account from the setup belongs to no organisation: say so (#1760).
+            return 'user.validation.self_grant_no_organisation';
+        }
+        if ($actor->getId() === null || !$actor->isActive()) {
             return 'user.validation.self_grant_forbidden';
         }
         $others = $this->users->countColleaguesIncludingRecentlyChanged(

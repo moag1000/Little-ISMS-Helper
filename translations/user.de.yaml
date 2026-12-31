@@ -191,6 +191,7 @@ user:
         import_role_skipped: 'Rolle %role% für %email% nicht zugewiesen (über Ihrer eigenen Rolle).'
         self_grant_forbidden: 'Die Rolle Leitung kann nur eine andere Person mit Administrationsrecht vergeben. Sie können sie sich nur selbst geben, wenn Sie die einzige Person Ihrer Organisation sind. Die Änderung wurde nicht gespeichert.'
         self_grant_not_confirmed: 'Bitte bestätigen Sie, dass Sie die Geschäftsführung sind und allein arbeiten, um sich die Rolle Leitung zu geben. Die Änderung wurde nicht gespeichert.'
+        self_grant_no_organisation: 'Ihr Konto gehört zu keiner Organisation. Legen Sie für Ihre tägliche Arbeit ein persönliches Konto in Ihrer Organisation an und geben Sie ihm dort die Rolle Leitung. Die Änderung wurde nicht gespeichert.'
         import_password_too_short: 'Übersprungen: Das Passwort für %email% ist kürzer als %min% Zeichen.'
         import_row_failed: 'Zeile nicht importiert: %error%'
     auth_provider:
@@ -300,6 +301,7 @@ user:
         system_note: 'Jeder Benutzer hat mindestens die Rolle „Benutzer“. Höhere Rollen erben automatisch alle Rechte der niedrigeren Rollen.'
         self_edit_note: 'Jeder Benutzer hat mindestens die Rolle „Benutzer“. Höhere Rollen erben automatisch alle Rechte der niedrigeren Rollen. Die Rolle „Leitung“ kann nur eine andere Person mit Administrationsrecht vergeben; sich selbst geben kann sie nur, wer die einzige Person der Organisation ist.'
         self_edit_note_alone: 'Jeder Benutzer hat mindestens die Rolle „Benutzer“. Höhere Rollen erben automatisch alle Rechte der niedrigeren Rollen. Sie arbeiten als einzige Person in Ihrer Organisation: Die Rolle „Leitung“ können Sie sich geben, wenn Sie unten bestätigen.'
+        self_edit_note_no_organisation: 'Jeder Benutzer hat mindestens die Rolle „Benutzer“. Höhere Rollen erben automatisch alle Rechte der niedrigeren Rollen. Ihr Konto gehört zu keiner Organisation. Legen Sie für Ihre tägliche Arbeit ein persönliches Konto in Ihrer Organisation an und geben Sie ihm dort die Rolle „Leitung“.'
         system_feature_1: 'Steuern Zugriff auf Anwendungsbereiche (URLs, Controller)'
         system_feature_2: 'Hierarchisch: Höhere Rollen erben alle Rechte niedrigerer Rollen'
         system_feature_3: 'Fest in der Anwendung verankert (Benutzer, Administrator usw.)'

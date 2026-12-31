@@ -115,6 +115,20 @@ final class UserAdministrationGuardTest extends TestCase
         self::assertNotContains('ROLE_TOP_MGMT', $this->actor->getRoles());
     }
 
+    /** #1760: the operator account of the setup has no organisation and is told so, not that it should be the only person. */
+    #[Test]
+    public function anAccountWithoutAnOrganisationGetsItsOwnReason(): void
+    {
+        $guard = $this->guard(true, null, null, 0);
+        $before = ['roles' => ['ROLE_SUPER_ADMIN'], 'storedRoles' => ['ROLE_SUPER_ADMIN'], 'customRoles' => [], 'tenant' => null];
+        $this->actor->setTenant(null);
+        $this->actor->setRoles(['ROLE_SUPER_ADMIN', 'ROLE_TOP_MGMT']);
+
+        self::assertSame(['user.validation.self_grant_no_organisation'], $guard->enforceSubmittedValues($this->actor, $before, false, true));
+        self::assertNotContains('ROLE_TOP_MGMT', $this->actor->getRoles());
+        self::assertSame('user.validation.self_grant_no_organisation', $guard->selfGrantRefusal($this->actor));
+    }
+
     #[Test]
     public function leitungIsRefusedOnOnesOwnAccountWithoutAdministrationRight(): void
     {
