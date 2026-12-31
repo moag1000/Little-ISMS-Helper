@@ -229,7 +229,7 @@
                         </td>
                         <td class="text-center">
                             <strong class="{% if diff > 0 %}text-success{% else %}text-danger{% endif %}">
-                                {{ diff > 0 ? '+' : '' }}{{ diff }}%
+                                {{ diff > 0 ? '+' : '' }}{{ diff|fa_percent }}
                             </strong>
                         </td>
                         <td class="text-center">

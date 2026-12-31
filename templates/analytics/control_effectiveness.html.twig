@@ -38,7 +38,7 @@
             {% embed '_components/_card.html.twig' with { 'class': 'border-success h-100' } %}
                 {% block card_body %}
                     <div class="text-center">
-                        <h2 class="stat-tone-success">{{ dashboard.metrics.implementation_rate }}%</h2>
+                        <h2 class="stat-tone-success">{{ dashboard.metrics.implementation_rate|fa_percent }}</h2>
                         <p class="text-muted mb-0">{{ 'analytics.controls.kpi.implementation_rate'|trans({}, 'analytics') }}</p>
                     </div>
                 {% endblock %}
@@ -48,7 +48,7 @@
             {% embed '_components/_card.html.twig' with { 'class': 'border-info h-100' } %}
                 {% block card_body %}
                     <div class="text-center">
-                        <h2 class="stat-tone-info">{{ dashboard.metrics.average_effectiveness }}%</h2>
+                        <h2 class="stat-tone-info">{{ dashboard.metrics.average_effectiveness|fa_percent }}</h2>
                         <p class="text-muted mb-0">{{ 'analytics.controls.kpi.avg_effectiveness'|trans({}, 'analytics') }}</p>
                     </div>
                 {% endblock %}
@@ -58,7 +58,7 @@
             {% embed '_components/_card.html.twig' with { 'class': 'border-warning h-100' } %}
                 {% block card_body %}
                     <div class="text-center">
-                        <h2 class="stat-tone-warning">{{ dashboard.metrics.risk_coverage }}%</h2>
+                        <h2 class="stat-tone-warning">{{ dashboard.metrics.risk_coverage|fa_percent }}</h2>
                         <p class="text-muted mb-0">{{ 'analytics.controls.kpi.risk_coverage'|trans({}, 'analytics') }}</p>
                     </div>
                 {% endblock %}
@@ -283,7 +283,7 @@
                                 </td>
                                 <td class="fa-table__cell fa-table__cell--center">{{ item.risks_mitigated }}</td>
                                 <td class="fa-table__cell fa-table__cell--center text-success">-{{ item.total_reduction }}</td>
-                                <td class="fa-table__cell fa-table__cell--center">{{ item.average_reduction_percentage }}%</td>
+                                <td class="fa-table__cell fa-table__cell--center">{{ item.average_reduction_percentage|fa_percent }}</td>
                                 <td class="fa-table__cell fa-table__cell--center">
                                     {% include '_components/_badge.html.twig' with { variant: (item.effectiveness_score >= 70) ? 'success' : ((item.effectiveness_score >= 40) ? 'warning' : 'danger'), content: item.effectiveness_score|round } %}
                                 </td>
@@ -353,7 +353,7 @@
                     {% embed '_components/_card.html.twig' with { 'class': 'bg-primary bg-opacity-10 border-primary h-100' } %}
                         {% block card_body %}
                             <div class="text-center">
-                                <h3 class="stat-tone-primary">{{ dashboard.aging_analysis.review_compliance_rate }}%</h3>
+                                <h3 class="stat-tone-primary">{{ dashboard.aging_analysis.review_compliance_rate|fa_percent }}</h3>
                                 <small class="text-muted">{{ 'analytics.controls.aging.compliance_rate'|trans({}, 'analytics') }}</small>
                             </div>
                         {% endblock %}

@@ -49,7 +49,7 @@
                                     {% set desc = desc_key|trans({}, 'lifecycle') %}
                                     <tr class="fa-table__row">
                                         <td class="fa-table__cell">
-                                            <code class="text-primary">{{ wf.name }}</code>
+                                            {% set _wfk = 'admin.workflows.names.lifecycle.' ~ wf.name %}{% set _wfl = _wfk|trans %}{{ _wfl == _wfk ? wf.name : _wfl }}
                                         </td>
                                         <td class="fa-table__cell fa-table__cell--muted small">
                                             {{ desc != desc_key ? desc : '—' }}

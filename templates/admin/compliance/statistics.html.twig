@@ -88,7 +88,7 @@
                                 </td>
                                 <td class="fa-table__cell fa-table__cell--center">
                                     <strong class="{% if data.compliance_percentage >= 75 %}text-success{% elseif data.compliance_percentage >= 50 %}text-warning{% else %}text-danger{% endif %}">
-                                        {{ data.compliance_percentage }}%
+                                        {{ data.compliance_percentage|fa_percent }}
                                     </strong>
                                 </td>
                                 <td class="fa-table__cell">

@@ -242,7 +242,7 @@ compliance:
                 label: 'superset'
                 def: 'The source is broader than the target and fully covers it — plus more. Fulfilling the source automatically fulfils the narrower target. The reverse does not hold.'
             partial_overlap:
-                label: 'partial_overlap'
+                label: 'partial overlap'
                 def: 'Source and target overlap only in part; each has its own aspects the other does not cover. Fulfilment counts only proportionally here — review the gap.'
             related:
                 label: 'related'

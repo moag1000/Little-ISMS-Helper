@@ -87,7 +87,7 @@
                             <div class="d-flex justify-content-between mb-1">
                                 <span>{{ framework.name }}</span>
                                 <span class="fw-bold {% if framework.compliance_percentage >= 80 %}text-success{% elseif framework.compliance_percentage >= 60 %}text-warning{% else %}text-danger{% endif %}">
-                                    {{ framework.compliance_percentage }}%
+                                    {{ framework.compliance_percentage|fa_percent }}
                                 </span>
                             </div>
                             {{ _fa_progress.render({ value: framework.compliance_percentage, tone: framework.compliance_percentage >= 80 ? 'success' : (framework.compliance_percentage >= 60 ? 'warning' : 'danger') }) }}
@@ -121,7 +121,7 @@
                 {% block card_body %}
                     <div class="text-center mb-3">
                         <div class="display-4 {% if dashboard.risk_posture.compliance_score >= 80 %}text-success{% elseif dashboard.risk_posture.compliance_score >= 60 %}text-warning{% else %}text-danger{% endif %}">
-                            {{ dashboard.risk_posture.compliance_score }}%
+                            {{ dashboard.risk_posture.compliance_score|fa_percent }}
                         </div>
                         <small class="text-muted">{{ 'ciso.appetite_compliance_score'|trans({}, 'dashboards') }}</small>
                     </div>
@@ -251,7 +251,7 @@
                             <small class="text-muted">{{ 'ciso.controls.implemented'|trans({}, 'dashboards') }}</small>
                         </div>
                         <div class="col-md-3">
-                            <h3>{{ dashboard.controls.effectiveness }}%</h3>
+                            <h3>{{ dashboard.controls.effectiveness|fa_percent }}</h3>
                             <small class="text-muted">{{ 'ciso.controls.effectiveness'|trans({}, 'dashboards') }}</small>
                         </div>
                         <div class="col-md-3">

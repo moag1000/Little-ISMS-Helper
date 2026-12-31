@@ -41,7 +41,7 @@
         <tr>
             <td><strong>{{ 'certification_bundle.pdf.overview.controls.implemented'|trans({}, 'certification_bundle') }}</strong></td>
             <td><strong>{{ control_stats.implemented }}</strong></td>
-            <td><strong>{{ control_percentage }}%</strong></td>
+            <td><strong>{{ control_percentage|fa_percent }}</strong></td>
         </tr>
         <tr>
             <td>{{ 'certification_bundle.pdf.overview.controls.in_progress'|trans({}, 'certification_bundle') }}</td>
@@ -123,7 +123,7 @@
                 </span>
             </td>
             <td>{{ ('risk_treatment_plan.status.' ~ plan.status)|trans({}, 'risk_treatment_plan') }}</td>
-            <td>{{ plan.completionPercentage }}%</td>
+            <td>{{ plan.completionPercentage|fa_percent }}</td>
             <td>{{ plan.targetCompletionDate|fa_date }}</td>
         </tr>
         {% endfor %}

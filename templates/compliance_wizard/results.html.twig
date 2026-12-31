@@ -63,7 +63,7 @@
                                 {% if result.overall_score >= 80 %}text-success
                                 {% elseif result.overall_score >= 60 %}text-warning
                                 {% else %}text-danger{% endif %}">
-                                {{ result.overall_score }}%
+                                {{ result.overall_score|fa_percent }}
                             </div>
                             {% import '_components/_status_vocabulary.html.twig' as _status %}
                             {{ _status.pill('compliance_result', result.status, ('wizard.status.' ~ result.status)|trans({}, 'wizard')) }}

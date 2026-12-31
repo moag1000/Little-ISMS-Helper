@@ -156,7 +156,7 @@
                                     <td class="fa-table__cell"><span class="fa-status-pill fa-status-pill--success"><i class="fa-icon fa-icon--status-ok" aria-hidden="true"></i> {{ 'admin.licensing.legend.allowed'|trans({}, 'admin') }}</span></td>
                                     <td class="fa-table__cell"><small>{{ 'admin.licensing.summary.dist_allowed_desc'|trans({}, 'admin') }}</small></td>
                                     <td class="fa-table__cell fa-table__cell--num"><strong>{{ stats.allowed }}</strong></td>
-                                    <td class="fa-table__cell fa-table__cell--num">{{ (stats.allowed / stats.total * 100)|round(1) }}%</td>
+                                    <td class="fa-table__cell fa-table__cell--num">{{ (stats.allowed / stats.total * 100)|fa_percent }}</td>
                                     <td class="fa-table__cell">
                                         {{ _fa_progress.render({ value: stats.allowed, max: stats.total, tone: 'success' }) }}
                                     </td>
@@ -165,7 +165,7 @@
                                     <td class="fa-table__cell"><span class="fa-status-pill fa-status-pill--warning"><i class="fa-icon fa-icon--status-warning" aria-hidden="true"></i> {{ 'admin.licensing.legend.restricted'|trans({}, 'admin') }}</span></td>
                                     <td class="fa-table__cell"><small>{{ 'admin.licensing.summary.dist_restricted_desc'|trans({}, 'admin') }}</small></td>
                                     <td class="fa-table__cell fa-table__cell--num"><strong>{{ stats.restricted }}</strong></td>
-                                    <td class="fa-table__cell fa-table__cell--num">{{ (stats.restricted / stats.total * 100)|round(1) }}%</td>
+                                    <td class="fa-table__cell fa-table__cell--num">{{ (stats.restricted / stats.total * 100)|fa_percent }}</td>
                                     <td class="fa-table__cell">
                                         {{ _fa_progress.render({ value: stats.restricted, max: stats.total, tone: 'warning' }) }}
                                     </td>
@@ -174,7 +174,7 @@
                                     <td class="fa-table__cell"><span class="fa-status-pill fa-status-pill--primary"><i class="fa-icon fa-icon--ui-refresh" aria-hidden="true"></i> Copyleft</span></td>
                                     <td class="fa-table__cell"><small>{{ 'admin.licensing.summary.dist_copyleft_desc'|trans({}, 'admin') }}</small></td>
                                     <td class="fa-table__cell fa-table__cell--num"><strong>{{ stats.copyleft }}</strong></td>
-                                    <td class="fa-table__cell fa-table__cell--num">{{ (stats.copyleft / stats.total * 100)|round(1) }}%</td>
+                                    <td class="fa-table__cell fa-table__cell--num">{{ (stats.copyleft / stats.total * 100)|fa_percent }}</td>
                                     <td class="fa-table__cell">
                                         {{ _fa_progress.render({ value: stats.copyleft, max: stats.total, tone: 'info' }) }}
                                     </td>
@@ -183,7 +183,7 @@
                                     <td class="fa-table__cell"><span class="fa-status-pill fa-status-pill--danger"><i class="fa-icon fa-icon--status-critical" aria-hidden="true"></i> {{ 'admin.licensing.legend.not_allowed'|trans({}, 'admin') }}</span></td>
                                     <td class="fa-table__cell"><small>{{ 'admin.licensing.legend.not_allowed_desc'|trans({}, 'admin') }}</small></td>
                                     <td class="fa-table__cell fa-table__cell--num"><strong>{{ stats.not_allowed }}</strong></td>
-                                    <td class="fa-table__cell fa-table__cell--num">{{ (stats.not_allowed / stats.total * 100)|round(1) }}%</td>
+                                    <td class="fa-table__cell fa-table__cell--num">{{ (stats.not_allowed / stats.total * 100)|fa_percent }}</td>
                                     <td class="fa-table__cell">
                                         {{ _fa_progress.render({ value: stats.not_allowed, max: stats.total, tone: 'danger' }) }}
                                     </td>
@@ -192,7 +192,7 @@
                                     <td class="fa-table__cell"><span class="fa-status-pill fa-status-pill--neutral"><i class="fa-icon fa-icon--ui-info" aria-hidden="true"></i> {{ 'admin.licensing.legend.unknown'|trans({}, 'admin') }}</span></td>
                                     <td class="fa-table__cell"><small>{{ 'admin.licensing.legend.unknown_desc'|trans({}, 'admin') }}</small></td>
                                     <td class="fa-table__cell fa-table__cell--num"><strong>{{ stats.unknown }}</strong></td>
-                                    <td class="fa-table__cell fa-table__cell--num">{{ (stats.unknown / stats.total * 100)|round(1) }}%</td>
+                                    <td class="fa-table__cell fa-table__cell--num">{{ (stats.unknown / stats.total * 100)|fa_percent }}</td>
                                     <td class="fa-table__cell">
                                         {{ _fa_progress.render({ value: stats.unknown, max: stats.total, tone: 'neutral' }) }}
                                     </td>

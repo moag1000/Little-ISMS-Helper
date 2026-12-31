@@ -37,7 +37,7 @@
     {{ _fa_status_band.render({
         status: _status,
         facts: [
-            { label: 'show.status.type'|trans({}, 'messages'), value: interested_party.partyType },
+            { label: 'show.status.type'|trans({}, 'messages'), value: ('interested_party.party_type.' ~ interested_party.partyType)|trans({}, 'interested_parties') },
             { label: 'show.status.level'|trans({}, 'messages'), value: interested_party.importance ? interested_party.importance|upper : null },
             { label: 'interested_party.field.next_communication'|trans({}, 'interested_parties'), value: interested_party.nextCommunication ? interested_party.nextCommunication|fa_date : null },
         ],
@@ -72,7 +72,7 @@
             <div class="card-header d-flex justify-content-between align-items-center">
                 <h2>{{ 'interested_party.page.show_title'|trans({}, 'interested_parties') }}</h2>
                 <div>
-                    {% include '_components/_badge.html.twig' with { variant: 'info', content: interested_party.partyType } %}
+                    {% include '_components/_badge.html.twig' with { variant: 'info', content: ('interested_party.party_type.' ~ interested_party.partyType)|trans({}, 'interested_parties') } %}
                     {% include '_components/_badge.html.twig' with { variant: pill_tone_severity(interested_party.importance), content: interested_party.importance|upper } %}
                 </div>
             </div>

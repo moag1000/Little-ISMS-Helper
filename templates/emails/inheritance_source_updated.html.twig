@@ -21,11 +21,11 @@
         </tr>
         <tr>
             <td style="padding: 8px; border: 1px solid #dee2e6;"><strong>Erfüllung vorher</strong></td>
-            <td style="padding: 8px; border: 1px solid #dee2e6;">{{ previous_percentage }}%</td>
+            <td style="padding: 8px; border: 1px solid #dee2e6;">{{ previous_percentage|fa_percent }}</td>
         </tr>
         <tr>
             <td style="padding: 8px; border: 1px solid #dee2e6;"><strong>Erfüllung aktuell</strong></td>
-            <td style="padding: 8px; border: 1px solid #dee2e6;">{{ current_percentage }}%</td>
+            <td style="padding: 8px; border: 1px solid #dee2e6;">{{ current_percentage|fa_percent }}</td>
         </tr>
     </table>
 
@@ -38,7 +38,7 @@
                 — {{ log.fulfillment.requirement.title }}
                 <br>
                 <small>
-                    Ihr letzter bestätigter Wert: {{ log.suggestedPercentage }}%
+                    Ihr letzter bestätigter Wert: {{ log.suggestedPercentage|fa_percent }}
                     · Status: <em>Quelle aktualisiert — erneute Prüfung nötig</em>
                 </small>
             </li>

@@ -27,7 +27,7 @@
             <div class="col-md-4">
                 <p class="fw-bold"><i class="fa-icon fa-icon--ui-clock" aria-hidden="true"></i> {{ 'compliance.mapping_quality.gaps.estimated_effort'|trans({}, 'compliance') }}</p>
                 <p class="fw-bold fs-4">{{ remediation_effort.total_effort }} {{ 'compliance.mapping_quality.gaps.hours'|trans({}, 'compliance') }}</p>
-                <small class="text-muted">≈ {{ (remediation_effort.total_effort / 8)|round(1) }} {{ 'compliance.mapping_quality.gaps.workdays'|trans({}, 'compliance') }}</small>
+                <small class="text-muted">≈ {{ (remediation_effort.total_effort / 8)|fa_number(1) }} {{ 'compliance.mapping_quality.gaps.workdays'|trans({}, 'compliance') }}</small>
             </div>
             <div class="col-md-4">
                 <p class="fw-bold">{{ 'compliance.gaps.by_priority'|trans({}, 'compliance') }}</p>
@@ -127,7 +127,7 @@
                             }) }}
                             <small class="text-muted">
                                 Impact: {{ stat.totalImpact|round }}% |
-                                Ø Effort: {{ stat.avgEffort|round(1) }}h
+                                Ø Effort: {{ stat.avgEffort|fa_number(1) }}h
                             </small>
                         </div>
                         {% endfor %}
@@ -312,7 +312,7 @@
                     <h4><i class="fa-icon fa-icon--ui-clock" aria-hidden="true"></i> {{ 'compliance.mapping_quality.gaps.actions.time_planning'|trans({}, 'compliance') }}</h4>
                     <p>
                         <strong>{{ 'compliance.mapping_quality.gaps.actions.total'|trans({}, 'compliance') }}</strong> {{ remediation_effort.total_effort }} {{ 'compliance.mapping_quality.gaps.hours'|trans({}, 'compliance') }}<br>
-                        <strong>≈ {{ (remediation_effort.total_effort / 8)|round(1) }}</strong> {{ 'compliance.mapping_quality.gaps.actions.days_at_8h'|trans({}, 'compliance') }}
+                        <strong>≈ {{ (remediation_effort.total_effort / 8)|fa_number(1) }}</strong> {{ 'compliance.mapping_quality.gaps.actions.days_at_8h'|trans({}, 'compliance') }}
                     </p>
                 </div>
                 <div class="col-md-4">

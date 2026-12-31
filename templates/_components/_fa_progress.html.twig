@@ -66,10 +66,10 @@
         <div class="progress-bar bg-{{ tone == 'neutral' ? 'secondary' : tone }} {% if striped %}progress-bar-striped{% endif %} {% if animated %}progress-bar-animated{% endif %} {{ barClass }}"
              style="width: {{ pct }}%;"
              {%- for k, v in barAttrs %} {{ k }}="{{ v }}"{% endfor %}>
-            {% if showText and pct >= 12 %}{{ pct }}%{% endif %}
+            {% if showText and pct >= 12 %}{{ pct|fa_percent }}{% endif %}
         </div>
         {# A short bar has no room for the number: it stands beside the bar, so 0 % reads as 0 % (#1742) #}
-        {% if showText and pct < 12 %}<span class="fa-progress__outside">{{ pct }}%</span>{% endif %}
+        {% if showText and pct < 12 %}<span class="fa-progress__outside">{{ pct|fa_percent }}</span>{% endif %}
     </div>
     {% endif %}
 {% endmacro %}

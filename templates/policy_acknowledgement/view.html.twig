@@ -41,7 +41,7 @@
                     {% endif %}
                     {% if coverage.percent is defined %}
                         &middot; {{ coverage.acknowledged }} / {{ coverage.audience_user_ids|length }}
-                        ({{ coverage.percent }}%)
+                        ({{ coverage.percent|fa_percent }})
                     {% endif %}
                 </small>
             </header>

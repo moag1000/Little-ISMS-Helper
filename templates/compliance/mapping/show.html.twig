@@ -160,11 +160,11 @@
                         <div class="row">
                             <div class="col-md-3">
                                 <strong>Calculated %:</strong><br>
-                                <span class="h4">{{ mapping.calculatedPercentage }}%</span>
+                                <span class="h4">{{ mapping.calculatedPercentage|fa_percent }}</span>
                             </div>
                             <div class="col-md-3">
                                 <strong>Confidence:</strong><br>
-                                <span class="h4">{{ mapping.analysisConfidence }}%</span>
+                                <span class="h4">{{ mapping.analysisConfidence|fa_percent }}</span>
                             </div>
                             <div class="col-md-3">
                                 <strong>Text Similarity:</strong><br>
@@ -201,7 +201,7 @@
                                         {% include '_components/_badge.html.twig' with { variant: status_tone('mapping_gap', gap.status), content: gap.status } %}
                                     </div>
                                     <p class="mb-1 small">{{ gap.description }}</p>
-                                    <small class="text-muted">Impact: {{ gap.percentageImpact }}%</small>
+                                    <small class="text-muted">Impact: {{ gap.percentageImpact|fa_percent }}</small>
                                 </li>
                             {% endfor %}
                         </ul>
@@ -223,7 +223,7 @@
                         If the source requirement is fulfilled, it contributes this much to the target:
                     </p>
                     <div class="text-center">
-                        <h2 class="text-primary">{{ transitive_fulfillment }}%</h2>
+                        <h2 class="text-primary">{{ transitive_fulfillment|fa_percent }}</h2>
                     </div>
                 {% endblock %}
             {% endembed %}

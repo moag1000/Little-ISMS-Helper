@@ -208,7 +208,7 @@
             {% set bcls = score >= 80 ? 'success' : (score >= 60 ? 'warning' : 'danger') %}
             <div class="framework-card">
                 <div class="fw-name">{{ result.framework_name ?? (available_wizards[key].name ?? key) }}</div>
-                <div class="fw-score {{ cls }}">{{ score }}%</div>
+                <div class="fw-score {{ cls }}">{{ score|fa_percent }}</div>
                 <div class="fw-status">
                     <span class="badge {{ bcls }}">
                         {{ ('wizard.status.' ~ result.status)|trans({}, 'wizard') }}
@@ -220,7 +220,7 @@
                         {% set ccls = cscore >= 80 ? 'score-success' : (cscore >= 60 ? 'score-warning' : 'score-danger') %}
                         <tr>
                             <td>{{ cat.name|trans({}, 'wizard') }}</td>
-                            <td class="pct {{ ccls }}">{{ cscore }}%</td>
+                            <td class="pct {{ ccls }}">{{ cscore|fa_percent }}</td>
                         </tr>
                     {% endfor %}
                 </table>
@@ -257,7 +257,7 @@
                             {% if result.categories[cat_key] is defined %}
                                 {% set s = result.categories[cat_key].score %}
                                 {% set b = s >= 80 ? 'success' : (s >= 60 ? 'warning' : 'danger') %}
-                                <span class="badge {{ b }}">{{ s }}%</span>
+                                <span class="badge {{ b }}">{{ s|fa_percent }}</span>
                             {% else %}
                                 <span class="badge muted">—</span>
                             {% endif %}
@@ -273,7 +273,7 @@
                     {% set s = result.overall_score %}
                     {% set b = s >= 80 ? 'success' : (s >= 60 ? 'warning' : 'danger') %}
                     <th scope="col" class="num">
-                        <span class="badge {{ b }}">{{ s }}%</span>
+                        <span class="badge {{ b }}">{{ s|fa_percent }}</span>
                     </th>
                 {% endfor %}
             </tr>

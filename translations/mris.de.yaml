@@ -420,7 +420,7 @@ mris:
         empty_text: 'Die Datei <code>fixtures/mris/help-texts.yaml</code> enthält derzeit keine Glossar-Einträge.'
         search_label: 'Suche (Begriff, Definition, Quelle)'
         search_placeholder: 'z. B. Standfest, FIDO2, ISO …'
-        entry_count: '%count% Einträge'
+        entry_count: '%count% Eintrag|%count% Einträge'
         reset: 'Zurücksetzen'
         col:
             term: 'Begriff'

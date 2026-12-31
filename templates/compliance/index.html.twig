@@ -71,7 +71,7 @@
                                     {% set _pill_tone = _vocab.tone('maturity_level', m.level)|trim %}
                                     {{ pill.render('L' ~ m.level ~ ' — ' ~ ('compliance.maturity.label.' ~ m.label)|trans({}, 'compliance'), _pill_tone) }}
                                 </td>
-                                <td class="fa-table__cell fa-table__cell--num">{{ m.coverage_pct }}%</td>
+                                <td class="fa-table__cell fa-table__cell--num">{{ m.coverage_pct|fa_percent }}</td>
                                 <td class="fa-table__cell fa-table__cell--num">{{ m.cross_mappings }}</td>
                                 <td class="fa-table__cell small text-muted">
                                     {% if m.missing|length == 0 %}
@@ -110,7 +110,7 @@
                             size: 'sm',
                             class: 'progress-h-6 mb-1',
                         }) }}
-                        <span class="progress-text">{{ item.compliance_percentage }}%</span>
+                        <span class="progress-text">{{ item.compliance_percentage|fa_percent }}</span>
                     </div>
                     {% if framework and framework.mandatory %}
                         <span class="mandatory-indicator">!</span>
@@ -153,7 +153,7 @@
                                   stroke-dasharray="{{ item.compliance_percentage }}, 100"
                                   d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                             />
-                            <text x="18" y="20.35" class="percentage">{{ item.compliance_percentage }}%</text>
+                            <text x="18" y="20.35" class="percentage">{{ item.compliance_percentage|fa_percent }}</text>
                         </svg>
                         <div class="compliance-label">{{ 'compliance.label.compliance'|trans({}, 'compliance') }}</div>
                     </div>

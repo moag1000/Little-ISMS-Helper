@@ -49,7 +49,7 @@
         {% for phase in progress.phases %}
             {% set status = phase.status %}
             <div class="isms-journey__phase isms-journey__phase--{{ status }}{% if loop.index0 == progress.currentPhaseIndex %} isms-journey__phase--current{% endif %}"
-                 title="{{ ('journey.phase.' ~ phase.key ~ '.label')|trans }} — {{ ('journey.status.' ~ status)|trans }} ({{ phase.completionPercent }}%)">
+                 title="{{ ('journey.phase.' ~ phase.key ~ '.label')|trans }} — {{ ('journey.status.' ~ status)|trans }} ({{ phase.completionPercent|fa_percent }})">
 
                 {# Status indicator #}
                 <div class="isms-journey__phase-icon">

@@ -143,6 +143,11 @@ readonly class MyDayInboxEnricher
      */
     private function labelWorkflow(array $item, array $labels): array
     {
+        // Chain and step carry readable English names; the page shows the word of its language (#1661).
+        $words = new \App\Twig\WorkflowStepLabelExtension($this->translator);
+        $item['decision']['name'] = $words->name($item['decision']['name'] ?? null);
+        $item['subtitle'] = $words->label($item['subtitle'] ?? null);
+
         $class = WorkflowService::subjectClass($item['decision']['subject_type'] ?? null);
         $subject = $class !== null ? ($labels[$class . '#' . ($item['decision']['subject_id'] ?? '')] ?? null) : null;
         if ($subject === null) {

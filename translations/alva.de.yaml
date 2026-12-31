@@ -287,7 +287,7 @@ global:
         body: 'Letzter BfDI-Verfahrensverzeichnis-Export vor %months% Monaten. Aufsichtsbehörden können jederzeit anfordern; jährlich auffrischen.'
         action: 'Jetzt exportieren'
     asset_ohne_risk:
-        title: '%count% kritische Assets ohne Risiko-Eintrag'
+        title: '%count% kritisches Asset ohne Risiko-Eintrag|%count% kritische Assets ohne Risiko-Eintrag'
         body: '%count% Assets mit Schutzbedarf hoch/sehr hoch ohne Risiko-Eintrag. DSGVO Art. 32 + ISO 27001 Cl. 6.1.2: ins Risikoassessment aufnehmen.'
         action: 'Risiko anlegen'
     approved_doc_ohne_ack:

@@ -144,7 +144,7 @@
                                 {% if cell.count == 0 %}
                                     <span class="badge badge-muted">{{ 'portfolio_report.cell.na'|trans({}, 'portfolio_report') }}</span>
                                 {% else %}
-                                    <span class="badge {{ badge_class }}">{{ cell.pct }}%</span>
+                                    <span class="badge {{ badge_class }}">{{ cell.pct|fa_percent }}</span>
                                     <div class="cell-meta">
                                         n={{ cell.count }}
                                         {% if cell.gaps > 0 %}

@@ -187,7 +187,7 @@
                                         {{ file.originalName }}
                                     </a>
                                     <span class="text-muted small">
-                                        ({{ (file.size / 1024)|round(1) }} KB
+                                        ({{ (file.size / 1024)|fa_number(1) }} KB
                                         {% if file.uploadedAt %} · {{ file.uploadedAt|slice(0, 10) }}{% endif %})
                                     </span>
                                 </li>

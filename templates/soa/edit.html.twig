@@ -81,7 +81,7 @@
                             'data-action': 'input->progress-slider#update',
                             'aria-label': form.implementationPercentage.vars.label|trans({}, 'control')
                         } }) }}
-                        <span data-progress-slider-target="display" class="fa-status-pill fa-status-pill--primary">{{ form.vars.data.implementationPercentage }}%</span>
+                        <span data-progress-slider-target="display" class="fa-status-pill fa-status-pill--primary">{{ form.vars.data.implementationPercentage|fa_percent }}</span>
                     </div>
                     {{ _fa_progress.render({value: form.vars.data.implementationPercentage|default(0), showText: true, class: 'mt-2', label: form.implementationPercentage.vars.label|trans({}, 'control'), barAttrs: {'data-progress-slider-target': 'bar'}}) }}
                     {{ form_help(form.implementationPercentage) }}

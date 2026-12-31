@@ -76,7 +76,7 @@
                             <span class="st-open">{{ 'audits.audit_package.status.open'|trans }}</span>
                         {% endif %}
                     </td>
-                    <td>{{ pct }}%</td>
+                    <td>{{ pct|fa_percent }}</td>
                     <td>
                         {% if evCount == 0 %}
                             <span class="st-open">0</span>

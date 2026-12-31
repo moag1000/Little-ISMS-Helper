@@ -112,7 +112,7 @@
                                     <strong>{{ fw.name|default(fw.code|default('—')) }}</strong>
                                 {% endif %}
                             </td>
-                            <td class="fa-table__cell fa-table__cell--num">{{ coverage }}%</td>
+                            <td class="fa-table__cell fa-table__cell--num">{{ coverage|fa_percent }}</td>
                             <td class="fa-table__cell" style="min-width: 180px;">
                                 {{ _fa_progress.render({
                                     value: coverage,

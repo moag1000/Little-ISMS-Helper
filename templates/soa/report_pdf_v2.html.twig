@@ -149,7 +149,7 @@
             </td>
             <td class="text-center">
                 {% if control.applicable %}
-                    <strong>{{ control.implementationPercentage }}%</strong>
+                    <strong>{{ control.implementationPercentage|fa_percent }}</strong>
                 {% else %}
                     —
                 {% endif %}

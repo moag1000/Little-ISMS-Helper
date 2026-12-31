@@ -25,7 +25,7 @@
         <div class="mb-3">
             <div class="d-flex justify-content-between align-items-center mb-1">
                 <span class="small text-muted">{{ 'wizard.overall_compliance'|trans({}, 'wizard') }}</span>
-                <span class="fw-bold">{{ compliance_summary.average_score }}%</span>
+                <span class="fw-bold">{{ compliance_summary.average_score|fa_percent }}</span>
             </div>
             {{ _fa_progress.render({ value: compliance_summary.average_score, tone: status_tone('compliance_result', compliance_summary.status) }) }}
         </div>

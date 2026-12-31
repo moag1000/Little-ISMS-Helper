@@ -60,7 +60,7 @@
                                             {% elseif coverage_matrix[sourceFramework.code][targetFramework.code] is defined %}
                                                 {% set coverage = coverage_matrix[sourceFramework.code][targetFramework.code] %}
                                                 <span class="matrix-value coverage-{{ coverage.coverage_percentage >= 75 ? 'high' : (coverage.coverage_percentage >= 50 ? 'medium' : 'low') }}">
-                                                    {{ coverage.coverage_percentage }}%
+                                                    {{ coverage.coverage_percentage|fa_percent }}
                                                 </span>
                                                 <small class="matrix-detail">
                                                     {{ coverage.covered_requirements }}/{{ coverage.total_target_requirements }}
@@ -167,7 +167,7 @@
                                     <div class="strength-bar">
                                         <div class="strength-fill" style="width: {{ _bar_pct }}%; background: {{ mapping.mappingPercentage >= 100 ? 'var(--success)' : (mapping.mappingPercentage >= 50 ? 'var(--warning)' : 'var(--primary)') }};"></div>
                                     </div>
-                                    <span class="strength-value">{{ mapping.mappingPercentage }}%</span>
+                                    <span class="strength-value">{{ mapping.mappingPercentage|fa_percent }}</span>
                                     {% if mapping.heuristic %}
                                         <span class="fa-status-pill fa-status-pill--warning ms-1" title="{{ 'compliance.mapping.heuristic.hint'|trans({}, 'compliance') }}">{{ 'compliance.mapping.heuristic.label'|trans({}, 'compliance') }}</span>
                                     {% endif %}

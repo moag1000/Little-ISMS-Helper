@@ -23,7 +23,7 @@
 
 {% embed '_components/_fa_alert.html.twig' with { props: { variant: 'info' } } %}
     {% block alert_body %}
-        <div class="fa-alert__title">{{ entityType }} #{{ entityId }}</div>
+        <div class="fa-alert__title">{{ audit_entity_label(entityType) }} #{{ entityId }}</div>
         <p><strong>{{ 'entity_history.entry_count'|trans({'%count%': auditLogs|length}, 'messages') }}</strong></p>
     {% endblock %}
 {% endembed %}
@@ -41,8 +41,7 @@
                 sev:    sev,
                 actor:  log.userName,
                 action: audit_action_label(log.action),
-                target: log.entityType ~ '#' ~ log.entityId,
-                pill:   log.description|default('')|slice(0, 60),
+                target: audit_entity_label(log.entityType) ~ '#' ~ log.entityId,
                 hash:   log.id|default('')|slice(0, 12)
             }) }}
             {# Actor profile + detail navigation rendered below each row #}

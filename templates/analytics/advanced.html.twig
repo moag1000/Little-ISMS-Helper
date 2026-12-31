@@ -29,7 +29,7 @@
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
                             <h6 class="card-subtitle mb-1 text-muted">{{ 'analytics.advanced.kpi.overall_compliance'|trans({}, 'analytics') }}</h6>
-                            <h2 class="card-title mb-0">{{ compliance_summary.overall_compliance }}%</h2>
+                            <h2 class="card-title mb-0">{{ compliance_summary.overall_compliance|fa_percent }}</h2>
                         </div>
                         <div class="display-6 text-primary">
                             <i class="fa-icon fa-icon--compliance-shield" aria-hidden="true"></i>
@@ -45,7 +45,7 @@
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
                             <h6 class="card-subtitle mb-1 text-muted">{{ 'analytics.advanced.kpi.control_effectiveness'|trans({}, 'analytics') }}</h6>
-                            <h2 class="card-title mb-0">{{ control_metrics.average_effectiveness }}%</h2>
+                            <h2 class="card-title mb-0">{{ control_metrics.average_effectiveness|fa_percent }}</h2>
                         </div>
                         <div class="display-6 text-success">
                             <i class="fa-icon fa-icon--nav-sliders" aria-hidden="true"></i>
@@ -61,7 +61,7 @@
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
                             <h6 class="card-subtitle mb-1 text-muted">{{ 'analytics.advanced.kpi.implementation_rate'|trans({}, 'analytics') }}</h6>
-                            <h2 class="card-title mb-0">{{ control_metrics.implementation_rate }}%</h2>
+                            <h2 class="card-title mb-0">{{ control_metrics.implementation_rate|fa_percent }}</h2>
                         </div>
                         <div class="display-6 text-warning">
                             <i class="fa-icon fa-icon--ui-check" aria-hidden="true"></i>
@@ -240,7 +240,7 @@
                                 {% if compliance_summary.overall_compliance >= 80 %}text-success
                                 {% elseif compliance_summary.overall_compliance >= 50 %}text-warning
                                 {% else %}text-danger{% endif %}
-                            ">{{ compliance_summary.overall_compliance }}%</h5>
+                            ">{{ compliance_summary.overall_compliance|fa_percent }}</h5>
                         </div>
                     </div>
                 </div>

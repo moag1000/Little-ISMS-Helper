@@ -77,7 +77,7 @@
         {% block card_body %}
             <div class="row">
                 <div class="col-md-6">
-                    <p><strong>{{ 'dpia.index.completeness'|trans({}, 'privacy') }}:</strong> {{ dpia.completenessPercentage }}%</p>
+                    <p><strong>{{ 'dpia.index.completeness'|trans({}, 'privacy') }}:</strong> {{ dpia.completenessPercentage|fa_percent }}</p>
                     {% if dpia.conductor %}
                         <p><strong>{{ 'dpia.show.field.conductor'|trans({}, 'privacy') }}:</strong> {{ dpia.conductor.firstName }} {{ dpia.conductor.lastName }}</p>
                     {% endif %}
@@ -206,7 +206,7 @@
                         <p class="text-muted small mb-3">{{ 'privacy.sdm.description'|trans({}, 'privacy') }}</p>
                         <p class="mb-2">
                             <strong>{{ 'privacy.sdm.coverage'|trans({}, 'privacy') }}:</strong>
-                            {{ dpia.sdmCoveragePercent }}%
+                            {{ dpia.sdmCoveragePercent|fa_percent }}
                             {% if dpia.sdmHighestRiskLevel %}
                                 · <strong>{{ 'privacy.sdm.highest_risk'|trans({}, 'privacy') }}:</strong>
                                                                 {% include '_components/_badge.html.twig' with { variant: pill_tone_severity(dpia.sdmHighestRiskLevel), content: ('privacy.sdm.risk_level.' ~ dpia.sdmHighestRiskLevel)|trans({}, 'privacy') } %}

@@ -60,7 +60,7 @@
                                 {% for wf in regulatoryRows %}
                                     <tr class="fa-table__row">
                                         <td class="fa-table__cell">
-                                            <code class="text-primary">{{ wf.name }}</code>
+                                            {{ ('admin.workflows.names.regulatory.' ~ wf.name)|trans }}
                                         </td>
                                         <td class="fa-table__cell fa-table__cell--num">
                                             {% if wf.has_steps %}
@@ -118,7 +118,7 @@
                                 {% for wf in lifecycleRows %}
                                     <tr class="fa-table__row">
                                         <td class="fa-table__cell">
-                                            <code class="text-body">{{ wf.name }}</code>
+                                            {{ ('admin.workflows.names.lifecycle.' ~ wf.name)|trans }}
                                         </td>
                                         <td class="fa-table__cell fa-table__cell--actions">
                                             <a href="{{ path('admin_lifecycle_overrides_show', {workflowName: wf.name}) }}"

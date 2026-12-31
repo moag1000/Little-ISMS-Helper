@@ -56,6 +56,16 @@ final class NumberFormatExtensionTest extends TestCase
     }
 
     #[Test]
+    public function aPercentageFollowsTheLanguageAndKeepsAtMostOneDecimal(): void
+    {
+        self::assertSame("65,4\u{a0}%", $this->ext('de')->percent(65.43));
+        self::assertSame('65.4%', $this->ext('en')->percent(65.43));
+        self::assertSame("82\u{a0}%", $this->ext('de')->percent(82.0));
+        self::assertSame('82%', $this->ext('en')->percent('82'));
+        self::assertSame('', $this->ext('de')->percent('abc'));
+    }
+
+    #[Test]
     public function noTemplateHardCodesOneLanguagesSeparatorsOrTheEuroSign(): void
     {
         $hits = [];

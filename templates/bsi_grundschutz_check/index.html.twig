@@ -23,7 +23,7 @@
         <th scope="row">{{ label }}</th>
         <td class="text-end">{{ row.fulfilled }} / {{ row.total }}</td>
         <td class="text-end">
-            {% if row.pct is null %}<span class="text-muted">—</span>{% else %}{{ row.pct }}%{% endif %}
+            {% if row.pct is null %}<span class="text-muted">—</span>{% else %}{{ row.pct|fa_percent }}{% endif %}
         </td>
     </tr>
 {% endmacro %}
@@ -86,7 +86,7 @@
                         <div class="col-md-4 text-center">
                             <div class="text-muted small">{{ 'bsi_check.overall.weighted'|trans({}, 'messages') }}</div>
                             <div class="display-4 text-{{ overall_variant }}">
-                                {% if report.overall.weighted_pct is null %}—{% else %}{{ report.overall.weighted_pct }}%{% endif %}
+                                {% if report.overall.weighted_pct is null %}—{% else %}{{ report.overall.weighted_pct|fa_percent }}{% endif %}
                             </div>
                             <small class="text-muted">{{ 'bsi_check.overall.weighted_hint'|trans({}, 'messages') }}</small>
                         </div>
@@ -143,7 +143,7 @@
                                         <td class="fa-table__cell">{{ layer.name }}</td>
                                         <td class="fa-table__cell fa-table__cell--num">{{ layer.aggregate.fulfilled }} / {{ layer.aggregate.total }}</td>
                                         <td class="fa-table__cell fa-table__cell--num">
-                                            {% if layer.aggregate.weighted_pct is null %}<span class="text-muted">—</span>{% else %}{{ layer.aggregate.weighted_pct }}%{% endif %}
+                                            {% if layer.aggregate.weighted_pct is null %}<span class="text-muted">—</span>{% else %}{{ layer.aggregate.weighted_pct|fa_percent }}{% endif %}
                                         </td>
                                         <td class="fa-table__cell">{{ helpers.aggregate_bar(layer.aggregate) }}</td>
                                     </tr>
@@ -216,7 +216,7 @@
                                                     <code class="ms-1">{{ req.id }}</code>
                                                 </span>
                                                 <span class="{{ req.fulfilled ? 'text-success' : 'text-muted' }}">
-                                                    {{ req.fulfillment_pct }}%
+                                                    {{ req.fulfillment_pct|fa_percent }}
                                                 </span>
                                             </div>
                                             <div class="text-muted">{{ req.title }}</div>

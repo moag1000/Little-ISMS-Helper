@@ -131,7 +131,7 @@
                                 {{ pill.render(row.priority, _pp) }}
                             {% else %}—{% endif %}
                         </td>
-                        <td class="fa-table__cell fa-table__cell--num">{{ row.fulfillment_percentage }}%</td>
+                        <td class="fa-table__cell fa-table__cell--num">{{ row.fulfillment_percentage|fa_percent }}</td>
                         <td class="fa-table__cell fa-table__cell--num">
                             {% if row.effective_effort_days is not null %}
                                 {{ row.effective_effort_days }}

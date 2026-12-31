@@ -82,7 +82,7 @@
                     <div class="text-center">
                         <div class="text-muted mb-2 fw-semibold">{{ 'processing_activity.kpi.completeness'|trans({}, 'privacy') }}</div>
                         {% set completeness = compliance_report.completeness_percentage %}
-                        <div class="fs-2 fw-bold mb-0 {{ completeness == 100 ? 'text-success' : 'text-warning' }}">{{ completeness }}%</div>
+                        <div class="fs-2 fw-bold mb-0 {{ completeness == 100 ? 'text-success' : 'text-warning' }}">{{ completeness|fa_percent }}</div>
                     </div>
                 {% endblock %}
             {% endembed %}
@@ -178,7 +178,7 @@
 
                         <dt class="col-sm-3">{{ 'processing_activity.field.legal_basis'|trans({}, 'privacy') }} (Art. 6):</dt>
                         <dd class="col-sm-9">
-                            <strong>{{ processing_activity.legalBasis }}</strong>
+                            <strong>{% set _k = 'processing_activity.legal_basis.' ~ processing_activity.legalBasis %}{% set _t = _k|trans({}, 'privacy') %}{{ _t == _k ? processing_activity.legalBasis : _t }}</strong>
                             {% if processing_activity.legalBasisDetails %}
                                 <br><small class="text-muted">{{ processing_activity.legalBasisDetails }}</small>
                             {% endif %}
@@ -218,7 +218,7 @@
                         <dt class="col-sm-3">{{ 'processing_activity.field.data_subject_categories'|trans({}, 'privacy') }}:</dt>
                         <dd class="col-sm-9">
                             {% for category in processing_activity.dataSubjectCategories %}
-                                {% include '_components/_badge.html.twig' with { variant: 'info', content: category } %}
+                                {% set _k = 'processing_activity.data_subject.' ~ category %}{% set _t = _k|trans({}, 'privacy') %}{% include '_components/_badge.html.twig' with { variant: 'info', content: (_t == _k ? category : _t) } %}
                             {% endfor %}
                         </dd>
                         <dt class="col-sm-3">{{ 'processing_activity.field.estimated_data_subjects_count'|trans({}, 'privacy') }}:</dt>
@@ -232,7 +232,7 @@
                         <dt class="col-sm-3">{{ 'processing_activity.field.personal_data_categories'|trans({}, 'privacy') }}:</dt>
                         <dd class="col-sm-9">
                             {% for category in processing_activity.personalDataCategories %}
-                                {% include '_components/_badge.html.twig' with { variant: 'secondary', content: category } %}
+                                {% set _k = 'processing_activity.personal_data.' ~ category %}{% set _t = _k|trans({}, 'privacy') %}{% include '_components/_badge.html.twig' with { variant: 'secondary', content: (_t == _k ? category : _t) } %}
                             {% endfor %}
                         </dd>
 
@@ -241,10 +241,10 @@
                             <dd class="col-sm-9">
                                 {% include '_components/_badge.html.twig' with { variant: 'danger', content: 'common.yes'|trans({}, 'messages') } %}
                                 {% for detail in processing_activity.specialCategoriesDetails ?? [] %}
-                                    {% include '_components/_badge.html.twig' with { variant: 'danger', content: detail } %}
+                                    {% set _k = 'processing_activity.special_category.' ~ detail %}{% set _t = _k|trans({}, 'privacy') %}{% include '_components/_badge.html.twig' with { variant: 'danger', content: (_t == _k ? detail : _t) } %}
                                 {% endfor %}
                                 {% if processing_activity.legalBasisSpecialCategories %}
-                                    <br><small class="text-muted">{{ 'processing_activity.field.legal_basis'|trans({}, 'privacy') }}: {{ processing_activity.legalBasisSpecialCategories }}</small>
+                                    <br><small class="text-muted">{{ 'processing_activity.field.legal_basis'|trans({}, 'privacy') }}: {% set _k = 'processing_activity.legal_basis_special.' ~ processing_activity.legalBasisSpecialCategories %}{% set _t = _k|trans({}, 'privacy') %}{{ _t == _k ? processing_activity.legalBasisSpecialCategories : _t }}</small>
                                 {% endif %}
                             </dd>
                         {% endif %}
@@ -291,12 +291,12 @@
                         {% block table_body %}
                             {% for check, passed in compliance_report.compliance_checks %}
                                 <tr>
-                                    <td>{{ check|replace({'_': ' '})|title }}</td>
+                                    <td>{{ ('processing_activity.compliance_check.' ~ check)|trans({}, 'privacy') }}</td>
                                     <td>
                                         {% if passed %}
-                                            {% include '_components/_badge.html.twig' with { variant: 'success', icon: 'status-ok', content: 'Pass' } %}
+                                            {% include '_components/_badge.html.twig' with { variant: 'success', icon: 'status-ok', content: 'processing_activity.compliance_check.pass'|trans({}, 'privacy') } %}
                                         {% else %}
-                                            {% include '_components/_badge.html.twig' with { variant: 'danger', icon: 'status-critical', content: 'Fail' } %}
+                                            {% include '_components/_badge.html.twig' with { variant: 'danger', icon: 'status-critical', content: 'processing_activity.compliance_check.fail'|trans({}, 'privacy') } %}
                                         {% endif %}
                                     </td>
                                 </tr>

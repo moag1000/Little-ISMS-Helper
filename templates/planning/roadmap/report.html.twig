@@ -96,7 +96,7 @@
                         <tr class="fa-table__row">
                             <td class="fa-table__cell">{{ row.label }}</td>
                             <td class="fa-table__cell fa-table__cell--num">{{ row.plannedPt }}</td>
-                            <td class="fa-table__cell fa-table__cell--num">{{ row.sharePct }}%</td>
+                            <td class="fa-table__cell fa-table__cell--num">{{ row.sharePct|fa_percent }}</td>
                             <td class="fa-table__cell">
                                 {{ _fa_progress.render({
                                     value: row.sharePct,

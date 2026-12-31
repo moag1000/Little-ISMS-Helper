@@ -1,16 +1,16 @@
 {% extends 'base.html.twig' %}
 {% import '_components/_fa_page_header.html.twig' as _fa_page_header %}
 {% import '_components/_fa_alert.html.twig' as _fa_alert %}
-{% block title %}BIA - {{ business_process.name }}{% endblock %}
+{% block title %}{{ 'business_process.bia.title'|trans({}, 'business_process') }} - {{ business_process.name }}{% endblock %}
 
 {% block body %}
 <div class="container-fluid">
     <nav aria-label="breadcrumb">
         <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ path('app_home') }}">Home</a></li>
+            <li class="breadcrumb-item"><a href="{{ path('app_home') }}">{{ 'breadcrumb.home'|trans({}, 'messages') }}</a></li>
             <li class="breadcrumb-item"><a href="{{ path('app_business_process_index') }}">BCM</a></li>
             <li class="breadcrumb-item"><a href="{{ path('app_business_process_show', {'id': business_process.id}) }}">{{ business_process.name }}</a></li>
-            <li class="breadcrumb-item active">Business Impact Analysis</li>
+            <li class="breadcrumb-item active">{{ 'business_process.bia.title'|trans({}, 'business_process') }}</li>
         </ol>
     </nav>
 
@@ -26,7 +26,7 @@
     {% embed '_components/_card.html.twig' with {class: 'mb-4'} %}
         {% block card_header %}
             <div class="card-header">
-                <h2 class="mb-0"><i class="fa-icon fa-icon--nav-calendar-check" aria-hidden="true"></i> Recovery Objectives</h2>
+                <h2 class="mb-0"><i class="fa-icon fa-icon--nav-calendar-check" aria-hidden="true"></i> {{ 'business_process.bia.recovery_objectives'|trans({}, 'bcm') }}</h2>
             </div>
         {% endblock %}
         {% block card_body %}

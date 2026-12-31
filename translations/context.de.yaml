@@ -13,7 +13,7 @@ context:
     info:
         iso_clause: 'ISO 27001: Kontext der Organisation'
         iso_description: 'Klauseln 4.1–4.3: Externe/interne Themen, interessierte Parteien und Anwendungsbereich (Scope).'
-        subtitle: 'ISO 27001 Klausel 4: Understanding the organization and its context'
+        subtitle: 'ISO 27001 Klausel 4: Kontext der Organisation'
         box_title: 'Was gehört zum ISMS‑Kontext?'
         clause41_title: 'Klausel 4.1 – Verstehen der Organisation'
         clause41_items:

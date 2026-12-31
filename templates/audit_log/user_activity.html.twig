@@ -41,15 +41,14 @@
                 sev:    sev,
                 actor:  log.userName|default('system'),
                 action: audit_action_label(log.action),
-                target: log.entityType ~ (log.entityId ? '#' ~ log.entityId : ''),
-                pill:   log.description|default('')|slice(0, 60),
+                target: audit_entity_label(log.entityType) ~ (log.entityId ? '#' ~ log.entityId : ''),
                 hash:   log.id|default('')|slice(0, 12)
             }) }}
             {# Entity + detail navigation rendered below each row #}
             <div class="small ps-1 pb-1 d-flex gap-3">
                 {% if log.entityId %}
                 <a href="{{ path('app_audit_log_entity', {entityType: log.entityType, entityId: log.entityId}) }}" class="link-primary">
-                    {{ log.entityType }} #{{ log.entityId }}
+                    {{ audit_entity_label(log.entityType) }} #{{ log.entityId }}
                 </a>
                 {% endif %}
                 <a href="{{ path('app_audit_log_detail', {id: log.id}) }}" class="link-primary">

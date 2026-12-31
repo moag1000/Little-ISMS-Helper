@@ -88,7 +88,7 @@
             {% endif %}
             {% if payload.kpi.per_framework_compliance is defined %}
                 {% for framework, pct in payload.kpi.per_framework_compliance %}
-                    <span class="kpi"><strong>{{ pct }}%</strong>{{ framework }}</span>
+                    <span class="kpi"><strong>{{ pct|fa_percent }}</strong>{{ framework }}</span>
                 {% endfor %}
             {% endif %}
             {% if payload.kpi.risk_appetite_breach_count is defined %}

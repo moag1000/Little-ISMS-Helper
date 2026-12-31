@@ -80,7 +80,7 @@
                         <div>
                             <div class="small fw-semibold text-muted mb-1">{{ 'analytics.forecast.kpi.appetite_compliance'|trans({}, 'analytics') }}</div>
                             <h2 class="mb-0 {% if appetite.compliance_score >= 80 %}text-success{% elseif appetite.compliance_score >= 50 %}text-warning{% else %}text-danger{% endif %}">
-                                {{ appetite.compliance_score }}%
+                                {{ appetite.compliance_score|fa_percent }}
                             </h2>
                         </div>
                         <i class="fa-icon fa-icon--compliance-shield display-6 fa-icon--success" aria-hidden="true"></i>
@@ -155,7 +155,7 @@
                             <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
                                 <span class="text-muted">{{ 'analytics.forecast.predictions.change'|trans({}, 'analytics') }}</span>
                                 <span class="{% if forecast.trend.change > 0 %}text-danger{% elseif forecast.trend.change < 0 %}text-success{% endif %}">
-                                    {% if forecast.trend.change > 0 %}+{% endif %}{{ forecast.trend.change }} ({{ forecast.trend.change_percentage }}%)
+                                    {% if forecast.trend.change > 0 %}+{% endif %}{{ forecast.trend.change }} ({{ forecast.trend.change_percentage|fa_percent }})
                                 </span>
                             </div>
                             <hr>
@@ -288,7 +288,7 @@
                         {% block card_body %}
                             <div class="text-center">
                                 <div class="display-1 mb-3 {% if appetite.compliance_score >= 80 %}text-success{% elseif appetite.compliance_score >= 50 %}text-warning{% else %}text-danger{% endif %}">
-                                    {{ appetite.compliance_score }}%
+                                    {{ appetite.compliance_score|fa_percent }}
                                 </div>
                                 <p class="text-muted">{{ 'analytics.forecast.appetite.score_description'|trans({}, 'analytics') }}</p>
                                 <div style="height: 150px; position: relative;">

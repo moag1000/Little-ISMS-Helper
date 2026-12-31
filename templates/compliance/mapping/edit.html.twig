@@ -93,12 +93,12 @@
                     </p>
                     <p class="small">
                         <strong>{{ 'compliance.mapping.field.type'|trans({}, 'compliance') }}:</strong>
-                        {% include '_components/_badge.html.twig' with { variant: mapping.mappingBadgeClass, content: mapping.mappingType } %}
+                        {% include '_components/_badge.html.twig' with { variant: mapping.mappingBadgeClass, content: ('compliance.mapping.help.types.' ~ mapping.mappingType)|trans({}, 'compliance') } %}
                     </p>
                     {% if mapping.isAnalyzed %}
                         <p class="small">
-                            <strong>{{ 'compliance.mapping.field.calculated'|trans({}, 'compliance') }}:</strong> {{ mapping.calculatedPercentage }}%<br>
-                            <strong>{{ 'compliance.mapping.field.analysis_confidence'|trans({}, 'compliance') }}:</strong> {{ mapping.analysisConfidence }}%
+                            <strong>{{ 'compliance.mapping.field.calculated'|trans({}, 'compliance') }}:</strong> {{ mapping.calculatedPercentage|fa_percent }}<br>
+                            <strong>{{ 'compliance.mapping.field.analysis_confidence'|trans({}, 'compliance') }}:</strong> {{ mapping.analysisConfidence|fa_percent }}
                         </p>
                     {% endif %}
                 {% endblock %}

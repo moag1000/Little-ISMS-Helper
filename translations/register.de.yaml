@@ -436,7 +436,7 @@ register:
     references:
         title: In Registern
     context:
-        count: '%count% Einträge'
+        count: '%count% Eintrag|%count% Einträge'
         legacy_hint: Der Freitext unten ist Altbestand. Im Register stehen Vorschläge daraus zur Übernahme bereit.
         policy_version: Version %version%
         policy_missing: Noch kein Dokument als Leitlinie gewählt. Unter „Bearbeiten“ auswählen.

@@ -159,7 +159,7 @@ ui:
         asset_sub_type:
             none_for_top_type: 'Keine Sub-Typen für diesen Top-Level. Tipp: Branchen-Preset im Admin-Bereich anwenden.'
         async_job:
-            items: '%count% Einträge'
+            items: '%count% Eintrag|%count% Einträge'
             not_found: 'Job nicht gefunden (gelöscht oder abgelaufen).'
             start_network_error: 'Netzwerkfehler beim Starten des Jobs.'
         aurora_mode:

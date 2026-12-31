@@ -130,7 +130,7 @@
             <td>
                 {% set fulfillment = gap.analysis.calculated_fulfillment ?? 0 %}
                 {{ _fa_progress.render({ value: fulfillment, size: 'sm', label: fulfillment ~ '%' }) }}
-                <small class="text-muted">{{ fulfillment }}%</small>
+                <small class="text-muted">{{ fulfillment|fa_percent }}</small>
             </td>
             <td class="text-center">
                 <a href="{{ path('app_compliance_requirement_show', {id: gap.requirement.id}) }}" class="fa-cyber-btn fa-cyber-btn--sm fa-cyber-btn--ghost">

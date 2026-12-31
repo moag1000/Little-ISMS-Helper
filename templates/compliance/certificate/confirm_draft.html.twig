@@ -31,7 +31,7 @@
             {% set pct = (confidence * 100)|round %}
             {% set tone = pct >= 75 ? 'success' : (pct >= 40 ? 'warning' : 'danger') %}
             <span class="fa-status-pill fa-status-pill--{{ tone }}" data-testid="ocr-confidence">
-                {{ 'compliance.certificate.confirm_draft.confidence'|trans({}, 'compliance') }}: {{ pct }}%
+                {{ 'compliance.certificate.confirm_draft.confidence'|trans({}, 'compliance') }}: {{ pct|fa_percent }}
             </span>
         {% endif %}
     </div>

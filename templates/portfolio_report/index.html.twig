@@ -358,7 +358,7 @@
                                         0
                                     {% endif %}
                                 </td>
-                                <td class="fa-table__cell fa-table__cell--num fw-semibold">{{ row.inheritance_rate_percent }}%</td>
+                                <td class="fa-table__cell fa-table__cell--num fw-semibold">{{ row.inheritance_rate_percent|fa_percent }}</td>
                             </tr>
                         {% endfor %}
                     {% endblock %}
@@ -371,7 +371,7 @@
                             <td class="fa-table__cell fa-table__cell--num fw-semibold">{{ inheritance_metrics.total.fulfillments_manual }}</td>
                             <td class="fa-table__cell fa-table__cell--num fw-semibold">{{ total_inherited }}</td>
                             <td class="fa-table__cell fa-table__cell--num fw-semibold">{{ inheritance_metrics.total.pending_review_count }}</td>
-                            <td class="fa-table__cell fa-table__cell--num fw-bold text-primary">{{ inheritance_metrics.total.inheritance_rate_percent }}%</td>
+                            <td class="fa-table__cell fa-table__cell--num fw-bold text-primary">{{ inheritance_metrics.total.inheritance_rate_percent|fa_percent }}</td>
                         </tr>
                     {% endblock %}
                 {% endembed %}

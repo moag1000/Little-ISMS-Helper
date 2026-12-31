@@ -33,7 +33,7 @@
                         {% if row.estimated_reusable > 0 %}
                             <span class="fa-status-pill fa-status-pill--success">
                                 {{ row.estimated_reusable }}
-                                <small class="ms-1">({{ row.reuse_percentage }}%)</small>
+                                <small class="ms-1">({{ row.reuse_percentage|fa_percent }})</small>
                             </span>
                         {% else %}
                             <span class="text-muted">0</span>

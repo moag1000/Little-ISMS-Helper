@@ -56,7 +56,7 @@
         <p><strong>{{ 'audit_log.stats.entity_types'|trans({}, 'audit_log') }}:</strong></p>
         <ul>
             {% for stat in entityTypeStats %}
-            <li>{{ stat.entityType }}: {{ stat.count }}</li>
+            <li>{{ audit_entity_label(stat.entityType) }}: {{ stat.count }}</li>
             {% endfor %}
         </ul>
         {% endif %}
@@ -78,7 +78,7 @@
             <select name="entityType" id="entityType" class="form-select fa-cyber-input__field">
                 <option value="">{{ 'common.all'|trans({}, 'messages') }}</option>
                 {% for entityType in entityTypes %}
-                <option value="{{ entityType }}" {% if filters.entityType|default('') == entityType %}selected{% endif %}>{{ entityType }}</option>
+                <option value="{{ entityType }}" {% if filters.entityType|default('') == entityType %}selected{% endif %}>{{ audit_entity_label(entityType) }}</option>
                 {% endfor %}
             </select>
         </div>
@@ -147,8 +147,7 @@
                                 sev:    sev,
                                 actor:  log.userName|default('system'),
                                 action: audit_action_label(log.action),
-                                target: log.entityType ~ (log.entityId ? '#' ~ log.entityId : ''),
-                                pill:   log.description|default('')|slice(0, 60),
+                                target: audit_entity_label(log.entityType) ~ (log.entityId ? '#' ~ log.entityId : ''),
                                 hash:   log.id|default('')|slice(0, 12)
                             }) }}
                             {# Actor + entity + detail links per row #}
@@ -159,7 +158,7 @@
                                 </a>
                                 {% if log.entityId %}
                                 <a href="{{ path('app_audit_log_entity', {entityType: log.entityType, entityId: log.entityId}) }}" class="link-primary">
-                                    {{ log.entityType }} #{{ log.entityId }}
+                                    {{ audit_entity_label(log.entityType) }} #{{ log.entityId }}
                                 </a>
                                 {% endif %}
                                 <a href="{{ path('app_audit_log_detail', {id: log.id}) }}" class="link-primary">
@@ -186,7 +185,7 @@
                             sev: sev,
                             actor: log.userName|default('system'),
                             action: audit_action_label(log.action),
-                            target: log.entityType ~ (log.entityId ? '#' ~ log.entityId : ''),
+                            target: audit_entity_label(log.entityType) ~ (log.entityId ? '#' ~ log.entityId : ''),
                             hash: log.id|default('')
                         }) }}
                     {% endfor %}

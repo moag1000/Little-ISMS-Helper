@@ -280,7 +280,7 @@
             {% set applicable = controls|filter(c => c.applicable)|length %}
             {% set implemented = controls|filter(c => c.applicable and c.implementationStatus == 'implemented')|length %}
             {% set percentage = applicable > 0 ? (implemented / applicable * 100)|round : 0 %}
-            <span class="value">{{ percentage }}%</span>
+            <span class="value">{{ percentage|fa_percent }}</span>
             <div class="label">{{ 'soa.kpi.compliance_rate'|trans({}, 'soa') }}</div>
         </div>
     </div>
@@ -309,7 +309,7 @@
                     <td class="text-center">{{ cat_controls|length }}</td>
                     <td class="text-center">{{ applicable|length }}</td>
                     <td class="text-center">{{ implemented|length }}</td>
-                    <td class="text-center">{{ rate }}%</td>
+                    <td class="text-center">{{ rate|fa_percent }}</td>
                 </tr>
             {% endfor %}
         </tbody>
@@ -356,7 +356,7 @@
                 </td>
                 <td class="text-center">
                     {% if control.applicable %}
-                        {{ control.implementationPercentage }}%
+                        {{ control.implementationPercentage|fa_percent }}
                     {% else %}
                         -
                     {% endif %}
@@ -402,11 +402,11 @@
                 <div class="detail-label">{{ 'soa.table.implementation_status'|trans({}, 'soa') }}:</div>
                 <div class="detail-value">
                     {% if control.implementationStatus == 'implemented' %}
-                        <span class="badge badge-success">✓ {{ 'soa.status.implemented'|trans({}, 'soa') }}</span> - {{ control.implementationPercentage }}%
+                        <span class="badge badge-success">✓ {{ 'soa.status.implemented'|trans({}, 'soa') }}</span> - {{ control.implementationPercentage|fa_percent }}
                     {% elseif control.implementationStatus == 'in_progress' %}
-                        <span class="badge badge-warning">{{ 'soa.in_progress_badge_emoji'|trans({}, 'soa') }}</span> - {{ control.implementationPercentage }}%
+                        <span class="badge badge-warning">{{ 'soa.in_progress_badge_emoji'|trans({}, 'soa') }}</span> - {{ control.implementationPercentage|fa_percent }}
                     {% elseif control.implementationStatus == 'not_started' %}
-                        <span class="badge badge-danger">⏸ {{ 'soa.status.not_started'|trans({}, 'soa') }}</span> - {{ control.implementationPercentage }}%
+                        <span class="badge badge-danger">⏸ {{ 'soa.status.not_started'|trans({}, 'soa') }}</span> - {{ control.implementationPercentage|fa_percent }}
                     {% endif %}
                 </div>
             </div>

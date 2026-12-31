@@ -82,7 +82,6 @@
                         <div class="col-md-6">
                             <p><strong>{{ 'dsr.field.request_type'|trans({}, 'data_subject_request') }}:</strong><br>
                                 <span class="fa-status-pill fa-status-pill--primary">{{ ('dsr.type.' ~ dsr.requestType)|trans({}, 'data_subject_request') }}</span>
-                                <small class="text-muted ms-1">({{ dsr.gdprArticle }})</small>
                             </p>
                             <p><strong>{{ 'dsr.field.received_at'|trans({}, 'data_subject_request') }}:</strong> {{ dsr.receivedAt|fa_datetime }}</p>
                         </div>

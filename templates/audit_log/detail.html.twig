@@ -37,12 +37,12 @@
                 <tr>
                     <td class="p-sm fw-bold">{{ 'audit_log.field.action'|trans({}, 'audit_log') }}</td>
                     <td class="p-sm">
-                        <span class="fa-status-pill fa-status-pill--{{ pill_tone_action(auditLog.action) }}">{{ auditLog.action|capitalize }}</span>
+                        <span class="fa-status-pill fa-status-pill--{{ pill_tone_action(auditLog.action) }}">{{ audit_action_label(auditLog.action) }}</span>
                     </td>
                 </tr>
                 <tr>
                     <td class="p-sm fw-bold">{{ 'audit_log.field.entity_type'|trans({}, 'audit_log') }}</td>
-                    <td class="p-sm">{{ auditLog.entityType }}</td>
+                    <td class="p-sm">{{ audit_entity_label(auditLog.entityType) }}</td>
                 </tr>
                 {% if auditLog.entityId %}
                 <tr>
@@ -107,7 +107,7 @@
                         {% for key, value in oldValues %}
                         <tr>
                             <td class="table-cell-header">
-                                {{ key }}
+                                {{ audit_field_label(key) }}
                             </td>
                             <td class="table-cell-sm">
                                 {{ value|default('—') }}
@@ -130,7 +130,7 @@
                         {% for key, value in newValues %}
                         <tr>
                             <td class="table-cell-header">
-                                {{ key }}
+                                {{ audit_field_label(key) }}
                             </td>
                             <td class="table-cell-sm">
                                 {{ value|default('—') }}

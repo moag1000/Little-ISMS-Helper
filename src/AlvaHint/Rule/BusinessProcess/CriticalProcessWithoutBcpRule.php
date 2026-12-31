@@ -60,7 +60,7 @@ final class CriticalProcessWithoutBcpRule extends AbstractAlvaHintRule
             titleTranslationKey: 'business_process.no_bcp.title',
             bodyTranslationKey: 'business_process.no_bcp.body',
             bodyTranslationParams: [
-                '%criticality%' => (string) $entity->getCriticality(),
+                '%criticality%' => new \Symfony\Component\Translation\TranslatableMessage('supplier.criticality.' . (string) $entity->getCriticality(), [], 'suppliers'),
             ],
             translationDomain: 'alva',
             variant: 'warning',
