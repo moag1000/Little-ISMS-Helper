@@ -24,7 +24,10 @@ use Symfony\Component\Form\Extension\Core\Type\PasswordType;
 use Symfony\Component\Form\Extension\Core\Type\TelType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
+use Doctrine\Common\Collections\Collection;
 use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\Form\FormEvent;
+use Symfony\Component\Form\FormEvents;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use App\Form\Entry\CompetencyEntryType;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -254,6 +257,10 @@ final class UserType extends AbstractType implements SectionMapInterface
                 }
             }
 
+            $offersCustomRole = fn (?Role $role): bool => $role instanceof Role
+                && !($role->isSystemRole() && in_array($role->getName(), $upperRoleNames, true))
+                && ($canManagePrivileged || $this->userAdministrationGuard->mayOfferCustomRole($role));
+
             $builder
                 // Roles & Permissions
                 ->add('roles', ChoiceType::class, $rolesOptions)
@@ -269,9 +276,7 @@ final class UserType extends AbstractType implements SectionMapInterface
                 // One role choice (#1745): a system role the list above offers is
                 // chosen there, its permission set follows (see the guard). Holding
                 // roles, which only this list offers, stay.
-                'choice_filter' => fn (?Role $role): bool => $role instanceof Role
-                    && !($role->isSystemRole() && in_array($role->getName(), $upperRoleNames, true))
-                    && ($canManagePrivileged || $this->userAdministrationGuard->mayOfferCustomRole($role)),
+                'choice_filter' => $offersCustomRole,
             ])
 
             // Tenant Assignment
@@ -323,6 +328,22 @@ final class UserType extends AbstractType implements SectionMapInterface
                 'help' => 'Gibt an, ob die E-Mail-Adresse bestätigt wurde',
                 'attr' => ['class' => 'form-check-input'],
             ]);
+
+            // #1765: a form never removes what it does not offer. The permission sets of the roles in the upper list
+            // are not offered here (#1745), so an empty submission made Doctrine's collection listener clear the whole
+            // collection and a flush deleted every row of `user_roles`. What the list hides stays in the submission.
+            $builder->get('customRoles')->addEventListener(FormEvents::SUBMIT, static function (FormEvent $event) use ($offersCustomRole): void {
+                $held = $event->getForm()->getData();
+                $submitted = $event->getData();
+                if (!$held instanceof Collection || !$submitted instanceof Collection) {
+                    return;
+                }
+                foreach ($held as $role) {
+                    if ($role instanceof Role && !$offersCustomRole($role) && !$submitted->contains($role)) {
+                        $submitted->add($role);
+                    }
+                }
+            }, 10);
         }
 
         // ISO 27001 §7.2 Competence — structured per-row sub-form (S5 Bucket 5).
