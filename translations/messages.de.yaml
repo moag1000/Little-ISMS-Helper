@@ -1771,6 +1771,7 @@ user:
     warning:
         own_password_changed: 'Sie haben Ihr eigenes Passwort geändert'
         session_will_be_invalidated: 'Ihre Session wird ungültig und Sie müssen sich erneut anmelden'
+        role_changed_sign_in_again: 'Ihre Rolle ist gespeichert. Damit sie gilt, melden Sie sich bitte neu an.'
 dpia:
     created: DSFA erstellt
     updated: DSFA aktualisiert

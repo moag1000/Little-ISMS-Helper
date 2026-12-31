@@ -36,14 +36,18 @@
             {% for row in open %}
                 <section class="fa-section mb-4 border-warning">
                     <div class="fa-section__header">
-                        <h2 class="mb-0 fs-5">{{ row.name }}
+                        <h2 class="mb-0 fs-5">{{ role_label(row.name) }}
                             {% if not row.exists %}<span class="fa-status-pill fa-status-pill--warning ms-2">{{ 'admin.system_roles.role_missing'|trans({}, 'admin') }}</span>{% endif %}
                         </h2>
                     </div>
                     <div class="fa-section__body">
                         {% if row.missingPermissions|length > 0 %}
                             <h3 class="fs-6">{{ 'admin.system_roles.missing_permissions'|trans({}, 'admin') }} <span class="fa-status-pill fa-status-pill--warning">{{ row.missingPermissions|length }}</span></h3>
-                            <p class="small mb-2">{{ row.missingPermissions|join(', ') }}</p>
+                            <ul class="small mb-2">
+                                {% for permission in row.missingPermissions %}
+                                    <li>{{ ('role_management.permissions.module.' ~ permission.module)|trans({}, 'role_management') }}: {{ ('role_management.permissions.action.' ~ permission.action)|trans({}, 'role_management') }}</li>
+                                {% endfor %}
+                            </ul>
                             <div class="form-check mb-3">
                                 <input class="form-check-input" type="checkbox" name="permissions[]" value="{{ row.name }}" id="perm_{{ row.name }}">
                                 <label class="form-check-label" for="perm_{{ row.name }}">{{ 'admin.system_roles.select_permissions'|trans({}, 'admin') }}</label>

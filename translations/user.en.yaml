@@ -149,6 +149,7 @@ user:
         password_edit: 'Leave empty to keep current password'
         password: 'Minimum 8 characters, should contain uppercase and lowercase letters, numbers and special characters'
         password_change: 'Minimum %min% characters. All characters allowed — letters, digits, symbols, umlauts, spaces, emoji. Leave empty to keep the current password. A new password ends all API tokens of this account; they must be created again.'
+        password_change_required: 'Your password was set by somebody else. Choose your own here (at least %min% characters); it must differ from the current one.'
         password_change_foreign: 'Minimum %min% characters. All characters allowed — letters, digits, symbols, umlauts, spaces, emoji. Leave empty to keep the current password. A new password ends all API tokens of this account; they must be created again. The person must change the new password at the first sign-in.'
         password_create: 'Minimum %min% characters. Leave empty: the account gets an e-mail with a link and sets the password itself. A typed password must be changed by the person at the first sign-in.'
         competencies_json: 'JSON array of competencies per ISO 27001 §7.2. Fields: name, category (security|compliance|technical|leadership), level (1–5), certifiedBy, certifiedAt, expiresAt.'
@@ -180,6 +181,7 @@ user:
             expert: 'Expert'
     validation:
         avatar_format: 'Please upload a valid image (JPEG, PNG, GIF or WebP)'
+        password_change_required: 'Please choose a new password.'
         password_unchanged: 'The new password must differ from the current one.'
         password_min_length: 'The password must be at least {{ limit }} characters long.'
         privileged_role_forbidden: 'This role change is above your own role: group and super admin roles are granted only by a super administrator, other roles only by someone who holds them. The change was not saved.'
@@ -319,6 +321,7 @@ user:
         difference_custom: 'Custom role "Manager": Controls specific permissions at resource level (read/write/delete).'
         recommendation: 'Recommendation: Use different names for custom roles (e.g., "Risk Manager", "ISMS Officer") to avoid confusion.'
     profile:
+        password_change_required_notice: 'Your password was set by somebody else. Choose your own now. Until then only this page is available.'
         title: 'My Profile'
         action:
             edit: 'Edit Profile'

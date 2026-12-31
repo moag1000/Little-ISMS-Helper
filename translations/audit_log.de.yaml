@@ -52,6 +52,7 @@ audit_log:
         vulnerability: 'Schwachstelle'
         isms_register_entry: 'Registereintrag'
         user: 'Benutzer'
+        role: 'Rolle'
         four_eyes_approval_request: 'Vier-Augen-Freigabe'
         api_token: 'API-Token'
         sso_user_approval: 'SSO-Benutzerfreigabe'

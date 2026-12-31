@@ -1608,6 +1608,7 @@ user:
     warning:
         own_password_changed: 'You have changed your own password'
         session_will_be_invalidated: 'Your session will be invalidated and you will need to sign in again'
+        role_changed_sign_in_again: 'Your role is saved. Please sign in again for it to take effect.'
 dpia:
     created: DPIA created
     updated: DPIA updated

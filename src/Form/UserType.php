@@ -54,6 +54,7 @@ final class UserType extends AbstractType implements SectionMapInterface
     {
         $isEdit = $options['is_edit'];
         $isProfileEdit = $options['is_profile_edit'];
+        $mustChangePassword = $isProfileEdit && $options['password_change_required'];
 
         $builder
             // Basic Information
@@ -121,17 +122,18 @@ final class UserType extends AbstractType implements SectionMapInterface
             ->add('plainPassword', PasswordType::class, [
                 'label' => 'user.field.password',
                 'mapped' => false,
-                'required' => false,
+                'required' => $mustChangePassword,
                 'attr' => [
                     'autocomplete' => 'new-password',
                     'spellcheck' => 'false',
                 ],
                 'help' => $this->translator->trans(
-                    $isEdit ? ($isProfileEdit ? 'user.help.password_change' : 'user.help.password_change_foreign') : 'user.help.password_create',
+                    $mustChangePassword ? 'user.help.password_change_required' : ($isEdit ? ($isProfileEdit ? 'user.help.password_change' : 'user.help.password_change_foreign') : 'user.help.password_create'),
                     ['%min%' => $this->resolvePasswordMinLength()],
                     'user',
                 ),
                 'constraints' => [
+                    ...($mustChangePassword ? [new Assert\NotBlank(message: $this->translator->trans('user.validation.password_change_required', [], 'user'))] : []),
                     new Assert\When(
                         expression: 'value !== null and value !== ""',
                         constraints: [
@@ -391,6 +393,7 @@ final class UserType extends AbstractType implements SectionMapInterface
             'data_class' => User::class,
             'is_edit' => false,
             'is_profile_edit' => false,
+            'password_change_required' => false,
             'self_edit' => false,
             'attr' => ['novalidate' => 'novalidate'], // Use HTML5 validation
             'translation_domain' => 'user',

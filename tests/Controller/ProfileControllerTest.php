@@ -298,12 +298,25 @@ class ProfileControllerTest extends WebTestCase
         $this->testUser->requirePasswordChange();
         $em->flush();
 
-        $this->client->request('GET', '/en/dashboard');
-        $this->assertResponseRedirects('/en/profile/edit');
+        $this->client->request('GET', '/de/dashboard');
+        $this->assertResponseRedirects('/de/profile/edit');
 
-        $crawler = $this->client->request('GET', '/en/profile/edit');
+        $crawler = $this->client->request('GET', '/de/profile/edit');
         $this->assertResponseIsSuccessful();
+        self::assertStringContainsString('von einer anderen Person gesetzt', $crawler->filter('main')->text(), '#1768: the page says why');
+        $names = $crawler->filter('form[name="user"] input, form[name="user"] select')->each(static fn ($n) => (string) $n->attr('name'));
+        self::assertLessThan(
+            array_search('user[firstName]', $names, true),
+            array_search('user[plainPassword]', $names, true),
+            'the password comes first on the page',
+        );
+
         $form = $crawler->filter('form[name="user"]')->form();
+        $this->client->submit($form);
+        $this->assertResponseStatusCodeSame(422, 'saving without a new password does not pass as done');
+        self::assertStringContainsString('neues Passwort', $this->client->getResponse()->getContent());
+
+        $form = $this->client->getCrawler()->filter('form[name="user"]')->form();
         $form['user[plainPassword]'] = 'TestPassword123!';
         $form['user[currentPassword]'] = 'TestPassword123!';
         $this->client->submit($form);
@@ -313,12 +326,12 @@ class ProfileControllerTest extends WebTestCase
         $form['user[plainPassword]'] = 'MyOwnNewPassword456!';
         $form['user[currentPassword]'] = 'TestPassword123!';
         $this->client->submit($form);
-        $this->assertResponseRedirects('/en/profile');
+        $this->assertResponseRedirects('/de/profile');
 
         $em->clear();
         self::assertFalse($em->find(User::class, $this->testUser->getId())->isPasswordChangeRequired());
-        $this->client->request('GET', '/en/dashboard');
-        self::assertFalse($this->client->getResponse()->isRedirect('/en/profile/edit'), 'the lock ended');
+        $this->client->request('GET', '/de/dashboard');
+        self::assertFalse($this->client->getResponse()->isRedirect('/de/profile/edit'), 'the lock ended');
     }
 
     /** S45: a session alone (stolen cookie) must not set a new password. */
