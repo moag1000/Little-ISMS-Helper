@@ -84,6 +84,7 @@ final class UserAdministrationGuardTest extends TestCase
 
         self::assertSame([], $guard->enforceSubmittedValues($this->actor, $before, false, true));
         self::assertContains('ROLE_TOP_MGMT', $this->actor->getRoles());
+        self::assertNotNull($this->actor->getTopManagementSelfGrantedAt(), 'the self-grant is remembered for the later hint (#1758)');
 
         $actions = [];
         $audit->method('logCustom')->willReturnCallback(function (string $action) use (&$actions): void {
@@ -102,6 +103,7 @@ final class UserAdministrationGuardTest extends TestCase
 
         self::assertSame(['user.validation.self_grant_not_confirmed'], $guard->enforceSubmittedValues($this->actor, $before, false, false));
         self::assertNotContains('ROLE_TOP_MGMT', $this->actor->getRoles());
+        self::assertNull($this->actor->getTopManagementSelfGrantedAt());
     }
 
     #[Test]
@@ -113,6 +115,20 @@ final class UserAdministrationGuardTest extends TestCase
 
         self::assertSame(['user.validation.self_grant_forbidden'], $guard->enforceSubmittedValues($this->actor, $before, false, true));
         self::assertNotContains('ROLE_TOP_MGMT', $this->actor->getRoles());
+    }
+
+    /** #1760: the operator account of the setup has no organisation and is told so, not that it should be the only person. */
+    #[Test]
+    public function anAccountWithoutAnOrganisationGetsItsOwnReason(): void
+    {
+        $guard = $this->guard(true, null, null, 0);
+        $before = ['roles' => ['ROLE_SUPER_ADMIN'], 'storedRoles' => ['ROLE_SUPER_ADMIN'], 'customRoles' => [], 'tenant' => null];
+        $this->actor->setTenant(null);
+        $this->actor->setRoles(['ROLE_SUPER_ADMIN', 'ROLE_TOP_MGMT']);
+
+        self::assertSame(['user.validation.self_grant_no_organisation'], $guard->enforceSubmittedValues($this->actor, $before, false, true));
+        self::assertNotContains('ROLE_TOP_MGMT', $this->actor->getRoles());
+        self::assertSame('user.validation.self_grant_no_organisation', $guard->selfGrantRefusal($this->actor));
     }
 
     #[Test]

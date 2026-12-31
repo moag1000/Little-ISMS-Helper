@@ -13,6 +13,7 @@ use Deprecated;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
+use App\Attribute\ApiReadOnlyEvidence;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
@@ -123,6 +124,19 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?DateTimeImmutable $lastLoginAt = null;
+
+    /** #1759: somebody else typed the password; the person must set their own before using anything else. */
+    #[ORM\Column(type: Types::BOOLEAN, options: ['default' => false])]
+    private bool $passwordChangeRequired = false;
+
+    /** #1758: set when the account gave itself the role Leitung as the only person of the organisation. */
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    private ?DateTimeImmutable $topManagementSelfGrantedAt = null;
+
+    /** #1758: the person confirmed that the split stays as it is after further accounts joined. */
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    #[ApiReadOnlyEvidence('confirmation of the split by the person (#1758)')]
+    private ?DateTimeImmutable $topManagementSplitConfirmedAt = null;
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?DateTimeImmutable $updatedAt = null;
@@ -354,6 +368,55 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setRoles(array $roles): static
     {
         $this->roles = $roles;
+        // Whoever loses Leitung by any path ends the self-grant note (#1758).
+        if (!in_array('ROLE_TOP_MGMT', $roles, true)) {
+            $this->topManagementSelfGrantedAt = null;
+            $this->topManagementSplitConfirmedAt = null;
+        }
+
+        return $this;
+    }
+
+    public function isPasswordChangeRequired(): bool
+    {
+        return $this->passwordChangeRequired;
+    }
+
+    /**
+     * Call after storing a password that somebody other than the person typed (#1759): the person must change it
+     * on the first sign-in. Accounts with an external sign-in have no local password to change.
+     */
+    public function requirePasswordChange(): static
+    {
+        if ($this->getSsoProvider() === null && $this->getSsoExternalId() === null && !$this->isAzureUser()) {
+            $this->passwordChangeRequired = true;
+        }
+
+        return $this;
+    }
+
+    public function getTopManagementSelfGrantedAt(): ?DateTimeImmutable
+    {
+        return $this->topManagementSelfGrantedAt;
+    }
+
+    public function setTopManagementSelfGrantedAt(?DateTimeImmutable $at): static
+    {
+        $this->topManagementSelfGrantedAt = $at;
+        $this->topManagementSplitConfirmedAt = null;
+
+        return $this;
+    }
+
+    public function getTopManagementSplitConfirmedAt(): ?DateTimeImmutable
+    {
+        return $this->topManagementSplitConfirmedAt;
+    }
+
+    public function setTopManagementSplitConfirmedAt(?DateTimeImmutable $at): static
+    {
+        $this->topManagementSplitConfirmedAt = $at;
+
         return $this;
     }
 
@@ -392,6 +455,8 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         // Any new password (profile, administrator, import, restore) ends an open invitation or reset link.
         $this->passwordLinkHash = null;
         $this->passwordLinkExpiresAt = null;
+        // A new password replaces a temporary one; whoever typed it for another person says so with requirePasswordChange().
+        $this->passwordChangeRequired = false;
 
         return $this;
     }

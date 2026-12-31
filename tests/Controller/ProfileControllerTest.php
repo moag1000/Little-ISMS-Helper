@@ -289,6 +289,38 @@ class ProfileControllerTest extends WebTestCase
         );
     }
 
+    /** #1759: a temporary password holds every page except this form; a different password of their own frees it. */
+    #[Test]
+    public function aTemporaryPasswordLocksThePagesUntilThePersonChoosesAnother(): void
+    {
+        $this->loginAsUser($this->testUser);
+        $em = static::getContainer()->get(\Doctrine\ORM\EntityManagerInterface::class);
+        $this->testUser->requirePasswordChange();
+        $em->flush();
+
+        $this->client->request('GET', '/en/dashboard');
+        $this->assertResponseRedirects('/en/profile/edit');
+
+        $crawler = $this->client->request('GET', '/en/profile/edit');
+        $this->assertResponseIsSuccessful();
+        $form = $crawler->filter('form[name="user"]')->form();
+        $form['user[plainPassword]'] = 'TestPassword123!';
+        $form['user[currentPassword]'] = 'TestPassword123!';
+        $this->client->submit($form);
+        $this->assertResponseStatusCodeSame(422, 'the temporary password cannot be kept as the new one');
+
+        $form = $this->client->getCrawler()->filter('form[name="user"]')->form();
+        $form['user[plainPassword]'] = 'MyOwnNewPassword456!';
+        $form['user[currentPassword]'] = 'TestPassword123!';
+        $this->client->submit($form);
+        $this->assertResponseRedirects('/en/profile');
+
+        $em->clear();
+        self::assertFalse($em->find(User::class, $this->testUser->getId())->isPasswordChangeRequired());
+        $this->client->request('GET', '/en/dashboard');
+        self::assertFalse($this->client->getResponse()->isRedirect('/en/profile/edit'), 'the lock ended');
+    }
+
     /** S45: a session alone (stolen cookie) must not set a new password. */
     #[Test]
     public function testChangePasswordWithoutCurrentPasswordIsRefused(): void

@@ -334,6 +334,10 @@ global:
         title: 'Divergence from Konzern baseline (%konzern_name%)'
         body: '%count% compliance framework difference(s) from the parent Konzern (%konzern_name%). ISB coordination recommended before the next audit.'
         action: 'Review compliance'
+    leitung_selbst_vergeben_zweites_konto:
+        title: 'Top management: review the split'
+        body: 'You gave yourself the role Top management as the only person. Meanwhile there are further accounts. Review in the user management whether the split still fits. The role stays in place.'
+        action: 'The split stays as it is'
     keine_leitung_benannt:
         title: 'No top management assigned — approvals are waiting'
         body: 'Nobody in the organisation holds the top-management role (ROLE_TOP_MGMT). Admins do not inherit it; policy approvals and management decisions stay open. ISO 27001 Cl. 5.1, 5.3, 9.3; NIS-2 Art. 20.'

@@ -62,9 +62,15 @@ final class CredentialStepUp
         return $this->mfaService->userHasMfaEnabled($user);
     }
 
-    /** Audit entry for a new password (who changed it: the person or an administrator). */
+    /**
+     * Audit entry for a new password (who changed it: the person or an administrator). A password typed by an
+     * administrator is a temporary one: the account must change it on the first sign-in (#1759).
+     */
     public function auditPasswordChange(User $user, bool $bySelf): void
     {
+        if (!$bySelf) {
+            $user->requirePasswordChange();
+        }
         $this->auditLogger->logCustom(
             'password_changed',
             'User',
@@ -104,6 +110,12 @@ final class CredentialStepUp
         );
         if ($outcome !== StepUpOutcome::Ok) {
             $form->get('currentPassword')->addError(new FormError($this->translator->trans($outcome->flashKey(), [], 'mfa')));
+
+            return;
+        }
+        // The new password must differ from the one in use (#1759: the temporary one is known to somebody else).
+        if ($this->acceptsPassword($user) && $this->passwordHasher->isPasswordValid($user, $new)) {
+            $form->get('plainPassword')->addError(new FormError($this->translator->trans('user.validation.password_unchanged', [], 'user')));
         }
     }
 

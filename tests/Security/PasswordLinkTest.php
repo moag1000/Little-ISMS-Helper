@@ -68,6 +68,7 @@ final class PasswordLinkTest extends WebTestCase
 
         $this->links->invite($user, 'admin');
         $this->links->redeem($user, 'Ein-gutes-Passwort-2026');
+        self::assertFalse($user->isPasswordChangeRequired(), 'the person chose it themselves');
 
         $this->em->clear();
         $repository = $this->em->getRepository(\App\Entity\ApiToken::class);
@@ -163,11 +164,13 @@ final class PasswordLinkTest extends WebTestCase
         $typed = $this->user('local');
         self::assertSame('password', $this->links->provisionAccess($typed, 'Ein-gutes-Passwort-2026', 'admin'));
         self::assertNotNull($typed->getPassword());
+        self::assertTrue($typed->isPasswordChangeRequired(), 'a password typed by an administrator is temporary (#1759)');
         self::assertCount(0, self::getMailerMessages());
 
         $invited = $this->user('local');
         self::assertSame('invited', $this->links->provisionAccess($invited, '', 'admin'));
         self::assertNull($invited->getPassword(), 'nobody typed a password for it');
+        self::assertFalse($invited->isPasswordChangeRequired());
         self::assertCount(1, self::getMailerMessages());
 
         $external = $this->user('azure_oauth');

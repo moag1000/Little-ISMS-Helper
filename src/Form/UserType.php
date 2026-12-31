@@ -124,7 +124,7 @@ final class UserType extends AbstractType implements SectionMapInterface
                     'spellcheck' => 'false',
                 ],
                 'help' => $this->translator->trans(
-                    $isEdit ? 'user.help.password_change' : 'user.help.password_create',
+                    $isEdit ? ($isProfileEdit ? 'user.help.password_change' : 'user.help.password_change_foreign') : 'user.help.password_create',
                     ['%min%' => $this->resolvePasswordMinLength()],
                     'user',
                 ),
@@ -240,7 +240,11 @@ final class UserType extends AbstractType implements SectionMapInterface
             // one-person rule allows it, the statement the person confirms to take it.
             if ($options['self_edit'] && $target instanceof User) {
                 $selfRefusal = $this->userAdministrationGuard->selfGrantRefusal($target);
-                $rolesOptions['help'] = $selfRefusal === null ? 'user.roles_info.self_edit_note_alone' : 'user.roles_info.self_edit_note';
+                $rolesOptions['help'] = match ($selfRefusal) {
+                    null => 'user.roles_info.self_edit_note_alone',
+                    'user.validation.self_grant_no_organisation' => 'user.roles_info.self_edit_note_no_organisation',
+                    default => 'user.roles_info.self_edit_note',
+                };
                 if ($selfRefusal === null && !in_array(TopManagementSelfGrant::ROLE, $target->getStoredRoles(), true)) {
                     $builder->add(TopManagementSelfGrant::CONFIRM_FIELD, CheckboxType::class, [
                         'label' => TopManagementSelfGrant::STATEMENT,
