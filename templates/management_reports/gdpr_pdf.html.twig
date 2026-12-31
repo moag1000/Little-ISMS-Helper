@@ -87,16 +87,16 @@
 {% set _severity_rows = [
     [ _cell_html1,
       report.by_severity.critical,
-      report.total_breaches > 0 ? (report.by_severity.critical / report.total_breaches * 100)|round(1) ~ '%' : '0%' ],
+      report.total_breaches > 0 ? (report.by_severity.critical / report.total_breaches * 100)|fa_percent : '0%' ],
     [ _cell_html2,
       report.by_severity.high,
-      report.total_breaches > 0 ? (report.by_severity.high / report.total_breaches * 100)|round(1) ~ '%' : '0%' ],
+      report.total_breaches > 0 ? (report.by_severity.high / report.total_breaches * 100)|fa_percent : '0%' ],
     [ _cell_html3,
       report.by_severity.medium,
-      report.total_breaches > 0 ? (report.by_severity.medium / report.total_breaches * 100)|round(1) ~ '%' : '0%' ],
+      report.total_breaches > 0 ? (report.by_severity.medium / report.total_breaches * 100)|fa_percent : '0%' ],
     [ _cell_html4,
       report.by_severity.low,
-      report.total_breaches > 0 ? (report.by_severity.low / report.total_breaches * 100)|round(1) ~ '%' : '0%' ],
+      report.total_breaches > 0 ? (report.by_severity.low / report.total_breaches * 100)|fa_percent : '0%' ],
 ] %}
 
 {# GDPR requirements table #}

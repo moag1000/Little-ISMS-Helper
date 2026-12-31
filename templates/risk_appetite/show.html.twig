@@ -101,7 +101,7 @@
             <div class="info-value">
                 {% set totalRisks = risksWithinAppetite|length + risksExceedingAppetite|length %}
                 {% if totalRisks > 0 %}
-                    {{ ((risksWithinAppetite|length / totalRisks) * 100)|number_format(0) }}%
+                    {{ ((risksWithinAppetite|length / totalRisks) * 100)|fa_percent(0) }}
                 {% else %}
                     —
                 {% endif %}

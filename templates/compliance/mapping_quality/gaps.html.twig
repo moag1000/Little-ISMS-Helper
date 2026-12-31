@@ -82,7 +82,7 @@
                                 class: 'progress-h-20',
                             }) }}
                             {% if stat.totalImpact %}
-                                <small class="text-muted">Total Impact: {{ stat.totalImpact|round }}%</small>
+                                <small class="text-muted">Total Impact: {{ stat.totalImpact|fa_percent(0) }}</small>
                             {% endif %}
                         </div>
                         {% endfor %}
@@ -126,7 +126,7 @@
                                 class: 'progress-h-20',
                             }) }}
                             <small class="text-muted">
-                                Impact: {{ stat.totalImpact|round }}% |
+                                Impact: {{ stat.totalImpact|fa_percent(0) }} |
                                 Ø Effort: {{ stat.avgEffort|fa_number(1) }}h
                             </small>
                         </div>

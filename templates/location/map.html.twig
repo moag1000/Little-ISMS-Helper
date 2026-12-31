@@ -69,7 +69,7 @@
             {% set _rates = _sites|map(s => s.checksRate) %}
             {{ _fa_feature_card.render({
                 label: 'location.map.peer.own_avg'|trans({ '%count%': _sites|length }, 'locations'),
-                value: ((_rates|reduce((carry, r) => carry + r, 0)) / _rates|length)|round ~ ' %',
+                value: ((_rates|reduce((carry, r) => carry + r, 0)) / _rates|length)|fa_percent(0),
                 variant: _sites|filter(s => s.gaps is not empty)|length == 0 ? 'success' : 'warning',
                 hint: 'location.map.peer.own_gaps'|trans({ '%count%': _sites|filter(s => s.gaps is not empty)|length }, 'locations')
             }) }}

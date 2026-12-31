@@ -95,7 +95,7 @@
                                 <span class="fa-status-pill fa-status-pill--neutral ms-2">{{ fc.code }}</span>
                             </div>
                             <span class="fw-bold {% if fc.percent >= 80 %}text-success{% elseif fc.percent >= 50 %}text-warning{% else %}text-danger{% endif %}">
-                                {{ fc.percent|number_format(1) }}%
+                                {{ fc.percent|fa_percent }}
                             </span>
                         </div>
 
@@ -103,7 +103,7 @@
                             value: fc.percent,
                             max: 100,
                             tone: fc.percent >= 80 ? 'success' : (fc.percent >= 50 ? 'warning' : 'danger'),
-                            label: fc.name ~ ': ' ~ fc.percent|number_format(1) ~ '%',
+                            label: fc.name ~ ': ' ~ fc.percent|fa_percent,
                             size: 'sm',
                         }) }}
 

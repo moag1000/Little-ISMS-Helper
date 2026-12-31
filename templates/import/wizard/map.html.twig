@@ -76,7 +76,7 @@
                                 <span data-column-mapping-target="confidenceBadge"
                                       data-auto-confidence="{{ conf }}">
                                     {{ _fa_filter_chip.render(
-                                        (conf * 100)|round ~ '%',
+                                        (conf * 100)|fa_percent(0),
                                         { class: 'fa-filter-chip--' ~ chipVariant }
                                     ) }}
                                 </span>

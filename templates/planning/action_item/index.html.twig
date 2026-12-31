@@ -90,7 +90,7 @@
                     </td>
                     <td class="fa-table__cell fa-table__cell--num">
                         {% if item.plannedEffortPt is not null %}
-                            {{ item.plannedEffortPt|number_format(1) }}
+                            {{ item.plannedEffortPt|fa_number(1) }}
                         {% else %}
                             <span class="text-muted-color">—</span>
                         {% endif %}

@@ -95,16 +95,16 @@
 {% set _status_rows = [
     [ _cell_html1,
       report.audits.by_status.planned,
-      report.audits.total > 0 ? (report.audits.by_status.planned / report.audits.total * 100)|round(1) ~ '%' : '0%' ],
+      report.audits.total > 0 ? (report.audits.by_status.planned / report.audits.total * 100)|fa_percent : '0%' ],
     [ _cell_html2,
       report.audits.by_status.in_progress,
-      report.audits.total > 0 ? (report.audits.by_status.in_progress / report.audits.total * 100)|round(1) ~ '%' : '0%' ],
+      report.audits.total > 0 ? (report.audits.by_status.in_progress / report.audits.total * 100)|fa_percent : '0%' ],
     [ _cell_html3,
       report.audits.by_status.completed,
-      report.audits.total > 0 ? (report.audits.by_status.completed / report.audits.total * 100)|round(1) ~ '%' : '0%' ],
+      report.audits.total > 0 ? (report.audits.by_status.completed / report.audits.total * 100)|fa_percent : '0%' ],
     [ _cell_html4,
       report.audits.by_status.cancelled,
-      report.audits.total > 0 ? (report.audits.by_status.cancelled / report.audits.total * 100)|round(1) ~ '%' : '0%' ],
+      report.audits.total > 0 ? (report.audits.by_status.cancelled / report.audits.total * 100)|fa_percent : '0%' ],
 ] %}
 
 {% set _cell_html7 %}<span class="badge badge-info">{{ ('management_reports.audit.ongoing'|trans({}, 'management_reports')) }}</span>{% endset %}

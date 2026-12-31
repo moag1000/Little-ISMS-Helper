@@ -52,7 +52,7 @@
     <div class="progress-card">
         <div class="progress-info">
             <span>{{ 'checklist.progress'|trans({'%verified%': stats.verified, '%total%': stats.total}, 'audit') }}</span>
-            <span class="progress-percent">{{ ((stats.verified / stats.total) * 100)|number_format(0) }}%</span>
+            <span class="progress-percent">{{ ((stats.verified / stats.total) * 100)|fa_percent(0) }}</span>
         </div>
         {% import '_components/_fa_progress.html.twig' as _fa_progress %}
         {{ _fa_progress.render({
