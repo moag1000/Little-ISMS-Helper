@@ -58,7 +58,7 @@ final class NumberFormatExtension extends AbstractExtension
         return (string) $formatter->format((float) $value);
     }
 
-    /** A percentage in the notation of the page: "65,4 %" (de), "65.4 %" (en); a whole value has no decimals ("65 %"). */
+    /** A percentage in the notation of the page: "65,4 %" (de), "65.4%" (en); a whole value has no decimals ("65 %"). */
     public function percent(mixed $value, int $maxDecimals = 1, ?string $locale = null): string
     {
         if (!is_numeric($value)) {
@@ -67,8 +67,9 @@ final class NumberFormatExtension extends AbstractExtension
         $formatter = new \NumberFormatter($this->locale($locale), \NumberFormatter::DECIMAL);
         $formatter->setAttribute(\NumberFormatter::MIN_FRACTION_DIGITS, 0);
         $formatter->setAttribute(\NumberFormatter::MAX_FRACTION_DIGITS, $maxDecimals);
+        $locale = $this->locale($locale);
 
-        return $formatter->format((float) $value) . "\u{a0}%";
+        return $formatter->format((float) $value) . (str_starts_with($locale, 'en') ? '%' : "\u{a0}%");
     }
 
     private function locale(?string $explicit): string

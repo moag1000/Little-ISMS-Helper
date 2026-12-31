@@ -62,6 +62,7 @@ final class KonzernOnePagerPdfServiceTest extends TestCase
             return $base;
         }));
 
+        $this->twig->addExtension(new \App\Twig\NumberFormatExtension());
         $this->twig->addFilter(new \Twig\TwigFilter(
             'kpi_value',
             static fn (?array $kpi): string => (string) ($kpi['value'] ?? '') . ' ' . (string) ($kpi['unit'] ?? ''),

@@ -156,7 +156,7 @@ final class LifecycleOverridesControllerTest extends WebTestCase
 
         $html = (string) $this->client->getResponse()->getContent();
         // The page must contain the localized title
-        self::assertStringContainsString('Lifecycle', $html);
+        self::assertStringContainsString('Statusübergänge der Organisation', $html);
     }
 
     #[Test]
