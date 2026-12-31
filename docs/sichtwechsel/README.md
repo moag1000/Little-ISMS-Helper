@@ -71,6 +71,10 @@ Stunden zurück: Zwischen 9 und 12 Uhr geladen und aufgenommen, ist das der Nach
 Uhrzeit nicht mehr zur Geschichte. Die Datenbank muss dieselbe Zeitzone haben wie der Rechner (Container: `-e TZ=Europe/Berlin`), sonst
 verschieben sich alle Restzeiten.
 
+Zu einer anderen Tageszeit geht es mit einer Zeitzone, in der es gerade Vormittag ist, etwa `America/New_York`. Sie muss
+überall gleich sein: Datenbank-Container (`TZ`), PHP (`date.timezone`), die Shell für die Aufnahme (`TZ`) und nach dem Laden
+die Spalte `timezone` in `tenant` und `users`. Fehlt die letzte Stelle, zeigen die Seiten Uhrzeiten aus Berlin.
+
 ```bash
 # 1. Datenbank in .env.local eintragen, z. B. DATABASE_URL="mysql://…/shots?…", dazu APP_ENV=dev und APP_DEBUG=0
 

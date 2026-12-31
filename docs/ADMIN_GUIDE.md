@@ -78,7 +78,7 @@ It is read from the existing data, so a done step disappears by itself.
 | Audit & Compliance | Audit-Log, Retention-Policy, Compliance-Policy, Risikokriterien, Incident-SLAs, Audit-Log-Monitoring, Workflow-Definitionen, Freigabeketten, Geplante Reports; with module: EU-Behörden-Hub, NIS-2-BSI-Registrierung, DORA RoI XBRL-Export |
 | Benachrichtigungen | Benachrichtigungsregeln, Benachrichtigungskanäle, Vorlagen-Galerie, Fristtypen |
 | Integrationen | Compliance-Import (shared catalogue: super admin on multi-organisation instances), GSTool-Import (module `bsi_grundschutz`), Sample-Data, Import-Historie, BSI / TISAX Library |
-| System | System-Health, Performance-Monitor, Fehler-Monitoring, Daten-Reparatur, Loader-Fixer, Lizenz, Application-Settings, Aufbewahrungsfristen, Lifecycle-Overrides, Setup-Wizard (all super admin); Queue-Status, Module, Quick-Fix-Settings, KPI-Schwellen, FTE-Tracking (module `analytics`), Standortkarte, KI-Vorschläge, Backup & Restore, API-Dokumentation |
+| System | System-Health, Performance-Monitor, Fehler-Monitoring, Daten-Reparatur, Loader-Fixer, Lizenz, Application-Settings, Aufbewahrungsfristen, Statusübergänge der Organisation, Setup-Wizard (all super admin); Queue-Status, Module, Quick-Fix-Settings, KPI-Schwellen, FTE-Tracking (module `analytics`), Standortkarte, KI-Vorschläge, Backup & Restore, API-Dokumentation |
 | Branding & UX | Lieferanten-Kritikalitäten (module `suppliers`), Alva-Hint-Statistik; Guided-Tour-Inhalte and Tour-Completion (super admin) |
 
 ### Main routes
@@ -264,6 +264,8 @@ grants `ROLE_SUPER_ADMIN`, `ROLE_GROUP_CISO`, `ROLE_KONZERN_AUDITOR` and `ROLE_A
    - Without a typed password the person gets an e-mail with a one-time link to set it (valid 7 days). The user
      page has **Einladung senden** to send a new link (it replaces the old one). Accounts with external sign-in
      (Azure, OIDC, SAML) never get one. Needs working mail delivery (`MAILER_DSN`).
+   - A password you type yourself (here, when editing another account or in the CSV import) is provisional: after
+     signing in, the person can only change it on their profile page or sign out
    - The sign-in page offers **Passwort vergessen?** (link valid 2 hours, one link per 5 minutes)
    - Assign roles (persona roles such as CISO, ISB, DPO, … are set here)
    - Local accounts: second factor, see below

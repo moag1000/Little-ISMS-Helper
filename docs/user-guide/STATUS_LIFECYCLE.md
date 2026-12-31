@@ -265,7 +265,7 @@ You attempted the transition without providing a reason. Enter a reason in the p
 ## Related documentation
 
 - ADR (why we chose Symfony Workflow): `docs/decisions/2026-05-17-lifecycle-state-machine.md`
-- Admin override UI: Administration → System → Lifecycle-Overrides (`/admin/lifecycle-overrides`, ROLE_ADMIN required)
+- Admin override UI: Administration → System → Statusübergänge der Organisation (`/admin/lifecycle-overrides`, ROLE_ADMIN required)
 - Workflow System (multi-step approval chains): see CLAUDE.md § "Workflow System"
 - Module activation: `docs/user-guide/MODULE_AKTIVIERUNG.md`
 - Quick Fix operator UI: `docs/user-guide/QUICK_FIX.md`

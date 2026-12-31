@@ -99,6 +99,7 @@ Weitere Pruefungen unter **Administration → System → Daten-Reparatur** (`/ad
 
 | Aktion | Beschreibung |
 |---|---|
+| **Systemrollen prüfen** | Zeigt je Systemrolle fehlende Standardrechte und Konten, denen der Rechtesatz ihrer Rolle fehlt. Ergänzt nur, was angekreuzt ist; ein bewusst entzogenes Recht kommt dabei zurück. Nur Super-Admin, mit Eintrag im Audit-Log. |
 | **Verwaiste Datei-Uploads in Quarantaene** | Verschiebt Dateien aus `public/uploads/` und den Nachweisbereichen unter `var/uploads/`, die kein Datensatz referenziert, nach `var/quarantine/<datum>/`. Nie direkt `unlink`. |
 | **Cascade-Cleanup** | Loescht dangling Referenzen (WorkflowInstance ohne Ziel, abgelaufene MfaToken, SsoUserApproval ohne Reviewer, EvidenceReverificationTask ohne Anker, NotificationDelivery ohne Rule) unter einem Audit-Batch. Begruendung >= 20 Zeichen erforderlich. |
 | **JSON-Schema-Validierung** | Nur Erkennung — listet Tenant.settings / TenantPolicySetting.value / NotificationRule.conditions / WorkflowStep.metadata-Verletzungen. Keine Auto-Reparatur. |
