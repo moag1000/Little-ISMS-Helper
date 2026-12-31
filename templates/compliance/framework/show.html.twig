@@ -82,7 +82,7 @@
         facts: [
             { label: 'show.status.version'|trans({}, 'messages'), value: framework.version },
             { label: 'compliance.framework.field.regulatory_body'|trans({}, 'compliance'), value: framework.regulatoryBody },
-            { label: 'compliance.framework.stats.compliance'|trans({}, 'compliance'), value: compliance_percentage|round ~ ' %' },
+            { label: 'compliance.framework.stats.compliance'|trans({}, 'compliance'), value: compliance_percentage|fa_percent(0) },
         ],
         workflow: workflow_state(framework),
     }) }}

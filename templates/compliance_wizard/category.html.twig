@@ -153,7 +153,7 @@
                         <td class="fa-table__cell">
                             <div class="d-flex align-items-center">
                                 {{ _fa_progress.render({ value: item.score, tone: item.score >= 80 ? 'success' : (item.score >= 50 ? 'warning' : 'danger'), size: 'sm', class: 'flex-grow-1 me-2' }) }}
-                                <small class="fw-semibold">{{ item.score|round }}%</small>
+                                <small class="fw-semibold">{{ item.score|fa_percent(0) }}</small>
                             </div>
                         </td>
                         <td class="fa-table__cell fa-table__cell--actions">

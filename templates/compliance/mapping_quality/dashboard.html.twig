@@ -342,7 +342,7 @@
                         <td class="text-center">
                             {% include '_components/_badge.html.twig' with {
                                 variant: comparison.avg_percentage >= 70 ? 'success' : (comparison.avg_percentage >= 50 ? 'warning' : 'danger'),
-                                content: comparison.avg_percentage|round ~ '%'
+                                content: comparison.avg_percentage|fa_percent(0)
                             } %}
                         </td>
                         <td class="text-center">

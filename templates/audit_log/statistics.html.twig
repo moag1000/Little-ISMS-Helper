@@ -51,7 +51,7 @@
                             {{ stat.count }}
                         </td>
                         <td class="td-stats-right">
-                            {{ ((stat.count / totalLogs) * 100)|number_format(1) }}%
+                            {{ ((stat.count / totalLogs) * 100)|fa_percent }}
                         </td>
                     </tr>
                     {% endfor %}
@@ -88,7 +88,7 @@
                             {{ stat.count }}
                         </td>
                         <td class="td-stats-right">
-                            {{ ((stat.count / totalLogs) * 100)|number_format(1) }}%
+                            {{ ((stat.count / totalLogs) * 100)|fa_percent }}
                         </td>
                     </tr>
                     {% endfor %}

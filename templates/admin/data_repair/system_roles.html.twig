@@ -67,6 +67,7 @@
             <button type="submit" class="fa-cyber-btn fa-cyber-btn--primary">{{ 'admin.system_roles.apply'|trans({}, 'admin') }}</button>
         </form>
     {% endif %}
+    {{ _fa_alert.render({ variant: 'info', body: 'admin.system_roles.without_set'|trans({}, 'admin') }) }}
 
     <div class="mt-4">
         <a href="{{ path('admin_data_repair_index') }}" class="fa-cyber-btn fa-cyber-btn--ghost">

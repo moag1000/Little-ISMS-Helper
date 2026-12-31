@@ -84,13 +84,13 @@
 {% set _ctrl_rows = [
     [ 'management_reports.compliance.total'|trans({}, 'management_reports'), report.controls.total, '100%' ],
     [ 'management_reports.compliance.applicable'|trans({}, 'management_reports'), report.controls.applicable,
-      report.controls.total > 0 ? ((report.controls.applicable / report.controls.total) * 100)|round(1) ~ '%' : '0%' ],
+      report.controls.total > 0 ? ((report.controls.applicable / report.controls.total) * 100)|fa_percent : '0%' ],
     [ 'management_reports.compliance.implemented'|trans({}, 'management_reports'),
       _cell_html1,
-      report.controls.total > 0 ? ((report.controls.implemented / report.controls.total) * 100)|round(1) ~ '%' : '0%' ],
+      report.controls.total > 0 ? ((report.controls.implemented / report.controls.total) * 100)|fa_percent : '0%' ],
     [ 'management_reports.compliance.not_applicable'|trans({}, 'management_reports'),
       _cell_html2,
-      report.controls.total > 0 ? ((report.controls.not_applicable / report.controls.total) * 100)|round(1) ~ '%' : '0%' ],
+      report.controls.total > 0 ? ((report.controls.not_applicable / report.controls.total) * 100)|fa_percent : '0%' ],
 ] %}
 
 {% set _fw_rows = [] %}

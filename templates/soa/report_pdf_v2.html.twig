@@ -73,7 +73,7 @@
         <div class="stats-cell">
             <div class="stats-label">{{ 'kpi.compliance_rate'|trans({}, 'soa') }}</div>
             <div class="stats-value">
-                <span class="percentage">{% if stats.total > 0 %}{{ ((stats.implemented / stats.total) * 100)|round }}%{% else %}0%{% endif %}</span>
+                <span class="percentage">{% if stats.total > 0 %}{{ ((stats.implemented / stats.total) * 100)|fa_percent(0) }}{% else %}0%{% endif %}</span>
             </div>
         </div>
     </div>
