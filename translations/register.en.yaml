@@ -249,7 +249,7 @@ register:
                 effectiveFrom: In use since
             help:
                 reference: For example RSA-2048, ECDSA P-256, AES-256-GCM or TLS 1.2. Never enter keys or secrets.
-                rating: High when the algorithm is considered weak or the data must stay protected for long (harvest now, decrypt later).
+                rating: 'High (4 or 5) when the data must stay confidential for long or the algorithm is considered weak (harvest now, decrypt later). For classical methods 4 and 5 mean migration to post-quantum cryptography by the end of 2030, 3 by the end of 2035. Without a value the confidentiality of the linked assets counts.'
             category:
                 certificate: Certificate
                 key: Key
@@ -308,6 +308,47 @@ register:
         choose: Please choose
         owner_user: Choose user
         owner_person: Choose person
+    crypto:
+        column: Quantum risk
+        deadline: 'until end of %year%'
+        family:
+            classical: Classical
+            hybrid: Hybrid
+            pqc: Quantum-safe
+            unaffected: Not affected
+            obsolete: Obsolete
+            unknown: Not classified
+        family_help:
+            classical: A quantum computer can break this method. It has to move to a hybrid or post-quantum method.
+            hybrid: A classical and a quantum-safe method work together. The BSI recommends this for the transition.
+            pqc: The method is considered safe against quantum computers as well.
+            unaffected: Symmetric methods and hash functions are not the subject of this migration. The key length still needs checking.
+            obsolete: This method is considered insecure even without quantum computers and should be replaced at once.
+            unknown: The method is not known. Enter it under "Algorithm and parameters" as it appears in the vendor's documentation, for example "RSA-2048" or "ML-KEM-768".
+        level:
+            high: high
+            medium: medium
+            low: low
+        basis:
+            priority: from the migration priority
+            asset: from the confidentiality of the linked assets
+        section:
+            title: Post-quantum migration
+            family: Classification of the method
+            level: Risk level
+            deadline: Deadline as benchmark
+            none: no migration needed
+        note:
+            level_unknown: Neither a migration priority nor a linked asset with a confidentiality value is given. The latest date applies. For high risk it would be the end of 2030.
+            use_both: The entry does not say whether the method is used for key agreement or for signatures. The stricter date for key agreement applies. Signatures alone with medium or low risk have until the end of 2035.
+            immediate: 'US statement of 30 December 2026: replace this method immediately.'
+            small_curve: 'NIST, as of 30 December 2026: no longer allowed after 2027, under the US schedule as well.'
+            standard: 'NIST, as of 30 December 2026: deprecated after 2028, expected to be disallowed after 2032.'
+        help:
+            title: Which methods are classical, hybrid or quantum-safe?
+            intro: 'The crypto inventory classifies each entry by the text under "Algorithm and parameters". The benchmark for the dates are the BSI recommendations (TR-02102-1, edition 2026-01, and the guideline on the transition to post-quantum cryptography of 11 September 2026): high-risk methods by the end of 2030, medium risk by the end of 2035, classical key agreement alone only until the end of 2031. These are recommendations, not law. The risk comes from the entry''s migration priority or, without one, from the confidentiality of the linked assets.'
+            examples: 'Examples of entries:'
+            more: An entry that is not classified stays visible and does not drop out of sight.
     rating:
         '1': 1 – very low
         '2': 2 – low

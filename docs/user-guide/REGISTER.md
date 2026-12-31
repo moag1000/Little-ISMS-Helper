@@ -107,3 +107,14 @@ ohne neue Modul-Insel ab:
 - **Pflicht „Kryptostrategie und Kryptoinventar prüfen“** im Pflichtenkalender (jährlich, neben der Schlüsselrotation).
 - **Nachweis**: Der Compliance-Wizard prüft das Register für ISO 27001 A.8.24, NIS-2 Art. 21 (2) h und DORA Art. 9 (4) d;
   die Erfüllung leitet sich daraus ab.
+- **Umstellung auf Post-Quanten-Kryptografie**: Jeder Eintrag wird nach „Verfahren und Parameter“ eingeordnet (klassisch,
+  hybrid, quantensicher, nicht betroffen, veraltet, nicht eingeordnet; Spalte „Quantenrisiko“, Hilfe unter der Liste).
+  Für klassische Verfahren steht auf der Eintragsseite die Frist und kommt eine Pflicht in „Mein Tag“ (zwei Jahre
+  vorher). Maßstab sind die Empfehlungen des BSI (TR-02102-1 Ausgabe 2026-01, Leitlinie zur Umstellung auf PQC vom
+  11.09.2026): hohes Risiko bis Ende 2030, mittleres Risiko bis Ende 2035, klassischer Schlüsselaustausch allein
+  spätestens Ende 2031. Das Risiko kommt aus der Migrationspriorität (4 und 5 = hoch, 3 = mittel, 1 und 2 = niedrig),
+  sonst aus der Vertraulichkeit der verknüpften Assets (gleiche Abbildung). Ohne beides gilt das späteste Datum, und die
+  Seite sagt es. Ein Eintrag ist erledigt, sobald „Verfahren und Parameter“ ein hybrides oder quantensicheres Verfahren
+  nennt (zum Beispiel X25519MLKEM768 oder ML-KEM-768). Die Einordnung ist eine Textprüfung auf bekannte Verfahrensnamen
+  (`CryptoAlgorithmCatalogue`); unbekannte Namen bleiben sichtbar als „Nicht eingeordnet“. Die Fristen sind
+  Empfehlungen und Maßstäbe, kein Gesetz. US-Vorgaben (NIST, Stand 30.12.2026) stehen nur als Hinweis an der Seite.

@@ -1,0 +1,97 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Tests\Service\Crypto;
+
+use App\Service\Crypto\CryptoAlgorithmCatalogue;
+use App\Service\Crypto\CryptoFamily;
+use App\Service\Crypto\CryptoUse;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\TestCase;
+
+/**
+ * The classification decides who gets a migration duty. Each row is a method as an organisation would type it;
+ * the table is the contract (BSI TR-02102-1 2026-01, chapters 2.1 to 2.4).
+ */
+final class CryptoAlgorithmCatalogueTest extends TestCase
+{
+    /** @return iterable<string, array{string, CryptoFamily, CryptoUse, ?string}> */
+    public static function methods(): iterable
+    {
+        yield 'RSA' => ['RSA-2048', CryptoFamily::Classical, CryptoUse::Both, 'standard'];
+        yield 'RSA lowercase' => ['rsa 3072', CryptoFamily::Classical, CryptoUse::Both, 'standard'];
+        yield 'ECDSA P-256' => ['ECDSA P-256', CryptoFamily::Classical, CryptoUse::Signature, 'small_curve'];
+        yield 'ECDSA P-384' => ['ecdsa_p384', CryptoFamily::Classical, CryptoUse::Signature, 'standard'];
+        yield 'Ed25519' => ['Ed25519', CryptoFamily::Classical, CryptoUse::Signature, 'small_curve'];
+        yield 'X25519' => ['X25519', CryptoFamily::Classical, CryptoUse::KeyEstablishment, null];
+        yield 'ECDH' => ['ECDHE secp256r1', CryptoFamily::Classical, CryptoUse::KeyEstablishment, 'small_curve'];
+        yield 'DH' => ['DH-2048', CryptoFamily::Classical, CryptoUse::KeyEstablishment, null];
+        yield 'DHE' => ['DHE', CryptoFamily::Classical, CryptoUse::KeyEstablishment, null];
+        yield 'finite field DH' => ['ffdhe2048', CryptoFamily::Classical, CryptoUse::KeyEstablishment, 'standard'];
+        yield 'DSA alone is not ECDSA' => ['DSA-3072', CryptoFamily::Classical, CryptoUse::Signature, 'immediate'];
+        yield 'bare curve' => ['P-256', CryptoFamily::Classical, CryptoUse::Both, 'small_curve'];
+        yield 'ML-KEM' => ['ML-KEM-768', CryptoFamily::Pqc, CryptoUse::None, null];
+        yield 'ML-DSA' => ['ML-DSA-65', CryptoFamily::Pqc, CryptoUse::None, null];
+        yield 'SLH-DSA' => ['SLH-DSA-128s', CryptoFamily::Pqc, CryptoUse::None, null];
+        yield 'XMSS' => ['XMSS', CryptoFamily::Pqc, CryptoUse::None, null];
+        yield 'hybrid group' => ['X25519MLKEM768', CryptoFamily::Hybrid, CryptoUse::None, null];
+        yield 'hybrid written out' => ['ML-KEM-768 + X25519', CryptoFamily::Hybrid, CryptoUse::None, null];
+        yield 'hybrid NIST group' => ['SecP256r1MLKEM768', CryptoFamily::Hybrid, CryptoUse::None, null];
+        yield 'AES' => ['AES-256-GCM', CryptoFamily::Unaffected, CryptoUse::None, null];
+        yield 'SHA-256' => ['SHA-256', CryptoFamily::Unaffected, CryptoUse::None, null];
+        yield 'ChaCha' => ['ChaCha20-Poly1305', CryptoFamily::Unaffected, CryptoUse::None, null];
+        yield 'SHA-1 is obsolete, not unaffected' => ['SHA-1', CryptoFamily::Obsolete, CryptoUse::None, null];
+        yield '3DES' => ['3DES', CryptoFamily::Obsolete, CryptoUse::None, null];
+        yield 'MD5' => ['MD5', CryptoFamily::Obsolete, CryptoUse::None, null];
+        yield 'TLS version alone says nothing' => ['TLS 1.2', CryptoFamily::Unknown, CryptoUse::None, null];
+        yield 'free text' => ['Hersteller-Verfahren', CryptoFamily::Unknown, CryptoUse::None, null];
+        yield 'empty' => ['', CryptoFamily::Unknown, CryptoUse::None, null];
+    }
+
+    #[Test]
+    #[DataProvider('methods')]
+    public function sortsTheMethod(string $text, CryptoFamily $family, CryptoUse $use, ?string $nist): void
+    {
+        $result = (new CryptoAlgorithmCatalogue())->classify($text);
+
+        self::assertSame($family, $result->family, $text);
+        self::assertSame($use, $result->use, $text);
+        self::assertSame($nist, $result->nist, $text);
+    }
+
+    #[Test]
+    public function nothingIsHarmlessByDefault(): void
+    {
+        self::assertSame(CryptoFamily::Unknown, (new CryptoAlgorithmCatalogue())->classify(null)->family);
+        self::assertTrue(CryptoFamily::Classical->needsMigration());
+        foreach ([CryptoFamily::Hybrid, CryptoFamily::Pqc, CryptoFamily::Unaffected, CryptoFamily::Obsolete, CryptoFamily::Unknown] as $family) {
+            self::assertFalse($family->needsMigration(), $family->value);
+        }
+    }
+
+    /** The examples of the help text are classified as the help says they are. */
+    #[Test]
+    public function helpExamplesAreClassifiedAsShown(): void
+    {
+        $catalogue = new CryptoAlgorithmCatalogue();
+        foreach (CryptoAlgorithmCatalogue::examples() as $family => $examples) {
+            foreach ($examples as $example) {
+                self::assertSame($family, $catalogue->classify($example)->family->value, $example);
+            }
+        }
+    }
+
+    /** REST and MCP show the family the register pages use; other registers show none. */
+    #[Test]
+    public function theEntryExposesTheFamilyForRestAndMcp(): void
+    {
+        $crypto = (new \App\Entity\IsmsRegisterEntry(\App\Enum\RegisterType::CRYPTO_OBJECT))->setReference('RSA-2048');
+        $other = (new \App\Entity\IsmsRegisterEntry(\App\Enum\RegisterType::MONITORING_SOURCE))->setReference('RSA-2048');
+
+        self::assertSame('classical', $crypto->getQuantumFamily());
+        self::assertNull($other->getQuantumFamily());
+        self::assertSame('unknown', (new \App\Entity\IsmsRegisterEntry(\App\Enum\RegisterType::CRYPTO_OBJECT))->getQuantumFamily());
+    }
+}

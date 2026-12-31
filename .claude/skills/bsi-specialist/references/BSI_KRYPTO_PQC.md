@@ -28,5 +28,10 @@
 
 ## Wo es im Tool andockt
 Kryptoinventar-Register (K1, ISO 27001 A.8.24, NIS-2 Art. 21(2)(h), DORA RTS 2024/1774 Art. 7), jährliche Pflicht „Kryptostrategie und Kryptoinventar
-prüfen“, Wizard-Prüfung, Kryptografie-Richtlinie Abschnitt „Kryptoagilität“ (`UPGRADE.md`). Eine PQC-Migrationsplanung (Inventar nach Algorithmus,
-Schutzbedarf, Restlaufzeit der Vertraulichkeit) ist ein Paketvorschlag, kein vorhandenes Feature; vor „fehlt“ im Register-Schema nachsehen.
+prüfen“, Wizard-Prüfung, Kryptografie-Richtlinie Abschnitt „Kryptoagilität“ (`UPGRADE.md`).
+**Gebaut (2026-12-31):** Einordnung je Eintrag aus dem Text „Verfahren und Parameter“ (`src/Service/Crypto/CryptoAlgorithmCatalogue.php`:
+klassisch, hybrid, quantensicher, nicht betroffen, veraltet, nicht eingeordnet), Frist als BSI-Maßstab (`CryptoMigrationAssessor`: hohes Risiko 2030,
+mittleres 2035, klassischer Schlüsselaustausch allein 2031, Signaturen bei niedrigem und mittlerem Risiko 2035), Risikostufe aus Migrationspriorität
+oder Vertraulichkeit der verknüpften Assets (Abbildung 4–5 hoch, 3 mittel, 1–2 niedrig: eigene Festlegung, der Aufwandsfaktor der Leitlinie 4.5 fehlt),
+Pflicht `crypto_migration` in „Mein Tag“, REST-Feld `quantumFamily`. Ändert BSI oder NIST die Fristen, steht das Datum an zwei Stellen: `CryptoMigrationAssessor::deadline()`
+und die Texte `register.crypto.*` / Richtlinie Abschnitt 8.
