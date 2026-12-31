@@ -77,6 +77,7 @@ final readonly class PasswordLinkService
     {
         if ($plainPassword !== null && trim($plainPassword) !== '') {
             $user->setPassword($this->hasher->hashPassword($user, $plainPassword));
+            $user->requirePasswordChange(); // typed by an administrator: the person sets their own on the first sign-in (#1759)
             $this->entityManager->flush();
 
             return 'password';

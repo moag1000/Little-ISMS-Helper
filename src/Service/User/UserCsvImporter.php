@@ -146,6 +146,9 @@ final class UserCsvImporter
         $user->setAuthProvider('local');
         $user->setTenant($tenant);
         $user->setPassword($this->passwordHasher->hashPassword($user, $password !== '' ? $password : bin2hex(random_bytes(16))));
+        if ($password !== '') {
+            $user->requirePasswordChange(); // typed in the file by somebody else (#1759)
+        }
 
         foreach ($roleNames as $roleName) {
             $roleName = trim($roleName);

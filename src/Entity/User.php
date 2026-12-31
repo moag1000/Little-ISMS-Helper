@@ -125,6 +125,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?DateTimeImmutable $lastLoginAt = null;
 
+    /** #1759: somebody else typed the password; the person must set their own before using anything else. */
+    #[ORM\Column(type: Types::BOOLEAN, options: ['default' => false])]
+    private bool $passwordChangeRequired = false;
+
     /** #1758: set when the account gave itself the role Leitung as the only person of the organisation. */
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?DateTimeImmutable $topManagementSelfGrantedAt = null;
@@ -373,6 +377,24 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
+    public function isPasswordChangeRequired(): bool
+    {
+        return $this->passwordChangeRequired;
+    }
+
+    /**
+     * Call after storing a password that somebody other than the person typed (#1759): the person must change it
+     * on the first sign-in. Accounts with an external sign-in have no local password to change.
+     */
+    public function requirePasswordChange(): static
+    {
+        if ($this->getSsoProvider() === null && $this->getSsoExternalId() === null && !$this->isAzureUser()) {
+            $this->passwordChangeRequired = true;
+        }
+
+        return $this;
+    }
+
     public function getTopManagementSelfGrantedAt(): ?DateTimeImmutable
     {
         return $this->topManagementSelfGrantedAt;
@@ -433,6 +455,8 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         // Any new password (profile, administrator, import, restore) ends an open invitation or reset link.
         $this->passwordLinkHash = null;
         $this->passwordLinkExpiresAt = null;
+        // A new password replaces a temporary one; whoever typed it for another person says so with requirePasswordChange().
+        $this->passwordChangeRequired = false;
 
         return $this;
     }

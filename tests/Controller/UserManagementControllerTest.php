@@ -295,6 +295,33 @@ class UserManagementControllerTest extends WebTestCase
         $this->assertResponseRedirects('/en/admin/users');
     }
 
+    #[Test]
+    public function aPasswordTypedForSomebodyElseMustBeChangedAtTheFirstSignIn(): void
+    {
+        $this->loginAsUser($this->adminUser);
+        $email = 'typed_' . uniqid() . '@example.com';
+
+        $crawler = $this->client->request('GET', '/en/admin/users/new');
+        $this->client->submit($crawler->filter('form[name="user"]')->form([
+            'user[email]' => $email,
+            'user[firstName]' => 'Typed',
+            'user[lastName]' => 'Password',
+            'user[plainPassword]' => 'SecurePassword123!',
+        ]));
+        $this->assertResponseRedirects('/en/admin/users');
+        $this->entityManager->clear();
+        $created = $this->entityManager->getRepository(User::class)->findOneBy(['email' => $email]);
+        self::assertTrue($created->isPasswordChangeRequired(), 'created with a typed password');
+
+        $created->setPassword('hash-the-person-chose');
+        $this->entityManager->flush();
+        $crawler = $this->client->request('GET', '/en/admin/users/' . $created->getId() . '/edit');
+        $this->client->submit($crawler->filter('form[name="user"]')->form(['user[plainPassword]' => 'AnotherSecret456!']));
+        $this->assertResponseRedirects();
+        $this->entityManager->clear();
+        self::assertTrue($this->entityManager->find(User::class, $created->getId())->isPasswordChangeRequired(), 'a new password typed in the edit form is temporary again');
+    }
+
     // ========== EDIT ACTION TESTS ==========
 
     #[Test]

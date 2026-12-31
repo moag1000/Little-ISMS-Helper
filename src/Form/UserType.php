@@ -124,7 +124,7 @@ final class UserType extends AbstractType implements SectionMapInterface
                     'spellcheck' => 'false',
                 ],
                 'help' => $this->translator->trans(
-                    $isEdit ? 'user.help.password_change' : 'user.help.password_create',
+                    $isEdit ? ($isProfileEdit ? 'user.help.password_change' : 'user.help.password_change_foreign') : 'user.help.password_create',
                     ['%min%' => $this->resolvePasswordMinLength()],
                     'user',
                 ),
