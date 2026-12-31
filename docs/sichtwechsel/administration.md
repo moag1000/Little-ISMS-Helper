@@ -32,12 +32,12 @@ falsch, denn das entfernt den Namen, und frühere Einträge sollen zuzuordnen bl
 
 ## 4. Hat jemand mehr Rechte als nötig?
 
-![Rollenliste mit 13 Systemrollen, Zahl der Berechtigungen und der Benutzer](img/administration/04-rollen.png)
+![Rollenliste mit 15 Systemrollen, Zahl der Berechtigungen und der Benutzer](img/administration/04-rollen.png)
 
 Die Spalte „Benutzer“ zeigt, wo sich das Nachsehen lohnt: zwei Konten mit voller Administration, zwei als Auditor. Volle
 Administration haben Mira Lindner und das Betriebskonto „System Verwaltung“, das passt. Eines der beiden Auditorenkonten
 gehört der externen Auditorin und soll mit dem Audit enden: Mira Lindner trägt am Konto unter „Zugang befristet bis“ den
-letzten Tag ein. Neue Aufgaben im Haus bekommen eine der 13 vorhandenen Rollen; eigene Rollen sind selten nötig.
+letzten Tag ein. Neue Aufgaben im Haus bekommen eine der 15 vorhandenen Rollen; eigene Rollen sind selten nötig.
 
 ## 5. Reicht ein Passwort?
 

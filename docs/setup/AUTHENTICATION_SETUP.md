@@ -166,7 +166,9 @@ Admin-Benutzer können auf die Benutzerverwaltung unter `/admin/users` zugreifen
 Zugang ohne Passwort-Weitergabe: Legt ein Administrator ein Konto ohne Passwort an, bekommt die Person per E-Mail einen
 Link zum Festlegen (7 Tage, einmal benutzbar); auf der Benutzerseite sendet „Einladung senden“ einen neuen. Die
 Anmeldeseite bietet „Passwort vergessen?“ (Link 2 Stunden gültig). Konten mit externer Anmeldung (Azure, OIDC, SAML)
-bekommen nie einen Link. Voraussetzung ist ein funktionierender Mail-Versand (`MAILER_DSN`). Jedes neue Passwort beendet
+bekommen nie einen Link. Voraussetzung ist ein funktionierender Mail-Versand (`MAILER_DSN`). Tippt ein Administrator das
+Passwort selbst ein (neues Konto, fremdes Konto bearbeiten, CSV-Import), gilt es nur vorläufig: Nach der Anmeldung kommt
+die Person nur auf „Profil bearbeiten“, bis sie ein eigenes gesetzt hat. Jedes neue Passwort beendet
 alle API-Token des Kontos. Für externe Auditoren gibt es in der Benutzerbearbeitung „Zugang befristet bis“: ab dann ist
 keine Anmeldung mehr möglich, offene Sitzungen und API/MCP-Zugang enden mit. Ein Sicherheitsschlüssel (WebAuthn) ist
 kein Anmeldeweg; zweiter Faktor ist die Authenticator-App (TOTP) mit Backup-Codes.
@@ -413,6 +415,8 @@ SAML authentication failed
 Access Denied
 ```
 - Rollen und Berechtigungen des Benutzers unter `/admin/users` und `/admin/roles` prüfen
+- Fehlen einer Systemrolle Rechte oder einem Konto der Rechtesatz seiner Rolle: Administration → Daten-Reparatur →
+  „Systemrollen prüfen“ (nur Super-Admin)
 - Fehlen Standard-Berechtigungen ganz: `php bin/console app:setup-permissions` (ohne `--reset` ergänzt der Befehl nur)
 
 ## Support
