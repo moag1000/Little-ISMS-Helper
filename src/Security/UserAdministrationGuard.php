@@ -303,6 +303,11 @@ final class UserAdministrationGuard
                 ?? ($selfGrantConfirmed ? null : 'user.validation.self_grant_not_confirmed');
         }
 
+        if ($selfGrant && $selfGrantRefusal === null) {
+            // #1758: remembered on the account, so the hint can ask later whether the split still fits.
+            $user->setTopManagementSelfGrantedAt(new \DateTimeImmutable());
+        }
+
         if ($beyondCeiling !== [] || $selfGrantRefusal !== null) {
             $user->setRoles($before['storedRoles']);
             foreach ($user->getCustomRoles()->toArray() as $customRole) {

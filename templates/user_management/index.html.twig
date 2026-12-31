@@ -5,6 +5,7 @@
 
 {% block admin_content %}
 {% import '_components/_fa_page_header.html.twig' as _fa_page_header %}
+{% import '_components/_fa_alva_hint.html.twig' as _fa_alva_hint %}
 
 {% include '_components/_breadcrumb.html.twig' with {
     breadcrumbs: [
@@ -21,6 +22,10 @@
         { label: 'user.action.new_user'|trans({}, 'user'), variant: 'primary', icon: 'ui-person', href: path('user_management_new') }
     ]
 }) }}
+
+{% for _h in alva_hints('user_management_index') %}
+    {{ _fa_alva_hint.render(_h) }}
+{% endfor %}
 
 {% include '_components/_top_management_role_hint.html.twig' with { dismissable: false } %}
 

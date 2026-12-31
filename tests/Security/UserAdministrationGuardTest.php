@@ -84,6 +84,7 @@ final class UserAdministrationGuardTest extends TestCase
 
         self::assertSame([], $guard->enforceSubmittedValues($this->actor, $before, false, true));
         self::assertContains('ROLE_TOP_MGMT', $this->actor->getRoles());
+        self::assertNotNull($this->actor->getTopManagementSelfGrantedAt(), 'the self-grant is remembered for the later hint (#1758)');
 
         $actions = [];
         $audit->method('logCustom')->willReturnCallback(function (string $action) use (&$actions): void {
@@ -102,6 +103,7 @@ final class UserAdministrationGuardTest extends TestCase
 
         self::assertSame(['user.validation.self_grant_not_confirmed'], $guard->enforceSubmittedValues($this->actor, $before, false, false));
         self::assertNotContains('ROLE_TOP_MGMT', $this->actor->getRoles());
+        self::assertNull($this->actor->getTopManagementSelfGrantedAt());
     }
 
     #[Test]

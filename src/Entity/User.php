@@ -13,6 +13,7 @@ use Deprecated;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
+use App\Attribute\ApiReadOnlyEvidence;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
@@ -123,6 +124,15 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?DateTimeImmutable $lastLoginAt = null;
+
+    /** #1758: set when the account gave itself the role Leitung as the only person of the organisation. */
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    private ?DateTimeImmutable $topManagementSelfGrantedAt = null;
+
+    /** #1758: the person confirmed that the split stays as it is after further accounts joined. */
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    #[ApiReadOnlyEvidence('confirmation of the split by the person (#1758)')]
+    private ?DateTimeImmutable $topManagementSplitConfirmedAt = null;
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?DateTimeImmutable $updatedAt = null;
@@ -354,6 +364,37 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setRoles(array $roles): static
     {
         $this->roles = $roles;
+        // Whoever loses Leitung by any path ends the self-grant note (#1758).
+        if (!in_array('ROLE_TOP_MGMT', $roles, true)) {
+            $this->topManagementSelfGrantedAt = null;
+            $this->topManagementSplitConfirmedAt = null;
+        }
+
+        return $this;
+    }
+
+    public function getTopManagementSelfGrantedAt(): ?DateTimeImmutable
+    {
+        return $this->topManagementSelfGrantedAt;
+    }
+
+    public function setTopManagementSelfGrantedAt(?DateTimeImmutable $at): static
+    {
+        $this->topManagementSelfGrantedAt = $at;
+        $this->topManagementSplitConfirmedAt = null;
+
+        return $this;
+    }
+
+    public function getTopManagementSplitConfirmedAt(): ?DateTimeImmutable
+    {
+        return $this->topManagementSplitConfirmedAt;
+    }
+
+    public function setTopManagementSplitConfirmedAt(?DateTimeImmutable $at): static
+    {
+        $this->topManagementSplitConfirmedAt = $at;
+
         return $this;
     }
 
