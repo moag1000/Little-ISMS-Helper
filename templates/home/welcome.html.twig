@@ -67,9 +67,9 @@
     {% set _hero_subtitle = 'welcome.tagline'|trans({}, 'welcome') %}
     {% if overall_compliance is defined and overall_compliance > 0 %}
         {% set _hero_subtitle = _hero_subtitle ~ ' — ' ~ 'welcome.hero.status'|trans({
-            '%compliance%': overall_compliance,
-            '%urgent%': total_urgent_count|default(0),
-            '%risks%': risks_total|default(0)
+            '%compliance%': overall_compliance|fa_number(1),
+            '%urgent%': 'welcome.action.urgent_tasks'|trans({'%count%': total_urgent_count|default(0)}, 'welcome'),
+            '%risks%': 'welcome.hero.risks_recorded'|trans({'%count%': risks_total|default(0)}, 'welcome')
         }, 'welcome') %}
     {% endif %}
     {% set _hero_actions = [

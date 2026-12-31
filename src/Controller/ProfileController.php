@@ -88,6 +88,7 @@ class ProfileController extends AbstractController
         $form = $this->createForm(UserType::class, $user, [
             'is_edit' => true,
             'is_profile_edit' => true,
+            'password_change_required' => $user->isPasswordChangeRequired(),
         ]);
         $form->handleRequest($request);
         $this->stepUp->guardPasswordChangeForm($form, $user);

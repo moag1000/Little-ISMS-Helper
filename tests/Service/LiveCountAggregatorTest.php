@@ -138,6 +138,7 @@ final class LiveCountAggregatorTest extends TestCase
                 $registry,
             )),
             $this->createStub(\App\Lifecycle\FourEyes\CountersignDecisions::class),
+            $this->createStub(\Symfony\Contracts\Translation\TranslatorInterface::class),
         );
     }
 

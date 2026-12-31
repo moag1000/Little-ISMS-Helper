@@ -43,7 +43,7 @@ final class SystemRoleRepairControllerTest extends WebTestCase
         $this->em->flush();
 
         $row = $this->row('ROLE_AUDITOR');
-        self::assertContains('audit.view', $row['missingPermissions']);
+        self::assertContains('audit.view', array_column($row['missingPermissions'], 'name'));
         self::assertGreaterThanOrEqual(1, $row['accounts']);
         self::assertNotSame([], $row['sample']);
         self::assertNotNull($account->getId());
@@ -104,7 +104,7 @@ final class SystemRoleRepairControllerTest extends WebTestCase
         self::assertGreaterThanOrEqual(2, (int) $audit);
     }
 
-    /** @return array{name: string, exists: bool, missingPermissions: list<string>, accounts: int, sample: list<string>} */
+    /** @return array{name: string, exists: bool, missingPermissions: list<array{name: string, module: ?string, action: string}>, accounts: int, sample: list<string>} */
     private function row(string $name): array
     {
         foreach (self::getContainer()->get(SystemRoleRepair::class)->report() as $row) {

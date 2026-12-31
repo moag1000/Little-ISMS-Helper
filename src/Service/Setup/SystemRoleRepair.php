@@ -31,7 +31,7 @@ final class SystemRoleRepair
     }
 
     /**
-     * @return list<array{name: string, exists: bool, missingPermissions: list<string>, accounts: int, sample: list<string>}>
+     * @return list<array{name: string, exists: bool, missingPermissions: list<array{name: string, module: ?string, action: string}>, accounts: int, sample: list<string>}>
      */
     public function report(): array
     {
@@ -41,11 +41,18 @@ final class SystemRoleRepair
         }
         $lacking = $this->accountsLackingTheirSet($roles);
 
+        $details = [];
+        foreach (SystemRoleDefinitions::permissions() as [$permissionName, , , $action, $module]) {
+            $details[$permissionName] = ['module' => $module, 'action' => $action];
+        }
         $report = [];
         foreach (SystemRoleDefinitions::roles() as $name => $definition) {
             $role = $roles[$name] ?? null;
             $held = $role instanceof Role ? $this->heldNames($role) : [];
-            $missing = array_values(array_diff(self::wanted($definition['permissions']), $held));
+            $missing = [];
+            foreach (array_diff(self::wanted($definition['permissions']), $held) as $permissionName) {
+                $missing[] = ['name' => $permissionName, 'module' => $details[$permissionName]['module'] ?? null, 'action' => $details[$permissionName]['action'] ?? ''];
+            }
             $emails = array_map(static fn (User $u): string => (string) $u->getEmail(), $lacking[$name] ?? []);
             $report[] = [
                 'name' => $name,

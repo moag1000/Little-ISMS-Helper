@@ -200,6 +200,7 @@ my_day:
         due_today: due today
         hours_left: '%hours% h left'
         sla_breached: Deadline missed.
+        framework_coverage: '%percent% fulfilled'
 
     hint:
         suggestions: 'The tool prepared something. You accept or reject it; nothing changes before that.'

@@ -6,11 +6,12 @@ welcome:
     logo_alt: "Little ISMS Helper Logo"
 
     hero:
-        status: "Compliance: %compliance%% | %urgent% urgent tasks | %risks% risks recorded"
+        status: "Compliance: %compliance%% | %urgent% | %risks%"
+        risks_recorded: "%count% risk recorded|%count% risks recorded"
 
     action:
         dashboard: "Go to Dashboard"
-        urgent_tasks: "%count% urgent tasks"
+        urgent_tasks: "%count% urgent task|%count% urgent tasks"
 
     urgent_tasks:
         title: "Urgent Tasks"

@@ -289,10 +289,15 @@ class AuditLogRepository extends ServiceEntityRepository
             ->getQuery()
             ->getScalarResult();
 
-        return array_values(array_filter(
-            array_map(static fn (array $r): string => (string) $r['v'], $rows),
-            static fn (string $v): bool => $v !== '',
-        ));
+        $values = array_map(static fn (array $r): string => (string) $r['v'], $rows);
+        if ($field === 'entityType') {
+            // `App\Entity\AuditFreeze` and `AuditFreeze` are one record type in the dropdown.
+            $values = array_map(static fn (string $v): string => substr($v, (int) strrpos('\\' . $v, '\\')), $values);
+            $values = array_values(array_unique($values));
+            sort($values);
+        }
+
+        return array_values(array_filter($values, static fn (string $v): bool => $v !== ''));
     }
 
     /**
@@ -423,8 +428,10 @@ class AuditLogRepository extends ServiceEntityRepository
     private function applySearchCriteria(\Doctrine\ORM\QueryBuilder $queryBuilder, array $criteria): void
     {
         if (!empty($criteria['entityType'])) {
-            $queryBuilder->andWhere('a.entityType = :entityType')
-               ->setParameter('entityType', $criteria['entityType']);
+            // Old entries carry the class name (`App\Entity\AuditFreeze`), newer ones the short name: one filter finds both.
+            $short = substr((string) $criteria['entityType'], (int) strrpos('\\' . $criteria['entityType'], '\\'));
+            $queryBuilder->andWhere('a.entityType IN (:entityTypes)')
+               ->setParameter('entityTypes', [$short, 'App\\Entity\\' . $short]);
         }
 
         if (!empty($criteria['action'])) {

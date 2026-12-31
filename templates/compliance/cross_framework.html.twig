@@ -433,7 +433,8 @@
 }
 
 .strength-bar {
-    flex: 1;
+    flex: 1 1 4rem;
+    min-width: 3rem; /* a long neighbour (pill, value) must not squeeze the bar to nothing (#1769) */
     height: 8px;
     background: var(--surface);
     border-radius: 4px;

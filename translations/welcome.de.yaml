@@ -6,7 +6,8 @@ welcome:
     logo_alt: "Little ISMS Helper Logo"
 
     hero:
-        status: "Compliance: %compliance%% | %urgent% dringende Aufgaben | %risks% Risiken erfasst"
+        status: "Compliance: %compliance%% | %urgent% | %risks%"
+        risks_recorded: "%count% Risiko erfasst|%count% Risiken erfasst"
 
     action:
         dashboard: "Zum Dashboard"

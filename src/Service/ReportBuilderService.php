@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Service;
 
+use App\Util\MonthSeries;
+use Symfony\Component\Clock\Clock;
 use App\Entity\CustomReport;
 use App\Entity\User;
 use App\Entity\Tenant;
@@ -921,10 +923,9 @@ final class ReportBuilderService
     {
         $months = [];
         $data = [];
-        for ($i = 5; $i >= 0; $i--) {
-            $date = new DateTimeImmutable("-{$i} months");
+        foreach (MonthSeries::startsBack(Clock::get()->now(), 6) as $date) {
             $monthEnd = $date->modify('last day of this month')->setTime(23, 59, 59);
-            $months[] = $date->format('M Y');
+            $months[] = MonthSeries::label($date);
 
             // Count risks that existed by end of each month (created on or before monthEnd)
             $data[] = $this->countOf($this->riskRepository, 'e.createdAt <= :monthEnd', ['monthEnd' => $monthEnd]);
@@ -986,11 +987,9 @@ final class ReportBuilderService
     {
         $months = [];
         $data = [];
-        for ($i = 5; $i >= 0; $i--) {
-            $date = new DateTimeImmutable("-{$i} months");
-            $monthStart = $date->modify('first day of this month')->setTime(0, 0, 0);
-            $monthEnd = $date->modify('last day of this month')->setTime(23, 59, 59);
-            $months[] = $date->format('M Y');
+        foreach (MonthSeries::startsBack(Clock::get()->now(), 6) as $monthStart) {
+            $monthEnd = $monthStart->modify('last day of this month')->setTime(23, 59, 59);
+            $months[] = MonthSeries::label($monthStart);
 
             // Count incidents detected within each month
             $data[] = $this->countOf(

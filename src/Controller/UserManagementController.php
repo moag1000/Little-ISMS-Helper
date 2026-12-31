@@ -577,7 +577,7 @@ class UserManagementController extends AbstractController
                 }
 
                 if ($criticalChanges || $plainPassword) {
-                    $this->addFlash('warning', $translator->trans('user.warning.session_will_be_invalidated', [], 'messages'));
+                    $this->addFlash('warning', $translator->trans($oldValues['roles'] !== $newValues['roles'] ? 'user.warning.role_changed_sign_in_again' : 'user.warning.session_will_be_invalidated', [], 'messages'));
                 }
             }
 

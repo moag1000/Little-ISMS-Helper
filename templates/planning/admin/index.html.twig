@@ -125,7 +125,7 @@
             {% for person in persons %}
                 <tr class="fa-table__row">
                     <td class="fa-table__cell">{{ person.fullName }}</td>
-                    <td class="fa-table__cell">{{ (person.ismsAvailabilityPct * 100)|round }}%</td>
+                    <td class="fa-table__cell">{{ (person.ismsAvailabilityPct * 100)|fa_percent(0) }}</td>
                     <td class="fa-table__cell fa-table__cell--actions">
                         <a class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm" href="{{ path('app_planning_person_edit', { id: person.id }) }}">{{ 'planning.common.edit'|trans({}, 'planning') }}</a>
                     </td>

@@ -32,6 +32,7 @@ final class AuditEntityLabelTest extends KernelTestCase
             }
         }
         $translator->setLocale('de');
+        self::assertSame('Rolle', $extension->entityLabel('Role'), 'the system role repair writes entries of type Role (#1768)');
         self::assertSame('Krisenteam', $extension->entityLabel('CrisisTeam'));
         $translator->setLocale('en');
         self::assertSame('Crisis team', $extension->entityLabel('CrisisTeam'));

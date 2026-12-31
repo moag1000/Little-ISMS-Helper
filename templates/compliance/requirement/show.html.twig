@@ -240,7 +240,7 @@
                                         <td>
                                             {% include '_components/_badge.html.twig' with { variant: 'secondary', content: control.implementationStatus } %}
                                         </td>
-                                        <td>{{ control.implementationPercentage|default(0) }}%</td>
+                                        <td>{{ control.implementationPercentage|default(0)|fa_percent(0) }}</td>
                                     </tr>
                                 {% endfor %}
                             {% endblock %}

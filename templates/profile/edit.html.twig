@@ -1,5 +1,6 @@
 {% extends 'base.html.twig' %}
 {% import '_components/_fa_page_header.html.twig' as _fa_page_header %}
+{% import '_components/_fa_alert.html.twig' as _fa_alert %}
 
 {% block title %}{{ 'user.profile.action.edit'|trans({}, 'user') }}{% endblock %}
 
@@ -11,6 +12,10 @@
         { label: 'common.back'|trans({}, 'messages'), href: path('app_profile'), variant: 'ghost', icon: 'util-arrow-left' }
     ]
 }) }}
+
+    {% if user.passwordChangeRequired %}
+        {{ _fa_alert.render({ variant: 'warning', body: 'user.profile.password_change_required_notice'|trans({}, 'user') }) }}
+    {% endif %}
 
     <div class="row">
         <div class="col-md-8 offset-md-2">
@@ -27,10 +32,7 @@
                            catch-all would still render any field the FormType
                            accidentally added (e.g. roles, tenant, isActive),
                            letting a regular user POST role-elevation. #}
-                        {% include '_components/_auto_form.html.twig' with {
-                            form: form,
-                            strict_whitelist: true,
-                            sections: {
+                        {% set profileSections = {
                                 'basic_info': {
                                     'label': 'user.section.basic_info'|trans({}, 'user'),
                                     'fields': ['firstName', 'lastName', 'email', 'department', 'jobTitle', 'phoneNumber']
@@ -51,7 +53,15 @@
                                     'label': 'user.profile.section.security'|trans({}, 'user'),
                                     'fields': ['plainPassword', 'currentPassword', 'mfaCode']
                                 }
-                            },
+                            } %}
+                        {# While the password is a temporary one, the way out comes first on the page. #}
+                        {% if user.passwordChangeRequired %}
+                            {% set profileSections = { 'security': profileSections.security }|merge(profileSections) %}
+                        {% endif %}
+                        {% include '_components/_auto_form.html.twig' with {
+                            form: form,
+                            strict_whitelist: true,
+                            sections: profileSections,
                             'col_widths': {
                                 'firstName': 6,
                                 'lastName': 6,

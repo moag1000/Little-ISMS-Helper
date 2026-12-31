@@ -37,10 +37,10 @@
 
     {# Executive RAG Status Overview — Aurora .fa-rag-card via macro #}
     <div class="row g-3 mb-4">
-        <div class="col-md-3">{{ _fa_rag_card.render({ status: dashboard.rag_status.security,    title: 'board.rag.security'|trans({}, 'dashboards'),    detail: dashboard.rag_details.security }) }}</div>
-        <div class="col-md-3">{{ _fa_rag_card.render({ status: dashboard.rag_status.compliance,  title: 'board.rag.compliance'|trans({}, 'dashboards'),  detail: dashboard.rag_details.compliance }) }}</div>
-        <div class="col-md-3">{{ _fa_rag_card.render({ status: dashboard.rag_status.risk,        title: 'board.rag.risk'|trans({}, 'dashboards'),        detail: dashboard.rag_details.risk }) }}</div>
-        <div class="col-md-3">{{ _fa_rag_card.render({ status: dashboard.rag_status.operations,  title: 'board.rag.operations'|trans({}, 'dashboards'),  detail: dashboard.rag_details.operations }) }}</div>
+        <div class="col-md-3">{{ _fa_rag_card.render({ status: dashboard.rag_status.security,    title: 'board.rag.security'|trans({}, 'dashboards'),    detail: 'board.rag_detail.security'|trans({'%percent%': dashboard.rag_details.security|fa_percent}, 'dashboards') }) }}</div>
+        <div class="col-md-3">{{ _fa_rag_card.render({ status: dashboard.rag_status.compliance,  title: 'board.rag.compliance'|trans({}, 'dashboards'),  detail: 'board.rag_detail.compliance'|trans({'%percent%': dashboard.rag_details.compliance|fa_percent}, 'dashboards') }) }}</div>
+        <div class="col-md-3">{{ _fa_rag_card.render({ status: dashboard.rag_status.risk,        title: 'board.rag.risk'|trans({}, 'dashboards'),        detail: 'board.rag_detail.risk'|trans({'%percent%': dashboard.rag_details.risk|fa_percent}, 'dashboards') }) }}</div>
+        <div class="col-md-3">{{ _fa_rag_card.render({ status: dashboard.rag_status.operations,  title: 'board.rag.operations'|trans({}, 'dashboards'),  detail: 'board.rag_detail.operations'|trans({'%count%': dashboard.rag_details.operations}, 'dashboards') }) }}</div>
     </div>
 
     {# Key Metrics with Trends — Aurora _fa_kpi_card macro #}

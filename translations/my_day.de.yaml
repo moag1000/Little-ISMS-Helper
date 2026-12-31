@@ -200,6 +200,7 @@ my_day:
         due_today: heute fällig
         hours_left: 'noch %hours% h'
         sla_breached: Frist überschritten.
+        framework_coverage: '%percent% erfüllt'
 
     hint:
         suggestions: 'Das Tool hat etwas vorbereitet. Du nimmst an oder lehnst ab, vorher ändert sich nichts.'

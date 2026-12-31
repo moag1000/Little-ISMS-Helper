@@ -81,6 +81,7 @@ final class MyDayAggregatorTest extends TestCase
             PersonaResolverFactory::create(),
             new ObligationInbox($registry, new ResponsibilityResolver($users, PersonaResolverFactory::create(), $registry)),
             $this->createStub(\App\Lifecycle\FourEyes\CountersignDecisions::class),
+            $this->createStub(\Symfony\Contracts\Translation\TranslatorInterface::class),
         );
     }
 

@@ -17,6 +17,11 @@
         <h1 class="fa-auth-form__title">{{ 'login.title'|trans({}, 'messages') }}</h1>
     </header>
 
+    {# What the last page wanted to tell before it signed the person out (a changed own role, a new password). #}
+    {% for notice in app.flashes('warning') %}
+        {{ faAlert.render(notice, 'warning', { dismissible: false }) }}
+    {% endfor %}
+
     {% if error %}
         {{ faAlert.render(error.messageKey|trans(error.messageData, 'security'), 'danger', { withAlva: true, dismissible: false }) }}
     {% endif %}

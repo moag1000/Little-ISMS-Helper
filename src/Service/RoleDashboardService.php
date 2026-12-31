@@ -382,10 +382,11 @@ class RoleDashboardService
                 'operations' => $operationsStatus,
             ],
             'details' => [
-                'security' => $compliance . '% implementiert',
-                'compliance' => $compliance . '% konform',
-                'risk' => $riskAppetite['compliance_score'] . '% Appetit',
-                'operations' => ($stats['incidents_open'] ?? 0) . (($stats['incidents_open'] ?? 0) === 1 ? ' offener Vorfall' : ' offene Vorfälle'),
+                // Numbers only: the page words and formats them in its language (board.rag_detail.*).
+                'security' => $compliance,
+                'compliance' => $compliance,
+                'risk' => $riskAppetite['compliance_score'],
+                'operations' => (int) ($stats['incidents_open'] ?? 0),
             ],
         ];
     }

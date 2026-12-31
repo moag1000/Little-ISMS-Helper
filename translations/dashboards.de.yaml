@@ -150,7 +150,7 @@ compliance_manager:
     kpi:
         frameworks_active: 'Frameworks aktiv'
         avg_compliance: 'Ø Compliance'
-        at_risk: 'Frameworks at-risk'
+        at_risk: 'Gefährdete Rahmenwerke'
         open_findings: 'Offene Feststellungen'
         upcoming_audits: 'Audits 90d'
         approval_queue: 'Doc-Approval-Queue'
@@ -175,7 +175,7 @@ compliance_manager:
         actions: 'Aktionen'
     status:
         ok: 'OK'
-        at_risk: 'At Risk'
+        at_risk: 'Gefährdet'
         gap: 'Lücke'
     severity:
         critical: 'Critical'
@@ -237,6 +237,11 @@ board:
     title: 'Leitungs-Dashboard'
     subtitle: 'Führungsübersicht zur Informationssicherheit'
     badge: 'Leitung'
+    rag_detail:
+        security: '%percent% implementiert'
+        compliance: '%percent% konform'
+        risk: '%percent% im Risikorahmen'
+        operations: '%count% offener Vorfall|%count% offene Vorfälle'
     rag:
         security: 'Sicherheit'
         compliance: 'Compliance'

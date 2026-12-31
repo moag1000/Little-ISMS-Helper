@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Service;
 
+use App\Util\MonthSeries;
+use Symfony\Component\Clock\Clock;
 use App\Enum\IncidentSeverity;
 use App\Enum\IncidentStatus;
 use App\Enum\RiskStatus;
@@ -204,10 +206,8 @@ final class ManagementReportService
     public function getRiskTrendData(int $months = 12): array
     {
         $trends = [];
-        $now = new DateTimeImmutable();
 
-        for ($i = $months - 1; $i >= 0; $i--) {
-            $monthStart = $now->modify("-{$i} months")->modify('first day of this month')->setTime(0, 0);
+        foreach (MonthSeries::startsBack(Clock::get()->now(), $months) as $monthStart) {
             $monthEnd = $monthStart->modify('last day of this month')->setTime(23, 59, 59);
 
             // Cumulative: risks that EXISTED at month-end (created before it); closed risks no
@@ -235,7 +235,7 @@ final class ManagementReportService
 
             $trends[] = [
                 'month' => $monthStart->format('Y-m'),
-                'month_name' => $monthStart->format('M Y'),
+                'month_name' => MonthSeries::label($monthStart),
                 'total' => $existingAtMonthEnd,
                 'high_critical' => $highCriticalAtMonthEnd,
                 'new_risks' => $newInMonth,
@@ -513,18 +513,16 @@ final class ManagementReportService
     public function getIncidentTrendData(int $months = 12): array
     {
         $trends = [];
-        $now = new DateTime();
         $highSeverity = [IncidentSeverity::High->value, IncidentSeverity::Critical->value];
 
-        for ($i = $months - 1; $i >= 0; $i--) {
-            $monthStart = (clone $now)->modify("-{$i} months")->modify('first day of this month')->setTime(0, 0);
-            $monthEnd = (clone $monthStart)->modify('last day of this month')->setTime(23, 59, 59);
+        foreach (MonthSeries::startsBack(Clock::get()->now(), $months) as $monthStart) {
+            $monthEnd = $monthStart->modify('last day of this month')->setTime(23, 59, 59);
             $inMonth = 'e.detectedAt >= :monthStart AND e.detectedAt <= :monthEnd';
             $params = ['monthStart' => $monthStart, 'monthEnd' => $monthEnd];
 
             $trends[] = [
                 'month' => $monthStart->format('Y-m'),
-                'month_name' => $monthStart->format('M Y'),
+                'month_name' => MonthSeries::label($monthStart),
                 'total' => $this->countOf($this->incidentRepository, $inMonth, $params),
                 'high_critical' => $this->countOf($this->incidentRepository, $inMonth . ' AND e.severity IN (:severities)', $params + ['severities' => $highSeverity]),
             ];

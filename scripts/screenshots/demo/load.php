@@ -11,8 +11,10 @@ declare(strict_types=1);
  * Usage: DATABASE_URL="mysql://…/shots?…" php -d memory_limit=3G scripts/screenshots/demo/load.php
  */
 
+use App\Entity\Role;
 use App\Entity\Tenant;
 use App\Entity\User;
+use App\EventListener\SystemRoleSetListener;
 use App\Kernel;
 use App\Service\AnnexAControlsBootstrapService;
 use App\Service\AuditFreezeService;
@@ -144,5 +146,25 @@ $run('app:kpi-snapshot');
 $run('app:portfolio:capture-snapshot');
 $sql('history.sql');
 require __DIR__ . '/small.php';
+// The SQL files write accounts without passing the entity listener: give every account the permission set of its
+// roles, as the listener does for an account written through the application (#1768). No audit entry: this is setup.
+$entityManager->clear();
+$sets = [];
+foreach ($entityManager->getRepository(Role::class)->findBy(['isSystemRole' => true]) as $role) {
+    if (in_array($role->getName(), SystemRoleSetListener::FOLLOWED_ROLES, true)) {
+        $sets[(string) $role->getName()] = $role;
+    }
+}
+$given = 0;
+foreach ($entityManager->getRepository(User::class)->findAll() as $account) {
+    foreach ($account->getStoredRoles() as $name) {
+        if (isset($sets[$name]) && !$account->getCustomRoles()->contains($sets[$name])) {
+            $account->addCustomRole($sets[$name]);
+            ++$given;
+        }
+    }
+}
+$entityManager->flush();
+echo '  ✓ permission sets for the accounts: ', $given, PHP_EOL;
 $run('cache:pool:clear', ['--all' => true]);
 echo "Done. Every account signs in with the password of app:create-screenshot-user.\n";

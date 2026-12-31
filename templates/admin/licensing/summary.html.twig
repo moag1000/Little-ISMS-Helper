@@ -62,7 +62,7 @@
                                     <div>
                                         <div class="fa-alert__title"><i class="fa-icon fa-icon--status-ok" aria-hidden="true"></i> {{ 'admin.licensing.summary.excellent_title'|trans({}, 'admin') }}</div>
                                         <p class="mb-0">
-                                            {{ 'admin.licensing.summary.excellent_body'|trans({'%percent%': compliance_percentage}, 'admin') }}
+                                            {{ 'admin.licensing.summary.excellent_body'|trans({'%percent%': compliance_percentage|fa_number(1)}, 'admin') }}
                                         </p>
                                     </div>
                                 </div>
@@ -78,7 +78,7 @@
                                     <div>
                                         <div class="fa-alert__title"><i class="fa-icon fa-icon--status-ok" aria-hidden="true"></i> {{ 'admin.licensing.summary.good_title'|trans({}, 'admin') }}</div>
                                         <p class="mb-0">
-                                            {{ 'admin.licensing.summary.good_body'|trans({'%percent%': compliance_percentage}, 'admin') }}
+                                            {{ 'admin.licensing.summary.good_body'|trans({'%percent%': compliance_percentage|fa_number(1)}, 'admin') }}
                                         </p>
                                     </div>
                                 </div>
@@ -94,7 +94,7 @@
                                     <div>
                                         <div class="fa-alert__title"><i class="fa-icon fa-icon--status-warning" aria-hidden="true"></i> {{ 'admin.licensing.summary.kpi_review'|trans({}, 'admin') }}</div>
                                         <p class="mb-0">
-                                            {{ 'admin.licensing.summary.check_body'|trans({'%percent%': compliance_percentage}, 'admin') }}
+                                            {{ 'admin.licensing.summary.check_body'|trans({'%percent%': compliance_percentage|fa_number(1)}, 'admin') }}
                                         </p>
                                     </div>
                                 </div>
@@ -118,7 +118,7 @@
                         {{ _fa_kpi_card.render({
                             value: stats.allowed,
                             label: 'admin.licensing.legend.allowed'|trans({}, 'admin'),
-                            sublabel: (stats.allowed / stats.total * 100)|round(1) ~ '%',
+                            sublabel: (stats.allowed / stats.total * 100)|fa_percent,
                         }) }}
                     </div>
 
@@ -126,7 +126,7 @@
                         {{ _fa_kpi_card.render({
                             value: stats.restricted + stats.copyleft + stats.not_allowed + stats.unknown,
                             label: 'admin.licensing.summary.kpi_review'|trans({}, 'admin'),
-                            sublabel: ((stats.restricted + stats.copyleft + stats.not_allowed + stats.unknown) / stats.total * 100)|round(1) ~ '%',
+                            sublabel: ((stats.restricted + stats.copyleft + stats.not_allowed + stats.unknown) / stats.total * 100)|fa_percent,
                             valueDanger: stats.unknown > 0 or stats.not_allowed > 0,
                         }) }}
                     </div>

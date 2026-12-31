@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Repository\Fte;
 
+use App\Util\MonthSeries;
+use Symfony\Component\Clock\Clock;
 use App\Entity\Fte\FteTrackingMetric;
 use App\Entity\Tenant;
 use DateInterval;
@@ -68,7 +70,7 @@ class FteTrackingMetricRepository extends ServiceEntityRepository
      */
     public function getMonthlyTrend(Tenant $tenant, int $months = 12): array
     {
-        $since = (new DateTimeImmutable())->modify("-{$months} months")->modify('first day of this month midnight');
+        $since = MonthSeries::startsBack(Clock::get()->now(), max(1, $months + 1))[0];
 
         // Summed per month in PHP: SUBSTRING() on a datetime is MySQL-only (PostgreSQL has no such overload).
         $rows = $this->createQueryBuilder('m')

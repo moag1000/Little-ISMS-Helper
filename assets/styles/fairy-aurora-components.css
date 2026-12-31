@@ -733,6 +733,10 @@ select.fa-cyber-input__field {
     text-transform: uppercase;
     line-height: 1;
     white-space: nowrap;
+    /* A long module or framework name ends in an ellipsis instead of running over the card edge (#1769). */
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 /* Padding scale aligned to design-system spec update 2026-05-17. Old prod values
    (2px 8px / 4px 10px / 6px 14px) were tighter than spec. */
