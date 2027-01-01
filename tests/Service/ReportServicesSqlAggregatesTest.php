@@ -50,7 +50,7 @@ final class ReportServicesSqlAggregatesTest extends KernelTestCase
         $risk->setProbability($probability);
         $risk->setImpact($impact);
         $risk->setStatus($status);
-        $risk->setCreatedAt(new \DateTimeImmutable('-1 day'));
+        $risk->setCreatedAt(new \DateTimeImmutable('now')); // not "yesterday": on the 1st that is last month's column (#1767)
         $risk->setTenant($this->tenant);
         $this->em->persist($risk);
 
