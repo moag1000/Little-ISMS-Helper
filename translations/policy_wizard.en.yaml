@@ -595,6 +595,7 @@ policy_wizard:
                 purpose: 'Purpose'
                 bsi_status: 'BSI status'
                 optional_when: 'May be un-ticked when …'
+            crypto_classical_note: 'In the crypto inventory this method counts as classical and is to be replaced by hybrid or quantum-safe methods, by the end of 2030, 2031 or 2035 depending on use and risk. A longer key does not change that.'
             crypto_algorithms:
                 # Junior-ISB plain language: per algorithm "purpose / BSI status / when can it be un-ticked".
                 # Source: BSI TR-02102-1:2024, NIST SP 800-131A Rev. 2, NIST SP 800-186.
@@ -676,7 +677,7 @@ policy_wizard:
                     optional_when: 'Safe to un-tick — rarely needed in practice.'
                 'RSA-3072':
                     purpose: 'Classic asymmetric crypto — signatures and key exchange (legacy / S/MIME / code-signing).'
-                    bsi_status: 'BSI TR-02102-1 compliant through 2030. Move to 4096-bit recommended afterwards.'
+                    bsi_status: 'BSI TR-02102-1 compliant through 2030. Moving to 4096 bit does not meet the migration, see the note below.'
                     optional_when: 'Un-tick if only elliptic curves (ECDH/ECDSA/ED25519) are used.'
                 'RSA-4096':
                     purpose: 'Classic asymmetric crypto — signatures and key exchange (long-term security).'

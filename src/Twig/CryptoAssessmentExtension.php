@@ -22,6 +22,7 @@ final class CryptoAssessmentExtension
 
     public function __construct(
         private readonly CryptoMigrationAssessor $assessor,
+        private readonly CryptoAlgorithmCatalogue $catalogue,
     ) {
     }
 
@@ -55,6 +56,13 @@ final class CryptoAssessmentExtension
         ];
 
         return $key !== 0 ? $this->memo[$key] = $result : $result;
+    }
+
+    /** The family of a method name as the inventory reads it (`classical`, `hybrid`, …), for pages that list methods. */
+    #[AsTwigFunction('crypto_family_of')]
+    public function familyOf(string $name): string
+    {
+        return $this->catalogue->classify($name)->family->value;
     }
 
     /** @return array<string, list<string>> */

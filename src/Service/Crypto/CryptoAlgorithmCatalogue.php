@@ -37,6 +37,14 @@ final class CryptoAlgorithmCatalogue
     private const string KEY = '/(?<![a-z])rsa|ecdh|x25519|x448|ecies|dlies|elgamal|ffdhe|modp|diffiehellman|(?<![a-z])dhe?(?![a-z])/';
 
     /** Signatures that a quantum computer breaks. */
+    /** The post-quantum methods that establish keys, and those that sign: one covers only its own half of a hybrid. */
+    private const string PQC_KEM = '/mlkem|kyber|frodokem|mceliece|(?<![a-z])hqc|postquantum|pqc/';
+
+    private const string PQC_SIGNATURE = '/mldsa|dilithium|slhdsa|sphincs|fndsa|falcon|xmss|(?<![a-z])(lms|hss)(?![a-z])/';
+
+    /** Key exchange names that are not also a signature (RSA is both). */
+    private const string KEY_ONLY = '/ecdh|x25519|x448|ecies|dlies|elgamal|ffdhe|modp|diffiehellman|(?<![a-z])dhe?(?![a-z])/';
+
     private const string SIGNATURE = '/ecdsa|ed25519|ed448|eddsa|(?<![a-z])dsa|(?<![a-z])rsa/';
 
     /** Curves without a method name in the text: "P-256", "secp384r1", "Brainpool". */
@@ -68,6 +76,17 @@ final class CryptoAlgorithmCatalogue
         $classical = $key || $signature || $curve;
 
         if ($pqc && $classical) {
+            // "X25519MLKEM768, ECDSA P-256" is hybrid only in the key exchange: the signature stays classical and
+            // is the strictest open statement (#1778). Only what the post-quantum part does not cover counts.
+            $openKey = preg_match(self::PQC_KEM, $text) !== 1
+                && (preg_match(self::KEY_ONLY, $text) === 1 || ($key && preg_match(self::PQC_SIGNATURE, $text) !== 1));
+            $openSignature = $signature && preg_match(self::PQC_SIGNATURE, $text) !== 1;
+            if ($openKey || $openSignature) {
+                $use = $openKey && $openSignature ? CryptoUse::Both : ($openSignature ? CryptoUse::Signature : CryptoUse::KeyEstablishment);
+
+                return new CryptoClassification(CryptoFamily::Classical, $use, self::nistOf($text), 'hybrid_open');
+            }
+
             return new CryptoClassification(CryptoFamily::Hybrid);
         }
         if ($pqc) {

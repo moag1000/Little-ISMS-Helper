@@ -25,6 +25,7 @@ enum CryptoFamily: string
     /** Only these entries owe a migration. */
     public function needsMigration(): bool
     {
-        return $this === self::Classical;
+        // Obsolete methods are due at once (their own wording: "replace immediately"), classical ones by the deadline
+        return $this === self::Classical || $this === self::Obsolete;
     }
 }

@@ -649,7 +649,7 @@ policy:
 
                     1. **PQC-Roadmap:** dokumentiert mit Meilensteinen bis 2030;
                     2. **Crypto-Agility:** Architektur ist so gestaltet, dass Algorithmen austauschbar sind (Wrapper-Pattern, Algorithmen-Konfiguration zentralisiert);
-                    3. **Hybrid-Verfahren** werden geprüft (z. B. X25519+Kyber768 für Schlüsselaustausch);
+                    3. **Hybrid-Verfahren** werden geprüft (z. B. X25519 + ML-KEM-768 (FIPS 203) für Schlüsselaustausch);
                     4. **Daten mit Langzeit-Vertraulichkeit** (mind. 10 Jahre Schutzbedarf) werden bevorzugt mit hybriden oder PQC-fähigen Verfahren geschützt (Schutz vor Harvest-Now-Decrypt-Later).
 
                     ## 10. CSP-managed Keys vs. CMK vs. BYOK vs. HYOK
