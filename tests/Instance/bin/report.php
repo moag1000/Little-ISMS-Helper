@@ -103,6 +103,37 @@ if ($serverError) {
     $md[] = '';
 }
 
+// Counting pilot of a write guard (WriteObserver): per write path, how many rows would the entity's own rules refuse at flush time.
+// Informs only; nothing here turns the run red.
+$observed = dirname(__DIR__, 3) . '/var/instance/write-observer.jsonl';
+if (is_file($observed)) {
+    $paths = [];
+    foreach (file($observed, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [] as $line) {
+        $row = json_decode($line, true);
+        if (!is_array($row)) {
+            continue;
+        }
+        $path = (string) ($row['path'] ?? '?');
+        $paths[$path]['checked'] = ($paths[$path]['checked'] ?? 0) + (int) ($row['checked'] ?? 0);
+        foreach ($row['violating'] ?? [] as $v) {
+            $paths[$path]['violating'] = ($paths[$path]['violating'] ?? 0) + 1;
+            $key = $v['entity'] . '.' . implode(',', $v['props']) . ' (' . $v['op'] . ')';
+            $paths[$path]['top'][$key] = ($paths[$path]['top'][$key] ?? 0) + 1;
+        }
+    }
+    uasort($paths, static fn (array $a, array $b): int => ($b['violating'] ?? 0) <=> ($a['violating'] ?? 0));
+    $md[] = "## Schreibwächter (zählend): Zeilen, die die Regeln der Entität am Flush abgelehnt hätten, je Weg\n";
+    $md[] = '| Weg | geprüfte Zeilen | davon verletzend | häufigster Fall |';
+    $md[] = '|---|---|---|---|';
+    foreach (array_slice($paths, 0, 25, true) as $path => $data) {
+        $top = $data['top'] ?? [];
+        arsort($top);
+        $md[] = sprintf('| `%s` | %d | %d | %s |', $path, $data['checked'] ?? 0, $data['violating'] ?? 0, $top === [] ? '–' : '`' . array_key_first($top) . '` ×' . reset($top));
+    }
+    $summary['writeObserver'] = ['paths' => count($paths), 'checked' => array_sum(array_column($paths, 'checked')), 'violating' => array_sum(array_map(static fn (array $p): int => $p['violating'] ?? 0, $paths))];
+    $md[] = '';
+}
+
 @mkdir($dir, 0775, true);
 file_put_contents($dir . '/summary.md', implode("\n", $md));
 file_put_contents($dir . '/summary.json', json_encode($summary, JSON_PRETTY_PRINT));
