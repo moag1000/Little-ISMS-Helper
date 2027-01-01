@@ -82,6 +82,27 @@ final class UserSaveKeepsPermissionSetsTest extends WebTestCase
         self::fail($role . ' is not offered');
     }
 
+    #[Test]
+    public function aNewAccountThatKeepsThePreselectedUserRoleIsSavedWithRoleAndSet(): void
+    {
+        $this->client->loginUser($this->account('ROLE_ADMIN', $this->tenant()));
+        $crawler = $this->client->request('GET', '/de/admin/users/new');
+        $email = 'new_' . uniqid() . '@example.com';
+        $form = $crawler->filter('form[name="user"]')->form([
+            'user[email]' => $email,
+            'user[firstName]' => 'Neu',
+            'user[lastName]' => 'Konto',
+        ]);
+        self::assertTrue($this->box($form, 'ROLE_USER')->hasValue(), 'the form preselects the role');
+        $this->client->submit($form);
+
+        $created = $this->em->getRepository(User::class)->findOneBy(['email' => $email]);
+        self::assertNotNull($created, 'the account was created');
+        $stored = $this->em->getConnection()->fetchOne('SELECT roles FROM users WHERE id = ?', [$created->getId()]);
+        self::assertContains('ROLE_USER', json_decode((string) $stored, true));
+        self::assertContains('ROLE_USER', $this->heldSets($created));
+    }
+
     /** @return list<string> the role names the database holds for the account */
     private function heldSets(User $user): array
     {
