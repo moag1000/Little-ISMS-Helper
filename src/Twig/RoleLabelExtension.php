@@ -42,4 +42,21 @@ final class RoleLabelExtension
 
         return (string) $stored;
     }
+
+    /** A permission as a person reads it ("Risiken: Ansehen"); a code the catalogue does not know keeps its name. */
+    #[AsTwigFunction('permission_label')]
+    public function permissionLabel(\App\Entity\Permission $permission): string
+    {
+        if (!$this->translator instanceof TranslatorBagInterface) {
+            return (string) $permission->getName();
+        }
+        $catalogue = $this->translator->getCatalogue();
+        $module = 'role_management.permissions.module.' . $permission->getModule();
+        $action = 'role_management.permissions.action.' . $permission->getAction();
+        if (!$catalogue->has($module, 'role_management') || !$catalogue->has($action, 'role_management')) {
+            return (string) $permission->getName();
+        }
+
+        return $this->translator->trans($module, [], 'role_management') . ': ' . $this->translator->trans($action, [], 'role_management');
+    }
 }

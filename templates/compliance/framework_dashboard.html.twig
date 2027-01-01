@@ -98,7 +98,7 @@
         </div>
         <div class="stat-item">
             <div class="stat-label">{{ 'compliance.label.time_savings'|trans({}, 'compliance') }}</div>
-            <div class="stat-value">{{ dashboard.data_reuse.total_days_saved }} {{ 'compliance.label.days'|trans({}, 'compliance') }}</div>
+            <div class="stat-value">{{ dashboard.data_reuse.total_days_saved|fa_number(1) }} {{ 'compliance.label.days'|trans({}, 'compliance') }}</div>
         </div>
     </div>
 
@@ -159,7 +159,7 @@
                 <div class="step-icon">{% if dashboard.compliance_percentage == 100 %}<i class="fa-icon fa-icon--status-ok" aria-hidden="true"></i>{% else %}{% if dashboard.compliance_percentage >= 75 %}<i class="fa-icon fa-icon--ui-refresh text-info" aria-hidden="true"></i>{% else %}<span class="step-number">4</span>{% endif %}{% endif %}</div>
                 <div class="step-content">
                     <p class="fw-bold">{{ 'compliance.dashboard.achieve_100'|trans({}, 'compliance') }}</p>
-                    <p>{{ 'compliance.dashboard.currently_at'|trans({'%percentage%': dashboard.compliance_percentage}, 'compliance') }}</p>
+                    <p>{{ 'compliance.dashboard.currently_at'|trans({'%percentage%': dashboard.compliance_percentage|fa_percent}, 'compliance') }}</p>
                     {% if dashboard.compliance_percentage < 100 %}
                         <a href="{{ path('app_compliance_gaps', {id: framework.id}) }}" class="step-action"
                            data-bs-toggle="tooltip" data-bs-placement="right"
@@ -249,7 +249,7 @@
     {% elseif dashboard.compliance_percentage < 100 %}
         {% set next_action = {
             'title': 'compliance.next_action.rest_title'|trans({}, 'compliance'),
-            'description': 'compliance.next_action.rest_desc'|trans({'%percent%': dashboard.compliance_percentage}, 'compliance'),
+            'description': 'compliance.next_action.rest_desc'|trans({'%percent%': dashboard.compliance_percentage|fa_percent}, 'compliance'),
             'action_url': path('app_compliance_requirement_index') ~ '?framework=' ~ framework.id ~ '&sort=fulfillment',
             'action_text': 'compliance.next_action.rest_action'|trans({}, 'compliance'),
             'icon': 'nav-bullseye text-success',
@@ -518,8 +518,8 @@
                     <div class="value-highlight">
                         <div class="value-icon">💎</div>
                         <div class="value-content">
-                            <h3>{{ dashboard.data_reuse.total_hours_saved }} {{ 'compliance.data_reuse.hours_saved'|trans({}, 'compliance') }}</h3>
-                            <p>{{ 'compliance.data_reuse.work_days'|trans({'%days%': dashboard.data_reuse.total_days_saved}, 'compliance') }}</p>
+                            <h3>{{ dashboard.data_reuse.total_hours_saved|fa_number(1) }} {{ 'compliance.data_reuse.hours_saved'|trans({}, 'compliance') }}</h3>
+                            <p>{{ 'compliance.data_reuse.work_days'|trans({'%days%': dashboard.data_reuse.total_days_saved|fa_number(1)}, 'compliance') }}</p>
                         </div>
                     </div>
                     <a href="{{ path('app_compliance_data_reuse', {id: framework.id}) }}" class="fa-cyber-btn fa-cyber-btn--primary">
