@@ -17,6 +17,8 @@ namespace App\Enum;
  */
 enum WorkflowInstanceStatus: string
 {
+    use HasValues;
+
     case Pending = 'pending';
     case InProgress = 'in_progress';
     case Approved = 'approved';

@@ -10,6 +10,7 @@ use App\Repository\SsoUserApprovalRepository;
 use DateTimeImmutable;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: SsoUserApprovalRepository::class)]
 #[ORM\Table(name: 'sso_user_approval')]
@@ -46,6 +47,7 @@ class SsoUserApproval
     private array $claims = [];
 
     #[ORM\Column(length: 16, options: ['default' => self::STATUS_PENDING])]
+    #[Assert\Choice(callback: [\App\Enum\SsoUserApprovalStatus::class, 'values'])]
     private string $status = self::STATUS_PENDING;
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]

@@ -16,6 +16,8 @@ namespace App\Enum;
  */
 enum BulkImportBatchStatus: string
 {
+    use HasValues;
+
     case Uploaded = 'uploaded';
     case Mapped = 'mapped';
     case Preview = 'preview';

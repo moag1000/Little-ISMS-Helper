@@ -11,6 +11,7 @@ use App\Repository\Notification\NotificationDeliveryRepository;
 use DateTimeImmutable;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: NotificationDeliveryRepository::class)]
 #[ORM\Table(name: 'notification_delivery')]
@@ -69,6 +70,7 @@ class NotificationDelivery
     private ?NotificationChannel $channel = null;
 
     #[ORM\Column(length: 32)]
+    #[Assert\Choice(callback: [\App\Enum\NotificationDeliveryStatus::class, 'values'])]
     private string $status = self::STATUS_PENDING;
 
     #[ORM\Column]

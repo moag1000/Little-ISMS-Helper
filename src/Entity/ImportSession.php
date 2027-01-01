@@ -11,6 +11,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * Per-file audit header for every compliance-mapping CSV/XML import.
@@ -83,6 +84,7 @@ class ImportSession
     private ?User $fourEyesApprover = null;
 
     #[ORM\Column(length: 20)]
+    #[Assert\Choice(callback: [\App\Enum\ImportSessionStatus::class, 'values'])]
     private string $status = self::STATUS_PREVIEW;
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]

@@ -39,6 +39,7 @@ class WorkflowInstance
     private ?int $entityId = null;
 
     #[ORM\Column(length: 50)]
+    #[Assert\Choice(callback: [\App\Enum\WorkflowInstanceStatus::class, 'values'])]
     private string $status = 'pending'; // pending, in_progress, approved, rejected, cancelled
 
     #[ORM\ManyToOne(targetEntity: User::class)]

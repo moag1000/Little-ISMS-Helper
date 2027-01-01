@@ -16,6 +16,8 @@ namespace App\Enum;
  */
 enum ThreatLedPenetrationTestStatus: string
 {
+    use HasValues;
+
     case Planned = 'planned';
     case Scoping = 'scoping';
     case RedTeam = 'red_team';

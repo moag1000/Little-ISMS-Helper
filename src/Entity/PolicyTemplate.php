@@ -11,6 +11,7 @@ use DateTimeImmutable;
 use DateTimeInterface;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * System-shared catalogue of policy recipes used by the Policy-Wizard.
@@ -253,6 +254,7 @@ class PolicyTemplate
      * setStatus() instead.
      */
     #[ORM\Column(length: 32)]
+    #[Assert\Choice(callback: [\App\Enum\PolicyTemplateStatus::class, 'values'])]
     private string $status = 'draft';
 
     /**

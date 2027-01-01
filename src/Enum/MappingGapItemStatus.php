@@ -15,6 +15,8 @@ namespace App\Enum;
  */
 enum MappingGapItemStatus: string
 {
+    use HasValues;
+
     case Identified = 'identified';
     case Planned = 'planned';
     case InProgress = 'in_progress';

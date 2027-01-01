@@ -10,6 +10,7 @@ use App\Repository\EvidenceReverificationTaskRepository;
 use DateTimeImmutable;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * Evidence-Versioning — reviewer-queue task.
@@ -85,6 +86,7 @@ class EvidenceReverificationTask
     private ?DateTimeImmutable $dueDate = null;
 
     #[ORM\Column(length: 20, options: ['default' => self::STATUS_PENDING])]
+    #[Assert\Choice(callback: [\App\Enum\EvidenceReverificationTaskStatus::class, 'values'])]
     private string $status = self::STATUS_PENDING;
 
     /**

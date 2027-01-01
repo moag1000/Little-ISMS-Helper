@@ -97,6 +97,7 @@ class AuditFinding
     private string $severity = self::SEVERITY_MEDIUM;
 
     #[ORM\Column(length: 30)]
+    #[Assert\Choice(callback: [\App\Enum\AuditFindingStatus::class, 'values'])]
     private string $status = self::STATUS_OPEN;
 
     #[ORM\Version]

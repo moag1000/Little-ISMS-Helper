@@ -116,6 +116,7 @@ class CorrectiveAction
     private ?string $rootCauseAnalysis = null;
 
     #[ORM\Column(length: 30)]
+    #[Assert\Choice(callback: [\App\Enum\CorrectiveActionStatus::class, 'values'])]
     private string $status = self::STATUS_PLANNED;
 
     #[ORM\Version]

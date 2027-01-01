@@ -75,6 +75,7 @@ class ThreatLedPenetrationTest
     private ?array $jurisdictionCodes = null;
 
     #[ORM\Column(length: 30)]
+    #[Assert\Choice(callback: [\App\Enum\ThreatLedPenetrationTestStatus::class, 'values'])]
     private string $status = self::STATUS_PLANNED;
 
     /**

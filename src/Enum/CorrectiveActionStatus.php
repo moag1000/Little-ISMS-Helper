@@ -16,6 +16,8 @@ namespace App\Enum;
  */
 enum CorrectiveActionStatus: string
 {
+    use HasValues;
+
     case Planned = 'planned';
     case InProgress = 'in_progress';
     case Completed = 'completed';

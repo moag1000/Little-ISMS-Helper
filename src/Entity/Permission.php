@@ -12,6 +12,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 
 #[ORM\Entity(repositoryClass: PermissionRepository::class)]
@@ -61,6 +62,7 @@ class Permission implements Stringable
      * the initial-marking bootstrap; route transitions through LifecycleService::transition().
      */
     #[ORM\Column(length: 30, options: ['default' => self::STATUS_DRAFT])]
+    #[Assert\Choice(choices: [self::STATUS_DRAFT, self::STATUS_ACTIVE, self::STATUS_DEPRECATED, self::STATUS_ARCHIVED])]
     private string $status = self::STATUS_DRAFT;
 
     /**

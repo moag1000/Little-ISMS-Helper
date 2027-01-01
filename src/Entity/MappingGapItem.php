@@ -11,6 +11,7 @@ use App\Enum\MappingGapItemStatus;
 use App\Repository\MappingGapItemRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * Represents a specific gap in a compliance mapping
@@ -106,6 +107,7 @@ class MappingGapItem implements SharedTenantRowsInterface
      * Status of gap remediation
      */
     #[ORM\Column(length: 30)]
+    #[Assert\Choice(callback: [\App\Enum\MappingGapItemStatus::class, 'values'])]
     private string $status = 'identified'; // identified, planned, in_progress, resolved, wont_fix
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
