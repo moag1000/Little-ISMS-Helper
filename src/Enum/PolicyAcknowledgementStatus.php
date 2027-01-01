@@ -17,6 +17,8 @@ namespace App\Enum;
  */
 enum PolicyAcknowledgementStatus: string
 {
+    use HasValues;
+
     case Pending = 'pending';
     case Acknowledged = 'acknowledged';
 

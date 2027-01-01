@@ -25,6 +25,8 @@ namespace App\Enum;
  */
 enum NotificationDeliveryStatus: string
 {
+    use HasValues;
+
     case Pending = 'pending';
     case Sent = 'sent';
     case Delivered = 'delivered';

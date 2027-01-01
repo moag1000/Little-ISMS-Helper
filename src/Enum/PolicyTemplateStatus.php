@@ -17,6 +17,8 @@ namespace App\Enum;
  */
 enum PolicyTemplateStatus: string
 {
+    use HasValues;
+
     case Draft = 'draft';
     case InReview = 'in_review';
     case Approved = 'approved';

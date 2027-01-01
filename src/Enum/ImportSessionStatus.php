@@ -16,6 +16,8 @@ namespace App\Enum;
  */
 enum ImportSessionStatus: string
 {
+    use HasValues;
+
     case Preview = 'preview';
     case Committed = 'committed';
     case Cancelled = 'cancelled';

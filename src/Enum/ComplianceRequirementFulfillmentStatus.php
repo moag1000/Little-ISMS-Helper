@@ -16,6 +16,8 @@ namespace App\Enum;
  */
 enum ComplianceRequirementFulfillmentStatus: string
 {
+    use HasValues;
+
     case NotStarted = 'not_started';
     case InProgress = 'in_progress';
     case Implemented = 'implemented';

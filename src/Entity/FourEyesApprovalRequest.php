@@ -16,6 +16,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[EvidenceRecord('FourEyesApprovalService (request, approve, reject)')]
 #[ORM\Entity(repositoryClass: FourEyesApprovalRequestRepository::class)]
@@ -75,6 +76,7 @@ class FourEyesApprovalRequest
     private Collection $requestedApproverDeputyPersons;
 
     #[ORM\Column(length: 20)]
+    #[Assert\Choice(callback: [\App\Enum\FourEyesApprovalRequestStatus::class, 'values'])]
     private string $status = self::STATUS_PENDING;
 
     #[ORM\ManyToOne(targetEntity: User::class)]

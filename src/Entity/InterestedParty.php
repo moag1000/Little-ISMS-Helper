@@ -224,6 +224,7 @@ class InterestedParty
      */
     #[ORM\Column(length: 30, options: ['default' => self::STATUS_DRAFT])]
     #[Groups(['interested_party:read'])]
+    #[Assert\Choice(choices: [self::STATUS_DRAFT, self::STATUS_ACTIVE, self::STATUS_IN_REVIEW, self::STATUS_ARCHIVED])]
     private string $status = self::STATUS_DRAFT;
 
     /**

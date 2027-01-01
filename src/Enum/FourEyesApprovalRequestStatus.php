@@ -16,6 +16,8 @@ namespace App\Enum;
  */
 enum FourEyesApprovalRequestStatus: string
 {
+    use HasValues;
+
     case Pending = 'pending';
     case Approved = 'approved';
     case Rejected = 'rejected';

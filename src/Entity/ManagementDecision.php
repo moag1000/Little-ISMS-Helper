@@ -114,6 +114,7 @@ class ManagementDecision
 
     #[ORM\Column(length: 20)]
     #[Groups(['management_decision:read'])]
+    #[Assert\Choice(callback: [\App\Enum\ManagementDecisionStatus::class, 'values'])]
     private string $status = 'pending';
 
     #[ORM\Version]

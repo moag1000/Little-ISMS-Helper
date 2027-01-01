@@ -16,6 +16,8 @@ namespace App\Enum;
  */
 enum BulkImportRowStatus: string
 {
+    use HasValues;
+
     case Pending = 'pending';
     case Created = 'created';
     case Updated = 'updated';

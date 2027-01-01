@@ -74,6 +74,7 @@ class Tenant
      * LifecycleService::transition().
      */
     #[ORM\Column(length: 30, options: ['default' => self::STATUS_DRAFT])]
+    #[Assert\Choice(choices: [self::STATUS_DRAFT, self::STATUS_ACTIVE, self::STATUS_SUSPENDED, self::STATUS_TERMINATED, self::STATUS_ARCHIVED])]
     private string $status = self::STATUS_DRAFT;
 
     /**

@@ -10,6 +10,7 @@ use DateTimeImmutable;
 use DateTimeInterface;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * Execution log of a single Policy-Wizard run.
@@ -112,6 +113,7 @@ class WizardRun
      * in_progress | completed | cancelled | failed | sandbox
      */
     #[ORM\Column(length: 16, options: ['default' => 'in_progress'])]
+    #[Assert\Choice(callback: [\App\Enum\WizardRunStatus::class, 'values'])]
     private string $status = 'in_progress';
 
     /**
