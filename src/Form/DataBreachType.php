@@ -50,6 +50,11 @@ final class DataBreachType extends AbstractType implements SectionMapInterface
             }
         });
 
+        // A draft (the automatic one from an incident, or a record just started) may be saved without the content of the
+        // notification; the entity requires it once the record leaves the draft (DataBreach::getGroupSequence()).
+        $bound = $builder->getData();
+        $isDraft = $bound instanceof DataBreach && $bound->getStatus() === 'draft';
+
         $builder
             // ================================================================
             // SECTION 1: Basic Information
@@ -134,7 +139,7 @@ final class DataBreachType extends AbstractType implements SectionMapInterface
                 'choice_translation_domain' => 'privacy',
                 'multiple' => true,
                 'expanded' => false,
-                'required' => true,
+                'required' => !$isDraft,
                 'attr' => ['class' => 'select2-multiple'],
                 'help' => 'data_breach.help.data_categories',
             ])
@@ -155,13 +160,13 @@ final class DataBreachType extends AbstractType implements SectionMapInterface
                 'choice_translation_domain' => 'privacy',
                 'multiple' => true,
                 'expanded' => false,
-                'required' => true,
+                'required' => !$isDraft,
                 'attr' => ['class' => 'select2-multiple'],
                 'help' => 'data_breach.help.data_subject_categories',
             ])
             ->add('breachNature', TextareaType::class, [
                 'label' => 'data_breach.form.breach_nature',
-                'required' => true,
+                'required' => !$isDraft,
                 'attr' => [
                     'rows' => 5,
                     'placeholder' => 'data_breach.placeholder.breach_nature',
@@ -170,7 +175,7 @@ final class DataBreachType extends AbstractType implements SectionMapInterface
             ])
             ->add('likelyConsequences', TextareaType::class, [
                 'label' => 'data_breach.form.likely_consequences',
-                'required' => true,
+                'required' => !$isDraft,
                 'attr' => [
                     'rows' => 5,
                     'placeholder' => 'data_breach.placeholder.likely_consequences',
@@ -179,7 +184,7 @@ final class DataBreachType extends AbstractType implements SectionMapInterface
             ])
             ->add('measuresTaken', TextareaType::class, [
                 'label' => 'data_breach.form.measures_taken',
-                'required' => true,
+                'required' => !$isDraft,
                 'attr' => [
                     'rows' => 5,
                     'placeholder' => 'data_breach.placeholder.measures_taken',
