@@ -641,7 +641,7 @@ policy_wizard:
                     optional_when: 'Safe to un-tick if the SHA-2 family is sufficient.'
                 'ECDH-P256':
                     purpose: 'Elliptic-curve key exchange (NIST P-256) — standard for TLS 1.2/1.3.'
-                    bsi_status: 'BSI TR-02102-1 compliant through 2030+. Globally adopted.'
+                    bsi_status: 'Globally adopted. In its application note on TR-02102 the BSI advises, as a precaution, to replace 256-bit curves soon with curves of at least 384 bit.'
                     optional_when: 'Un-tick only if ECDH-P384 or Brainpool curves are enforced as minimum.'
                 'ECDH-P384':
                     purpose: 'Elliptic-curve key exchange (NIST P-384) — elevated security margin.'
@@ -665,7 +665,7 @@ policy_wizard:
                     optional_when: 'Safe to un-tick if Brainpool 256/384 is sufficient.'
                 'ECDSA-P256':
                     purpose: 'Digital signatures with elliptic curves (NIST P-256) — standard for TLS certs and JWT.'
-                    bsi_status: 'BSI TR-02102-1 compliant through 2030+.'
+                    bsi_status: 'In its application note on TR-02102 the BSI advises, as a precaution, to replace 256-bit curves soon with curves of at least 384 bit.'
                     optional_when: 'Un-tick if ED25519 is enforced as the preferred signature alternative.'
                 'ECDSA-P384':
                     purpose: 'Digital signatures (NIST P-384) — elevated security margin.'

@@ -644,7 +644,7 @@ policy_wizard:
                     optional_when: 'Bedenkenlos abwählbar wenn SHA-2-Familie ausreicht.'
                 'ECDH-P256':
                     purpose: 'Elliptische-Kurven-Schlüsselaustausch (NIST P-256) — Standard für TLS 1.2/1.3.'
-                    bsi_status: 'BSI TR-02102-1 konform bis 2030+. Weltweit verbreitet.'
+                    bsi_status: 'Weltweit verbreitet. Das BSI rät in seinem Anwendungshinweis zur TR-02102 vorsorglich, 256-Bit-Kurven zeitnah durch Kurven ab 384 Bit abzulösen.'
                     optional_when: 'Abwählbar nur wenn ECDH-P384 oder Brainpool-Kurven als Mindest-Curve durchgesetzt werden.'
                 'ECDH-P384':
                     purpose: 'Elliptische-Kurven-Schlüsselaustausch (NIST P-384) — höhere Sicherheitsmarge.'
@@ -668,7 +668,7 @@ policy_wizard:
                     optional_when: 'Bedenkenlos abwählbar wenn Brainpool 256/384 ausreicht.'
                 'ECDSA-P256':
                     purpose: 'Digitale Signaturen mit elliptischen Kurven (NIST P-256) — Standard für TLS-Zertifikate, JWT.'
-                    bsi_status: 'BSI TR-02102-1 konform bis 2030+.'
+                    bsi_status: 'Das BSI rät in seinem Anwendungshinweis zur TR-02102 vorsorglich, 256-Bit-Kurven zeitnah durch Kurven ab 384 Bit abzulösen.'
                     optional_when: 'Abwählbar wenn ED25519 als bevorzugte Signatur-Alternative durchgesetzt wird.'
                 'ECDSA-P384':
                     purpose: 'Digitale Signaturen (NIST P-384) — höhere Sicherheitsmarge.'
