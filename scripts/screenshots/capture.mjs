@@ -34,6 +34,8 @@ const BASE_URL = process.env.SCREENSHOT_BASE_URL || 'http://127.0.0.1:8000';
 const USER = process.env.SCREENSHOT_USER || 'screenshots@local.test';
 const PASS = process.env.SCREENSHOT_PASS || 'Screenshots-Aurora-2026!';
 const HEADLESS = process.env.SCREENSHOT_HEADED !== '1';
+// Days the browser clock is moved; only together with a server and database on the same moved clock (docs/sichtwechsel/README.md).
+const CLOCK_DAYS = Number(process.env.SCREENSHOT_CLOCK_DAYS || 0);
 
 const args = Object.fromEntries(
     process.argv.slice(2)
@@ -90,6 +92,15 @@ async function captureOne(browser, persona, theme, screen, viewport, docsFile = 
     await context.addInitScript((t) => {
         try { localStorage.setItem('fa-theme', t); } catch (e) { /* no-op */ }
     }, theme);
+    if (CLOCK_DAYS) {
+        await context.addInitScript((offset) => {
+            const RealDate = Date;
+            window.Date = class extends RealDate {
+                constructor(...parts) { if (parts.length) super(...parts); else super(RealDate.now() + offset); }
+                static now() { return RealDate.now() + offset; }
+            };
+        }, CLOCK_DAYS * 86_400_000);
+    }
 
     const page = await context.newPage();
     const url = new URL(screen.path, BASE_URL).toString();
@@ -249,6 +260,8 @@ async function scrollToStep(page, step) {
     await page.waitForTimeout(200);
     // A frame that loads when it comes into view (status history) shows its content, not "loading".
     await page.waitForFunction(() => !document.querySelector('turbo-frame[busy]'), null, { timeout: 5_000 }).catch(() => {});
+    // The counters in the menu arrive by their own request.
+    await page.waitForLoadState('networkidle', { timeout: 10_000 }).catch(() => {});
 }
 
 function filterPersonas(config) {
