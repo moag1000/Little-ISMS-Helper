@@ -343,7 +343,7 @@ register:
         summary:
             empty: Das Kryptoinventar ist leer. Ohne Einträge sagt das Werkzeug nichts über das Quantenrisiko, das ist keine Entwarnung. Das BSI erwartet bis Ende 2026 ein erstes Inventar.
             unsorted: 'Von %total% Einträgen konnte keiner eingeordnet werden. Das ist keine Entwarnung. Unter „Verfahren und Parameter“ muss das Verfahren stehen, nicht nur der Name des Systems.'
-            partial: '%unknown% von %total% Einträgen sind nicht eingeordnet und zählen nicht in die Fristen. Die übrigen haben eine Einordnung; klassische Verfahren: %classical%.'
+            partial: '%unknown% von %total% Einträgen ist nicht eingeordnet und zählt nicht in die Fristen. Die übrigen haben eine Einordnung; klassische Verfahren: %classical%.|%unknown% von %total% Einträgen sind nicht eingeordnet und zählen nicht in die Fristen. Die übrigen haben eine Einordnung; klassische Verfahren: %classical%.'
             complete: 'Alle %total% Einträge sind eingeordnet; klassische Verfahren: %classical%. Ob das Inventar vollständig ist, sagt diese Zeile nicht.'
         note:
             hybrid_open: 'Hybrid ist hier nur ein Teil: der andere Teil bleibt klassisch (zum Beispiel die Signatur bei hybridem Schlüsselaustausch) und gilt nach seiner Frist. Es zählt die strengste offene Aussage.'

@@ -52,8 +52,7 @@
         {{ _fa_feature_card.render({
             icon: 'ui-check',
             label: 'policy_wizard.widget.board_reporting.kpi_ack_coverage'|trans,
-            value: kpis.ack_coverage_percent|number_format(1, '.', ''),
-            unit: '%',
+            value: kpis.ack_coverage_percent|fa_percent,
             variant: kpis.ack_coverage_percent >= 90.0 ? 'success'
                   : (kpis.ack_coverage_percent >= 70.0 ? 'warning' : 'danger')
         }) }}

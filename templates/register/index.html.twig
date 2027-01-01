@@ -118,7 +118,7 @@
 
     {% if type.value == 'crypto_object' and cryptoSummary is not null and not archived %}
         <p class="small mt-3 mb-0" role="status" data-crypto-state="{{ cryptoSummary.state }}">
-            {{ ('register.crypto.summary.' ~ cryptoSummary.state)|trans({'%total%': cryptoSummary.total, '%unknown%': cryptoSummary.unknown, '%classical%': cryptoSummary.classical, '%year%': cryptoSummary.earliestYear}, 'register') }}
+            {{ ('register.crypto.summary.' ~ cryptoSummary.state)|trans({'%count%': cryptoSummary.unknown, '%total%': cryptoSummary.total, '%unknown%': cryptoSummary.unknown, '%classical%': cryptoSummary.classical, '%year%': cryptoSummary.earliestYear}, 'register') }}
         </p>
     {% endif %}
 

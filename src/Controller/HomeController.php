@@ -524,12 +524,16 @@ class HomeController extends AbstractController
                 default => ['nav-clock-history', 'muted'],
             };
 
+            $isSession = $action === 'login' || $action === 'logout';
             $activities[] = [
                 'icon' => $icon,
                 'color' => $color,
                 // Words of the page's language; the stored description is the English wording of the record.
-                'title' => $labels->entityLabel($log->getEntityType()) . ': ' . $labels->label($action),
-                'description' => trim($labels->entityLabel($log->getEntityType()) . ($log->getEntityId() !== null ? ' #' . $log->getEntityId() : '')),
+                // Signing in or out is not an action on a record: the word once, the person as the detail.
+                'title' => $isSession ? $labels->label($action) : $labels->entityLabel($log->getEntityType()) . ': ' . $labels->label($action),
+                'description' => $isSession
+                    ? (string) $log->getUserName()
+                    : trim($labels->entityLabel($log->getEntityType()) . ($log->getEntityId() !== null ? ' #' . $log->getEntityId() : '')),
                 'time' => $timeAgo,
                 'timestamp' => $createdAt ? $createdAt->getTimestamp() : 0,
                 'user' => $log->getUserName() ?? $this->translator->trans('dashboard.activity.system', [], 'dashboard'),

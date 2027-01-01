@@ -139,7 +139,7 @@ final class RegisterControllerTest extends WebTestCase
         self::assertStringContainsString('Nicht eingeordnet', $list, 'an unknown method stays visible');
         self::assertStringContainsString('Welche Verfahren sind klassisch, hybrid oder quantensicher?', $list);
         self::assertStringContainsString('data-crypto-state="partial"', $list);
-        self::assertStringContainsString('1 von 3 Einträgen sind nicht eingeordnet', $list);
+        self::assertStringContainsString('1 von 3 Einträgen ist nicht eingeordnet', $list);
         self::assertStringContainsString('Was ist zu tun?', $list);
 
         $this->client->request('GET', '/de/register/entry/' . $classical->getId());

@@ -343,7 +343,7 @@ register:
         summary:
             empty: The crypto inventory is empty. Without entries the tool says nothing about the quantum risk; that is not an all-clear. The BSI expects a first inventory by the end of 2026.
             unsorted: 'None of the %total% entries could be sorted. That is not an all-clear. The method, not only the name of the system, has to be in "Algorithms and parameters".'
-            partial: '%unknown% of %total% entries are not sorted and do not count towards the deadlines. The others are sorted; classical methods: %classical%.'
+            partial: '%unknown% of %total% entries is not sorted and does not count towards the deadlines. The others are sorted; classical methods: %classical%.|%unknown% of %total% entries are not sorted and do not count towards the deadlines. The others are sorted; classical methods: %classical%.'
             complete: 'All %total% entries are sorted; classical methods: %classical%. This line does not say whether the inventory is complete.'
         note:
             hybrid_open: 'Hybrid covers only one part here: the other part stays classical (for example the signature beside a hybrid key exchange) and counts by its own deadline. The strictest open statement decides.'
