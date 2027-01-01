@@ -490,7 +490,7 @@ final class FormsRoundtripContractTest extends WebTestCase
         $id = $meta->getIdentifierValues($record);
         $idValue = (string) reset($id);
         $idColumn = $meta->getSingleIdentifierColumnName();
-        $row = $db->fetchAssociative('SELECT * FROM ' . $db->quoteIdentifier($meta->getTableName()) . ' WHERE ' . $db->quoteIdentifier($idColumn) . ' = ?', [$idValue]) ?: [];
+        $row = $db->fetchAssociative('SELECT * FROM ' . $db->quoteSingleIdentifier($meta->getTableName()) . ' WHERE ' . $db->quoteSingleIdentifier($idColumn) . ' = ?', [$idValue]) ?: [];
         foreach ($row as $k => $v) {
             $row[$k] = $v === null ? null : (string) $v;
         }
@@ -498,7 +498,7 @@ final class FormsRoundtripContractTest extends WebTestCase
             if ($mapping->isManyToMany() && $mapping->isOwningSide() && isset($mapping->joinTable)) {
                 $join = $mapping->joinTable;
                 $column = $join->joinColumns[0]->name;
-                $rows = $db->fetchAllAssociative('SELECT * FROM ' . $db->quoteIdentifier($join->name) . ' WHERE ' . $db->quoteIdentifier($column) . ' = ?', [$idValue]);
+                $rows = $db->fetchAllAssociative('SELECT * FROM ' . $db->quoteSingleIdentifier($join->name) . ' WHERE ' . $db->quoteSingleIdentifier($column) . ' = ?', [$idValue]);
                 $flat = array_map(static fn (array $r): string => implode('|', array_map('strval', $r)), $rows);
                 sort($flat);
                 $row['~' . $join->name] = implode(',', $flat);
