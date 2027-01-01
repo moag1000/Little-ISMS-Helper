@@ -16,7 +16,6 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\HttpFoundation\Session\FlashBagAwareSessionInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Component\Security\Http\RememberMe\RememberMeHandlerInterface;
@@ -57,7 +56,6 @@ class MfaLoginController extends AbstractController
     public function challenge(Request $request): Response
     {
         // Ensure user is authenticated but hasn't completed MFA yet
-        $session = $request->getSession();
         $user = $this->pendingUser($request);
 
         if (!$user instanceof User) {
@@ -78,9 +76,7 @@ class MfaLoginController extends AbstractController
         return $this->render('security/mfa_challenge.html.twig', [
             'user' => $user,
             'mfaTokens' => $mfaTokens,
-            'error' => $session instanceof FlashBagAwareSessionInterface
-                ? ($session->getFlashBag()->get('mfa_error')[0] ?? null)
-                : null,
+            'error' => \App\Security\TurboSafeFlash::read($request, 'mfa_error')[0] ?? null,
         ]);
     }
 

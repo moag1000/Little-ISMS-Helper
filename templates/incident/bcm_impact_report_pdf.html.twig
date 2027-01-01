@@ -41,7 +41,7 @@
         <tr><td>{{ (p ~ 'downtime.detected')|trans({}, 'incident') }}</td><td>{{ a.downtime.detected_at|fa_datetime }}</td></tr>
         <tr><td>{{ (p ~ 'downtime.resolved')|trans({}, 'incident') }}</td><td>{{ a.downtime.resolved_at ? a.downtime.resolved_at|fa_datetime : (p ~ 'downtime.ongoing')|trans({}, 'incident') }}</td></tr>
         <tr><td>{{ (p ~ 'downtime.total')|trans({}, 'incident') }}</td><td>{{ (p ~ 'downtime.hours')|trans({'%count%': a.downtime.actual_hours}, 'incident') }}{% if a.downtime.is_estimated %} · {{ (p ~ 'downtime.estimated')|trans({}, 'incident') }}{% endif %}</td></tr>
-        <tr><td>{{ (p ~ 'kpi.financial_impact')|trans({}, 'incident') }}</td><td>{{ a.financial_impact.total_eur|fa_money(2) }} ({{ (p ~ 'kpi.per_hour')|trans({'%amount%': a.financial_impact.per_hour_eur|number_format(2, ',', '.')}, 'incident') }})</td></tr>
+        <tr><td>{{ (p ~ 'kpi.financial_impact')|trans({}, 'incident') }}</td><td>{{ a.financial_impact.total_eur|fa_money(2) }} ({{ (p ~ 'kpi.per_hour')|trans({'%amount%': a.financial_impact.per_hour_eur|fa_number(2)}, 'incident') }})</td></tr>
     </table>
 
     <h2>{{ (p ~ 'processes.title')|trans({}, 'incident') }}</h2>
