@@ -53,7 +53,7 @@
                     <div class="text-center">
                         <div class="text-muted mb-2 fw-semibold">{{ 'incident.bcm_impact_page.kpi.financial_impact'|trans({}, 'incident') }}</div>
                         <div class="fs-2 mb-0">{{ analysis.financial_impact.total_eur|fa_money(0) }}</div>
-                        <small class="text-muted">{{ 'incident.bcm_impact_page.kpi.per_hour'|trans({'%amount%': analysis.financial_impact.per_hour_eur|number_format(2, ',', '.')}, 'incident') }}</small>
+                        <small class="text-muted">{{ 'incident.bcm_impact_page.kpi.per_hour'|trans({'%amount%': analysis.financial_impact.per_hour_eur|fa_number(2)}, 'incident') }}</small>
                     </div>
                 {% endblock %}
             {% endembed %}

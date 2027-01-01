@@ -90,8 +90,8 @@
                 {% embed '_components/_fa_alert.html.twig' with { props: { variant: 'info', class: 'mt-3' } } %}
                     {% block alert_body %}
                     <ul class="mb-0">
-                        <li>{{ 'business_process.bia.field.projection_week'|trans({'%amount%': (bia_data.financial_impact_day * 7)|number_format(2, ',', '.')}, 'business_process') }}</li>
-                        <li>{{ 'business_process.bia.field.projection_month'|trans({'%amount%': (bia_data.financial_impact_day * 30)|number_format(2, ',', '.')}, 'business_process') }}</li>
+                        <li>{{ 'business_process.bia.field.projection_week'|trans({'%amount%': (bia_data.financial_impact_day * 7)|fa_number(2)}, 'business_process') }}</li>
+                        <li>{{ 'business_process.bia.field.projection_month'|trans({'%amount%': (bia_data.financial_impact_day * 30)|fa_number(2)}, 'business_process') }}</li>
                     </ul>
                     {% endblock %}
                 {% endembed %}

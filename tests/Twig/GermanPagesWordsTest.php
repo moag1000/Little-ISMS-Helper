@@ -67,4 +67,16 @@ final class GermanPagesWordsTest extends KernelTestCase
         self::assertStringContainsString('1 von 6 Einträgen ist nicht', $translator->trans('register.crypto.summary.partial', ['%count%' => 1, '%unknown%' => 1, '%total%' => 6, '%classical%' => 0], 'register', 'de'));
         self::assertStringContainsString('2 von 6 Einträgen sind nicht', $translator->trans('register.crypto.summary.partial', ['%count%' => 2, '%unknown%' => 2, '%total%' => 6, '%classical%' => 0], 'register', 'de'));
     }
+
+    #[Test]
+    public function thePillAndTheBannerShowTheStepNameInGerman(): void
+    {
+        $html = $this->twig()->createTemplate(
+            "{% import '_components/_fa_workflow_pill.html.twig' as p %}{% import '_components/_lifecycle_pending_banner.html.twig' as b %}"
+            . "{{ p.render({id: 1, step_name: 'Immediate Response (CISO)'}) }}{{ b.render({id: 1, workflow_id: 1, title: 'x', status: 'pending', step_name: 'Immediate Response (CISO)'}) }}",
+        )->render();
+
+        self::assertStringContainsString('Sofortmaßnahmen (CISO)', $html);
+        self::assertStringNotContainsString('Immediate Response', $html);
+    }
 }
