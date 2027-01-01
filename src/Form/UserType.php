@@ -206,6 +206,12 @@ final class UserType extends AbstractType implements SectionMapInterface
                     'user.role.bcm_officer' => 'ROLE_BCM_OFFICER',
                     'user.role.top_mgmt' => 'ROLE_TOP_MGMT',
                 ],
+                // Symfony skips the write when the submitted array equals what getRoles() returns, and getRoles()
+                // adds ROLE_USER to every account: a new account that kept the preselected role was saved without
+                // any role (#1781). So the form reads the stored roles (what the boxes show is what is saved) and
+                // always writes what was submitted.
+                'getter' => static fn (User $user): array => $user->getStoredRoles(),
+                'by_reference' => false,
                 'multiple' => true,
                 'expanded' => true,
                 'required' => false,
