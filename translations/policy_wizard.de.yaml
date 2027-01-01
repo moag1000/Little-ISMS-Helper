@@ -620,11 +620,11 @@ policy_wizard:
                     optional_when: 'Abwählbar wenn alle Endgeräte AES-Hardware-Beschleunigung haben (Standard-Server / -Notebooks ab ~2012).'
                 'SHA-256':
                     purpose: 'Hash-Funktion — für Signaturen, Integrität, Zertifikate (TLS, S/MIME, JWT).'
-                    bsi_status: 'BSI TR-02102-1 konform. Empfohlene Mindest-Hash-Länge.'
+                    bsi_status: 'In der BSI TR-02102-1 als Hashfunktion empfohlen (Tabelle 4.1).'
                     optional_when: 'NIE abwählen — wird von TLS, X.509, OCSP zwingend benötigt.'
                 'SHA-384':
                     purpose: 'Hash-Funktion — für Signaturen mit erhöhter Sicherheitsmarge (TLS 1.3 cipher-suites).'
-                    bsi_status: 'BSI TR-02102-1 konform. Pflicht für Schutzbedarf sehr hoch.'
+                    bsi_status: 'In der BSI TR-02102-1 als Hashfunktion empfohlen (Tabelle 4.1).'
                     optional_when: 'Abwählbar nur wenn SHA-512 stattdessen erlaubt ist.'
                 'SHA-512':
                     purpose: 'Hash-Funktion mit höchster Sicherheitsmarge — für Langzeit-Signaturen.'
@@ -680,11 +680,11 @@ policy_wizard:
                     optional_when: 'Bedenkenlos abwählbar — wird in der Praxis selten gebraucht.'
                 'RSA-3072':
                     purpose: 'Klassische asymmetrische Kryptographie — Signaturen, Schlüsselaustausch (Legacy / S/MIME / Code-Signing).'
-                    bsi_status: 'BSI TR-02102-1 konform bis 2030. Ein Wechsel auf 4096 Bit genügt für die Umstellung nicht, siehe Hinweis darunter.'
+                    bsi_status: 'Die BSI TR-02102-1 empfiehlt RSA mit mindestens 3000 Bit Modullänge, derzeit bis 2031 (Tabelle 2.2). Ein Wechsel auf 4096 Bit genügt für die Umstellung nicht, siehe Hinweis darunter.'
                     optional_when: 'Abwählbar wenn ausschließlich elliptische Kurven (ECDH/ECDSA/ED25519) verwendet werden.'
                 'RSA-4096':
                     purpose: 'Klassische asymmetrische Kryptographie — Signaturen, Schlüsselaustausch (Langzeit-Sicherheit).'
-                    bsi_status: 'BSI TR-02102-1 konform — Mindestlänge für Schutzbedarf hoch und langlebige Zertifikate.'
+                    bsi_status: 'Liegt über der von der BSI TR-02102-1 empfohlenen Modullänge von mindestens 3000 Bit; RSA ist dort derzeit bis 2031 empfohlen (Tabelle 2.2).'
                     optional_when: 'Abwählbar wenn ausschließlich elliptische Kurven verwendet werden.'
                 'ED25519':
                     purpose: 'Moderne digitale Signaturen (Edwards-Curve, RFC 8032) — schnell, klein, side-channel-resistent (SSH, JWT, modernes TLS).'
