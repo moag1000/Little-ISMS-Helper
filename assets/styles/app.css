@@ -6522,6 +6522,9 @@ html[data-bs-theme="dark"] .alert h6 {
 .tint-box-danger { background-color: var(--danger-tint); border: 1px solid var(--danger); }
 .tint-box-info { background-color: var(--info-tint); border: 1px solid var(--info); }
 
+/* The track keeps room for the number of a bar that carries it inside: "50 %" stood as "0 %" (#1780) */
+.progress.fa-progress--labelled { min-width: 6rem; }
+
 /* A bar too short for its number: the number stands beside the bar (#1742) */
 .progress .fa-progress__outside {
     align-self: center;
