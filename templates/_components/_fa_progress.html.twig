@@ -56,7 +56,7 @@
     {% if pct < 0 %}{% set pct = 0 %}{% endif %}
     {% if pct > 100 %}{% set pct = 100 %}{% endif %}
 
-    <div class="progress fa-progress--{{ size }} fa-progress--{{ tone }} {{ class }}"
+    <div class="progress fa-progress--{{ size }} fa-progress--{{ tone }}{% if showText %} fa-progress--labelled{% endif %} {{ class }}"
          {% if args.id is defined and args.id %}id="{{ args.id }}"{% endif %}
          role="progressbar"
          aria-label="{{ label ?: 'common.progress'|trans({}, 'messages') }}"
@@ -66,10 +66,10 @@
         <div class="progress-bar bg-{{ tone == 'neutral' ? 'secondary' : tone }} {% if striped %}progress-bar-striped{% endif %} {% if animated %}progress-bar-animated{% endif %} {{ barClass }}"
              style="width: {{ pct }}%;"
              {%- for k, v in barAttrs %} {{ k }}="{{ v }}"{% endfor %}>
-            {% if showText and pct >= 12 %}{{ pct|fa_percent }}{% endif %}
+            {% if showText and pct >= 40 %}{{ pct|fa_percent }}{% endif %}
         </div>
         {# A short bar has no room for the number: it stands beside the bar, so 0 % reads as 0 % (#1742) #}
-        {% if showText and pct < 12 %}<span class="fa-progress__outside">{{ pct|fa_percent }}</span>{% endif %}
+        {% if showText and pct < 40 %}<span class="fa-progress__outside">{{ pct|fa_percent }}</span>{% endif %}
     </div>
     {% endif %}
 {% endmacro %}
