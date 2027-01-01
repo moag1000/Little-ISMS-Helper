@@ -271,23 +271,27 @@ final class ISMSContextService
     /**
      * Check if current user's tenant can edit this context
      * Subsidiaries with HIERARCHICAL governance can only view, not edit
+     *
+     * Closed by default: without a context organisation, a signed-in person or an organisation of that person the
+     * answer is no (a missing organisation never matches, like TenantOwnership::isSameTenant). Nothing legitimate
+     * depends on the old "allow" — the only callers are the two web pages, which always have a person of an organisation.
      */
     public function canEditContext(ISMSContext $ismsContext): bool
     {
         $tenant = $ismsContext->getTenant();
 
         if (!$tenant instanceof Tenant || !$this->security instanceof Security) {
-            return true; // Default: allow if no restrictions
+            return false;
         }
 
         $user = $this->security->getUser();
         if (!$user instanceof User) {
-            return true;
+            return false;
         }
 
         $userTenant = $user->getTenant();
         if (!$userTenant) {
-            return true; // No tenant assigned to user - allow by default
+            return false;
         }
 
         // If different tenant, check corporate access

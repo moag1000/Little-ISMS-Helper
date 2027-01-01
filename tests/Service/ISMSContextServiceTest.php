@@ -434,7 +434,33 @@ class ISMSContextServiceTest extends TestCase
 
         $result = $simpleService->canEditContext($context);
 
-        $this->assertTrue($result);
+        // without a security service nobody is known: closed, not "allowed by default"
+        $this->assertFalse($result);
+    }
+
+    #[Test]
+    public function testCanEditContextIsClosedWithoutAnOrganisationOrPerson(): void
+    {
+        $tenant = $this->createTenant(1, 'My Corp');
+        $context = $this->createContext(1, $tenant, 'My Corp');
+
+        // no signed-in person
+        $this->security->method('getUser')->willReturn(null);
+        $this->assertFalse($this->service->canEditContext($context));
+
+        // a context without an organisation
+        $this->assertFalse($this->service->canEditContext(new ISMSContext()));
+    }
+
+    #[Test]
+    public function testCanEditContextIsClosedForAPersonWithoutOrganisation(): void
+    {
+        $tenant = $this->createTenant(1, 'My Corp');
+        $context = $this->createContext(1, $tenant, 'My Corp');
+        $user = $this->createUser(null);
+        $this->security->method('getUser')->willReturn($user);
+
+        $this->assertFalse($this->service->canEditContext($context));
     }
 
     #[Test]

@@ -19,6 +19,7 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Component\Validator\GroupSequenceProviderInterface;
 use App\Attribute\CreateOnly;
 use App\Attribute\ManagerOrResponsibleField;
 
@@ -44,7 +45,8 @@ use App\Attribute\ManagerOrResponsibleField;
 #[ORM\Index(name: 'idx_data_breach_created', columns: ['created_at'])]
 #[ORM\HasLifecycleCallbacks]
 #[PersonalDataResource(searchGroup: 'data_breaches')]
-class DataBreach
+#[Assert\GroupSequenceProvider]
+class DataBreach implements GroupSequenceProviderInterface
 {
     use DataBreachDpoTrait;
     use DataBreachAssessorTrait;
@@ -143,7 +145,7 @@ class DataBreach
      * JSON array: ["identification", "financial", "health", etc.]
      */
     #[ORM\Column(type: Types::JSON)]
-    #[Assert\NotBlank]
+    #[Assert\NotBlank(groups: ['Reportable'])]
     private array $dataCategories = [];
 
     /**
@@ -151,7 +153,7 @@ class DataBreach
      * JSON array: ["customers", "employees", etc.]
      */
     #[ORM\Column(type: Types::JSON)]
-    #[Assert\NotBlank]
+    #[Assert\NotBlank(groups: ['Reportable'])]
     private array $dataSubjectCategories = [];
 
     /**
@@ -159,21 +161,21 @@ class DataBreach
      * Description of what happened
      */
     #[ORM\Column(type: Types::TEXT, nullable: true)]
-    #[Assert\NotBlank]
+    #[Assert\NotBlank(groups: ['Reportable'])]
     private ?string $breachNature = null;
 
     /**
      * Likely consequences of the breach (Art. 33(3)(b))
      */
     #[ORM\Column(type: Types::TEXT, nullable: true)]
-    #[Assert\NotBlank]
+    #[Assert\NotBlank(groups: ['Reportable'])]
     private ?string $likelyConsequences = null;
 
     /**
      * Measures taken or proposed to address the breach (Art. 33(3)(c))
      */
     #[ORM\Column(type: Types::TEXT, nullable: true)]
-    #[Assert\NotBlank]
+    #[Assert\NotBlank(groups: ['Reportable'])]
     private ?string $measuresTaken = null;
 
     /**
@@ -589,6 +591,19 @@ class DataBreach
     {
         $this->title = $title;
         return $this;
+    }
+
+    /**
+     * "Draft" is a state of the rules, not a violation of them: the automatic draft from an incident (createFromIncident)
+     * carries what the incident knows, the DPO completes the rest. The content of the notification (Art. 33(3): categories,
+     * nature, consequences, measures) is required as soon as the record leaves the draft, on every path that validates
+     * (form, REST, MCP, import) — the lifecycle guard {@see \App\Lifecycle\Guard\DataBreachReportableGuard} holds the step itself.
+     *
+     * @return list<string>
+     */
+    public function getGroupSequence(): array
+    {
+        return $this->status === 'draft' ? ['DataBreach'] : ['DataBreach', 'Reportable'];
     }
 
     public function getStatus(): string
