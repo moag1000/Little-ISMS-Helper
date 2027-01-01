@@ -97,7 +97,7 @@
                                                 <strong>{{ 'admin.modules.dependencies'|trans({}, 'admin') }}:</strong>
                                             </small><br>
                                             {% for dep in dependency_graph[key].dependencies %}
-                                                <span class="fa-status-pill fa-status-pill--warning me-1 mb-1">{{ module_name(dep, all_modules[dep].name) }}</span>
+                                                <span class="fa-status-pill fa-status-pill--warning fa-status-pill--wrap me-1 mb-1">{{ module_name(dep, all_modules[dep].name) }}</span>
                                             {% endfor %}
                                         </div>
                                     {% endif %}
@@ -109,7 +109,7 @@
                                                 <strong>{{ 'admin.modules.required_by'|trans({}, 'admin') }}:</strong>
                                             </small><br>
                                             {% for dep in dependency_graph[key].dependents %}
-                                                <span class="fa-status-pill fa-status-pill--primary me-1 mb-1">{{ module_name(dep, all_modules[dep].name) }}</span>
+                                                <span class="fa-status-pill fa-status-pill--primary fa-status-pill--wrap me-1 mb-1">{{ module_name(dep, all_modules[dep].name) }}</span>
                                             {% endfor %}
                                         </div>
                                     {% endif %}
@@ -184,7 +184,7 @@
                                             <strong>{{ 'admin.modules.dependencies'|trans({}, 'admin') }}:</strong>
                                         </small><br>
                                         {% for dep in dependency_graph[key].dependencies %}
-                                            <span class="fa-status-pill fa-status-pill--warning me-1 mb-1">{{ module_name(dep, all_modules[dep].name) }}</span>
+                                            <span class="fa-status-pill fa-status-pill--warning fa-status-pill--wrap me-1 mb-1">{{ module_name(dep, all_modules[dep].name) }}</span>
                                         {% endfor %}
                                     </div>
                                 {% endif %}

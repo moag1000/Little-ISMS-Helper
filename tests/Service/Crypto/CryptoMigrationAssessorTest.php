@@ -112,11 +112,31 @@ final class CryptoMigrationAssessorTest extends TestCase
     #[Test]
     public function methodsOtherThanClassicalOweNothing(): void
     {
-        foreach (['ML-KEM-768', 'X25519MLKEM768', 'AES-256-GCM', '3DES', 'unbekannt'] as $text) {
+        foreach (['ML-KEM-768', 'X25519MLKEM768', 'AES-256-GCM', 'unbekannt'] as $text) {
             $assessment = $this->assessor([7 => 5])->assess($this->entry($text, 5, [7]));
             self::assertFalse($assessment->needsMigration(), $text);
             self::assertNull($assessment->deadline, $text);
         }
+    }
+
+    #[Test]
+    public function obsoleteMethodsAreDueAtOnceWhateverTheLevel(): void
+    {
+        foreach (['3DES', 'RC4', 'MD5', 'SHA-1'] as $text) {
+            $assessment = $this->assessor([7 => 1])->assess($this->entry($text, 1, [7]));
+            self::assertTrue($assessment->needsMigration(), $text);
+            self::assertSame((new \DateTimeImmutable('now'))->format('Y-m-d'), $assessment->deadline?->format('Y-m-d'), $text);
+            self::assertNull($assessment->level, $text);
+        }
+    }
+
+    #[Test]
+    public function aHybridKeyExchangeDoesNotHideAClassicalSignature(): void
+    {
+        $assessment = $this->assessor([])->assess($this->entry('TLS 1.3, X25519MLKEM768, ECDSA P-256', 3, []));
+
+        self::assertTrue($assessment->needsMigration());
+        self::assertSame('2035-12-31', $assessment->deadline?->format('Y-m-d'), 'the signature part counts by its own date');
     }
 
     #[Test]

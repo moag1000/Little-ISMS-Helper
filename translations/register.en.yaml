@@ -249,7 +249,7 @@ register:
                 effectiveFrom: In use since
             help:
                 reference: For example RSA-2048, ECDSA P-256, AES-256-GCM or TLS 1.2. Never enter keys or secrets.
-                rating: 'High (4 or 5) when the data must stay confidential for long or the algorithm is considered weak (harvest now, decrypt later). For classical methods 4 and 5 mean migration to post-quantum cryptography by the end of 2030, 3 by the end of 2035. Without a value the confidentiality of the linked assets counts.'
+                rating: 'High (4 or 5) when the data must stay confidential for long or the algorithm is considered weak (harvest now, decrypt later). For classical methods 4 and 5 mean migration to post-quantum cryptography by the end of 2030, 3 by the end of 2035 for signatures and by the end of 2031 for key exchange. Without a value the confidentiality of the linked assets counts.'
             category:
                 certificate: Certificate
                 key: Key
@@ -311,6 +311,7 @@ register:
     crypto:
         column: Quantum risk
         deadline: 'until end of %year%'
+        deadline_now: 'replace immediately'
         family:
             classical: Classical
             hybrid: Hybrid
@@ -345,6 +346,7 @@ register:
             partial: '%unknown% of %total% entries are not sorted and do not count towards the deadlines. The others are sorted; classical methods: %classical%.'
             complete: 'All %total% entries are sorted; classical methods: %classical%. This line does not say whether the inventory is complete.'
         note:
+            hybrid_open: 'Hybrid covers only one part here: the other part stays classical (for example the signature beside a hybrid key exchange) and counts by its own deadline. The strictest open statement decides.'
             protocol: 'This is a protocol or a certificate. Key exchange and signature are not in its name. Please add them to "Algorithms and parameters", for example "TLS 1.3, X25519, ECDSA P-256". The server settings or the vendor statement hold the answer.'
             level_unknown: Neither a migration priority nor a linked asset with a confidentiality value is given. The latest date applies. For high risk it would be the end of 2030.
             use_both: The entry does not say whether the method is used for key agreement or for signatures. The stricter date for key agreement applies. Signatures alone with medium or low risk have until the end of 2035.

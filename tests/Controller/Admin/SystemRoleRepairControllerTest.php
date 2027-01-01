@@ -50,6 +50,17 @@ final class SystemRoleRepairControllerTest extends WebTestCase
     }
 
     #[Test]
+    public function anAccountSavedWithoutAnyRoleCountsAsAPlainUserWithoutItsSet(): void
+    {
+        $before = $this->row('ROLE_USER')['accounts'];
+        $account = $this->account('ROLE_USER', withSet: false);
+        $account->setRoles([]);
+        $this->em->flush();
+
+        self::assertSame($before + 1, $this->row('ROLE_USER')['accounts']);
+    }
+
+    #[Test]
     public function aGetNeverChangesAnythingAndATenantAdminDoesNotSeeThePage(): void
     {
         $auditor = $this->role('ROLE_AUDITOR');
