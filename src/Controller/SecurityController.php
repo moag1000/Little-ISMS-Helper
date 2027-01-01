@@ -67,6 +67,7 @@ class SecurityController extends AbstractController
         $response = $this->render('security/login.html.twig', [
             'last_username' => $lastUsername,
             'error' => $error,
+            'notices' => $this->loginNotices($request),
             'sso_providers' => $this->ssoRegistry->getLoginButtons(
                 $this->tenantContext->getCurrentTenant(),
                 $lastUsername !== '' ? $lastUsername : null
@@ -80,6 +81,26 @@ class SecurityController extends AbstractController
         $response->headers->addCacheControlDirective('must-revalidate', true);
 
         return $response;
+    }
+
+    /**
+     * What the last page wanted to say before it signed the person out. Turbo asks for this page by fetch and then
+     * loads it again in full; the first answer must not use the message up (#1787). A full page load does.
+     *
+     * @return list<string>
+     */
+    private function loginNotices(Request $request): array
+    {
+        $session = $request->getSession();
+        if (!$session instanceof \Symfony\Component\HttpFoundation\Session\FlashBagAwareSessionInterface) {
+            return [];
+        }
+        $bag = $session->getFlashBag();
+
+        return array_values(array_filter(
+            $request->headers->has('X-Turbo-Request-Id') ? $bag->peek('warning') : $bag->get('warning'),
+            'is_string',
+        ));
     }
 
     #[Route('/logout', name: 'app_logout', methods: ['GET'])]
