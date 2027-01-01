@@ -617,11 +617,11 @@ policy_wizard:
                     optional_when: 'Un-tick if all endpoints have AES hardware acceleration (standard servers / laptops since ~2012).'
                 'SHA-256':
                     purpose: 'Hash function — for signatures, integrity, certificates (TLS, S/MIME, JWT).'
-                    bsi_status: 'BSI TR-02102-1 compliant. Recommended minimum hash length.'
+                    bsi_status: 'Recommended as a hash function in BSI TR-02102-1 (table 4.1).'
                     optional_when: 'NEVER un-tick — mandatorily required by TLS, X.509, OCSP.'
                 'SHA-384':
                     purpose: 'Hash function — for signatures with elevated security margin (TLS 1.3 cipher suites).'
-                    bsi_status: 'BSI TR-02102-1 compliant. Mandatory for very-high protection need.'
+                    bsi_status: 'Recommended as a hash function in BSI TR-02102-1 (table 4.1).'
                     optional_when: 'Un-tick only if SHA-512 is permitted in its place.'
                 'SHA-512':
                     purpose: 'Hash function with the highest security margin — for long-lived signatures.'
@@ -641,7 +641,7 @@ policy_wizard:
                     optional_when: 'Safe to un-tick if the SHA-2 family is sufficient.'
                 'ECDH-P256':
                     purpose: 'Elliptic-curve key exchange (NIST P-256) — standard for TLS 1.2/1.3.'
-                    bsi_status: 'BSI TR-02102-1 compliant through 2030+. Globally adopted.'
+                    bsi_status: 'Globally adopted. In its application note on TR-02102 the BSI advises, as a precaution, to replace 256-bit curves soon with curves of at least 384 bit.'
                     optional_when: 'Un-tick only if ECDH-P384 or Brainpool curves are enforced as minimum.'
                 'ECDH-P384':
                     purpose: 'Elliptic-curve key exchange (NIST P-384) — elevated security margin.'
@@ -665,7 +665,7 @@ policy_wizard:
                     optional_when: 'Safe to un-tick if Brainpool 256/384 is sufficient.'
                 'ECDSA-P256':
                     purpose: 'Digital signatures with elliptic curves (NIST P-256) — standard for TLS certs and JWT.'
-                    bsi_status: 'BSI TR-02102-1 compliant through 2030+.'
+                    bsi_status: 'In its application note on TR-02102 the BSI advises, as a precaution, to replace 256-bit curves soon with curves of at least 384 bit.'
                     optional_when: 'Un-tick if ED25519 is enforced as the preferred signature alternative.'
                 'ECDSA-P384':
                     purpose: 'Digital signatures (NIST P-384) — elevated security margin.'
@@ -677,11 +677,11 @@ policy_wizard:
                     optional_when: 'Safe to un-tick — rarely needed in practice.'
                 'RSA-3072':
                     purpose: 'Classic asymmetric crypto — signatures and key exchange (legacy / S/MIME / code-signing).'
-                    bsi_status: 'BSI TR-02102-1 compliant through 2030. Moving to 4096 bit does not meet the migration, see the note below.'
+                    bsi_status: 'BSI TR-02102-1 recommends RSA with a modulus of at least 3000 bit, currently until 2031 (table 2.2). Moving to 4096 bit does not meet the migration, see the note below.'
                     optional_when: 'Un-tick if only elliptic curves (ECDH/ECDSA/ED25519) are used.'
                 'RSA-4096':
                     purpose: 'Classic asymmetric crypto — signatures and key exchange (long-term security).'
-                    bsi_status: 'BSI TR-02102-1 compliant — minimum length for high protection need and long-lived certificates.'
+                    bsi_status: 'Above the modulus length of at least 3000 bit that BSI TR-02102-1 recommends; RSA is currently recommended there until 2031 (table 2.2).'
                     optional_when: 'Un-tick if only elliptic curves are used.'
                 'ED25519':
                     purpose: 'Modern digital signatures (Edwards curve, RFC 8032) — fast, compact, side-channel resistant (SSH, JWT, modern TLS).'
