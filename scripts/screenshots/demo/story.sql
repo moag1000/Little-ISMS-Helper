@@ -336,3 +336,16 @@ INSERT IGNORE INTO vulnerability_asset (vulnerability_id, asset_id) SELECT v.id,
 INSERT INTO users (email, roles, password, first_name, last_name, is_active, is_verified, auth_provider, created_at,
     department, job_title, language, timezone, tenant_id, skip_welcome_page, alva_companion_enabled, reminder_digest_enabled, lock_version, last_login_at)
 VALUES ('d.pohl@example.com', '["ROLE_USER"]', @pw, 'Dirk', 'Pohl', 1, 1, 'local', @d - INTERVAL 380 DAY, 'Einkauf', 'Einkäufer', 'de', 'Europe/Berlin', @t, 1, 0, 0, 0, @d - INTERVAL 69 DAY);
+
+-- ── Crypto inventory: what the move to quantum-safe methods has to cover (IT lead walkthrough) ─────────
+INSERT INTO isms_register_entry (tenant_id, owner_user_id, register_type, title, description, category, rating, reference, effective_from, next_review_date, origin, created_at, lock_version)
+SELECT @t, @it, 'crypto_object', v.title, v.description, v.category, v.rating, v.reference, @d - INTERVAL v.age DAY, @d + INTERVAL 170 DAY, NULL, @d - INTERVAL 40 DAY, 0 FROM (
+    SELECT 'Fernzugriff auf das CAD-/PLM-System' AS title, 'Zugang für Konstruktion und Kunden. Der Hersteller nennt den Zeitplan für hybride Verfahren im Frühjahr.' AS description, 'protocol' AS category, NULL AS rating, 'TLS 1.3, X25519, ECDSA P-256' AS reference, 900 AS age
+    UNION ALL SELECT 'VPN für die Fernwartung der Anlagen', 'Zugang der Wartungsfirmen zu den Fertigungslinien.', 'protocol', 3, 'IPsec IKEv2, ECDH P-256', 1400
+    UNION ALL SELECT 'Signatur der Steuerungssoftware', 'Maschinen prüfen damit, ob ein Update von uns kommt.', 'key', 3, 'ECDSA P-256', 1100
+    UNION ALL SELECT 'Ersatzteil-Shop', 'Der Hoster hat den hybriden Schlüsselaustausch im Herbst eingeschaltet.', 'protocol', NULL, 'TLS 1.3, X25519MLKEM768', 700
+    UNION ALL SELECT 'Datensicherung', 'Verschlüsselte Sicherung am zweiten Standort.', 'storage', NULL, 'AES-256-GCM', 1600
+    UNION ALL SELECT 'E-Mail-Gateway', 'Auskunft beim Anbieter angefragt.', 'protocol', NULL, 'TLS 1.2', 1300
+) v;
+INSERT INTO isms_register_link (entry_id, field, ref_id)
+SELECT e.id, 'asset', a.id FROM isms_register_entry e JOIN asset a ON a.tenant_id = @t AND a.name = 'CAD-/PLM-System' WHERE e.tenant_id = @t AND e.title = 'Fernzugriff auf das CAD-/PLM-System';

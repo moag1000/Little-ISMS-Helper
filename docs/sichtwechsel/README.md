@@ -75,6 +75,12 @@ Zu einer anderen Tageszeit geht es mit einer Zeitzone, in der es gerade Vormitta
 überall gleich sein: Datenbank-Container (`TZ`), PHP (`date.timezone`), die Shell für die Aufnahme (`TZ`) und nach dem Laden
 die Spalte `timezone` in `tenant` und `users`. Fehlt die letzte Stelle, zeigen die Seiten Uhrzeiten aus Berlin.
 
+In den ersten Wochen des Jahres stehen alle Zahlen „in diesem Jahr“ auf null, etwa auf dem Leitungs- und dem
+Auditor-Dashboard. Dann hilft eine um Tage zurückgestellte Uhr mit `libfaketime` (`FAKETIME=-1d`), und zwar für den
+Datenbank-Container, das Ladeskript und den Webserver. Der Browser bekommt dieselbe Verschiebung mit
+`SCREENSHOT_CLOCK_DAYS=-1`. Bruchteile gehen auch: `FAKETIME=-30h` und `SCREENSHOT_CLOCK_DAYS=-1.25` machen aus dem Nachmittag
+den Vormittag des Vortags, dann entfällt der Wechsel der Zeitzone. PHP braucht dazu `opcache.file_update_protection=0`, sonst wird jede Seite neu übersetzt.
+
 ```bash
 # 1. Datenbank in .env.local eintragen, z. B. DATABASE_URL="mysql://…/shots?…", dazu APP_ENV=dev und APP_DEBUG=0
 

@@ -39,6 +39,7 @@ it-lead:
     - { name: 05-schwachstelle, path: /de/vulnerability, open: 'Moniker' }
     - { name: 06-assets, path: /de/asset }
     - { name: 07-import, path: /de/data-import }
+    - { name: 08-kryptoinventar, path: /de/register/crypto_object }
 
 isb-practitioner:
   user: s.wagner@example.com

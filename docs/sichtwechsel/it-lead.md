@@ -64,11 +64,25 @@ Schreiben zeigt der Assistent eine Vorschau. Thomas Becker nimmt die Gerätelist
 zwei Angaben, die dort fehlen: Art und Schutzbedarf. Beim nächsten Hochladen werden bekannte Einträge aktualisiert, nicht
 verdoppelt.
 
+## 8. Was kommt mit den Quantencomputern auf uns zu?
+
+![Kryptoinventar mit sechs Einträgen, drei davon klassisch mit Fristen Ende 2030, 2031 und 2035](img/it-lead/08-kryptoinventar.png)
+
+Drei Umstellungen, keine davon heute. Das Kryptoinventar liest aus dem eingetragenen Verfahren, was ein Quantencomputer
+brechen könnte, und setzt das Datum dazu, das das BSI empfiehlt. Zuerst kommt der Fernzugriff auf das CAD-System dran,
+bis Ende 2030, weil dort vertrauliche Konstruktionsdaten liegen. Die Fernwartung folgt bis Ende 2031, die Signatur der
+Steuerungssoftware bis Ende 2035. Beim Ersatzteil-Shop hat der Hoster schon umgestellt, die Datensicherung ist nicht
+betroffen.
+
+Offen ist das E-Mail-Gateway: „TLS 1.2“ allein sagt nicht, wie die Schlüssel ausgetauscht werden. Der Eintrag gilt deshalb
+als nicht eingeordnet und nicht als erledigt. Thomas Becker hat beim Anbieter nachgefragt. Eigene Verfahren sucht er keine
+aus, er fragt die Hersteller nach ihrem Zeitplan.
+
 ## Ergebnis
 
 - **Erledigt:** Anmeldungen geprüft und dokumentiert, Review bestätigt.
 - **Zugesagt:** zweiter Faktor für den Vertrieb ab Montag, für alle in 37 Tagen.
-- **Offen:** Outlook-Update verteilen, Protokollauszug als Nachweis ablegen.
+- **Offen:** Outlook-Update verteilen, Protokollauszug als Nachweis ablegen, Auskunft zum E-Mail-Gateway.
 - **Papier, das entfällt:** ein eigener Bericht zum Vorfall, ein zweites Inventar, ein Konzept zum zweiten Faktor.
 - **Weiter bei:** ISB (Frühwarnung an die Behörde), CISO (Freigabe der Sofortreaktion), Leitung (48.000 € für die Netztrennung
   der Linien 3 und 4).
