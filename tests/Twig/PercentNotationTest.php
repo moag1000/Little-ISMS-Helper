@@ -35,4 +35,31 @@ final class PercentNotationTest extends TestCase
 
         self::assertSame([], $found, 'use |fa_percent instead of round/number_format plus a percent sign');
     }
+
+    /** Output that reads the same in every language: a chart series for a script, not a number on the page. */
+    private const DECIMALS_FOR_SCRIPTS = ['compliance/mapping_quality/dashboard.html.twig'];
+
+    /** #1769: "32.5 Tage" and "1.234,50" on an English page: a number on the page is written by fa_number, fa_percent or fa_money. */
+    #[Test]
+    public function noTemplatePrintsADecimalNumberFromRoundOrNumberFormat(): void
+    {
+        $found = [];
+        $root = \dirname(__DIR__, 2) . '/templates';
+        foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($root)) as $file) {
+            if (!str_ends_with((string) $file, '.twig')) {
+                continue;
+            }
+            $rel = substr((string) $file, \strlen($root) + 1);
+            if (\in_array($rel, [...self::EXEMPT, ...self::DECIMALS_FOR_SCRIPTS], true)) {
+                continue;
+            }
+            foreach (file((string) $file) as $no => $line) {
+                if (preg_match('/\{\{[^}]*\|\s*(round|number_format)\(\s*[1-9]/', $line)) {
+                    $found[] = $rel . ':' . ($no + 1);
+                }
+            }
+        }
+
+        self::assertSame([], $found, 'print decimals with |fa_number, |fa_percent or |fa_money');
+    }
 }

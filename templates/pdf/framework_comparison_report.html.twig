@@ -178,7 +178,7 @@
 ] %}
 
 {% set excellent_good_pct = mapped_count > 0 ? (((quality_distribution.excellent + quality_distribution.good) / mapped_count * 100)|round(1)) : 0 %}
-{% set _qual_insight %}<strong>{{ 'compliance.export_pdf.common.quality_assessment_label'|trans({}, 'compliance') }}</strong> {{ 'compliance.export_pdf.common.quality_assessment_text'|trans({'%pct%': excellent_good_pct}, 'compliance') }}{% endset %}
+{% set _qual_insight %}<strong>{{ 'compliance.export_pdf.common.quality_assessment_label'|trans({}, 'compliance') }}</strong> {{ 'compliance.export_pdf.common.quality_assessment_text'|trans({'%pct%': excellent_good_pct|fa_number(1)}, 'compliance') }}{% endset %}
 {% if quality_distribution.weak > 0 %}
     {% set _qual_insight %}{{ _qual_insight }}<br><strong>{{ 'compliance.export_pdf.comparison.recommendation'|trans({}, 'compliance') }}</strong> {{ 'compliance.export_pdf.comparison.recommendation_text'|trans({'%n%': quality_distribution.weak}, 'compliance') }}{% endset %}
 {% endif %}

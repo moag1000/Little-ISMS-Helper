@@ -115,7 +115,7 @@
     { label: 'risk.export_pdf.risk_report.finding_total'|trans({'%n%': total_risks}, 'risk'), tone: 'ok' },
     { label: 'risk.export_pdf.risk_report.finding_critical'|trans({'%n%': critical_risks}, 'risk'), tone: critical_risks > 0 ? 'danger' : 'ok' },
     { label: 'risk.export_pdf.risk_report.finding_high'|trans({'%n%': high_risks}, 'risk'),     tone: high_risks > 5 ? 'warn' : 'ok' },
-    { label: 'risk.export_pdf.risk_report.finding_share'|trans({'%pct%': _critical_high_pct}, 'risk'),
+    { label: 'risk.export_pdf.risk_report.finding_share'|trans({'%pct%': _critical_high_pct|fa_number(1)}, 'risk'),
       tone: _critical_high_pct >= 30 ? 'danger' : (_critical_high_pct >= 15 ? 'warn' : 'ok') },
 ] %}
 
@@ -169,10 +169,10 @@
 
 {# Distribution by level #}
 {% set _dist_rows = [
-    [ ('risk.matrix.level.'~'critical')|trans({}, 'risk') ~ ' (≥20)',  critical_risks, total_risks > 0 ? ((critical_risks / total_risks * 100)|round(1)) ~ '%' : '0%' ],
-    [ ('risk.matrix.level.'~'high')|trans({}, 'risk') ~ ' (12-19)',  high_risks,     total_risks > 0 ? ((high_risks / total_risks * 100)|round(1))   ~ '%' : '0%' ],
-    [ ('risk.matrix.level.'~'medium')|trans({}, 'risk') ~ ' (6-11)',  medium_risks,   total_risks > 0 ? ((medium_risks / total_risks * 100)|round(1)) ~ '%' : '0%' ],
-    [ ('risk.matrix.level.'~'low')|trans({}, 'risk') ~ ' (<6)',  low_risks,      total_risks > 0 ? ((low_risks / total_risks * 100)|round(1))    ~ '%' : '0%' ],
+    [ ('risk.matrix.level.'~'critical')|trans({}, 'risk') ~ ' (≥20)',  critical_risks, (total_risks > 0 ? (critical_risks / total_risks * 100) : 0)|fa_percent ],
+    [ ('risk.matrix.level.'~'high')|trans({}, 'risk') ~ ' (12-19)',  high_risks,     (total_risks > 0 ? (high_risks / total_risks * 100) : 0)|fa_percent ],
+    [ ('risk.matrix.level.'~'medium')|trans({}, 'risk') ~ ' (6-11)',  medium_risks,   (total_risks > 0 ? (medium_risks / total_risks * 100) : 0)|fa_percent ],
+    [ ('risk.matrix.level.'~'low')|trans({}, 'risk') ~ ' (<6)',  low_risks,      (total_risks > 0 ? (low_risks / total_risks * 100) : 0)|fa_percent ],
 ] %}
 
 {% set _sections = [

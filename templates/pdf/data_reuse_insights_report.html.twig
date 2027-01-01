@@ -111,7 +111,7 @@
         _cell_html2,
         (analysis.reusable_data ?? [])|length,
         _reuse_badge,
-        value.estimated_hours_saved|round(1),
+        value.estimated_hours_saved|fa_number(1),
         ('compliance.export_pdf.reuse.conf_' ~ (value.confidence ?? 'low'))|trans({}, 'compliance'),
     ]]) %}
 {% endfor %}
@@ -185,7 +185,7 @@
 
 {# Quick Wins section #}
 {% if quick_wins|length > 0 %}
-    {% set _body_html_html10 %}<div style="border-left:3pt solid var(--success);padding:8pt 10pt;margin:0 0 8pt;background:var(--success-tint);"><strong>{{ 'compliance.export_pdf.reuse.qw_identified'|trans({'%n%': quick_wins|length}, 'compliance') }}</strong><br>{{ 'compliance.export_pdf.reuse.qw_text'|trans({}, 'compliance') }} <strong>{{ 'compliance.export_pdf.reuse.hours'|trans({'%n%': quick_wins|reduce((carry, item) => carry + item.value.estimated_hours_saved, 0)|round(1)}, 'compliance') }}</strong></div>{% endset %}
+    {% set _body_html_html10 %}<div style="border-left:3pt solid var(--success);padding:8pt 10pt;margin:0 0 8pt;background:var(--success-tint);"><strong>{{ 'compliance.export_pdf.reuse.qw_identified'|trans({'%n%': quick_wins|length}, 'compliance') }}</strong><br>{{ 'compliance.export_pdf.reuse.qw_text'|trans({}, 'compliance') }} <strong>{{ 'compliance.export_pdf.reuse.hours'|trans({'%n%': quick_wins|reduce((carry, item) => carry + item.value.estimated_hours_saved, 0)|fa_number(1)}, 'compliance') }}</strong></div>{% endset %}
     {% set _sections = _sections|merge([{
         heading: 'compliance.export_pdf.reuse.sec_quick_wins'|trans({}, 'compliance'),
         body_html: _body_html_html10,
@@ -203,9 +203,9 @@
 {% endif %}
 
 {# Recommendations section #}
-{% set _rec_body %}<p><strong>{{ 'compliance.export_pdf.reuse.status_label'|trans({}, 'compliance') }}</strong> {{ 'compliance.export_pdf.reuse.status_text'|trans({'%req%': total_requirements, '%high%': high_reuse|length, '%qw%': quick_wins|length}, 'compliance') }} <strong>{{ 'compliance.export_pdf.reuse.total_savings'|trans({'%h%': total_time_savings|round(1), '%d%': total_days_savings|round(1)}, 'compliance') }}</strong></p><h3 style="font-size:10pt;margin:8pt 0 4pt;">{{ 'compliance.export_pdf.reuse.rec1_title'|trans({}, 'compliance') }}</h3><div style="border-left:3pt solid var(--success);padding:8pt 10pt;margin:4pt 0 8pt;background:var(--success-tint);font-size:9pt;"><strong>{{ 'compliance.export_pdf.reuse.rec1_prio'|trans({}, 'compliance') }}</strong> - {{ 'compliance.export_pdf.reuse.rec1_text'|trans({'%n%': quick_wins|length}, 'compliance') }} <strong>{{ 'compliance.export_pdf.reuse.rec_savings'|trans({'%h%': quick_wins|reduce((carry, item) => carry + item.value.estimated_hours_saved, 0)|round(1)}, 'compliance') }}</strong> | {{ 'compliance.export_pdf.reuse.rec1_roi'|trans({}, 'compliance') }}</div><h3 style="font-size:10pt;margin:8pt 0 4pt;">{{ 'compliance.export_pdf.reuse.rec2_title'|trans({}, 'compliance') }}</h3><div style="border-left:3pt solid var(--warning);padding:8pt 10pt;margin:4pt 0 8pt;background:rgba(217,119,6,.12);font-size:9pt;"><strong>{{ 'compliance.export_pdf.reuse.rec2_prio'|trans({}, 'compliance') }}</strong> - {{ 'compliance.export_pdf.reuse.rec2_text'|trans({'%n%': medium_reuse|length}, 'compliance') }} <strong>{{ 'compliance.export_pdf.reuse.rec_savings'|trans({'%h%': medium_reuse|reduce((carry, item) => carry + item.value.estimated_hours_saved, 0)|round(1)}, 'compliance') }}</strong> | {{ 'compliance.export_pdf.reuse.rec2_effort'|trans({}, 'compliance') }}</div><h3 style="font-size:10pt;margin:8pt 0 4pt;">{{ 'compliance.export_pdf.reuse.rec3_title'|trans({}, 'compliance') }}</h3><div style="border-left:3pt solid var(--primary);padding:8pt 10pt;margin:4pt 0 8pt;background:var(--surface-2);font-size:9pt;"><strong>{{ 'compliance.export_pdf.reuse.rec3_label'|trans({}, 'compliance') }}</strong> {{ 'compliance.export_pdf.reuse.rec3_text'|trans({}, 'compliance') }} <strong>{{ 'compliance.export_pdf.reuse.rec3_savings'|trans({}, 'compliance') }}</strong></div>{% endset %}
+{% set _rec_body %}<p><strong>{{ 'compliance.export_pdf.reuse.status_label'|trans({}, 'compliance') }}</strong> {{ 'compliance.export_pdf.reuse.status_text'|trans({'%req%': total_requirements, '%high%': high_reuse|length, '%qw%': quick_wins|length}, 'compliance') }} <strong>{{ 'compliance.export_pdf.reuse.total_savings'|trans({'%h%': total_time_savings|fa_number(1), '%d%': total_days_savings|fa_number(1)}, 'compliance') }}</strong></p><h3 style="font-size:10pt;margin:8pt 0 4pt;">{{ 'compliance.export_pdf.reuse.rec1_title'|trans({}, 'compliance') }}</h3><div style="border-left:3pt solid var(--success);padding:8pt 10pt;margin:4pt 0 8pt;background:var(--success-tint);font-size:9pt;"><strong>{{ 'compliance.export_pdf.reuse.rec1_prio'|trans({}, 'compliance') }}</strong> - {{ 'compliance.export_pdf.reuse.rec1_text'|trans({'%n%': quick_wins|length}, 'compliance') }} <strong>{{ 'compliance.export_pdf.reuse.rec_savings'|trans({'%h%': quick_wins|reduce((carry, item) => carry + item.value.estimated_hours_saved, 0)|fa_number(1)}, 'compliance') }}</strong> | {{ 'compliance.export_pdf.reuse.rec1_roi'|trans({}, 'compliance') }}</div><h3 style="font-size:10pt;margin:8pt 0 4pt;">{{ 'compliance.export_pdf.reuse.rec2_title'|trans({}, 'compliance') }}</h3><div style="border-left:3pt solid var(--warning);padding:8pt 10pt;margin:4pt 0 8pt;background:rgba(217,119,6,.12);font-size:9pt;"><strong>{{ 'compliance.export_pdf.reuse.rec2_prio'|trans({}, 'compliance') }}</strong> - {{ 'compliance.export_pdf.reuse.rec2_text'|trans({'%n%': medium_reuse|length}, 'compliance') }} <strong>{{ 'compliance.export_pdf.reuse.rec_savings'|trans({'%h%': medium_reuse|reduce((carry, item) => carry + item.value.estimated_hours_saved, 0)|fa_number(1)}, 'compliance') }}</strong> | {{ 'compliance.export_pdf.reuse.rec2_effort'|trans({}, 'compliance') }}</div><h3 style="font-size:10pt;margin:8pt 0 4pt;">{{ 'compliance.export_pdf.reuse.rec3_title'|trans({}, 'compliance') }}</h3><div style="border-left:3pt solid var(--primary);padding:8pt 10pt;margin:4pt 0 8pt;background:var(--surface-2);font-size:9pt;"><strong>{{ 'compliance.export_pdf.reuse.rec3_label'|trans({}, 'compliance') }}</strong> {{ 'compliance.export_pdf.reuse.rec3_text'|trans({}, 'compliance') }} <strong>{{ 'compliance.export_pdf.reuse.rec3_savings'|trans({}, 'compliance') }}</strong></div>{% endset %}
 
-{% set _body_html_html11 %}<div style="border-left:3pt solid var(--primary);padding:8pt 10pt;margin:8pt 0;background:var(--surface-2);font-size:9pt;"><strong>{{ 'compliance.export_pdf.reuse.next_label'|trans({}, 'compliance') }}</strong> {{ 'compliance.export_pdf.reuse.next_text'|trans({}, 'compliance') }}<br><strong>{{ 'compliance.export_pdf.reuse.tip_label'|trans({}, 'compliance') }}</strong> {{ 'compliance.export_pdf.reuse.tip_text'|trans({'%h%': quick_wins|slice(0, 3)|reduce((carry, item) => carry + item.value.estimated_hours_saved, 0)|round(1)}, 'compliance') }}</div>{% endset %}
+{% set _body_html_html11 %}<div style="border-left:3pt solid var(--primary);padding:8pt 10pt;margin:8pt 0;background:var(--surface-2);font-size:9pt;"><strong>{{ 'compliance.export_pdf.reuse.next_label'|trans({}, 'compliance') }}</strong> {{ 'compliance.export_pdf.reuse.next_text'|trans({}, 'compliance') }}<br><strong>{{ 'compliance.export_pdf.reuse.tip_label'|trans({}, 'compliance') }}</strong> {{ 'compliance.export_pdf.reuse.tip_text'|trans({'%h%': quick_wins|slice(0, 3)|reduce((carry, item) => carry + item.value.estimated_hours_saved, 0)|fa_number(1)}, 'compliance') }}</div>{% endset %}
 {% set _sections = _sections|merge([
     {
         heading: 'pdf.data_reuse.recommendations_title'|trans({}, 'messages'),
@@ -226,16 +226,16 @@
     { label: 'compliance.export_pdf.reuse.f_analyzed'|trans({'%n%': total_requirements}, 'compliance'), tone: 'ok' },
     { label: 'compliance.export_pdf.reuse.f_quick_wins'|trans({'%n%': quick_wins|length}, 'compliance'),
       tone: quick_wins|length > 0 ? 'ok' : 'warn' },
-    { label: 'compliance.export_pdf.reuse.f_savings'|trans({'%h%': total_time_savings|round(1), '%d%': total_days_savings|round(1)}, 'compliance'),
+    { label: 'compliance.export_pdf.reuse.f_savings'|trans({'%h%': total_time_savings|fa_number(1), '%d%': total_days_savings|fa_number(1)}, 'compliance'),
       tone: 'ok' },
-    { label: 'compliance.export_pdf.reuse.f_reuse'|trans({'%n%': avg_reuse_percentage|round(1)}, 'compliance'),
+    { label: 'compliance.export_pdf.reuse.f_reuse'|trans({'%n%': avg_reuse_percentage|fa_number(1)}, 'compliance'),
       tone: avg_reuse_percentage >= 50 ? 'ok' : (avg_reuse_percentage >= 30 ? 'warn' : 'danger') },
 ] %}
 {% set _kpis = [
     { label: 'Framework',        value: framework.code,                                    tone: 'neutral' },
     { label: 'compliance.export_pdf.reuse.k_analyzed'|trans({}, 'compliance'),     value: total_requirements,                                tone: 'neutral' },
-    { label: 'compliance.export_pdf.reuse.k_hours'|trans({}, 'compliance'),  value: total_time_savings|round(1),                       tone: 'success' },
-    { label: 'compliance.export_pdf.reuse.k_days'|trans({}, 'compliance'),  value: total_days_savings|round(1),                       tone: 'success' },
+    { label: 'compliance.export_pdf.reuse.k_hours'|trans({}, 'compliance'),  value: total_time_savings|fa_number(1),                       tone: 'success' },
+    { label: 'compliance.export_pdf.reuse.k_days'|trans({}, 'compliance'),  value: total_days_savings|fa_number(1),                       tone: 'success' },
     { label: 'compliance.export_pdf.reuse.k_reuse'|trans({}, 'compliance'),     value: avg_reuse_percentage|fa_percent,
       tone: avg_reuse_percentage >= 50 ? 'success' : (avg_reuse_percentage >= 30 ? 'warning' : 'danger') },
 ] %}
