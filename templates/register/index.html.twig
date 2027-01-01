@@ -84,7 +84,7 @@
                                 {% set _q = crypto_assessment(entry) %}
                                 <td>
                                     {{ _pill.render(('register.crypto.family.' ~ _q.family)|trans({}, 'register'), _q.tone, { size: 'sm' }) }}
-                                    {% if _q.year %}<span class="small text-muted">{{ 'register.crypto.deadline'|trans({'%year%': _q.year}, 'register') }}</span>{% endif %}
+                                    {% if _q.family == 'obsolete' %}<span class="small text-muted">{{ 'register.crypto.deadline_now'|trans({}, 'register') }}</span>{% elseif _q.year %}<span class="small text-muted">{{ 'register.crypto.deadline'|trans({'%year%': _q.year}, 'register') }}</span>{% endif %}
                                 </td>
                             {% endif %}
                             {% if type.uses('category') %}

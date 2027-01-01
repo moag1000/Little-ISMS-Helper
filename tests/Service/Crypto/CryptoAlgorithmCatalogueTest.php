@@ -52,6 +52,10 @@ final class CryptoAlgorithmCatalogueTest extends TestCase
         yield 'several methods, all unaffected' => ['AES-256-GCM, SHA-384, HMAC', CryptoFamily::Unaffected, CryptoUse::None, null];
         yield 'certificate with key and signature' => ['X.509, RSA-2048, SHA-256', CryptoFamily::Classical, CryptoUse::Both, 'standard'];
         yield 'protocol with named methods' => ['TLS 1.3, X25519, ECDSA P-256', CryptoFamily::Classical, CryptoUse::Both, 'small_curve'];
+        yield 'hybrid key exchange, classical signature' => ['TLS 1.3, X25519MLKEM768, ECDSA P-256', CryptoFamily::Classical, CryptoUse::Signature, 'small_curve'];
+        yield 'post-quantum key exchange, classical certificate' => ['ML-KEM-768 + RSA-2048 Zertifikat', CryptoFamily::Classical, CryptoUse::Signature, 'standard'];
+        yield 'post-quantum signature, classical key exchange' => ['ML-DSA-65 + X25519', CryptoFamily::Classical, CryptoUse::KeyEstablishment, null];
+        yield 'hybrid signature is hybrid' => ['ML-DSA-65 + ECDSA P-256', CryptoFamily::Hybrid, CryptoUse::None, null];
         yield 'protocol with hybrid group' => ['TLS 1.3 mit X25519MLKEM768', CryptoFamily::Hybrid, CryptoUse::None, null];
         yield 'TLS 1.3 alone is not a method' => ['TLS 1.3', CryptoFamily::Unknown, CryptoUse::None, null];
         yield 'TLS with symmetric cipher only is not unaffected' => ['TLS 1.3 AES-256-GCM', CryptoFamily::Unknown, CryptoUse::None, null];
@@ -78,8 +82,11 @@ final class CryptoAlgorithmCatalogueTest extends TestCase
     public function nothingIsHarmlessByDefault(): void
     {
         self::assertSame(CryptoFamily::Unknown, (new CryptoAlgorithmCatalogue())->classify(null)->family);
-        self::assertTrue(CryptoFamily::Classical->needsMigration());
-        foreach ([CryptoFamily::Hybrid, CryptoFamily::Pqc, CryptoFamily::Unaffected, CryptoFamily::Obsolete, CryptoFamily::Unknown] as $family) {
+        // obsolete methods "belong replaced at once" (#1778): they are due, not waved through
+        foreach ([CryptoFamily::Classical, CryptoFamily::Obsolete] as $family) {
+            self::assertTrue($family->needsMigration(), $family->value);
+        }
+        foreach ([CryptoFamily::Hybrid, CryptoFamily::Pqc, CryptoFamily::Unaffected, CryptoFamily::Unknown] as $family) {
             self::assertFalse($family->needsMigration(), $family->value);
         }
     }

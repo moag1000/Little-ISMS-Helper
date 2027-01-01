@@ -249,7 +249,7 @@ register:
                 effectiveFrom: Im Einsatz seit
             help:
                 reference: Zum Beispiel RSA-2048, ECDSA P-256, AES-256-GCM oder TLS 1.2. Keine Schlüssel und Geheimnisse eintragen.
-                rating: 'Hoch (4 oder 5), wenn die Daten lange vertraulich bleiben müssen oder das Verfahren als unsicher gilt (Harvest now, decrypt later). 4 und 5 bedeuten für klassische Verfahren: Umstellung auf Post-Quanten-Kryptografie bis Ende 2030, 3: bis Ende 2035. Ohne Angabe zählt die Vertraulichkeit der verknüpften Assets.'
+                rating: 'Hoch (4 oder 5), wenn die Daten lange vertraulich bleiben müssen oder das Verfahren als unsicher gilt (Harvest now, decrypt later). 4 und 5 bedeuten für klassische Verfahren: Umstellung auf Post-Quanten-Kryptografie bis Ende 2030, 3: bis Ende 2035 bei Signaturen und Ende 2031 beim Schlüsselaustausch. Ohne Angabe zählt die Vertraulichkeit der verknüpften Assets.'
             category:
                 certificate: Zertifikat
                 key: Schlüssel
@@ -311,6 +311,7 @@ register:
     crypto:
         column: Quantenrisiko
         deadline: 'bis Ende %year%'
+        deadline_now: 'sofort ablösen'
         family:
             classical: Klassisch
             hybrid: Hybrid
@@ -345,6 +346,7 @@ register:
             partial: '%unknown% von %total% Einträgen sind nicht eingeordnet und zählen nicht in die Fristen. Die übrigen haben eine Einordnung; klassische Verfahren: %classical%.'
             complete: 'Alle %total% Einträge sind eingeordnet; klassische Verfahren: %classical%. Ob das Inventar vollständig ist, sagt diese Zeile nicht.'
         note:
+            hybrid_open: 'Hybrid ist hier nur ein Teil: der andere Teil bleibt klassisch (zum Beispiel die Signatur bei hybridem Schlüsselaustausch) und gilt nach seiner Frist. Es zählt die strengste offene Aussage.'
             protocol: 'Das ist ein Protokoll oder ein Zertifikat. Schlüsselaustausch und Signatur stehen nicht im Namen. Bitte unter „Verfahren und Parameter“ dazuschreiben, zum Beispiel „TLS 1.3, X25519, ECDSA P-256“. Die Angabe steht in der Einstellung des Servers oder in der Herstellerauskunft.'
             level_unknown: Weder Migrationspriorität noch ein verknüpftes Asset mit Vertraulichkeit sind angegeben. Es gilt das späteste Datum. Bei hohem Risiko wäre es Ende 2030.
             use_both: Ob das Verfahren für Schlüsselaustausch oder für Signaturen dient, steht nicht im Eintrag. Es gilt das strengere Datum für den Schlüsselaustausch. Reine Signaturen mit mittlerem oder niedrigem Risiko haben bis Ende 2035 Zeit.

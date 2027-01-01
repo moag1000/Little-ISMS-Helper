@@ -9,6 +9,7 @@ use App\Entity\IsmsRegisterEntry;
 use App\Enum\RegisterType;
 use Doctrine\ORM\EntityManagerInterface;
 use DateTimeImmutable;
+use Symfony\Component\Clock\Clock;
 
 /**
  * The one place that answers "by when must this crypto object move to quantum-safe methods?" (BSI as benchmark).
@@ -44,6 +45,11 @@ class CryptoMigrationAssessor
         $classification = $this->catalogue->classify($entry->getReference());
         if (!$classification->family->needsMigration()) {
             return new CryptoAssessment($classification, null, null, true, null);
+        }
+
+        // broken or withdrawn methods do not wait for a quantum deadline: due today, whatever the protection need
+        if ($classification->family === CryptoFamily::Obsolete) {
+            return new CryptoAssessment($classification, null, Clock::get()->now(), true, null);
         }
 
         [$level, $basis] = $this->level($entry);

@@ -598,6 +598,7 @@ policy_wizard:
                 purpose: 'Wofür?'
                 bsi_status: 'BSI-Status'
                 optional_when: 'Darf abgewählt werden, wenn …'
+            crypto_classical_note: 'Im Kryptoinventar gilt dieses Verfahren als klassisch und ist auf hybride oder quantensichere Verfahren umzustellen, je nach Verwendung und Risiko bis Ende 2030, 2031 oder 2035. Eine längere Schlüssellänge ändert das nicht.'
             crypto_algorithms:
                 # Junior-ISB-Klartext: pro Algorithmus „Wofür / BSI-Status / Darf abgewählt werden?".
                 # Quelle: BSI TR-02102-1:2024, NIST SP 800-131A Rev. 2, NIST SP 800-186.
@@ -679,7 +680,7 @@ policy_wizard:
                     optional_when: 'Bedenkenlos abwählbar — wird in der Praxis selten gebraucht.'
                 'RSA-3072':
                     purpose: 'Klassische asymmetrische Kryptographie — Signaturen, Schlüsselaustausch (Legacy / S/MIME / Code-Signing).'
-                    bsi_status: 'BSI TR-02102-1 konform bis 2030. Danach Übergang auf 4096 Bit empfohlen.'
+                    bsi_status: 'BSI TR-02102-1 konform bis 2030. Ein Wechsel auf 4096 Bit genügt für die Umstellung nicht, siehe Hinweis darunter.'
                     optional_when: 'Abwählbar wenn ausschließlich elliptische Kurven (ECDH/ECDSA/ED25519) verwendet werden.'
                 'RSA-4096':
                     purpose: 'Klassische asymmetrische Kryptographie — Signaturen, Schlüsselaustausch (Langzeit-Sicherheit).'

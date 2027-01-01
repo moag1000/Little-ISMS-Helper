@@ -140,7 +140,10 @@
                     <span class="d-block small text-muted">{{ ('register.crypto.family_help.' ~ _q.family)|trans({}, 'register') }}</span>
                     {% if _q.hint %}<span class="d-block small text-muted">{{ ('register.crypto.note.' ~ _q.hint)|trans({}, 'register') }}</span>{% endif %}
                 </dd>
-                {% if _q.migrate %}
+                {% if _q.migrate and _q.family == 'obsolete' %}
+                    <dt class="col-sm-4">{{ 'register.crypto.section.deadline'|trans({}, 'register') }}</dt>
+                    <dd class="col-sm-8">{{ 'register.crypto.deadline_now'|trans({}, 'register') }}</dd>
+                {% elseif _q.migrate %}
                     <dt class="col-sm-4">{{ 'register.crypto.section.level'|trans({}, 'register') }}</dt>
                     <dd class="col-sm-8">
                         {% if _q.level %}
