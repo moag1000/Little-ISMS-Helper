@@ -24,7 +24,7 @@
     {# Create #}
     <div class="card mb-4">
         <div class="card-body">
-            <form method="post" action="{{ path('app_api_tokens_create') }}" class="row g-2 align-items-end">
+            <form method="post" data-turbo="false" action="{{ path('app_api_tokens_create') }}" class="row g-2 align-items-end">
                 <input type="hidden" name="_token" value="{{ csrf_token('api_token_create') }}">
                 <div class="col-md-6">
                     <label class="form-label" for="label">{{ 'api_token.field.label'|trans({}, 'api_token') }}</label>

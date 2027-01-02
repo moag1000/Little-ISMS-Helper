@@ -15,7 +15,7 @@
 
     {% embed '_components/_card.html.twig' with { 'class': 'mb-4' } %}
         {% block card_body %}
-            <form method="post" action="{{ path('app_profile_mfa_setup_totp') }}" class="row g-3 align-items-end">
+            <form method="post" data-turbo="false" action="{{ path('app_profile_mfa_setup_totp') }}" class="row g-3 align-items-end">
                 <input type="hidden" name="_token" value="{{ csrf_token('mfa_setup_totp') }}">
                 <div class="col-md-6">
                     <label for="device_name" class="form-label">{{ 'mfa.field.device_name'|trans({}, 'mfa') }}</label>
