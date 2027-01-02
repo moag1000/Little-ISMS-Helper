@@ -79,6 +79,7 @@ quick_fix:
         step_derived_mappings: 'Derived mappings'
         step_elementary_threats: 'Elementary threats (BSI 200-3)'
         step_nis2_mappings: 'NIS 2 mappings to ISO 27001'
+        step_system_roles: 'System roles and permissions'
         button: 'Run update steps now'
         flash:
             ok: 'Update steps completed.'
