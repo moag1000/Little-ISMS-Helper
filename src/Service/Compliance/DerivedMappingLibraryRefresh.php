@@ -21,6 +21,7 @@ final class DerivedMappingLibraryRefresh
     /** Library id (= `source` tag of its rows) to file name. */
     private const CORRECTED_LIBRARIES = [
         'bsi-c5-2026_to_nis2-art21_v1.0' => 'bsi-c5-2026_to_nis2-art21_v1.0.yaml',
+        'nis2-art21_to_bsi-c5-2026_v1.0' => 'nis2-art21_to_bsi-c5-2026_v1.0.yaml',
         'nis2-art21_to_bsi-it-grundschutz_v1.0' => 'nis2-art21_to_bsi-it-grundschutz_v1.0.yaml',
         'bsi-it-grundschutz_to_nis2-art21_v1.0' => 'bsi-it-grundschutz_to_nis2-art21_v1.0.yaml',
     ];
