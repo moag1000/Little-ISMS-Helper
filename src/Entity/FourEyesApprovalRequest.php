@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Attribute\EvidenceRecord;
+use App\Attribute\OnlyCalledFrom;
 use App\Entity\Person;
 use App\Enum\FourEyesApprovalRequestStatus;
 use App\Repository\FourEyesApprovalRequestRepository;
@@ -209,6 +210,7 @@ class FourEyesApprovalRequest
         return $this->status;
     }
 
+    #[OnlyCalledFrom(callers: [\App\Service\FourEyesApprovalService::class], reason: 'a four-eyes request is decided only by FourEyesApprovalService: it checks that the approver is a second person with the right (canUserApprove) and writes the audit entry; a new caller is a new door: add it here with the reason after review')]
     public function setStatus(FourEyesApprovalRequestStatus|string $status): static
     {
         // Accept both enum and string so new code can pass the typed enum while
@@ -228,6 +230,7 @@ class FourEyesApprovalRequest
         return $this->approvedBy;
     }
 
+    #[OnlyCalledFrom(callers: [\App\Service\FourEyesApprovalService::class], reason: 'a four-eyes request is decided only by FourEyesApprovalService: it checks that the approver is a second person with the right (canUserApprove) and writes the audit entry; a new caller is a new door: add it here with the reason after review')]
     public function setApprovedBy(?User $user): static
     {
         $this->approvedBy = $user;
@@ -239,6 +242,7 @@ class FourEyesApprovalRequest
         return $this->approvedAt;
     }
 
+    #[OnlyCalledFrom(callers: [\App\Service\FourEyesApprovalService::class], reason: 'a four-eyes request is decided only by FourEyesApprovalService: it checks that the approver is a second person with the right (canUserApprove) and writes the audit entry; a new caller is a new door: add it here with the reason after review')]
     public function setApprovedAt(?DateTimeInterface $at): static
     {
         $this->approvedAt = $at;

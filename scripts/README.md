@@ -441,6 +441,10 @@ Bekannte Restlücken (bewusst nicht erkannt, je Gate): 78 `<h1>` in Partials und
 Status-Band, Freigabe oder Historie; 84 Getter-Namen, die in einer Klasse Zahl und in einer anderen Text sind
 (gelten als Text); 90 Jobdateien über einen anderen Pfadbau als `var/jobs`.
 
+### quality/fix_found_before_merge.py (Handwerkzeug, kein Gate)
+
+Zählt über die gemergten Fix-PRs eines Zeitraums die Zeile `Gefunden: vorher|nachher (…)` im PR-Text und gibt den Anteil „vor dem Merge gefunden“ aus. Ohne Zeile ist die Kennzahl „nicht bestimmbar“, nicht 0 %. Stand 2027-01-01, aus 80 gelesenen Diffs: 3 von 80.
+
 ### quality/check_translations.py
 
 **Zweck:** Überprüfung der Übersetzungskonsistenz (DE/EN)

@@ -10,6 +10,7 @@ use DateTimeImmutable;
 use DateTimeInterface;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[EvidenceRecord('inheritance review with four eyes (FulfillmentInheritanceService)')]
 #[ORM\Entity(repositoryClass: FulfillmentInheritanceLogRepository::class)]
@@ -50,6 +51,7 @@ class FulfillmentInheritanceLog
     private int $suggestedPercentage = 0;
 
     #[ORM\Column(length: 30)]
+    #[Assert\Choice(choices: [self::STATUS_PENDING_REVIEW, self::STATUS_CONFIRMED, self::STATUS_REJECTED, self::STATUS_OVERRIDDEN, self::STATUS_SOURCE_UPDATED, self::STATUS_IMPLEMENTED])]
     private string $reviewStatus = self::STATUS_PENDING_REVIEW;
 
     #[ORM\ManyToOne(targetEntity: User::class)]

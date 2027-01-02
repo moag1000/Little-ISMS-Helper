@@ -11,6 +11,7 @@ use App\Entity\Tenant;
 use App\Repository\AuditChecklistRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * Represents audit checklist items for verifying compliance requirements
@@ -34,6 +35,7 @@ class AuditChecklist
 
     #[ORM\Column(length: 50)]
     #[ApiReadOnlyEvidence('checklist verdict action, auditors/audit team only (S20, S26)')]
+    #[Assert\Choice(choices: ['not_checked', 'compliant', 'partial', 'non_compliant', 'not_applicable'])]
     private string $verificationStatus = 'not_checked'; // not_checked, compliant, partial, non_compliant, not_applicable
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
