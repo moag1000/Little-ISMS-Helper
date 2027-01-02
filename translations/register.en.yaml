@@ -370,6 +370,18 @@ register:
         choose: Please choose
         owner_user: Choose user
         owner_person: Choose person
+    cbom:
+        title: Import a cryptography bill of materials (CBOM)
+        help: Suppliers and scanners deliver their methods as a CBOM in CycloneDX 1.6 format (JSON). Every certificate, key, protocol and method becomes an entry in the crypto inventory; the tool works out the classification and the deadline from the methods. A file that was read before adds nothing twice.
+        file: CBOM file (JSON)
+        submit: Import
+        result: '%created% entries created, %known% already present, %skipped% components without cryptography skipped.'
+        error:
+            no_file: No readable file chosen (2 MB at most).
+            too_large: The file is too large (2 MB at most).
+            not_json: The file is not valid JSON.
+            not_cyclonedx: The file is not a CycloneDX bill of materials with components.
+            too_many: The file has more than 2000 components. Please split it.
     crypto:
         column: Quantum risk
         deadline: 'until end of %year%'
@@ -500,6 +512,7 @@ register:
         audit_finding: Opportunity for improvement from an audit
         incident: Lessons learned from an incident
         exercise: Lessons learned from a BC exercise
+        cbom: Crypto bill of materials (CBOM) from a supplier or a scanner
         crypto_log: Key-operation log
         crypto_supplier: Cloud service, request the supplier statement on cryptography (methods and timetable for post-quantum methods)
     persona_role:

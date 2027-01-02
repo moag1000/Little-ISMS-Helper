@@ -1,4 +1,4 @@
-{# Register entries that link to this record (legal requirements, interfaces, communication, competences). #}
+{# Register entries that link to this record (legal requirements, interfaces, communication, competences; crypto objects with their migration date, BSI-Leitlinie PQC 4.5). #}
 {% set _refs = register_references(record) %}
 {% if _refs is not empty %}
 <section id="register-references" class="fa-show-section" aria-labelledby="register-references-title">
@@ -8,6 +8,10 @@
             <li>
                 <span class="text-muted small">{{ ('register.type.' ~ ref.type.value ~ '.title')|trans({}, 'register') }}:</span>
                 <a href="{{ path('app_register_entry_show', {id: ref.id}) }}">{{ ref.title }}</a>
+                {% if ref.type.value == 'crypto_object' %}
+                    {% set _q = crypto_assessment(ref) %}
+                    <span class="small text-muted">· {{ ('register.crypto.family.' ~ _q.family)|trans({}, 'register') }}{% if _q.migrate and _q.year %}, {{ 'register.crypto.deadline'|trans({'%year%': _q.year}, 'register') }}{% endif %}</span>
+                {% endif %}
             </li>
         {% endfor %}
     </ul>

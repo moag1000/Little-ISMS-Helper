@@ -526,6 +526,8 @@
         entityType: 'Risk', entityId: risk.id, lifecycle: 'risk'
     } only %}
 
+    {% include 'register/_referenced_in.html.twig' with { record: risk } only %}
+
     {# Comment-Thread adoption (C7 macro). #}
     <div id="comments" class="fa-show-section">
     {% include '_components/_isms_comment_thread.html.twig' with {

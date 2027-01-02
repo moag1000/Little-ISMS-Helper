@@ -179,7 +179,7 @@ enum RegisterType: string
             self::COMMUNICATION => ['interested_party', 'document'],
             self::IMPROVEMENT => ['risk', 'objective', 'document'],
             self::MONITORING_SOURCE => ['asset', 'supplier', 'document'],
-            self::CRYPTO_OBJECT => ['asset', 'supplier', 'document'],
+            self::CRYPTO_OBJECT => ['asset', 'risk', 'supplier', 'document'],
             self::TISAX_LABEL => ['location', 'supplier', 'document'],
             self::BSI_THREAT_IRRELEVANT => ['asset'],
         };
