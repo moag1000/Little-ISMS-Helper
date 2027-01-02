@@ -13,13 +13,12 @@ use App\Controller\Trait\DetachableResponseTrait;
 use App\Repository\TenantRepository;
 use App\Security\SetupAccessChecker;
 use App\Service\ComplianceFrameworkLoaderService;
-use App\Service\FrameworkApplicabilityService;
-use App\Service\DataImportService;
 use App\Service\EnvironmentWriter;
 use App\Service\ModuleConfigurationService;
 use App\Service\Setup\SetupConsoleRunner;
 use App\Service\Setup\SetupDatabaseConfigurator;
 use App\Service\Setup\SetupDatabaseDefaultsResolver;
+use App\Service\Setup\SetupFrameworkSelection;
 use App\Service\Setup\SetupFreshSchemaJob;
 use App\Service\Setup\SetupIndustryPresetService;
 use App\Service\Setup\SetupJobStatusService;
@@ -27,6 +26,7 @@ use App\Service\Setup\SetupBackupRestoreJob;
 use App\Service\Setup\SetupOrphanRepairService;
 use App\Service\Setup\SetupBaseDataLoader;
 use App\Service\Setup\SetupRecommendationEngine;
+use App\Service\Setup\SetupSampleDataImportJob;
 use App\Service\Setup\SetupTenantBootstrapper;
 use App\Service\SystemRequirementsChecker;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -48,13 +48,11 @@ class DeploymentWizardController extends AbstractController
     public function __construct(
         private readonly SystemRequirementsChecker $systemRequirementsChecker,
         private readonly ModuleConfigurationService $moduleConfigurationService,
-        private readonly DataImportService $dataImportService,
         private readonly TranslatorInterface $translator,
         private readonly SetupAccessChecker $setupAccessChecker,
         private readonly EnvironmentWriter $environmentWriter,
         private readonly ComplianceFrameworkLoaderService $complianceFrameworkLoaderService,
         private readonly TenantRepository $tenantRepository,
-        private readonly FrameworkApplicabilityService $applicabilityService,
         private readonly SetupJobStatusService $setupJobStatusService,
         private readonly SetupIndustryPresetService $industryPresetService,
         private readonly SetupConsoleRunner $setupConsoleRunner,
@@ -66,6 +64,8 @@ class DeploymentWizardController extends AbstractController
         private readonly SetupBackupRestoreJob $backupRestoreJob,
         private readonly SetupFreshSchemaJob $freshSchemaJob,
         private readonly SetupDatabaseConfigurator $databaseConfigurator,
+        private readonly SetupFrameworkSelection $frameworkSelection,
+        private readonly SetupSampleDataImportJob $sampleDataImportJob,
     ) {
     }
     /**
@@ -1003,20 +1003,15 @@ class DeploymentWizardController extends AbstractController
         $employeeCount = $session->get('setup_organisation_employee_count', '1-10');
         $country = $session->get('setup_organisation_country', 'DE');
 
-        // 3-Bucket-Klassifikation pro Framework — gibt dem Junior
-        // eine klare *„muss / sollte / kann"*-Entscheidung statt eines flachen
-        // Empfehlungs-Arrays.
-        $classification = $this->applicabilityService->classifyAll(
-            $organisationIndustries,
-            $employeeCount,
-            $country,
-        );
-        $mandatoryCodes = $this->applicabilityService->codesForBucket($classification, FrameworkApplicabilityService::BUCKET_MANDATORY);
-        $recommendedCodes = $this->applicabilityService->codesForBucket($classification, FrameworkApplicabilityService::BUCKET_RECOMMENDED);
-        $optionalCodes = $this->applicabilityService->codesForBucket($classification, FrameworkApplicabilityService::BUCKET_OPTIONAL);
+        // 3-Bucket-Klassifikation pro Framework: klare „muss / sollte / kann"-Entscheidung
+        $selection = $this->frameworkSelection->classify($organisationIndustries, $employeeCount, $country);
+        $classification = $selection['classification'];
+        $mandatoryCodes = $selection['mandatory'];
+        $recommendedCodes = $selection['recommended'];
+        $optionalCodes = $selection['optional'];
 
         // Legacy: flat array für Backward-Compat mit bestehender Template-Logik.
-        $recommendedFrameworks = array_values(array_unique(array_merge($mandatoryCodes, $recommendedCodes)));
+        $recommendedFrameworks = $selection['preselected'];
 
         // Pre-select mandatory + recommended (empfohlener Default für Junior).
         $form = $this->createForm(ComplianceFrameworkSelectionType::class, [
@@ -1031,19 +1026,8 @@ class DeploymentWizardController extends AbstractController
             $data = $form->getData();
             $selectedFrameworks = $data['frameworks'] ?? ['ISO27001'];
 
-            // Force-include mandatory codes server-side — disabled inputs are
-            // not posted by the browser, so re-add them after submit so users
-            // can't bypass regulatory frameworks by tampering with the DOM.
-            foreach ($mandatoryCodes as $code) {
-                if (!in_array($code, $selectedFrameworks, true)) {
-                    $selectedFrameworks[] = $code;
-                }
-            }
-
-            // Ensure ISO27001 is always selected
-            if (!in_array('ISO27001', $selectedFrameworks, true)) {
-                $selectedFrameworks[] = 'ISO27001';
-            }
+            // Mandatory codes and ISO27001 are always part of the selection (server-side)
+            $selectedFrameworks = $this->frameworkSelection->finalize($selectedFrameworks, $mandatoryCodes);
 
             // Store selection in session
             $session->set('setup_selected_frameworks', $selectedFrameworks);
@@ -1218,7 +1202,7 @@ class DeploymentWizardController extends AbstractController
         ini_set('max_execution_time', 0);
 
         // Async-job pattern (file-based status — see SetupJobStatusService)
-        $this->setupJobStatusService->start('sample_data');
+        $this->setupJobStatusService->start(SetupSampleDataImportJob::JOB);
 
         // Pre-read session + request data
         $selectedModules = $session->get('setup_selected_modules', []);
@@ -1230,30 +1214,7 @@ class DeploymentWizardController extends AbstractController
         $immediateResponse = new \Symfony\Component\HttpFoundation\JsonResponse(['status' => 'started']);
         $this->detachAndContinue($immediateResponse);
 
-        try {
-            $result = $this->dataImportService->importSampleData($selectedSamples, $selectedModules);
-
-            $successCount = 0;
-            $errorCount = 0;
-            $details = [];
-            foreach ($result['results'] as $importResult) {
-                if ($importResult['status'] === 'success') {
-                    $successCount++;
-                } elseif ($importResult['status'] === 'error') {
-                    $errorCount++;
-                    $details[] = $importResult['name'] . ': ' . $importResult['message'];
-                }
-            }
-
-            $message = sprintf(
-                '%d Sample-Imports erfolgreich%s',
-                $successCount,
-                $errorCount > 0 ? ' (' . $errorCount . ' Fehler: ' . implode('; ', $details) . ')' : ''
-            );
-            $this->setupJobStatusService->succeed('sample_data', $message);
-        } catch (\Throwable $e) {
-            $this->setupJobStatusService->fail('sample_data', $e->getMessage());
-        }
+        $this->sampleDataImportJob->run($selectedSamples, $selectedModules);
         return $immediateResponse;
     }
     /**
