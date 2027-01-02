@@ -52,7 +52,7 @@ As of Sprint Y.4 there is no UI path to create or edit DB-backed workflow defini
 - **`lint:workflow` CI gate** validates all 15 YAML files on every push. Typos in step roles or entity class names are caught before deployment.
 - **No seeding required.** Fresh environments load workflow definitions from YAML at boot via `RegulatoryWorkflowLoader`; the database row a running approval needs is written from the YAML on the first start (S17 addendum).
 - **Unified auto-progression.** `FieldCompletionAutoTransition` listener handles all rule types (field_completion, auto, risk_appetite, AND/OR DSL) in one testable class.
-- **PHPStan guard.** `tools/phpstan/Rule/NoNewWorkflowOrWorkflowStep.php` prevents future code from accidentally instantiating the deprecated entities in production code paths (exemptions: Repository, Command namespaces).
+- **PHPStan guard.** `tests/PHPStan/Rule/NoNewWorkflowOrWorkflowStepRule.php` prevents future code from accidentally instantiating the deprecated entities in production code paths (exemptions: Repository, Command namespaces).
 - **Data preserved.** Zero rows deleted. Historical WorkflowInstance display at `/workflow/instance/{id}` continues to work via preserved DB rows.
 
 ### Negative / Trade-offs
@@ -93,7 +93,7 @@ Rollback window: indefinite (data preservation principle means DB tables are nev
 - `docs/decisions/2026-05-17-lifecycle-state-machine.md` — ADR for the Symfony Workflow adoption (Sprint X.0)
 - `config/workflows/regulatory/` — 15 canonical YAML files
 - `src/Command/MigrateLegacyWorkflowsCommand.php` — verification CLI tool
-- `tools/phpstan/Rule/NoNewWorkflowOrWorkflowStep.php` — PHPStan guard rule
+- `tests/PHPStan/Rule/NoNewWorkflowOrWorkflowStepRule.php` — PHPStan guard rule
 - `docs/WORKFLOW_AUTO_PROGRESSION.md` — updated auto-progression guide
 
 ---

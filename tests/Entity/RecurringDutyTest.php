@@ -52,4 +52,31 @@ final class RecurringDutyTest extends TestCase
 
         self::assertSame('2026-06-01', $duty->getNextDueAt()->format('Y-m-d'));
     }
+
+    #[Test]
+    public function theRegisterOfInformationStaysOnItsMarchWindowWhenevertItIsDone(): void
+    {
+        $duty = new RecurringDuty(new Tenant(), 'dora_register_of_information', 12, new DateTimeImmutable('2027-03-30'));
+
+        // Filed early in the window: the next stand (31.12.2027) is due on 30.03.2028, not a year after the filing day.
+        $duty->markDone(new DateTimeImmutable('2027-02-15 10:00'), null);
+        self::assertSame('2028-03-30', $duty->getNextDueAt()->format('Y-m-d'));
+
+        // Filed late, after the window: still the next March.
+        $duty->markDone(new DateTimeImmutable('2027-05-04'), null);
+        self::assertSame('2028-03-30', $duty->getNextDueAt()->format('Y-m-d'));
+
+        // A changed interval must not pull the window off its date.
+        $duty->setIntervalMonths(6);
+        self::assertSame('2028-03-30', $duty->getNextDueAt()->format('Y-m-d'));
+    }
+
+    #[Test]
+    public function aDutyWithoutWindowKeepsCountingTheInterval(): void
+    {
+        $duty = new RecurringDuty(new Tenant(), 'dora_exit_plans', 12, new DateTimeImmutable('2027-03-30'));
+        $duty->markDone(new DateTimeImmutable('2027-02-15'), null);
+
+        self::assertSame('2028-02-15', $duty->getNextDueAt()->format('Y-m-d'));
+    }
 }

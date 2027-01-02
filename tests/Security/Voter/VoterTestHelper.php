@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace App\Tests\Security\Voter;
 
+use App\Entity\Tenant;
+use App\Entity\User;
+use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
 use Symfony\Component\Security\Core\Role\RoleHierarchy;
 use Symfony\Component\Security\Core\Role\RoleHierarchyInterface;
 
@@ -54,5 +57,65 @@ final class VoterTestHelper
             'ROLE_GROUP_CISO'      => ['ROLE_USER'],
             'ROLE_KONZERN_AUDITOR' => ['ROLE_USER'],
         ]);
+    }
+
+    /** Real tenant with a fixed id, optionally below a parent (holding tree). */
+    public static function tenant(int $id, ?Tenant $parent = null): Tenant
+    {
+        $tenant = new Tenant();
+        $property = new \ReflectionProperty(Tenant::class, 'id');
+        $property->setValue($tenant, $id);
+        if ($parent instanceof Tenant) {
+            $tenant->setParent($parent);
+        }
+
+        return $tenant;
+    }
+
+    /**
+     * Stubbed user with id, roles, tenant and active flag (the fields voters read).
+     *
+     * @param list<string> $roles
+     */
+    public static function user(int $id, array $roles, ?Tenant $tenant, bool $active = true): User
+    {
+        $user = new class () extends User {
+            public int $fakeId = 0;
+            /** @var list<string> */
+            public array $fakeRoles = [];
+            public ?Tenant $fakeTenant = null;
+            public bool $fakeActive = true;
+
+            public function getId(): ?int
+            {
+                return $this->fakeId;
+            }
+
+            public function getRoles(): array
+            {
+                return $this->fakeRoles;
+            }
+
+            public function getTenant(): ?Tenant
+            {
+                return $this->fakeTenant;
+            }
+
+            public function isActive(): bool
+            {
+                return $this->fakeActive;
+            }
+        };
+        $user->fakeId = $id;
+        $user->fakeRoles = $roles;
+        $user->fakeTenant = $tenant;
+        $user->fakeActive = $active;
+
+        return $user;
+    }
+
+    public static function token(User $user): UsernamePasswordToken
+    {
+        return new UsernamePasswordToken($user, 'main', $user->getRoles());
     }
 }

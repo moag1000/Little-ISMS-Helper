@@ -6,6 +6,7 @@ namespace App\Entity;
 
 use App\Entity\Trait\VersionedTrait;
 use App\Repository\RecurringDutyRepository;
+use App\Service\RecurringDuty\RecurringDutyCatalog;
 use App\Util\LegalPeriod;
 use App\Validator\Constraint\SameTenantOwner;
 use DateTimeImmutable;
@@ -89,7 +90,7 @@ class RecurringDuty
         $this->lastDoneBy = $by;
         $this->lastEvidence = $evidence;
         $this->lastNote = $note !== null && trim($note) !== '' ? trim($note) : null;
-        $this->nextDueAt = LegalPeriod::addMonths($this->lastDoneAt, $this->intervalMonths);
+        $this->nextDueAt = $this->dueAfter($this->lastDoneAt);
     }
 
     public function getId(): ?int
@@ -117,10 +118,17 @@ class RecurringDuty
     {
         $this->intervalMonths = $intervalMonths;
         if ($this->lastDoneAt !== null) {
-            $this->nextDueAt = LegalPeriod::addMonths($this->lastDoneAt, $intervalMonths);
+            $this->nextDueAt = $this->dueAfter($this->lastDoneAt);
         }
 
         return $this;
+    }
+
+    /** A duty tied to a yearly window keeps its date (see {@see RecurringDutyCatalog::ANCHORS}), any other counts the interval. */
+    private function dueAfter(DateTimeImmutable $doneAt): DateTimeImmutable
+    {
+        return RecurringDutyCatalog::anchoredDueAfter($this->dutyKey, $doneAt)
+            ?? LegalPeriod::addMonths($doneAt, $this->intervalMonths);
     }
 
     public function getNextDueAt(): DateTimeImmutable
