@@ -254,7 +254,7 @@
                 {{ _fa_feature_card.render({
                     icon:    'nav-shield-lock',
                     label:   'tisax.label.pct_compliant'|trans,
-                    value:   dpPct ~ ' %',
+                    value:   dpPct|fa_percent,
                     variant: dpVariant,
                     href:    path('app_compliance_wizard_assess', {wizard: 'tisax', _locale: app.request.locale})
                 }) }}

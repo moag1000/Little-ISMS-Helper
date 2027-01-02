@@ -65,7 +65,7 @@
                         <td>{{ process.bia_data.rto_hours }} h{% if process.rto_violated %}<br><span class="danger">{{ (p ~ 'processes.violated')|trans({'%hours%': process.rto_compliance.excess_hours}, 'incident') }}</span>{% endif %}</td>
                         <td>{{ process.financial_impact|fa_money(2) }}</td>
                         <td>{{ ('incident.severity.' ~ process.impact_severity)|trans({}, 'incident') }}</td>
-                        <td class="{{ process.rto_violated ? 'danger' : 'ok' }}">{{ process.rto_violated ? process.rto_compliance.compliance_percentage : 100 }} %</td>
+                        <td class="{{ process.rto_violated ? 'danger' : 'ok' }}">{{ (process.rto_violated ? process.rto_compliance.compliance_percentage : 100)|fa_percent }}</td>
                     </tr>
                 {% endfor %}
             </tbody>

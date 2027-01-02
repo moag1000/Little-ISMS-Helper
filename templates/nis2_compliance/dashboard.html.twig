@@ -123,15 +123,15 @@
                                 </div>
                                 <div class="col-md-3">
                                     <div class="text-muted small">{{ 'nis2.dashboard.article23.early_warning'|trans({}, 'messages') }} (24h)</div>
-                                    <div class="h4 mb-0">{{ article23.early_warning_rate ?? 0 }}%</div>
+                                    <div class="h4 mb-0">{{ (article23.early_warning_rate ?? 0)|fa_percent }}</div>
                                 </div>
                                 <div class="col-md-3">
                                     <div class="text-muted small">{{ 'nis2.dashboard.article23.detailed'|trans({}, 'messages') }} (72h)</div>
-                                    <div class="h4 mb-0">{{ article23.detailed_notification_rate ?? 0 }}%</div>
+                                    <div class="h4 mb-0">{{ (article23.detailed_notification_rate ?? 0)|fa_percent }}</div>
                                 </div>
                                 <div class="col-md-3">
                                     <div class="text-muted small">{{ 'nis2.dashboard.article23.final'|trans({}, 'messages') }} (1m)</div>
-                                    <div class="h4 mb-0">{{ article23.final_report_rate ?? 0 }}%</div>
+                                    <div class="h4 mb-0">{{ (article23.final_report_rate ?? 0)|fa_percent }}</div>
                                 </div>
                             </div>
                             {% if article23.overdue_count is defined and article23.overdue_count > 0 %}
@@ -294,7 +294,7 @@
                                 <td class="text-end">{{ total_nis2_incidents }}</td>
                                 <td class="text-end">
                                     {% set rate = total_nis2_incidents > 0 ? (early_warning_compliant / total_nis2_incidents * 100)|round(1) : 100 %}
-                                    {% include '_components/_badge.html.twig' with { variant: rate >= 95 ? 'success' : (rate >= 75 ? 'warning' : 'danger'), content: rate ~ '%' } %}
+                                    {% include '_components/_badge.html.twig' with { variant: rate >= 95 ? 'success' : (rate >= 75 ? 'warning' : 'danger'), content: rate|fa_percent } %}
                                 </td>
                             </tr>
                             <tr>
@@ -303,7 +303,7 @@
                                 <td class="text-end">{{ total_nis2_incidents }}</td>
                                 <td class="text-end">
                                     {% set rate = total_nis2_incidents > 0 ? (detailed_notification_compliant / total_nis2_incidents * 100)|round(1) : 100 %}
-                                    {% include '_components/_badge.html.twig' with { variant: rate >= 95 ? 'success' : (rate >= 75 ? 'warning' : 'danger'), content: rate ~ '%' } %}
+                                    {% include '_components/_badge.html.twig' with { variant: rate >= 95 ? 'success' : (rate >= 75 ? 'warning' : 'danger'), content: rate|fa_percent } %}
                                 </td>
                             </tr>
                             <tr>
@@ -312,7 +312,7 @@
                                 <td class="text-end">{{ total_nis2_incidents }}</td>
                                 <td class="text-end">
                                     {% set rate = total_nis2_incidents > 0 ? (final_report_compliant / total_nis2_incidents * 100)|round(1) : 100 %}
-                                    {% include '_components/_badge.html.twig' with { variant: rate >= 95 ? 'success' : (rate >= 75 ? 'warning' : 'danger'), content: rate ~ '%' } %}
+                                    {% include '_components/_badge.html.twig' with { variant: rate >= 95 ? 'success' : (rate >= 75 ? 'warning' : 'danger'), content: rate|fa_percent } %}
                                 </td>
                             </tr>
                         {% endblock %}

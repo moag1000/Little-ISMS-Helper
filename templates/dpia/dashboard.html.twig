@@ -70,7 +70,7 @@
             {{ _fa_feature_card.render({ label: 'dpia.dashboard.high_risk'|trans({}, 'privacy'), value: statistics.high_risk, hint: 'dpia.dashboard.requires_attention'|trans({}, 'privacy'), variant: 'danger' }) }}
         </div>
         <div class="col-md-3">
-            {{ _fa_feature_card.render({ label: 'dpia.dashboard.completeness'|trans({}, 'privacy'), value: statistics.completeness_rate ~ '%', variant: 'success' }) }}
+            {{ _fa_feature_card.render({ label: 'dpia.dashboard.completeness'|trans({}, 'privacy'), value: statistics.completeness_rate|fa_percent, variant: 'success' }) }}
         </div>
     </div>
 
@@ -88,7 +88,7 @@
                             {% for dpia in incomplete|slice(0, 5) %}
                                 <li class="mb-2">
                                     <a href="{{ path('app_dpia_edit', {id: dpia.id}) }}">{{ dpia.referenceNumber }} - {{ dpia.title }}</a>
-                                    {% include '_components/_badge.html.twig' with { variant: 'warning', content: dpia.completenessPercentage ~ '%' } %}
+                                    {% include '_components/_badge.html.twig' with { variant: 'warning', content: dpia.completenessPercentage|fa_percent } %}
                                 </li>
                             {% endfor %}
                         </ul>

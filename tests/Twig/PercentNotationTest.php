@@ -36,6 +36,31 @@ final class PercentNotationTest extends TestCase
         self::assertSame([], $found, 'use |fa_percent instead of round/number_format plus a percent sign');
     }
 
+    /** #1831: "65.4%" on a German page — a value with a percent sign glued on by the template prints the raw number. */
+    #[Test]
+    public function noTemplateGluesAPercentSignOntoARawValue(): void
+    {
+        $found = [];
+        $root = \dirname(__DIR__, 2) . '/templates';
+        foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($root)) as $file) {
+            if (!str_ends_with((string) $file, '.twig')) {
+                continue;
+            }
+            $rel = substr((string) $file, \strlen($root) + 1);
+            if (\in_array($rel, self::EXEMPT, true)) {
+                continue;
+            }
+            foreach (file((string) $file) as $no => $line) {
+                // a CSS length in a style attribute is not text on the page
+                if (preg_match("/~\\s*' ?%'|\\}\\}\\s?%/", $line) && !preg_match('/[\\s"]--[\\w-]+:|width:/', $line)) {
+                    $found[] = $rel . ':' . ($no + 1);
+                }
+            }
+        }
+
+        self::assertSame([], $found, 'use |fa_percent instead of gluing a percent sign onto a value');
+    }
+
     /** Output that reads the same in every language: a chart series for a script, not a number on the page. */
     private const DECIMALS_FOR_SCRIPTS = ['compliance/mapping_quality/dashboard.html.twig'];
 

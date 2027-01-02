@@ -42,7 +42,7 @@
     </div>
     <div class="col-auto">
         {% set leverageRate = total_relationships > 0 ? (transitive_compliance / total_relationships * 100)|round : 0 %}
-        {{ _fa_feature_card.render({ label: 'compliance.stats.leverage_rate'|trans({}, 'compliance'), value: leverageRate ~ '%', variant: 'info' }) }}
+        {{ _fa_feature_card.render({ label: 'compliance.stats.leverage_rate'|trans({}, 'compliance'), value: leverageRate|fa_percent, variant: 'info' }) }}
     </div>
     <div class="col-auto">
         {{ _fa_feature_card.render({ label: 'compliance.stats.frameworks_leveraged'|trans({}, 'compliance'), value: frameworks_leveraged, variant: 'warning' }) }}

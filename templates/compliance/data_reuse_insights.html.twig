@@ -29,7 +29,7 @@
     </div>
     <div class="col-auto">
         {% set reuseRate = totalDataPoints > 0 ? (reusedDataPoints / totalDataPoints * 100)|round : 0 %}
-        {{ _fa_feature_card.render({ label: 'compliance.stats.reuse_rate'|trans({}, 'compliance'), value: reuseRate ~ '%', variant: 'primary' }) }}
+        {{ _fa_feature_card.render({ label: 'compliance.stats.reuse_rate'|trans({}, 'compliance'), value: reuseRate|fa_percent, variant: 'primary' }) }}
     </div>
     <div class="col-auto">
         {{ _fa_feature_card.render({ label: 'compliance.stats.effort_saved'|trans({}, 'compliance'), value: effortSavedHours ~ 'h', variant: 'primary' }) }}

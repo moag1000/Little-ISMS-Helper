@@ -120,7 +120,7 @@
                         <div class="col-6">
                             <div class="border rounded p-3 text-center">
                                 <div class="h3 mb-1 text-{{ ict_risk.treatment_rate >= 80 ? 'success' : (ict_risk.treatment_rate >= 60 ? 'warning' : 'danger') }}">
-                                    {{ ict_risk.ict_risks > 0 ? ict_risk.treatment_rate ~ '%' : 'dora.metric.no_data'|trans({}, 'dora') }}
+                                    {{ ict_risk.ict_risks > 0 ? ict_risk.treatment_rate|fa_percent : 'dora.metric.no_data'|trans({}, 'dora') }}
                                 </div>
                                 <small class="text-muted">{{ 'dora.metric.risk_treatment_rate'|trans }}</small>
                             </div>
@@ -192,7 +192,7 @@
                     </div>
                     <hr>
                     {% set reportingVariant = incidents.reporting_compliance_rate >= 80 ? 'success' : (incidents.reporting_compliance_rate >= 60 ? 'warning' : 'danger') %}
-                    {% set _body_html %}<strong>{{ 'dora.metric.4h_reporting'|trans }}:</strong> {{ (incidents.major_incidents > 0 ? incidents.reporting_compliance_rate ~ '%' : 'dora.metric.no_data'|trans) }}<small class="d-block">{{ 'dora.article_19_hint'|trans }}</small>{% endset %}
+                    {% set _body_html %}<strong>{{ 'dora.metric.4h_reporting'|trans }}:</strong> {{ (incidents.major_incidents > 0 ? incidents.reporting_compliance_rate|fa_percent : 'dora.metric.no_data'|trans) }}<small class="d-block">{{ 'dora.article_19_hint'|trans }}</small>{% endset %}
                     {{ _fa_alert.render({ variant: reportingVariant, class: 'mb-0 py-2', body: _body_html }) }}
                 {% endblock %}
             {% endembed %}
@@ -281,7 +281,7 @@
                         <div class="col-6">
                             <div class="border rounded p-3 text-center">
                                 <div class="h3 mb-1 text-{{ third_party.assessment_rate >= 80 ? 'success' : 'warning' }}">
-                                    {{ third_party.critical_providers > 0 ? third_party.assessment_rate ~ '%' : 'dora.metric.no_data'|trans({}, 'dora') }}
+                                    {{ third_party.critical_providers > 0 ? third_party.assessment_rate|fa_percent : 'dora.metric.no_data'|trans({}, 'dora') }}
                                 </div>
                                 <small class="text-muted">{{ 'dora.metric.assessment_rate'|trans }}</small>
                             </div>

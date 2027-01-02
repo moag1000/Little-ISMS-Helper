@@ -154,10 +154,10 @@
                                 <td class="fa-table__cell fa-table__cell--center">{{ cat.total_controls }}</td>
                                 <td class="fa-table__cell fa-table__cell--center text-success">{{ cat.implemented }}</td>
                                 <td class="fa-table__cell fa-table__cell--center">
-                                    {% include '_components/_badge.html.twig' with { variant: (cat.implementation_rate >= 80) ? 'success' : ((cat.implementation_rate >= 50) ? 'warning' : 'danger'), content: cat.implementation_rate ~ '%' } %}
+                                    {% include '_components/_badge.html.twig' with { variant: (cat.implementation_rate >= 80) ? 'success' : ((cat.implementation_rate >= 50) ? 'warning' : 'danger'), content: cat.implementation_rate|fa_percent } %}
                                 </td>
                                 <td class="fa-table__cell fa-table__cell--center">
-                                    {% include '_components/_badge.html.twig' with { variant: 'info', content: cat.average_effectiveness ~ '%' } %}
+                                    {% include '_components/_badge.html.twig' with { variant: 'info', content: cat.average_effectiveness|fa_percent } %}
                                 </td>
                                 <td class="fa-table__cell">
                                     {{ _fa_progress.render({ value: cat.implementation_rate, tone: 'success', showText: true }) }}

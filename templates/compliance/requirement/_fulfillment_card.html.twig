@@ -74,7 +74,7 @@
                 <li class="d-flex justify-content-between gap-2 py-1 border-bottom">
                     {% if row.type == 'control' %}
                         <a href="{{ path('app_soa_show', {id: row.id}) }}"><code>{{ row.ref }}</code> {{ row.label }}</a>
-                        <span class="text-nowrap">{{ row.applicable ? (row.value ~ ' %') : 'compliance.fulfillment_rule.why.excluded'|trans({}, 'compliance') }}</span>
+                        <span class="text-nowrap">{{ row.applicable ? (row.value|fa_percent) : 'compliance.fulfillment_rule.why.excluded'|trans({}, 'compliance') }}</span>
                     {% elseif row.type == 'mapping' %}
                         <a href="{{ path('app_compliance_requirement_show', {id: row.id}) }}"><code>{{ row.framework }} {{ row.ref }}</code> {{ row.label }}</a>
                         <span class="text-nowrap" title="{{ 'compliance.fulfillment_rule.why.mapping_formula'|trans({'%source%': row.source_value, '%mapping%': row.mapping_percentage}, 'compliance') }}">{{ row.value|fa_percent }}</span>

@@ -53,7 +53,7 @@
         {% set readiness = bc_plan.getReadinessScore() %}
         <div class="fa-drawer__kv">
             <span class="label">{{ 'bc_plans.table.readiness'|trans({}, 'bc_plans') }}</span>
-            <span>{% include '_components/_badge.html.twig' with { variant: readiness >= 80 ? 'success' : (readiness >= 60 ? 'warning' : 'danger'), content: readiness ~ '%' } %}</span>
+            <span>{% include '_components/_badge.html.twig' with { variant: readiness >= 80 ? 'success' : (readiness >= 60 ? 'warning' : 'danger'), content: readiness|fa_percent } %}</span>
         </div>
 
         {% if bc_plan.activationCriteria %}

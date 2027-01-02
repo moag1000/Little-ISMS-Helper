@@ -25,7 +25,7 @@
     <td><span class="{{ badge_status(bc_plan.status) }}">{{ ('bc_plans.status.' ~ bc_plan.status)|trans({}, 'bc_plans')|upper }}</span></td>
     <td>
         {% set readiness = bc_plan.getReadinessScore() %}
-        {% include '_components/_badge.html.twig' with { variant: readiness >= 80 ? 'success' : (readiness >= 60 ? 'warning' : 'danger'), content: readiness ~ '%' } %}
+        {% include '_components/_badge.html.twig' with { variant: readiness >= 80 ? 'success' : (readiness >= 60 ? 'warning' : 'danger'), content: readiness|fa_percent } %}
     </td>
     <td>{{ bc_plan.lastTested ? bc_plan.lastTested|fa_date : ('bc_plans.message.never'|trans({}, 'bc_plans')) }}</td>
     <td>

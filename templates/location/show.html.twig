@@ -82,7 +82,7 @@
             <span>{{ 'location.map.col.risk'|trans({}, 'locations') }}</span>
         </div>
         <div class="stat-item">
-            <strong>{{ _p.checksRate is not null ? _p.checksRate ~ ' %' : '—' }}</strong>
+            <strong>{{ _p.checksRate is not null ? _p.checksRate|fa_percent : '—' }}</strong>
             <span>{{ 'location.map.export.col.rate'|trans({}, 'locations') }}</span>
         </div>
     </div>

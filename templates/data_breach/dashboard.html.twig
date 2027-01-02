@@ -101,7 +101,7 @@
                                     {% include '_components/_badge.html.twig' with { variant: 'info', content: ('data_breach.dashboard.badge.pending'|trans({}, 'privacy')) } %}
                                     {{ 'data_breach.dashboard.action_msg.pending_subject'|trans({}, 'privacy') }}
                                 {% elseif item.type == 'incomplete' %}
-                                    {% include '_components/_badge.html.twig' with { variant: 'secondary', content: item.completeness ~ '%' } %}
+                                    {% include '_components/_badge.html.twig' with { variant: 'secondary', content: item.completeness|fa_percent } %}
                                     {{ 'data_breach.dashboard.action_msg.incomplete'|trans({}, 'privacy') }}
                                 {% endif %}
                             </p>

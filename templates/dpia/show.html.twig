@@ -49,7 +49,7 @@
             { label: 'dpia.show.field.conductor'|trans({}, 'privacy'), value: dpia.conductor ? dpia.conductor.firstName ~ ' ' ~ dpia.conductor.lastName : null },
             { label: 'show.status.next_review'|trans({}, 'messages'), value: dpia.nextReviewDate ? dpia.nextReviewDate|fa_date : null },
             { label: 'show.status.version'|trans({}, 'messages'), value: dpia.version },
-            { label: 'dpia.index.completeness'|trans({}, 'privacy'), value: dpia.completenessPercentage ~ '%' },
+            { label: 'dpia.index.completeness'|trans({}, 'privacy'), value: dpia.completenessPercentage|fa_percent },
         ],
         workflow: workflow_state(dpia),
     }) }}

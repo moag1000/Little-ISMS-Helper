@@ -118,7 +118,7 @@
                         <td>{{ e.control_id }}</td>
                         <td>{{ e.applicable ? 'Y' : 'N' }}</td>
                         <td>{{ e.status|default('—') }}</td>
-                        <td>{{ e.fulfillment_percentage|default(0) }}%</td>
+                        <td>{{ e.fulfillment_percentage|default(0)|fa_percent }}</td>
                         <td>{{ e.justification|default('')|length > 150 ? e.justification|default('')|slice(0, 150) ~ '…' : e.justification|default('') }}</td>
                     </tr>
                 {% endfor %}
@@ -143,7 +143,7 @@
                         <td>{{ r.framework }}</td>
                         <td>{{ r.requirement_id }}</td>
                         <td>{{ r.status|default('—') }}</td>
-                        <td>{{ r.fulfillment_percentage|default(0) }}%</td>
+                        <td>{{ r.fulfillment_percentage|default(0)|fa_percent }}</td>
                     </tr>
                 {% endfor %}
             </tbody>

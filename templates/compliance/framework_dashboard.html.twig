@@ -98,7 +98,7 @@
         </div>
         <div class="stat-item">
             <div class="stat-label">{{ 'compliance.label.time_savings'|trans({}, 'compliance') }}</div>
-            <div class="stat-value">{{ dashboard.data_reuse.total_days_saved|fa_number(1) }} {{ 'compliance.label.days'|trans({}, 'compliance') }}</div>
+            <div class="stat-value">{{ dashboard.data_reuse.total_days_saved|fa_number(1, null, true) }} {{ 'compliance.label.days'|trans({}, 'compliance') }}</div>
         </div>
     </div>
 
@@ -519,7 +519,7 @@
                         <div class="value-icon">💎</div>
                         <div class="value-content">
                             <h3>{{ dashboard.data_reuse.total_hours_saved|fa_number(1) }} {{ 'compliance.data_reuse.hours_saved'|trans({}, 'compliance') }}</h3>
-                            <p>{{ 'compliance.data_reuse.work_days'|trans({'%days%': dashboard.data_reuse.total_days_saved|fa_number(1)}, 'compliance') }}</p>
+                            <p>{{ 'compliance.data_reuse.work_days'|trans({'%days%': dashboard.data_reuse.total_days_saved|fa_number(1, null, true)}, 'compliance') }}</p>
                         </div>
                     </div>
                     <a href="{{ path('app_compliance_data_reuse', {id: framework.id}) }}" class="fa-cyber-btn fa-cyber-btn--primary">

@@ -18,7 +18,7 @@
             {% set completeness = pa.completenessPercentage %}
             {% include '_components/_badge.html.twig' with {
                 variant: completeness == 100 ? 'success' : (completeness >= 70 ? 'warning' : 'danger'),
-                content: completeness ~ '%'
+                content: completeness|fa_percent
             } %}
             {% if pa.processesSpecialCategories %}
                 {% include '_components/_badge.html.twig' with { variant: 'danger', content: 'processing_activity.badge.special_categories'|trans({}, 'privacy') } %}

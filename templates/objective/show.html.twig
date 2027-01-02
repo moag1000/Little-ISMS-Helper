@@ -38,7 +38,7 @@
         facts: [
             { label: 'show.status.owner'|trans({}, 'messages'), value: objective.effectiveResponsiblePerson },
             { label: 'show.status.target_date'|trans({}, 'messages'), value: objective.targetDate ? objective.targetDate|fa_date : null },
-            { label: 'show.status.progress'|trans({}, 'messages'), value: _pct ~ ' %' },
+            { label: 'show.status.progress'|trans({}, 'messages'), value: _pct|fa_percent },
             { label: 'objective.label.next_measurement'|trans({}, 'objective'), value: objective.nextMeasurementDue ? objective.nextMeasurementDue|fa_date : null },
         ],
         workflow: workflow_state(objective),

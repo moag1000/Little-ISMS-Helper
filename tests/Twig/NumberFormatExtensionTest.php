@@ -49,6 +49,14 @@ final class NumberFormatExtensionTest extends TestCase
     }
 
     #[Test]
+    public function aTrimmedNumberHasNoDecimalsWhenItIsWhole(): void
+    {
+        self::assertSame('0', $this->ext('de')->number(0.0, 1, null, true));
+        self::assertSame('2,5', $this->ext('de')->number(2.5, 1, null, true));
+        self::assertSame('0,0', $this->ext('de')->number(0.0, 1));
+    }
+
+    #[Test]
     public function noNumberIsAnEmptyTextNotZero(): void
     {
         self::assertSame('', $this->ext('de')->money(null));
