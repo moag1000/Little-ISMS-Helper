@@ -40,6 +40,12 @@ enum RegisterType: string
      * handbook advises starting the renewal at least a year before expiry (5.4.14.3), so the default review date is 24 months.
      */
     case TISAX_LABEL = 'tisax_label';
+    /**
+     * Elementary threats (G 0.1 to G 0.47) that are irrelevant for a target object, with the reason (BSI standard 200-3).
+     * One entry per threat and linked asset; the threat overview of the asset reads them, the review date brings the
+     * decision back regularly.
+     */
+    case BSI_THREAT_IRRELEVANT = 'bsi_threat_irrelevant';
 
     /** Optional entry fields, besides title, description, owner and review date. */
     public const array OPTIONAL_FIELDS = ['category', 'rating', 'reference', 'frequency', 'effectiveFrom'];
@@ -58,6 +64,7 @@ enum RegisterType: string
             self::MONITORING_SOURCE => 'ISO 27001 A.8.16 · NIS-2 Art. 21 (2) b',
             self::CRYPTO_OBJECT => 'ISO 27001 A.8.24 · NIS-2 Art. 21 (2) h · DORA Art. 9 (4) d',
             self::TISAX_LABEL => 'TISAX · ENX Participant Handbook 4.3.3 · 5.4.14',
+            self::BSI_THREAT_IRRELEVANT => 'BSI-Standard 200-3 · IT-Grundschutz',
         };
     }
 
@@ -80,6 +87,7 @@ enum RegisterType: string
             self::MONITORING_SOURCE => ['category', 'frequency', 'reference'],
             self::CRYPTO_OBJECT => ['category', 'rating', 'reference', 'effectiveFrom'],
             self::TISAX_LABEL => ['category', 'reference', 'effectiveFrom'],
+            self::BSI_THREAT_IRRELEVANT => ['category'],
         };
     }
 
@@ -93,6 +101,7 @@ enum RegisterType: string
     {
         return match ($this) {
             self::TISAX_LABEL => ['category', 'reference', 'effectiveFrom'],
+            self::BSI_THREAT_IRRELEVANT => ['category'],
             default => [],
         };
     }
@@ -120,6 +129,7 @@ enum RegisterType: string
             self::MONITORING_SOURCE => ['network', 'system', 'application', 'cloud', 'identity', 'physical', 'other'],
             self::CRYPTO_OBJECT => ['certificate', 'key', 'protocol', 'storage', 'library', 'hardware', 'other'],
             self::TISAX_LABEL => TisaxObjective::values(),
+            self::BSI_THREAT_IRRELEVANT => self::elementaryThreatKeys(),
             default => [],
         };
     }
@@ -127,7 +137,23 @@ enum RegisterType: string
     /** Module that must be active for the register to exist; null = always there. */
     public function requiredModule(): ?string
     {
-        return $this === self::TISAX_LABEL ? 'tisax' : null;
+        return match ($this) {
+            self::TISAX_LABEL => 'tisax',
+            self::BSI_THREAT_IRRELEVANT => 'bsi_grundschutz',
+            default => null,
+        };
+    }
+
+    /** Category value of an elementary threat ("G 0.5" → "g_0_5"); dots and blanks would break translation keys. */
+    public static function threatKey(string $threatId): string
+    {
+        return str_replace([' ', '.'], '_', strtolower($threatId));
+    }
+
+    /** @return list<string> category values G 0.1 to G 0.47 */
+    private static function elementaryThreatKeys(): array
+    {
+        return array_map(static fn (int $n): string => self::threatKey('G 0.' . $n), range(1, 47));
     }
 
     /** @return list<string> */
@@ -155,6 +181,7 @@ enum RegisterType: string
             self::MONITORING_SOURCE => ['asset', 'supplier', 'document'],
             self::CRYPTO_OBJECT => ['asset', 'supplier', 'document'],
             self::TISAX_LABEL => ['location', 'supplier', 'document'],
+            self::BSI_THREAT_IRRELEVANT => ['asset'],
         };
     }
 
@@ -195,6 +222,7 @@ enum RegisterType: string
             self::MONITORING_SOURCE => 'nav-activity',
             self::CRYPTO_OBJECT => 'ui-lock',
             self::TISAX_LABEL => 'compliance-shield',
+            self::BSI_THREAT_IRRELEVANT => 'compliance-shield',
         };
     }
 

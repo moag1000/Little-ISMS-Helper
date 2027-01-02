@@ -291,6 +291,68 @@ register:
                 proto_events: 'Proto events (AL 2)'
                 data: 'Data (AL 2)'
                 special_data: 'Special data (AL 3)'
+        bsi_threat_irrelevant:
+            title: Irrelevant threats (BSI 200-3)
+            purpose: Elementary threats that do not apply to a target object, with the reason. The object's threat overview shows them as "Irrelevant" instead of "Not assessed". The decision is reviewed regularly because surroundings and object change.
+            new: Record threat as irrelevant
+            empty: No threat recorded as irrelevant.
+            field:
+                title: Title
+                description: Why the threat does not apply to the target object
+                owner: Decided by
+                category: Threat
+            help:
+                category: Link the target object below under "Assets". A threat without a linked object has no effect.
+            category:
+                g_0_1: 'G 0.1 Fire'
+                g_0_2: 'G 0.2 Unfavorable climatic conditions'
+                g_0_3: 'G 0.3 Water'
+                g_0_4: 'G 0.4 Pollution, dust, corrosion'
+                g_0_5: 'G 0.5 Natural disasters'
+                g_0_6: 'G 0.6 Disasters in the environment'
+                g_0_7: 'G 0.7 Major events in the environment'
+                g_0_8: 'G 0.8 Power supply failure'
+                g_0_9: 'G 0.9 Communication network failure'
+                g_0_10: 'G 0.10 Supply network failure'
+                g_0_11: 'G 0.11 Service provider failure'
+                g_0_12: 'G 0.12 Electromagnetic interference'
+                g_0_13: 'G 0.13 Interception of compromising emanations'
+                g_0_14: 'G 0.14 Espionage'
+                g_0_15: 'G 0.15 Eavesdropping'
+                g_0_16: 'G 0.16 Theft of devices'
+                g_0_17: 'G 0.17 Loss of devices'
+                g_0_18: 'G 0.18 Faulty planning or lack of adaptation'
+                g_0_19: 'G 0.19 Disclosure of sensitive information'
+                g_0_20: 'G 0.20 Information from unreliable source'
+                g_0_21: 'G 0.21 Manipulation of hardware or software'
+                g_0_22: 'G 0.22 Manipulation of information'
+                g_0_23: 'G 0.23 Unauthorized intrusion into IT systems'
+                g_0_24: 'G 0.24 Destruction of devices or media'
+                g_0_25: 'G 0.25 Failure of devices or systems'
+                g_0_26: 'G 0.26 Malfunction of devices or systems'
+                g_0_27: 'G 0.27 Resource shortage'
+                g_0_28: 'G 0.28 Software vulnerabilities'
+                g_0_29: 'G 0.29 Violation of laws or regulations'
+                g_0_30: 'G 0.30 Unauthorized use'
+                g_0_31: 'G 0.31 Incorrect usage'
+                g_0_32: 'G 0.32 Abuse of permissions'
+                g_0_33: 'G 0.33 Personnel loss'
+                g_0_34: 'G 0.34 Attack'
+                g_0_35: 'G 0.35 Coercion, blackmail, corruption'
+                g_0_36: 'G 0.36 Identity theft'
+                g_0_37: 'G 0.37 Repudiation'
+                g_0_38: 'G 0.38 Abuse of personal data'
+                g_0_39: 'G 0.39 Malware'
+                g_0_40: 'G 0.40 Denial of Service'
+                g_0_41: 'G 0.41 Sabotage'
+                g_0_42: 'G 0.42 Social Engineering'
+                g_0_43: 'G 0.43 Message injection'
+                g_0_44: 'G 0.44 Unauthorized physical access'
+                g_0_45: 'G 0.45 Data loss'
+                g_0_46: 'G 0.46 Integrity loss'
+                g_0_47: 'G 0.47 Harmful side effects of IT attacks'
+    prefill:
+        irrelevant_title: '%threat% is irrelevant for %name%'
     field:
         frequency: Frequency
         next_date: Next date

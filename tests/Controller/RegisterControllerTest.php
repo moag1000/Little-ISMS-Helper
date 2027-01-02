@@ -204,7 +204,7 @@ final class RegisterControllerTest extends WebTestCase
     public function managerOpensEveryRegisterForm(): void
     {
         $tenant = $this->tenant();
-        $tenant->setActiveModules([...static::getContainer()->get(\App\Service\ModuleConfigurationService::class)->getInstanceDefaultModules(), 'tisax']);
+        $tenant->setActiveModules([...static::getContainer()->get(\App\Service\ModuleConfigurationService::class)->getInstanceDefaultModules(), 'tisax', 'bsi_grundschutz']);
         $manager = $this->user($tenant, ['ROLE_MANAGER']);
         $this->em->flush();
         $this->client->loginUser($manager);

@@ -241,8 +241,15 @@ BSI-Wortlaut (der steht unter CC BY-SA und wird nicht kopiert) und damit nicht a
 - **Seite** `/bsi-grundschutz-gefaehrdungen` (Manager): Liste der aktiven Assets mit der Zahl bewerteter Gefaehrdungen;
   `?asset=<id>` zeigt die 47 Gefaehrdungen mit dem Risiko, das sie bewertet, oder „Nicht bewertet“ mit dem Link
   „Risiko anlegen“. Der Link oeffnet das Risikoformular vorbelegt (`?fromAsset=…&fromElementaryThreat=…`, `RecordPrefill`).
-- **Offen:** Ob eine Gefaehrdung fuer ein Objekt unerheblich ist, wird nicht als eigene Entscheidung gespeichert; sie
-  bleibt „Nicht bewertet“, bis ein Risiko sie benennt (dort mit Begruendung und Annahme).
+- **Unerheblich = ein Registereintrag.** Dass eine Gefaehrdung fuer ein Objekt nicht relevant ist, entscheidet eine Person und haelt es
+  im Register „Unerhebliche Gefaehrdungen“ fest (`bsi_threat_irrelevant`, das eine generische Register-Muster, Modul `bsi_grundschutz`):
+  Gefaehrdung (Auswahl G 0.1 bis G 0.47), verknuepftes Zielobjekt, Begruendung, verantwortliche Person und Wiedervorlage (Vorgabe 12 Monate,
+  ueber die Fristquelle der Register). Der Link „Als unerheblich festhalten“ auf der Objektseite oeffnet das Formular vorbelegt
+  (`?asset=…&threat=…`, `RecordPrefill`). Die Objektseite zeigt dann „Unerheblich“ statt „Nicht bewertet“ und zaehlt es getrennt;
+  nennt ein Risiko die Gefaehrdung, gilt das Risiko. Ein Eintrag ohne verknuepftes Objekt wirkt nirgends. Die Stufen des Standards werden nicht nachgebildet.
+- **Schutzbedarf.** Die Objektseite zeigt den eingetragenen Schutzbedarf (Vertraulichkeit, Integritaet, Verfuegbarkeit) des Objekts neben den Gefaehrdungen;
+  es gibt keine Zuordnung „Gefaehrdung → betroffener Grundwert“. Die Liste des BSI (`basethreats.csv`, gelesen 2027-01-02) fuehrt je Gefaehrdung nur Nummer,
+  Begriff und Definition, keine Grundwerte; eine eigene Zuordnung wuerde als Aussage des BSI gelesen und haelt am Primaertext nicht. Sie bleibt Sache der Bewertung im Risiko.
 
 ---
 
