@@ -83,6 +83,7 @@ class ComplianceFramework
     public const LIFECYCLE_DRAFT = 'draft';
 
     #[ORM\Column(length: 20)]
+    #[Assert\Choice(choices: [self::LIFECYCLE_ACTIVE, self::LIFECYCLE_DEPRECATED, self::LIFECYCLE_SUPERSEDED, self::LIFECYCLE_DRAFT])]
     private string $lifecycleState = self::LIFECYCLE_ACTIVE;
 
     /**

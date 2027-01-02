@@ -156,6 +156,7 @@ class Tenant
     public const BSI_PHASE_CONTINUOUS = 'continuous';
 
     #[ORM\Column(length: 20, nullable: true)]
+    #[Assert\Choice(choices: [self::BSI_PHASE_INITIATION, self::BSI_PHASE_ANALYSIS, self::BSI_PHASE_CONCEPT, self::BSI_PHASE_IMPLEMENTATION, self::BSI_PHASE_CONTINUOUS])]
     private ?string $bsiPhase = null;
 
     /**
@@ -163,6 +164,7 @@ class Tenant
      * basis | standard (default) | kern — the Vorgehensweise chosen, not the AbsicherungsStufe requirement tier.
      */
     #[ORM\Column(length: 20, options: ['default' => 'standard'])]
+    #[Assert\Choice(choices: ['basis', 'standard', 'kern'])]
     private string $bsiAssuranceLevel = 'standard';
 
     /**

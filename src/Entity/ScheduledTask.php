@@ -9,6 +9,7 @@ use DateTime;
 use DateTimeInterface;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 use DateTimeImmutable;
 
 /**
@@ -63,6 +64,7 @@ class ScheduledTask
     private ?string $lastOutput = null;
 
     #[ORM\Column(length: 20, nullable: true)]
+    #[Assert\Choice(choices: ['success', 'failed', 'running'])]
     private ?string $lastStatus = null; // success, failed, running
 
     #[ORM\Column]

@@ -77,6 +77,7 @@ class MappingGapItem implements SharedTenantRowsInterface
      * Priority of addressing this gap
      */
     #[ORM\Column(length: 20)]
+    #[Assert\Choice(choices: ['critical', 'high', 'medium', 'low'])]
     private string $priority = 'medium'; // critical, high, medium, low
 
     /**

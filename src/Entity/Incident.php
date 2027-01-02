@@ -491,14 +491,14 @@ class Incident
 
     /**
      * String-based status accessor for Symfony Workflow marking_store compatibility.
-     * The Workflow component calls setStatusValue(string) — this bridge coerces
-     * the string back to the typed IncidentStatus enum.
+     * The Workflow component calls setStatusValue(string); it coerces to IncidentStatus.
      */
     public function getStatusValue(): string
     {
         return $this->status->value ?? IncidentStatus::Reported->value;
     }
 
+    #[OnlyCalledFrom(preset: OnlyCalledFrom::LIFECYCLE)]
     public function setStatusValue(string $statusValue): static
     {
         $this->status = IncidentStatus::from($statusValue);
