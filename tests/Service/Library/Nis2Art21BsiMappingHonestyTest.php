@@ -122,11 +122,8 @@ final class Nis2Art21BsiMappingHonestyTest extends TestCase
     /** @return iterable<string, array{string}> */
     public static function cleanedLibraries(): iterable
     {
-        foreach (['nis2-art21_to_bsi-it-grundschutz_v1.0', 'bsi-it-grundschutz_to_nis2-art21_v1.0', 'bsi-it-grundschutz_to_iso27001-2022_v1.0',
-            'iso27001-2022_to_bsi-it-grundschutz_v1.0', 'bsi-it-grundschutz_to_bsi-c5-2020_v1.0', 'bsi-c5-2020_to_bsi-it-grundschutz_v1.0',
-            'iso27001-2022_to_bsi-grundschutz-2024_v2.0', 'bsi-grundschutz-2024_to_tisax_v1.0', 'bsi-c5-2026_to_nis2-art21_v1.0',
-            'nis2-art21_to_bsi-c5-2026_v1.0'] as $f) {
-            yield $f => [$f . '.yaml'];
+        foreach (glob(self::DIR . '*.yaml') ?: [] as $path) {
+            yield basename($path) => [basename($path)];
         }
     }
 
@@ -134,9 +131,11 @@ final class Nis2Art21BsiMappingHonestyTest extends TestCase
     #[DataProvider('cleanedLibraries')]
     public function stateHistoryClaimsNoReviewNobodyRecorded(string $file): void
     {
-        foreach ($this->load($file)['library']['lifecycle']['state_history'] ?? [] as $step) {
+        $history = $this->load($file)['library']['lifecycle']['state_history'] ?? [];
+        self::assertIsArray($history);
+        foreach ($history as $step) {
             self::assertNotContains($step['state'], ['review', 'approved'], 'no recorded review behind this library');
-            self::assertSame('maintainer', $step['actor']);
+            self::assertNotContains($step['actor'], ['reviewer-2', 'ciso-signoff', 'compliance-signoff'], 'invented sign-off actor');
         }
     }
 }

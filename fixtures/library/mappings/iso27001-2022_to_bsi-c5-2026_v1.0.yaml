@@ -42,7 +42,7 @@ library:
     state: 'published'
     state_history:
       - { state: 'draft',     date: '2026-05-06', actor: 'maintainer' }
-      - { state: 'published', date: '2026-05-06', actor: 'ciso-signoff' }
+      - { state: 'published', date: '2026-05-06', actor: 'maintainer' }
 
 mappings:
   # ===== A.5 Organisational Controls =====

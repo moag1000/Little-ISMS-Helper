@@ -72,7 +72,7 @@ library:
     state: 'published'
     state_history:
       - { state: 'draft',     date: '2026-05-06', actor: 'maintainer' }
-      - { state: 'published', date: '2026-05-06', actor: 'compliance-signoff' }
+      - { state: 'published', date: '2026-05-06', actor: 'maintainer' }
 
 mappings:
   # ===== Cloud-spezifische CLD.*-Controls (ISO 27017 Annex) =====
