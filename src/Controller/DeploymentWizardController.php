@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
-use RuntimeException;
 use App\Form\AdminUserType;
 use App\Form\ComplianceFrameworkSelectionType;
 use App\Form\DatabaseConfigurationType;
@@ -15,12 +14,11 @@ use App\Repository\TenantRepository;
 use App\Security\SetupAccessChecker;
 use App\Service\ComplianceFrameworkLoaderService;
 use App\Service\FrameworkApplicabilityService;
-use App\Service\DatabaseTestService;
 use App\Service\DataImportService;
 use App\Service\EnvironmentWriter;
 use App\Service\ModuleConfigurationService;
-use App\Service\Setup\DatabaseProvisioner;
 use App\Service\Setup\SetupConsoleRunner;
+use App\Service\Setup\SetupDatabaseConfigurator;
 use App\Service\Setup\SetupDatabaseDefaultsResolver;
 use App\Service\Setup\SetupFreshSchemaJob;
 use App\Service\Setup\SetupIndustryPresetService;
@@ -54,13 +52,11 @@ class DeploymentWizardController extends AbstractController
         private readonly TranslatorInterface $translator,
         private readonly SetupAccessChecker $setupAccessChecker,
         private readonly EnvironmentWriter $environmentWriter,
-        private readonly DatabaseTestService $databaseTestService,
         private readonly ComplianceFrameworkLoaderService $complianceFrameworkLoaderService,
         private readonly TenantRepository $tenantRepository,
         private readonly FrameworkApplicabilityService $applicabilityService,
         private readonly SetupJobStatusService $setupJobStatusService,
         private readonly SetupIndustryPresetService $industryPresetService,
-        private readonly DatabaseProvisioner $databaseProvisioner,
         private readonly SetupConsoleRunner $setupConsoleRunner,
         private readonly SetupRecommendationEngine $recommendationEngine,
         private readonly SetupTenantBootstrapper $tenantBootstrapper,
@@ -69,6 +65,7 @@ class DeploymentWizardController extends AbstractController
         private readonly SetupOrphanRepairService $orphanRepairService,
         private readonly SetupBackupRestoreJob $backupRestoreJob,
         private readonly SetupFreshSchemaJob $freshSchemaJob,
+        private readonly SetupDatabaseConfigurator $databaseConfigurator,
     ) {
     }
     /**
@@ -176,89 +173,27 @@ class DeploymentWizardController extends AbstractController
         }
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $config = $form->getData();
+            $outcome = $this->databaseConfigurator->apply($form->getData(), $isDockerStandalone);
 
-            // For Docker standalone: If password is empty, use the auto-generated one
-            if ($isDockerStandalone && empty($config['password'])) {
-                $config['password'] = $this->databaseProvisioner->getDockerMysqlPassword();
+            foreach ($outcome['flashes'] as [$type, $message]) {
+                $this->addFlash($type, $message);
             }
-
-            // For Docker standalone: Default to Unix socket if not explicitly set
-            if ($isDockerStandalone && empty($config['unixSocket'])) {
-                $config['unixSocket'] = '/run/mysqld/mysqld.sock';
+            if ($outcome['testResult'] !== null) {
+                $session->set('setup_db_test_result', $outcome['testResult']);
             }
-
-            // Test database connection
-            $testResult = $this->databaseTestService->testConnection($config);
-
-            if ($testResult['success']) {
-                // Check for existing tables (warn user)
-                $existingTables = $this->databaseTestService->checkExistingTables($config);
-                if ($existingTables['has_tables']) {
-                    $this->addFlash('warning', $this->translator->trans('setup.database.existing_tables', [
-                        '%count%' => $existingTables['count'],
-                        '%tables%' => implode(', ', array_slice($existingTables['tables'], 0, 5)),
-                    ], 'messages'));
-                }
-
-                // Test passed - save configuration
-                try {
-                    // Ensure APP_SECRET exists
-                    $this->environmentWriter->ensureAppSecret();
-
-                    // Write database configuration
-                    $this->environmentWriter->writeDatabaseConfig($config);
-
-                    // Create database if needed
-                    if ($testResult['create_needed'] ?? false) {
-                        $createResult = $this->databaseTestService->createDatabaseIfNotExists($config);
-
-                        if (!$createResult['success']) {
-                            $this->addFlash('error', $createResult['message']);
-                            $session->set('setup_db_test_result', $testResult);
-                            return $this->redirectToRoute('setup_step2_database_config');
-                        }
-                    }
-
-                    // Store in session for later use (especially in step2)
-                    $session->set('setup_database_configured', true);
-                    $session->set('setup_db_type', $config['type']);
-                    $session->set('setup_db_host', $config['host']);
-                    $session->set('setup_db_port', $config['port']);
-                    $session->set('setup_db_name', $config['name']);
-                    $session->set('setup_db_user', $config['user']);
-                    $session->set('setup_db_password', $config['password']);
-                    $session->set('setup_db_socket', $config['unixSocket'] ?? null);
-
-                    // Clear form data from session (success - no need to preserve)
-                    $session->remove('setup_step1_form_data');
-
-                    $this->addFlash('success', $this->translator->trans('setup.database.config_saved', [], 'messages'));
-
-                    return $this->redirectToRoute('setup_step3_restore_backup');
-                } catch (RuntimeException $e) {
-                    // File system errors (permissions, disk full, etc.)
-                    if (str_contains($e->getMessage(), 'Failed to write') || str_contains($e->getMessage(), 'Failed to rename')) {
-                        $this->addFlash('error', $this->translator->trans('setup.database.write_failed', [
-                            '%error%' => $e->getMessage(),
-                            '%hint%' => 'Please check file permissions for .env.local and ensure sufficient disk space.'
-                        ], 'messages'));
-                    } else {
-                        $this->addFlash('error', $this->translator->trans('setup.database.config_failed', [], 'messages') . ': ' . $e->getMessage());
-                    }
-                    // Redirect to same page to show error (Turbo compatibility)
-                    return $this->redirectToRoute('setup_step2_database_config');
-                } catch (\Throwable $e) {
-                    $this->addFlash('error', $this->translator->trans('setup.database.config_failed', [], 'messages') . ': ' . $e->getMessage());
-                    // Redirect to same page to show error (Turbo compatibility)
-                    return $this->redirectToRoute('setup_step2_database_config');
-                }
-            } else {
-                // Test failed - store result in session and redirect (Turbo compatibility)
-                $session->set('setup_db_test_result', $testResult);
-                $this->addFlash('error', $testResult['message'] ?? $this->translator->trans('setup.database.test_failed', [], 'messages'));
+            if (!$outcome['success']) {
+                // Redirect to same page to show error (Turbo compatibility)
                 return $this->redirectToRoute('setup_step2_database_config');
             }
+
+            // Store in session for later use (especially in step 3)
+            foreach ($outcome['session'] as $key => $value) {
+                $session->set($key, $value);
+            }
+            // Clear form data from session (success - no need to preserve)
+            $session->remove('setup_step1_form_data');
+
+            return $this->redirectToRoute('setup_step3_restore_backup');
         }
 
         // Pass Docker-specific data to template
