@@ -14,13 +14,15 @@
 {% if wf.id is defined and wf.id %}
     {% import '_components/_status_pill.html.twig' as _pill %}
     {% set _stuck = wf.stuck|default(false) %}
-    <a href="{{ path('app_workflow_instance_show', {id: wf.id}) }}" class="text-decoration-none" data-testid="list-workflow-pill"
+    {# the run opens only for those the approval chain names; everybody else sees the state as text #}
+    {% set _tag = can_open_workflow(wf.id) ? 'a' : 'span' %}
+    <{{ _tag }}{% if _tag == 'a' %} href="{{ path('app_workflow_instance_show', {id: wf.id}) }}"{% endif %} class="text-decoration-none" data-testid="list-workflow-pill"
        title="{{ wf.step_name ? wf.step_name|workflow_step_label : wf.title|default('') }}{% if wf.due_date|default(null) %} · {{ wf.due_date|fa_day }}{% endif %}">
         {{- _pill.render(
             (_stuck ? 'ui.list_workflow.overdue' : 'ui.list_workflow.running')|trans({}, 'ui'),
             _stuck ? 'danger' : 'primary',
             {size: 'sm'}
         ) -}}
-    </a>
+    </{{ _tag }}>
 {% endif %}
 {% endmacro %}
