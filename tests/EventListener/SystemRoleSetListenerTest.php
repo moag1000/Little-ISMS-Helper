@@ -102,6 +102,22 @@ final class SystemRoleSetListenerTest extends KernelTestCase
     }
 
     #[Test]
+    public function aDeactivatedAccountWithoutRoleGetsNoSet(): void
+    {
+        // An erased account stores no role and is switched off: it must not get rights back.
+        $this->system('ROLE_USER');
+        $this->em->flush();
+        $account = (new User())->setEmail('sets_' . $this->uid . '@example.com')->setFirstName('S')->setLastName('T')->setIsActive(false);
+        $this->em->persist($account);
+        $this->em->flush();
+        $this->em->clear();
+
+        $loaded = $this->em->getRepository(User::class)->findOneBy(['email' => 'sets_' . $this->uid . '@example.com']);
+        self::assertInstanceOf(User::class, $loaded);
+        self::assertNotContains('ROLE_USER', $this->setNames($loaded));
+    }
+
+    #[Test]
     public function changingTheRoleSwapsTheSetAndLeavesHoldingRolesAlone(): void
     {
         $user = (new User())->setEmail('sets_' . $this->uid . '@example.com')->setFirstName('S')->setLastName('T')->setRoles(['ROLE_MANAGER'])->setIsActive(true);

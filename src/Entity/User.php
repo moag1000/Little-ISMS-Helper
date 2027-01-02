@@ -364,14 +364,15 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     /**
      * The role choice of the account: the stored roles, and ROLE_USER for an account that stores none
-     * (accounts created by an external sign-in store none; effectively they are plain users). The permission
+     * (accounts created by an external sign-in store none; effectively they are plain users). A deactivated account
+     * (an erased one stores none, too) never counts as one. The permission
      * set of a system role follows this choice (SystemRoleSetListener, SystemRoleRepair).
      *
      * @return list<string>
      */
     public function getRoleChoice(): array
     {
-        return $this->roles === [] ? ['ROLE_USER'] : $this->roles;
+        return $this->roles === [] && $this->isActive ? ['ROLE_USER'] : $this->roles;
     }
 
     /**
