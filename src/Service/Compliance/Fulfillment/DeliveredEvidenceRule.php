@@ -13,6 +13,8 @@ use App\Repository\ComplianceRequirementFulfillmentRepository;
 use App\Service\Evidence\DeliveredEvidenceSource;
 use App\Service\Suggestion\Kind\EvidenceOfferKind;
 use DateTimeImmutable;
+use Psr\Container\ContainerInterface;
+use Symfony\Component\DependencyInjection\Attribute\AutowireLocator;
 use Symfony\Contracts\Service\ResetInterface;
 
 /**
@@ -34,7 +36,9 @@ class DeliveredEvidenceRule implements ResetInterface
     private array $deviations = [];
 
     public function __construct(
-        private readonly DeliveredEvidenceSource $source,
+        /** Reached through a locator: the source needs the module switches, which must not be built with every engine. */
+        #[AutowireLocator([DeliveredEvidenceSource::class])]
+        private readonly ContainerInterface $sources,
         private readonly ComplianceRequirementFulfillmentRepository $fulfillments,
     ) {
     }
@@ -97,7 +101,7 @@ class DeliveredEvidenceRule implements ResetInterface
         $since = new DateTimeImmutable(sprintf('-%d months', EvidenceOfferKind::VALIDITY_MONTHS));
         $map = ['controls' => [], 'requirements' => []];
         $rowSuggestions = [];
-        foreach ($this->source->findOpen($tenant) as $suggestion) {
+        foreach ($this->sources->get(DeliveredEvidenceSource::class)->findOpen($tenant) as $suggestion) {
             $observed = DateTimeImmutable::createFromFormat('!Y-m-d', (string) ($suggestion->getPayload()['observed_at'] ?? ''));
             if (($suggestion->getPayload()['result'] ?? null) !== 'deviation' || $suggestion->getSubjectId() === null
                 || !$observed instanceof DateTimeImmutable || $observed < $since) {

@@ -128,7 +128,9 @@ final class DeliveredEvidenceRuleTest extends TestCase
             $modules,
         );
 
-        return new DeliveredEvidenceRule($source, $fulfillments ?? $this->createStub(ComplianceRequirementFulfillmentRepository::class));
+        $locator = new \Symfony\Component\DependencyInjection\ServiceLocator([DeliveredEvidenceSource::class => static fn (): DeliveredEvidenceSource => $source]);
+
+        return new DeliveredEvidenceRule($locator, $fulfillments ?? $this->createStub(ComplianceRequirementFulfillmentRepository::class));
     }
 
     private function controls(int $value): FulfillmentDerivation
