@@ -219,7 +219,7 @@ scope; first due one month later) and hides rows whose module is off.
 30 days lead, `ownsRecurrence`). "Erledigt" (`/recurring-duties/{id}/done`, the
 responsible person or a manager) stores date, evidence document and note and
 moves `nextDueAt` by the interval; managers set interval, owner and due date
-per organisation. Both are audit-logged. Duties with a date on a record get a
+per organisation. Both are audit-logged. A duty tied to a window of the authority (`RecurringDutyCatalog::ANCHORS`: the DORA register, 30 March) keeps that date: it is seeded on the coming window end, "done" moves it to the window end of the next year, and the interval is ignored. Marking the register submitted completes it. Duties with a date on a record get a
 normal source instead — a catalogue entry for them would remind twice.
 
 Cadence words stored on records (`AuditProgram.frequency`,

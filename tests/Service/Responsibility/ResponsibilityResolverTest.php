@@ -84,6 +84,18 @@ final class ResponsibilityResolverTest extends TestCase
     }
 
     #[Test]
+    public function aDeputyWithAReadOnlyRoleIsJoinedByWhoMayAct(): void
+    {
+        $auditor = $this->user('auditor', ['ROLE_AUDITOR']);
+        $deputy = (new Person())->setLinkedUser($auditor);
+
+        self::assertSame([$auditor, $this->isb], $this->resolver()->resolve(
+            Responsibility::holders($this->inactive)->withDeputies($deputy)->orRoles('ROLE_ISB'),
+            $this->tenant,
+        ), 'a reviewer as deputy sees the duty, the role circle can act on it');
+    }
+
+    #[Test]
     public function roleFallbackUsesHierarchyButNotMereAdminInheritance(): void
     {
         $users = $this->resolver()->resolve(Responsibility::roles('ROLE_ISB', 'ROLE_CISO'), $this->tenant);

@@ -45,13 +45,11 @@ automatically appends `AND e.tenant_id = :tenantId` to every query when a tenant
 
 Key implementation artefacts:
 
-- `src/Entity/Trait/TenantAwareTrait.php` — reusable trait that adds the `tenant_id` field,
-  `getTenant()`, and `setTenant()` methods.
+- Each tenant-owned entity declares the `tenant` relation itself (`getTenant()` / `setTenant()`); there is no shared `TenantAwareTrait`.
 - `src/Service/TenantContext.php` — singleton service; exposes `setTenant()`, `getTenant()`,
   `disable()`, `enable()`.
 - `src/Doctrine/TenantFilter.php` — Doctrine SQL filter registered in `config/packages/doctrine.yaml`.
-- `src/Security/Voter/TenantIsolationVoter.php` — secondary guard: any `EDIT`/`DELETE` voter
-  call verifies `entity->getTenant() === currentTenant` even if the filter is momentarily disabled.
+- `src/Security/Voter/ApiTenantVoter.php` and `src/Security/Voter/TenantScopedAdminVoter.php` — secondary guards for API and admin access, independent of the SQL filter.
 
 ---
 
@@ -75,7 +73,7 @@ Key implementation artefacts:
 - **Bloated schema:** Every table carries an extra INT column and index. For 78 entities this adds
   ~150 index pages to the B-tree. Acceptable at current scale (< 100 tenants per instance).
 - **Cascade complexity:** Deleting a tenant requires cascading deletes across all 78 entity tables
-  in dependency order — see `src/Service/TenantDeletionService.php`.
+  in dependency order (there is no dedicated `TenantDeletionService`).
 - **Testing discipline required:** Tests that create entities must call `setTenant()` or use the
   `TenantAwareTestTrait` helper fixture; otherwise PHPUnit fails with a NOT NULL constraint.
 
@@ -92,7 +90,7 @@ documented in ADR `docs/decisions/2026-05-27-tenant-organization-terminology.md`
 ## Security Checklist (from CLAUDE.md)
 
 Every new entity MUST satisfy:
-- [ ] `use TenantAwareTrait;` in entity class
+- [ ] `tenant` relation (`getTenant()` / `setTenant()`) on the entity class
 - [ ] `tenant_id` NOT NULL constraint in migration
 - [ ] Foreign key `REFERENCES tenant(id) ON DELETE CASCADE`
 - [ ] `isTransactional(): false` in migration (DDL implicit commit)
@@ -101,7 +99,6 @@ Every new entity MUST satisfy:
 
 ## References
 
-- `src/Entity/Trait/TenantAwareTrait.php`
 - `src/Service/TenantContext.php`
 - `src/Doctrine/TenantFilter.php`
 - `config/packages/doctrine.yaml` — filter registration

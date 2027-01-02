@@ -10,6 +10,7 @@ use App\Enum\ManagementReviewStatus;
 use App\Repository\ManagementReviewRepository;
 use App\Service\Deadline\DeadlineProfile;
 use App\Service\Deadline\DeadlineSource;
+use App\Service\Deadline\PreloadsPeople;
 use App\Service\Deadline\RecordLink;
 use App\Service\Responsibility\Responsibility;
 use DateTimeImmutable;
@@ -23,7 +24,7 @@ use DateTimeInterface;
  * a class rather than an entry in config/deadline_types.yaml; the planned review
  * itself is {@see \App\Service\Planning\Source\Adapter\ManagementReviewAdapter}.
  */
-final class ManagementReviewFollowUpSource implements DeadlineSource
+final class ManagementReviewFollowUpSource implements DeadlineSource, PreloadsPeople
 {
     public function __construct(
         private readonly ManagementReviewRepository $reviews,
@@ -91,12 +92,19 @@ final class ManagementReviewFollowUpSource implements DeadlineSource
         return $item instanceof ManagementReview && $item->getStatus() === ManagementReviewStatus::Completed->value;
     }
 
+    /** @return list<string> */
+    public function peopleCollections(): array
+    {
+        return ['reviewedByDeputyPersons'];
+    }
+
     public function responsibleOf(object $item): Responsibility
     {
         assert($item instanceof ManagementReview);
 
         // The ISB prepares the review; top management holds it (9.3.1) and is told.
         return Responsibility::holders($item->getReviewedBy(), $item->getReviewedByPerson())
+            ->withDeputies(...$item->getReviewedByDeputyPersons())
             ->orRoles('ROLE_ISB', 'ROLE_CISO')
             ->alsoInform('ROLE_TOP_MGMT');
     }
