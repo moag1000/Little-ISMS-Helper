@@ -325,7 +325,6 @@ reauth.action.confirm_sso	1
 recurring_duty.duty	6
 recurring_duty.role	1
 register	1
-register.cbom.error	1
 register.crypto.basis	1
 register.crypto.family	3
 register.crypto.family_help	2

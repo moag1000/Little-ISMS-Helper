@@ -44,22 +44,22 @@ final class CbomReader
     public function read(string $json): CbomResult
     {
         if (strlen($json) > self::MAX_BYTES) {
-            throw new CbomException('too_large');
+            throw new CbomException(CbomException::TOO_LARGE);
         }
         try {
             $document = json_decode($json, true, self::MAX_DEPTH, JSON_THROW_ON_ERROR);
         } catch (JsonException) {
-            throw new CbomException('not_json');
+            throw new CbomException(CbomException::NOT_JSON);
         }
         if (!is_array($document) || ($document['bomFormat'] ?? null) !== 'CycloneDX' || !is_array($document['components'] ?? null)) {
-            throw new CbomException('not_cyclonedx');
+            throw new CbomException(CbomException::NOT_CYCLONEDX);
         }
 
         $this->byRef = [];
         $this->flat = [];
         $this->collect($document['components'], 0);
         if (count($this->flat) > self::MAX_COMPONENTS) {
-            throw new CbomException('too_many');
+            throw new CbomException(CbomException::TOO_MANY);
         }
 
         $proposals = [];

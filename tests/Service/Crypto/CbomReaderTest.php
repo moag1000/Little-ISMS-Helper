@@ -79,13 +79,13 @@ final class CbomReaderTest extends TestCase
     /** @return iterable<string, array{string, string}> */
     public static function badFiles(): iterable
     {
-        yield 'no json' => ['not json', 'not_json'];
-        yield 'other format' => ['{"bomFormat": "SPDX", "components": []}', 'not_cyclonedx'];
-        yield 'no components' => ['{"bomFormat": "CycloneDX"}', 'not_cyclonedx'];
-        yield 'too large' => [str_repeat(' ', CbomReader::MAX_BYTES + 1), 'too_large'];
+        yield 'no json' => ['not json', CbomException::NOT_JSON];
+        yield 'other format' => ['{"bomFormat": "SPDX", "components": []}', CbomException::NOT_CYCLONEDX];
+        yield 'no components' => ['{"bomFormat": "CycloneDX"}', CbomException::NOT_CYCLONEDX];
+        yield 'too large' => [str_repeat(' ', CbomReader::MAX_BYTES + 1), CbomException::TOO_LARGE];
         yield 'too many' => [
             json_encode(['bomFormat' => 'CycloneDX', 'components' => array_fill(0, CbomReader::MAX_COMPONENTS + 1, ['type' => 'library', 'name' => 'x'])], JSON_THROW_ON_ERROR),
-            'too_many',
+            CbomException::TOO_MANY,
         ];
     }
 
@@ -114,5 +114,22 @@ final class CbomReaderTest extends TestCase
         self::assertStringNotContainsString("\n", $p->title);
         self::assertLessThanOrEqual(2000, mb_strlen((string) $p->description));
         self::assertLessThanOrEqual(120, strlen($p->origin));
+    }
+
+    #[Test]
+    public function everyReasonHasAGermanAndEnglishText(): void
+    {
+        $reasons = array_values((new \ReflectionClass(CbomException::class))->getConstants());
+        self::assertCount(5, $reasons);
+        foreach (['de', 'en'] as $locale) {
+            $yaml = \Symfony\Component\Yaml\Yaml::parseFile(__DIR__ . '/../../../translations/register.' . $locale . '.yaml');
+            foreach ($reasons as $key) {
+                $node = $yaml;
+                foreach (explode('.', (string) $key) as $part) {
+                    $node = $node[$part] ?? null;
+                }
+                self::assertIsString($node, $key . ' is missing in ' . $locale);
+            }
+        }
     }
 }

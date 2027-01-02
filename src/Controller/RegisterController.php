@@ -154,7 +154,7 @@ final class RegisterController extends AbstractController
                 '%skipped%' => $outcome['skipped'],
             ], 'register'));
         } catch (CbomException $e) {
-            $this->addFlash('warning', 'register.cbom.error.' . $e->getMessage());
+            $this->addFlash('warning', $e->getMessage());
         }
 
         return $this->redirectToRoute('app_register_list', ['type' => RegisterType::CRYPTO_OBJECT->value]);
