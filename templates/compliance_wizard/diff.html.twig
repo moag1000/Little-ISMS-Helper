@@ -167,8 +167,8 @@
                         {% for item in section.items %}
                             {{ _fa_diff_row.row(
                                 item.label ~ ' (' ~ item.question ~ ')',
-                                item.oldAnswer is not null ? item.oldAnswer ~ '%' : null,
-                                item.newAnswer is not null ? item.newAnswer ~ '%' : null,
+                                item.oldAnswer is not null ? item.oldAnswer|fa_percent : null,
+                                item.newAnswer is not null ? item.newAnswer|fa_percent : null,
                                 item.changeType == 'changed' ? 'modified' : item.changeType
                             ) }}
                         {% endfor %}

@@ -107,7 +107,7 @@
 {% set _comp_rows = [
     [
         'compliance.export_pdf.gap.compliance_score'|trans({}, 'compliance'),
-        compliance_score ~ '%',
+        compliance_score|fa_percent,
         _cell_html1,
         _cell_html2,
     ],
@@ -271,7 +271,7 @@
         {% set _cat_rows = _cat_rows|merge([[
             _cell_html26,
             pattern.count,
-            pattern.avg_fulfillment ~ '%',
+            pattern.avg_fulfillment|fa_percent,
             _rc_badge,
             _severity_label,
         ]]) %}
@@ -362,7 +362,7 @@
     { label: 'compliance.export_pdf.gap.k_met'|trans({}, 'compliance'),   value: met_requirements,    tone: 'success' },
     { label: 'compliance.export_pdf.gap.k_gaps'|trans({}, 'compliance'),    value: total_gaps,
       tone: total_gaps == 0 ? 'success' : (total_gaps <= 5 ? 'warning' : 'danger') },
-    { label: 'compliance.export_pdf.gap.compliance_score'|trans({}, 'compliance'),   value: compliance_score ~ '%',
+    { label: 'compliance.export_pdf.gap.compliance_score'|trans({}, 'compliance'),   value: compliance_score|fa_percent,
       tone: compliance_score >= 80 ? 'success' : (compliance_score >= 60 ? 'warning' : 'danger') },
     { label: 'compliance.export_pdf.gap.k_risk'|trans({}, 'compliance'),         value: risk_score,
       tone: risk_score < 20 ? 'success' : (risk_score < 50 ? 'warning' : 'danger') },

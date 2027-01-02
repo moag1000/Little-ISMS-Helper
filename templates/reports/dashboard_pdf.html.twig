@@ -123,7 +123,7 @@
         { label: 'pdf.dashboard.stats.implemented'|trans({}, 'reports'),
           value: data.implemented_controls, tone: 'success' },
         { label: 'pdf.dashboard.stats.compliance'|trans({}, 'reports'),
-          value: data.compliance_percentage ~ '%',
+          value: data.compliance_percentage|fa_percent,
           tone: data.compliance_percentage >= 80 ? 'success' : (data.compliance_percentage >= 60 ? 'warning' : 'danger') },
     ],
     sections: [

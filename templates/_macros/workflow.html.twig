@@ -98,7 +98,7 @@
             {# Compact mode for widgets and tables #}
             <div class="sla-timeline-compact {{ colorClass }}"
                  role="status"
-                 aria-label="{{ label ?? 'sla.progress_label'|trans({}, 'workflows') }}: {{ percentElapsed }}% {{ 'sla.elapsed'|trans({}, 'workflows') }}, {{ timeDisplay }} {{ 'sla.remaining'|trans({}, 'workflows') }}"
+                 aria-label="{{ label ?? 'sla.progress_label'|trans({}, 'workflows') }}: {{ percentElapsed|fa_percent }} {{ 'sla.elapsed'|trans({}, 'workflows') }}, {{ timeDisplay }} {{ 'sla.remaining'|trans({}, 'workflows') }}"
                  title="{{ deadline|fa_datetime }}">
                 <div class="sla-progress-mini">
                     <div class="sla-progress-bar-mini {{ colorClass }}" style="width: {{ percentElapsed }}%"></div>

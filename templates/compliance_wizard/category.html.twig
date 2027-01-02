@@ -21,7 +21,7 @@
     {{ _fa_page_header.render({
         title: category.name|trans({}, 'wizard'),
         subtitle: (category.description is defined ? category.description|trans({}, 'wizard') : null),
-        badge: { icon: 'shield-check', label: config.code ~ ' · ' ~ category.score ~ '%' },
+        badge: { icon: 'shield-check', label: config.code ~ ' · ' ~ category.score|fa_percent },
         actions: [
             { label: 'wizard.back'|trans({}, 'wizard'), href: path('app_compliance_wizard_assess', {wizard: wizard}), variant: 'ghost', icon: 'util-arrow-left' }
         ]

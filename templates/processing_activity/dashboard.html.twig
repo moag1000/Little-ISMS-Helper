@@ -96,7 +96,7 @@
                             {% for pa in incomplete|slice(0, 5) %}
                                 <li class="mb-2">
                                     <a href="{{ path('app_processing_activity_edit', {id: pa.id}) }}">{{ pa.name }}</a>
-                                    {% include '_components/_badge.html.twig' with { variant: 'warning', content: pa.completenessPercentage ~ '%' } %}
+                                    {% include '_components/_badge.html.twig' with { variant: 'warning', content: pa.completenessPercentage|fa_percent } %}
                                 </li>
                             {% endfor %}
                         </ul>

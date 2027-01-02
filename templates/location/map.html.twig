@@ -245,7 +245,7 @@
                             <tr>
                                 <td>{{ _c.name }}</td>
                                 <td class="text-end">{{ _c.sites }}</td>
-                                <td class="text-end">{{ _c.checksRate is not null ? _c.checksRate ~ ' %' : '—' }}</td>
+                                <td class="text-end">{{ _c.checksRate is not null ? _c.checksRate|fa_percent : '—' }}</td>
                                 <td class="text-end">{{ _c.gaps }}</td>
                                 <td class="text-end">{{ _c.critical }}</td>
                             </tr>

@@ -43,7 +43,7 @@
         status: _status,
         facts: [
             { label: 'show.status.priority'|trans({}, 'messages'), value: ((('compliance_requirement.priority.' ~ requirement.priority)|trans({}, 'compliance')) ?: requirement.priority) },
-            { label: 'show.status.progress'|trans({}, 'messages'), value: fulfillment ? fulfillment.fulfillmentPercentage ~ ' %' : null },
+            { label: 'show.status.progress'|trans({}, 'messages'), value: fulfillment ? fulfillment.fulfillmentPercentage|fa_percent : null },
             { label: 'show.status.owner'|trans({}, 'messages'), value: fulfillment ? fulfillment.effectiveResponsiblePerson : null },
             { label: 'show.status.next_review'|trans({}, 'messages'), value: fulfillment and fulfillment.nextReviewDate ? fulfillment.nextReviewDate|fa_date : null },
         ],

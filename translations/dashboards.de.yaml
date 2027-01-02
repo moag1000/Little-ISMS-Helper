@@ -158,8 +158,8 @@ compliance_manager:
         dora_roi_status_open: 'Ausstehend'
         dora_roi_open: 'RoI öffnen'
     section:
-        coverage_heatmap: 'Coverage-Heatmap pro Framework'
-        lowest_coverage: 'Top-3 Frameworks mit niedrigster Coverage'
+        coverage_heatmap: 'Abdeckungs-Heatmap pro Framework'
+        lowest_coverage: 'Top-3 Frameworks mit niedrigster Abdeckung'
         findings_by_severity: 'Offene Feststellungen nach Schweregrad'
         audit_schedule: 'Audit-Schedule (nächste 90 Tage)'
         approval_queue: 'Dokument-Approval-Queue'
@@ -169,7 +169,7 @@ compliance_manager:
         lifecycle_stuck: 'Überfällige Lifecycles'
     table:
         framework: 'Framework'
-        coverage: 'Coverage'
+        coverage: 'Abdeckung'
         bar: 'Bar'
         status: 'Status'
         actions: 'Aktionen'
@@ -191,7 +191,7 @@ compliance_manager:
         no_pending_docs_title: 'Approval-Queue leer'
         no_pending_docs_text: 'Keine Dokumente warten auf Ihre Freigabe.'
     lowest:
-        coverage_hint: '%coverage%% Coverage — Priorisiert für nächsten Sprint'
+        coverage_hint: '%coverage%% Abdeckung — Priorisiert für nächsten Sprint'
         edit: 'Bearbeiten'
     audit:
         prefix: 'Audit #'
@@ -214,7 +214,7 @@ compliance_manager:
             covered: 'Abgedeckt'
             gaps: 'Lücken'
             findings: 'Offene Feststellungen'
-            coverage_rate: 'Coverage-Rate'
+            coverage_rate: 'Abdeckungsquote'
             fix: 'Beheben'
             framework_not_found: 'Framework "%code%" nicht gefunden oder nicht aktiv.'
             col:

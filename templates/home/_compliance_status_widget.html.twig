@@ -16,7 +16,7 @@
         <div class="widget-actions">
             {% include '_components/_badge.html.twig' with {
                 variant: status_tone('compliance_result', compliance_summary.status),
-                content: compliance_summary.average_score ~ '%'
+                content: compliance_summary.average_score|fa_percent
             } %}
         </div>
     </div>
@@ -61,7 +61,7 @@
                     {% endif %}
                     {% include '_components/_badge.html.twig' with {
                         variant: status_tone('compliance_result', framework.status),
-                        content: framework.score ~ '%'
+                        content: framework.score|fa_percent
                     } %}
                 </div>
             </a>

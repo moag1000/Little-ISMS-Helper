@@ -33,7 +33,7 @@
     </div>
     <div class="col-auto">
         {% set score = total_requirements > 0 ? (met_requirements / total_requirements * 100)|round : 0 %}
-        {{ _fa_feature_card.render({ label: 'compliance.stats.compliance_score'|trans({}, 'compliance'), value: score ~ '%', variant: 'primary' }) }}
+        {{ _fa_feature_card.render({ label: 'compliance.stats.compliance_score'|trans({}, 'compliance'), value: score|fa_percent, variant: 'primary' }) }}
     </div>
 </div>
 
@@ -129,7 +129,7 @@
             </td>
             <td>
                 {% set fulfillment = gap.analysis.calculated_fulfillment ?? 0 %}
-                {{ _fa_progress.render({ value: fulfillment, size: 'sm', label: fulfillment ~ '%' }) }}
+                {{ _fa_progress.render({ value: fulfillment, size: 'sm', label: fulfillment|fa_percent }) }}
                 <small class="text-muted">{{ fulfillment|fa_percent }}</small>
             </td>
             <td class="text-center">

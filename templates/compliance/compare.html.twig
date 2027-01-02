@@ -225,7 +225,7 @@
             <td class="text-center">
                 {% if comparison.matchQuality %}
                     {% set qualityColor = comparison.matchQuality >= 80 ? 'success' : (comparison.matchQuality >= 60 ? 'warning' : 'danger') %}
-                    {% include '_components/_badge.html.twig' with { variant: qualityColor, content: comparison.matchQuality ~ '%' } %}
+                    {% include '_components/_badge.html.twig' with { variant: qualityColor, content: comparison.matchQuality|fa_percent } %}
                 {% else %}
                     <span class="text-muted">—</span>
                 {% endif %}

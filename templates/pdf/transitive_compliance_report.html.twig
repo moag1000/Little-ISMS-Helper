@@ -349,7 +349,7 @@
       value: quick_win_count, tone: quick_win_count > 0 ? 'success' : 'warning' },
     { label: 'compliance.export_pdf.transitive.k_coverage'|trans({}, 'compliance'),             value: avg_coverage|fa_percent,          tone: 'neutral' },
     { label: 'compliance.export_pdf.transitive.k_quality'|trans({}, 'compliance'),
-      value: avg_mapping_quality ~ '%',
+      value: avg_mapping_quality|fa_percent,
       tone: avg_mapping_quality >= 80 ? 'success' : (avg_mapping_quality >= 60 ? 'warning' : 'danger') },
     { label: 'compliance.export_pdf.transitive.k_impact'|trans({}, 'compliance'),         value: avg_impact_score,                     tone: 'warning' },
 ] %}

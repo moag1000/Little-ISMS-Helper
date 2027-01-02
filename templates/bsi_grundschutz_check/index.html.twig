@@ -186,7 +186,7 @@
                                 </div>
                                 {% include '_components/_badge.html.twig' with {
                                     variant: variant,
-                                    content: baustein.aggregate.weighted_pct is null ? 'n/a' : (baustein.aggregate.weighted_pct ~ '%')
+                                    content: baustein.aggregate.weighted_pct is null ? 'n/a' : (baustein.aggregate.weighted_pct|fa_percent)
                                 } %}
                             </div>
                         {% endblock %}

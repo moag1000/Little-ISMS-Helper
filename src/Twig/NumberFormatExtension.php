@@ -46,13 +46,14 @@ final class NumberFormatExtension extends AbstractExtension
         return (string) $formatter->formatCurrency((float) $value, $currency);
     }
 
-    public function number(mixed $value, int $decimals = 0, ?string $locale = null): string
+    /** With $trim a whole value has no decimals at all ("0 Tage", not "0,0 Tage"); without it the decimals are fixed (tables, money). */
+    public function number(mixed $value, int $decimals = 0, ?string $locale = null, bool $trim = false): string
     {
         if (!is_numeric($value)) {
             return '';
         }
         $formatter = new \NumberFormatter($this->locale($locale), \NumberFormatter::DECIMAL);
-        $formatter->setAttribute(\NumberFormatter::MIN_FRACTION_DIGITS, $decimals);
+        $formatter->setAttribute(\NumberFormatter::MIN_FRACTION_DIGITS, $trim ? 0 : $decimals);
         $formatter->setAttribute(\NumberFormatter::MAX_FRACTION_DIGITS, $decimals);
 
         return (string) $formatter->format((float) $value);

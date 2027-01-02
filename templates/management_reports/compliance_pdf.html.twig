@@ -135,14 +135,14 @@
     },
     brand_name: 'Little ISMS Helper',
     key_findings: [
-        { label: ('management_reports.compliance.overall'|trans({}, 'management_reports')) ~ ': ' ~ report.overall_compliance ~ '%',
+        { label: ('management_reports.compliance.overall'|trans({}, 'management_reports')) ~ ': ' ~ report.overall_compliance|fa_percent,
           tone: _assessment_tone },
         { label: _assessment_label, tone: _assessment_tone },
         { label: ('management_reports.compliance.active_frameworks'|trans({}, 'management_reports')) ~ ': ' ~ report.active_frameworks ~ ' / ' ~ report.frameworks|length, tone: 'ok' },
     ],
     kpis: [
         { label: 'management_reports.compliance.overall'|trans({}, 'management_reports'),
-          value: report.overall_compliance ~ '%', tone: report.overall_compliance >= 80 ? 'success' : (report.overall_compliance >= 60 ? 'warning' : 'danger') },
+          value: report.overall_compliance|fa_percent, tone: report.overall_compliance >= 80 ? 'success' : (report.overall_compliance >= 60 ? 'warning' : 'danger') },
         { label: 'management_reports.compliance.implemented'|trans({}, 'management_reports'),
           value: report.controls.implemented, tone: 'success' },
         { label: 'management_reports.compliance.applicable'|trans({}, 'management_reports'),

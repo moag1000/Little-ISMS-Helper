@@ -294,7 +294,7 @@
                         {{ _fa_feature_card.render({
                             icon:    'nav-shield-lock',
                             label:   ('tisax.tier.' ~ tierKey)|trans,
-                            value:   pct ~ ' %',
+                            value:   pct|fa_percent,
                             variant: variant,
                             href:    path('app_compliance_wizard_assess', {wizard: 'tisax', _locale: app.request.locale})
                         }) }}

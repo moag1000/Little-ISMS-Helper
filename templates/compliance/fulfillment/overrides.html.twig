@@ -75,7 +75,7 @@
                                 <a href="{{ path('app_compliance_requirement_show', {id: r.id}) }}"><code>{{ r.requirementId }}</code> {{ r.title }}</a>
                             </td>
                             <td class="fa-table__cell">{{ f.fulfillmentPercentage|fa_percent }}</td>
-                            <td class="fa-table__cell">{{ f.derivedPercentage is not null ? f.derivedPercentage ~ ' %' : '—' }}</td>
+                            <td class="fa-table__cell">{{ f.derivedPercentage is not null ? f.derivedPercentage|fa_percent : '—' }}</td>
                             <td class="fa-table__cell">
                                 {{ pill.render(('compliance.fulfillment_rule.source.override_' ~ f.overrideSource)|trans({}, 'compliance'), status_tone('override_source', f.overrideSource), {size: 'sm'}) }}
                                 <div class="small">{{ f.overrideReason ?: ('compliance.fulfillment_rule.override.reason_' ~ f.overrideSource)|trans({}, 'compliance') }}</div>

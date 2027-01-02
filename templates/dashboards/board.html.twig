@@ -252,7 +252,7 @@
                             <span>{{ initiative.name }}</span>
                             {% include '_components/_badge.html.twig' with {
                                 variant: status_tone('roadmap', initiative.status),
-                                content: initiative.progress ~ '%'
+                                content: initiative.progress|fa_percent
                             } %}
                         </div>
                         {{ _fa_progress.render({ value: initiative.progress, tone: status_tone('roadmap', initiative.status) }) }}

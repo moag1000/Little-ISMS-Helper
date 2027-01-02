@@ -119,9 +119,9 @@
 {% set _mttr = kpis.incident_management.mttr.value|default(0) %}
 
 {% set _findings = [
-    { label: ('board_one_pager.metric.health'|trans({}, 'reports')) ~ ': ' ~ _health ~ '%',
+    { label: ('board_one_pager.metric.health'|trans({}, 'reports')) ~ ': ' ~ _health|fa_percent,
       tone: _health >= 80 ? 'ok' : (_health >= 60 ? 'warn' : 'danger') },
-    { label: ('board_one_pager.metric.compliance'|trans({}, 'reports')) ~ ': ' ~ _compliance ~ '%',
+    { label: ('board_one_pager.metric.compliance'|trans({}, 'reports')) ~ ': ' ~ _compliance|fa_percent,
       tone: _compliance >= 80 ? 'ok' : (_compliance >= 60 ? 'warn' : 'danger') },
     { label: ('board_one_pager.metric.critical_risks'|trans({}, 'reports')) ~ ': ' ~ _critical,
       tone: _critical > 5 ? 'danger' : (_critical > 0 ? 'warn' : 'ok') },
@@ -135,14 +135,14 @@
 
 {% set _kpis = [
     { label: 'board_one_pager.metric.health'|trans({}, 'reports'),
-      value: _health ~ '%',
+      value: _health|fa_percent,
       trend: _health_trend > 0 ? 'up' : (_health_trend < 0 ? 'down' : 'stable'),
-      trend_value: _health_trend != 0 ? (_health_trend > 0 ? '+' : '') ~ _health_trend ~ '%' : '',
+      trend_value: _health_trend != 0 ? (_health_trend > 0 ? '+' : '') ~ _health_trend|fa_percent : '',
       tone: _health >= 80 ? 'success' : (_health >= 60 ? 'warning' : 'danger') },
     { label: 'board_one_pager.metric.compliance'|trans({}, 'reports'),
-      value: _compliance ~ '%',
+      value: _compliance|fa_percent,
       trend: _compliance_trend > 0 ? 'up' : (_compliance_trend < 0 ? 'down' : 'stable'),
-      trend_value: _compliance_trend != 0 ? (_compliance_trend > 0 ? '+' : '') ~ _compliance_trend ~ '%' : '',
+      trend_value: _compliance_trend != 0 ? (_compliance_trend > 0 ? '+' : '') ~ _compliance_trend|fa_percent : '',
       tone: _compliance >= 80 ? 'success' : (_compliance >= 60 ? 'warning' : 'danger') },
     { label: 'board_one_pager.metric.critical_risks'|trans({}, 'reports'),
       value: _critical,
@@ -168,16 +168,16 @@
 {# Framework-Compliance table #}
 {% set _fw_rows = [] %}
 {% for fw in framework_compliance %}
-    {% set _fw_rows = _fw_rows|merge([[ fw.name, fw.percentage ~ '%' ]]) %}
+    {% set _fw_rows = _fw_rows|merge([[ fw.name, fw.percentage|fa_percent ]]) %}
 {% endfor %}
 
 {# Operational table — 5 rows from kpis #}
 {% set _ops_rows = [
     [ 'board_one_pager.ops.open_incidents'|trans({}, 'reports'),       kpis.incident_management.open_incidents.value|default(0) ],
-    [ 'board_one_pager.ops.risk_treatment'|trans({}, 'reports'),       (kpis.risk_management.risk_treatment_rate.value|default(0)) ~ '%' ],
+    [ 'board_one_pager.ops.risk_treatment'|trans({}, 'reports'),       (kpis.risk_management.risk_treatment_rate.value|default(0))|fa_percent ],
     [ 'board_one_pager.ops.overdue_treatments'|trans({}, 'reports'),   kpis.risk_management.overdue_treatments.value|default(0) ],
-    [ 'board_one_pager.ops.training_completion'|trans({}, 'reports'),  (kpis.training.training_completion_rate.value|default(0)) ~ '%' ],
-    [ 'board_one_pager.ops.control_compliance'|trans({}, 'reports'),   (kpis.core.control_compliance.value|default(0)) ~ '%' ],
+    [ 'board_one_pager.ops.training_completion'|trans({}, 'reports'),  (kpis.training.training_completion_rate.value|default(0))|fa_percent ],
+    [ 'board_one_pager.ops.control_compliance'|trans({}, 'reports'),   (kpis.core.control_compliance.value|default(0))|fa_percent ],
 ] %}
 
 {% set _sections = [

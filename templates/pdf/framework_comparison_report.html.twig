@@ -194,7 +194,7 @@
         stats.total,
         stats.mapped,
         _cell_html18,
-        stats.avg_quality ~ '%',
+        stats.avg_quality|fa_percent,
     ]]) %}
 {% endfor %}
 
@@ -208,7 +208,7 @@
         stats.total,
         stats.mapped,
         _cell_html20,
-        stats.avg_quality ~ '%',
+        stats.avg_quality|fa_percent,
     ]]) %}
 {% endfor %}
 
@@ -300,9 +300,9 @@
     { label: 'compliance.export_pdf.comparison.k_req'|trans({'%code%': framework1.code}, 'compliance'), value: framework1_count, tone: 'neutral' },
     { label: 'compliance.export_pdf.comparison.k_req'|trans({'%code%': framework2.code}, 'compliance'), value: framework2_count, tone: 'neutral' },
     { label: 'compliance.export_pdf.common.mapped'|trans({}, 'compliance'), value: mapped_count ~ ' (' ~ overlap_percentage ~ '%)', tone: 'success' },
-    { label: 'compliance.export_pdf.comparison.k_quality'|trans({}, 'compliance'), value: avg_mapping_quality ~ '%',
+    { label: 'compliance.export_pdf.comparison.k_quality'|trans({}, 'compliance'), value: avg_mapping_quality|fa_percent,
       tone: avg_mapping_quality >= 80 ? 'success' : (avg_mapping_quality >= 60 ? 'warning' : 'danger') },
-    { label: 'compliance.export_pdf.comparison.k_symmetric'|trans({}, 'compliance'), value: symmetric_coverage ~ '%',
+    { label: 'compliance.export_pdf.comparison.k_symmetric'|trans({}, 'compliance'), value: symmetric_coverage|fa_percent,
       tone: symmetric_coverage >= 70 ? 'success' : (symmetric_coverage >= 50 ? 'warning' : 'danger') },
 ] %}
 {% set _sources = [

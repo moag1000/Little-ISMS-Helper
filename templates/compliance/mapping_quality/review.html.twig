@@ -80,24 +80,24 @@
                 {% block card_body %}
                     <div class="mb-3">
                         <small class="text-muted">{{ 'mapping_review.field.original_heuristic'|trans({}, 'compliance') }}</small>
-                        <p class="fw-bold fs-4">{% include '_components/_badge.html.twig' with { variant: 'secondary', content: mapping.mappingPercentage ~ '%' } %}</p>
+                        <p class="fw-bold fs-4">{% include '_components/_badge.html.twig' with { variant: 'secondary', content: mapping.mappingPercentage|fa_percent } %}</p>
                     </div>
                     {% if mapping.calculatedPercentage is not null %}
                     <div class="mb-3">
                         <small class="text-muted">{{ 'mapping_review.field.calculated_auto'|trans({}, 'compliance') }}</small>
-                        <p class="fw-bold fs-4">{% include '_components/_badge.html.twig' with { variant: mapping.calculatedPercentage >= 70 ? 'success' : (mapping.calculatedPercentage >= 50 ? 'warning' : 'danger'), content: mapping.calculatedPercentage ~ '%' } %}</p>
+                        <p class="fw-bold fs-4">{% include '_components/_badge.html.twig' with { variant: mapping.calculatedPercentage >= 70 ? 'success' : (mapping.calculatedPercentage >= 50 ? 'warning' : 'danger'), content: mapping.calculatedPercentage|fa_percent } %}</p>
                     </div>
                     {% endif %}
                     {% if mapping.manualPercentage is not null %}
                     <div>
                         <small class="text-muted">{{ 'mapping_review.field.manual_override'|trans({}, 'compliance') }}</small>
-                        <p class="fw-bold fs-4">{% include '_components/_badge.html.twig' with { variant: 'info', content: mapping.manualPercentage ~ '%' } %}</p>
+                        <p class="fw-bold fs-4">{% include '_components/_badge.html.twig' with { variant: 'info', content: mapping.manualPercentage|fa_percent } %}</p>
                     </div>
                     {% endif %}
                     <hr>
                     <div>
                         <strong>{{ 'mapping_review.field.final'|trans({}, 'compliance') }}:</strong>
-                        <p class="fw-bold fs-3">{% include '_components/_badge.html.twig' with { variant: 'primary', content: mapping.finalPercentage ~ '%' } %}</p>
+                        <p class="fw-bold fs-3">{% include '_components/_badge.html.twig' with { variant: 'primary', content: mapping.finalPercentage|fa_percent } %}</p>
                     </div>
                 {% endblock %}
             {% endembed %}
@@ -197,7 +197,7 @@
                             <span>
                                 {% include '_components/_badge.html.twig' with { variant: gap.statusBadgeClass, content: gap.status } %}
                                 {% if gap.percentageImpact > 0 %}
-                                    {% include '_components/_badge.html.twig' with { variant: 'danger', content: '-' ~ gap.percentageImpact ~ '%' } %}
+                                    {% include '_components/_badge.html.twig' with { variant: 'danger', content: '-' ~ gap.percentageImpact|fa_percent } %}
                                 {% endif %}
                             </span>
                         </div>

@@ -105,7 +105,7 @@
     {% set _status_badge %}{% if clause.status == 'complete' %}<span class="badge badge-success">{{ ('management_reports.cert_readiness.status.complete'|trans({}, 'management_reports')) }}</span>{% else %}{% if clause.status == 'partial' %}<span class="badge badge-warning">{{ ('management_reports.cert_readiness.status.partial'|trans({}, 'management_reports')) }}</span>{% else %}<span class="badge badge-danger">{{ ('management_reports.cert_readiness.status.not_started'|trans({}, 'management_reports')) }}</span>{% endif %}{% endif %}{% endset %}
     {% set _clause_rows = _clause_rows|merge([[
         clause.name|trans({}, 'wizard'),
-        clause.score ~ '%',
+        clause.score|fa_percent,
         _status_badge,
         clause.gaps|length,
     ]]) %}
@@ -149,21 +149,21 @@
     },
     brand_name: 'Little ISMS Helper',
     key_findings: [
-        { label: ('management_reports.cert_readiness.overall_score'|trans({}, 'management_reports')) ~ ': ' ~ overall_score ~ '%',
+        { label: ('management_reports.cert_readiness.overall_score'|trans({}, 'management_reports')) ~ ': ' ~ overall_score|fa_percent,
           tone: overall_score >= 85 ? 'ok' : (overall_score >= 70 ? 'warn' : 'danger') },
         { label: ('management_reports.cert_readiness.recommendation.ready'|trans({}, 'management_reports')) ~ ' — ' ~ _rec_label, tone: _rec_tone },
-        { label: ('management_reports.cert_readiness.clause_compliance_score'|trans({}, 'management_reports')) ~ ': ' ~ clause_score ~ '%',
+        { label: ('management_reports.cert_readiness.clause_compliance_score'|trans({}, 'management_reports')) ~ ': ' ~ clause_score|fa_percent,
           tone: clause_score >= 80 ? 'ok' : (clause_score >= 60 ? 'warn' : 'danger') },
         { label: ('management_reports.cert_readiness.annex_a_coverage'|trans({}, 'management_reports')) ~ ': ' ~ control_percentage ~ '% (' ~ control_stats.implemented ~ '/' ~ control_stats.total ~ ')',
           tone: control_percentage >= 80 ? 'ok' : (control_percentage >= 60 ? 'warn' : 'danger') },
     ],
     kpis: [
         { label: 'management_reports.cert_readiness.overall_score'|trans({}, 'management_reports'),
-          value: overall_score ~ '%', tone: overall_score >= 85 ? 'success' : (overall_score >= 70 ? 'warning' : 'danger') },
+          value: overall_score|fa_percent, tone: overall_score >= 85 ? 'success' : (overall_score >= 70 ? 'warning' : 'danger') },
         { label: 'management_reports.cert_readiness.clause_compliance_score'|trans({}, 'management_reports'),
-          value: clause_score ~ '%', tone: clause_score >= 80 ? 'success' : (clause_score >= 60 ? 'warning' : 'danger') },
+          value: clause_score|fa_percent, tone: clause_score >= 80 ? 'success' : (clause_score >= 60 ? 'warning' : 'danger') },
         { label: 'management_reports.cert_readiness.annex_a_coverage'|trans({}, 'management_reports'),
-          value: control_percentage ~ '%', tone: control_percentage >= 80 ? 'success' : (control_percentage >= 60 ? 'warning' : 'danger') },
+          value: control_percentage|fa_percent, tone: control_percentage >= 80 ? 'success' : (control_percentage >= 60 ? 'warning' : 'danger') },
     ],
     sections: [
         {

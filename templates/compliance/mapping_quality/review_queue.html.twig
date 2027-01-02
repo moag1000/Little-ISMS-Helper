@@ -76,11 +76,11 @@
                             <small class="text-muted d-block">{{ mapping.targetRequirement.framework.code }}</small>
                         </td>
                         <td class="text-center">
-                            {% include '_components/_badge.html.twig' with { variant: 'secondary', content: mapping.mappingPercentage ~ '%' } %}
+                            {% include '_components/_badge.html.twig' with { variant: 'secondary', content: mapping.mappingPercentage|fa_percent } %}
                         </td>
                         <td class="text-center">
                             {% if mapping.calculatedPercentage is not null %}
-                                {% include '_components/_badge.html.twig' with { variant: mapping.calculatedPercentage >= 70 ? 'success' : (mapping.calculatedPercentage >= 50 ? 'warning' : 'danger'), content: mapping.calculatedPercentage ~ '%' } %}
+                                {% include '_components/_badge.html.twig' with { variant: mapping.calculatedPercentage >= 70 ? 'success' : (mapping.calculatedPercentage >= 50 ? 'warning' : 'danger'), content: mapping.calculatedPercentage|fa_percent } %}
                             {% else %}
                                 <span class="text-muted">—</span>
                             {% endif %}
@@ -154,7 +154,7 @@
                             <abbr title="{{ mapping.targetRequirement.title }}">{{ mapping.targetRequirement.requirementId }}</abbr>
                         </td>
                         <td class="text-center">
-                            {% include '_components/_badge.html.twig' with { variant: 'warning', content: mapping.calculatedPercentage ~ '%' } %}
+                            {% include '_components/_badge.html.twig' with { variant: 'warning', content: mapping.calculatedPercentage|fa_percent } %}
                         </td>
                         <td class="text-center">
                             {% include '_components/_badge.html.twig' with { variant: 'danger', content: mapping.analysisConfidence } %}
@@ -222,10 +222,10 @@
                             <abbr title="{{ mapping.targetRequirement.title }}">{{ mapping.targetRequirement.requirementId }}</abbr>
                         </td>
                         <td class="text-center">
-                            {% include '_components/_badge.html.twig' with { variant: 'secondary', content: mapping.mappingPercentage ~ '%' } %}
+                            {% include '_components/_badge.html.twig' with { variant: 'secondary', content: mapping.mappingPercentage|fa_percent } %}
                         </td>
                         <td class="text-center">
-                            {% include '_components/_badge.html.twig' with { variant: mapping.qualityScore >= 75 ? 'success' : (mapping.calculatedPercentage >= 50 ? 'warning' : 'danger'), content: mapping.calculatedPercentage ~ '%' } %}
+                            {% include '_components/_badge.html.twig' with { variant: mapping.qualityScore >= 75 ? 'success' : (mapping.calculatedPercentage >= 50 ? 'warning' : 'danger'), content: mapping.calculatedPercentage|fa_percent } %}
                         </td>
                         <td class="text-center">
                             <strong class="{% if diff > 0 %}text-success{% else %}text-danger{% endif %}">

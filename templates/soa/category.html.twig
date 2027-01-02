@@ -36,7 +36,7 @@
         {% set applicable = controls|filter(c => c.applicable)|length %}
         {% set implemented = controls|filter(c => c.applicable and c.implementationStatus == 'implemented')|length %}
         {% set percentage = applicable > 0 ? (implemented / applicable * 100)|round : 0 %}
-        {{ _fa_feature_card.render({ label: 'soa.kpi.compliance_rate'|trans({}, 'soa'), value: percentage ~ '%', variant: 'warning' }) }}
+        {{ _fa_feature_card.render({ label: 'soa.kpi.compliance_rate'|trans({}, 'soa'), value: percentage|fa_percent, variant: 'warning' }) }}
     </div>
 </div>
 

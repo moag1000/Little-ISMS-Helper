@@ -171,7 +171,7 @@
     key_findings: [
         { label: ('management_reports.review_output.total_risks'|trans({}, 'management_reports')) ~ ': ' ~ risk_data.total_risks,
           tone: risk_data.level_counts.critical > 0 ? 'danger' : (risk_data.level_counts.high > 5 ? 'warn' : 'ok') },
-        { label: ('management_reports.review_output.compliance_rate'|trans({}, 'management_reports')) ~ ': ' ~ compliance_data.overall_compliance ~ '%',
+        { label: ('management_reports.review_output.compliance_rate'|trans({}, 'management_reports')) ~ ': ' ~ compliance_data.overall_compliance|fa_percent,
           tone: compliance_data.overall_compliance >= 80 ? 'ok' : (compliance_data.overall_compliance >= 60 ? 'warn' : 'danger') },
         { label: ('management_reports.review_output.treatment_plans_overdue'|trans({}, 'management_reports')) ~ ': ' ~ treatment_data.overdue,
           tone: treatment_data.overdue > 0 ? 'warn' : 'ok' },
@@ -183,7 +183,7 @@
           value: risk_data.total_risks,
           tone: risk_data.level_counts.critical > 0 ? 'danger' : (risk_data.level_counts.high > 5 ? 'warning' : 'success') },
         { label: 'management_reports.review_output.compliance_rate'|trans({}, 'management_reports'),
-          value: compliance_data.overall_compliance ~ '%',
+          value: compliance_data.overall_compliance|fa_percent,
           tone: compliance_data.overall_compliance >= 80 ? 'success' : (compliance_data.overall_compliance >= 60 ? 'warning' : 'danger') },
         { label: 'management_reports.review_output.treatment_plans_overdue'|trans({}, 'management_reports'),
           value: treatment_data.overdue,

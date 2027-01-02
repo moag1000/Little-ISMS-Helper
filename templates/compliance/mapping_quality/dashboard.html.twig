@@ -76,7 +76,7 @@
             {{ _fa_feature_card.render({ label: 'compliance.stats.total_mappings'|trans({}, 'compliance'), value: quality_stats.total_mappings, variant: 'primary' }) }}
         </div>
         <div class="col-md-3">
-            {{ _fa_feature_card.render({ label: 'compliance.mapping_quality.progress.analyzed'|trans({}, 'compliance'), value: quality_stats.scored_mappings, hint: quality_stats.analysis_coverage ~ '%', variant: 'success' }) }}
+            {{ _fa_feature_card.render({ label: 'compliance.mapping_quality.progress.analyzed'|trans({}, 'compliance'), value: quality_stats.scored_mappings, hint: quality_stats.analysis_coverage|fa_percent, variant: 'success' }) }}
         </div>
         <div class="col-md-3">
             {{ _fa_feature_card.render({ label: 'compliance.mapping_quality.needs_urgent_review'|trans({}, 'compliance'), value: quality_stats.requires_review, variant: 'warning' }) }}
