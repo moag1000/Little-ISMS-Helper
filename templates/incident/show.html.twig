@@ -44,7 +44,11 @@
         {% set _gdpr = _breach ? reporting_duties(_breach)|first : null %}
         <div class="d-flex flex-wrap gap-3 align-items-center mb-3" data-testid="incident-data-breach">
             {% if _breach %}
-                <a href="{{ path('app_data_breach_show', {id: _breach.id}) }}">{{ 'incident.data_breach.linked'|trans({'%ref%': _breach.referenceNumber ?: '#' ~ _breach.id}, 'incident') }}</a>
+                {% if url_accessible(path('app_data_breach_show', {id: _breach.id}), _breach) %}
+                    <a href="{{ path('app_data_breach_show', {id: _breach.id}) }}">{{ 'incident.data_breach.linked'|trans({'%ref%': _breach.referenceNumber ?: '#' ~ _breach.id}, 'incident') }}</a>
+                {% else %}
+                    <span>{{ 'incident.data_breach.linked'|trans({'%ref%': _breach.referenceNumber ?: '#' ~ _breach.id}, 'incident') }}</span>
+                {% endif %}
                 {{ _fa_status_chip.render({ entity_class: 'App\\Entity\\DataBreach', status_key: _breach.status }) }}
             {% endif %}
             {% if _gdpr and _gdpr.reported %}

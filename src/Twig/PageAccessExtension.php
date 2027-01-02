@@ -5,7 +5,10 @@ declare(strict_types=1);
 namespace App\Twig;
 
 use App\EventSubscriber\ReadOnlyRoleSubscriber;
+use App\Entity\WorkflowInstance;
 use App\Http\PageAccess;
+use App\Security\Voter\WorkflowInstanceVoter;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Routing\Exception\ExceptionInterface;
 use Symfony\Component\Routing\RouterInterface;
@@ -26,6 +29,7 @@ final class PageAccessExtension
         private readonly RouterInterface $router,
         private readonly Security $security,
         private readonly ReadOnlyRoleSubscriber $readOnlyRoles,
+        private readonly EntityManagerInterface $entityManager,
     ) {
     }
 
@@ -54,9 +58,30 @@ final class PageAccessExtension
      * record itself is left to the page; a URL that is no page of this application is offered.
      */
     #[AsTwigFunction('url_accessible')]
-    public function urlAccessible(string $url): bool
+    public function urlAccessible(string $url, ?object $record = null): bool
     {
+        // the page of a record is decided with that record (its voter), without it by role alone
+        if ($record !== null) {
+            return $this->pages->allows($url, $record);
+        }
+
         return $this->cache[($this->security->getUser()?->getUserIdentifier() ?? '') . ' url ' . $url] ??= $this->pages->mayOffer($url);
+    }
+
+    /** The run of an approval chain opens only for those the voter names (#1829): a pill links to it only then, otherwise it is text. */
+    #[AsTwigFunction('can_open_workflow')]
+    public function canOpenWorkflow(mixed $id): bool
+    {
+        if (!is_numeric($id)) {
+            return false;
+        }
+        $key = ($this->security->getUser()?->getUserIdentifier() ?? '') . ' wf ' . (int) $id;
+        if (!isset($this->cache[$key])) {
+            $instance = $this->entityManager->find(WorkflowInstance::class, (int) $id);
+            $this->cache[$key] = $instance !== null && $this->security->isGranted(WorkflowInstanceVoter::VIEW, $instance);
+        }
+
+        return $this->cache[$key];
     }
 
     /** A reviewer role (auditor, top management, …) without manager rights: every write is refused, so no write button is offered. */
