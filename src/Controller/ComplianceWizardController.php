@@ -11,6 +11,8 @@ use App\Repository\ComplianceFrameworkRepository;
 use App\Repository\ComplianceMappingRepository;
 use App\Repository\WizardSessionRepository;
 use App\Service\AuditLogger;
+use App\Service\ComplianceWizard\UnavailableWizardCatalogue;
+use App\Service\ComplianceWizard\WizardSnapshotFactory;
 use App\Service\ComplianceWizardService;
 use App\Service\WizardManualConfirmationService;
 use App\Service\MappingLibraryLoader;
@@ -60,6 +62,8 @@ class ComplianceWizardController extends AbstractController
         private readonly ?WizardSessionRepository $wizardSessionRepository = null,
         private readonly ?PdfExportService $pdfExportService = null,
         private readonly ?WizardSessionDiffService $wizardSessionDiffService = null,
+        private readonly UnavailableWizardCatalogue $unavailableWizardCatalogue = new UnavailableWizardCatalogue(),
+        private readonly WizardSnapshotFactory $snapshotFactory = new WizardSnapshotFactory(),
     ) {
     }
 
@@ -74,7 +78,7 @@ class ComplianceWizardController extends AbstractController
         $allModules = $this->moduleConfigurationService->getAllModules();
 
         // Calculate which wizards are unavailable and why
-        $unavailableWizards = $this->getUnavailableWizards($activeModules);
+        $unavailableWizards = $this->unavailableWizardCatalogue->unavailable($activeModules);
 
         return $this->render('compliance_wizard/index.html.twig', [
             'available_wizards' => $availableWizards,
@@ -298,69 +302,6 @@ class ComplianceWizardController extends AbstractController
             'selected_wizards' => $selectedWizards,
             'available_wizards' => $availableWizards,
         ]);
-    }
-
-    /**
-     * Get unavailable wizards with reasons
-     */
-    private function getUnavailableWizards(array $activeModules): array
-    {
-        $allWizards = [
-            'iso27001' => [
-                'code' => 'ISO27001',
-                'name' => 'ISO 27001:2022 Readiness',
-                'icon' => 'shield-check',
-                'color' => 'primary',
-                'required_modules' => ['controls'],
-            ],
-            'nis2' => [
-                'code' => 'NIS2',
-                'name' => 'NIS2 Compliance',
-                'icon' => 'nav-shield-alert',
-                'color' => 'warning',
-                'required_modules' => ['incidents', 'controls'],
-            ],
-            'dora' => [
-                'code' => 'DORA',
-                'name' => 'DORA Readiness',
-                'icon' => 'nav-building',
-                'color' => 'info',
-                'required_modules' => ['bcm', 'incidents', 'controls'],
-            ],
-            'tisax' => [
-                'code' => 'TISAX',
-                'name' => 'TISAX Assessment',
-                'icon' => 'nav-truck',
-                'color' => 'secondary',
-                'required_modules' => ['controls', 'assets'],
-            ],
-            'gdpr' => [
-                'code' => 'GDPR',
-                'name' => 'GDPR/DSGVO Compliance',
-                'icon' => 'nav-people',
-                'color' => 'success',
-                'required_modules' => ['controls'],
-            ],
-        ];
-
-        $unavailable = [];
-
-        foreach ($allWizards as $key => $allWizard) {
-            $missingModules = [];
-            foreach ($allWizard['required_modules'] as $requiredModule) {
-                if (!in_array($requiredModule, $activeModules)) {
-                    $missingModules[] = $requiredModule;
-                }
-            }
-
-            if (!empty($missingModules)) {
-                $unavailable[$key] = array_merge($allWizard, [
-                    'missing_modules' => $missingModules,
-                ]);
-            }
-        }
-
-        return $unavailable;
     }
 
     /**
@@ -624,19 +565,7 @@ class ComplianceWizardController extends AbstractController
             return $this->redirectToRoute('app_compliance_wizard_assess', ['wizard' => $wizard]);
         }
 
-        $session = new WizardSession();
-        $session->setTenant($tenant);
-        $session->setUser($user);
-        $session->setWizardType($this->mapWizardCodeToSessionType($wizard));
-        $session->setStatus(WizardSession::STATUS_COMPLETED);
-        $session->setCurrentStep(count($result['categories'] ?? []));
-        $session->setTotalSteps(max(1, count($result['categories'] ?? [])));
-        $session->setOverallScore((int) ($result['overall_score'] ?? 0));
-        $session->setAssessmentResults($result['categories'] ?? []);
-        $session->setRecommendations($result['recommendations'] ?? []);
-        $session->setCriticalGaps($result['critical_gaps'] ?? []);
-        $session->setCompletedCategories(array_keys($result['categories'] ?? []));
-        $session->complete();
+        $session = $this->snapshotFactory->build($wizard, $tenant, $user, $result);
 
         $this->entityManager->persist($session);
         $this->entityManager->flush();
@@ -671,7 +600,7 @@ class ComplianceWizardController extends AbstractController
         $tenant = $this->tenantContext->getCurrentTenant();
         $sessions = [];
         if ($this->wizardSessionRepository !== null && $tenant !== null) {
-            $sessionType = $this->mapWizardCodeToSessionType($wizard);
+            $sessionType = WizardSnapshotFactory::sessionType($wizard);
             $sessions = $this->wizardSessionRepository->findBy(
                 ['tenant' => $tenant, 'wizardType' => $sessionType, 'status' => WizardSession::STATUS_COMPLETED],
                 ['completedAt' => 'DESC'],
@@ -743,7 +672,7 @@ class ComplianceWizardController extends AbstractController
         }
 
         // Wizard type must match
-        $sessionType = $this->mapWizardCodeToSessionType($wizard);
+        $sessionType = WizardSnapshotFactory::sessionType($wizard);
         if (
             $fromSession->getWizardType() !== $sessionType
             || $toSession->getWizardType() !== $sessionType
@@ -762,18 +691,5 @@ class ComplianceWizardController extends AbstractController
             'to_session'   => $toSession,
             'diff'         => $diffData,
         ]);
-    }
-
-    /**
-     * Map wizard codes 1:1 to WizardSession slot. Each of the 22
-     * supported wizards now has its own slot — History/Trend no longer
-     * collapse 16 wizards into the ISO27001 bucket. Falls back to ISO27001
-     * for unknown codes (defensive default).
-     */
-    private function mapWizardCodeToSessionType(string $wizard): string
-    {
-        return in_array($wizard, WizardSession::ALL_WIZARDS, true)
-            ? $wizard
-            : WizardSession::WIZARD_ISO27001;
     }
 }
