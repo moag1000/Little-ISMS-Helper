@@ -41,6 +41,8 @@ use Symfony\Contracts\Service\ResetInterface;
  *  4. mapping   — approved cross-framework mappings to requirements the
  *                 organisation already fulfils (effective value × mapping %),
  *                 the best one counts. This is inheritance, live.
+ * After the rule, a deviation statement that a person accepted ({@see DeliveredEvidenceRule}) and the auditor's
+ * verdict ({@see AuditResultRule}) cap the value; neither raises it.
  * No rule → null: the requirement is assessed by hand.
  *
  * Tenant-safe: requirements and mappings are global, controls and fulfilments
@@ -71,6 +73,7 @@ class FulfillmentRuleEngine implements ResetInterface
         private readonly ?AuditResultRule $auditRule = null,
         ?RequestMemo $memo = null,
         private readonly ?ComplianceRequirementRepository $requirementRepository = null,
+        private readonly ?DeliveredEvidenceRule $deliveryRule = null,
     ) {
         $this->memo = $memo ?? new RequestMemo();
     }
@@ -79,7 +82,12 @@ class FulfillmentRuleEngine implements ResetInterface
     {
         $derivation = $this->deriveAt($requirement, $tenant, 0, []);
 
-        // the auditor's verdict caps what the data say (mapping sources read the stored, capped value)
+        // an accepted deviation statement caps what the data say, and so does the auditor's verdict
+        // (mapping sources read the stored, capped value)
+        if ($this->deliveryRule instanceof DeliveredEvidenceRule) {
+            $derivation = $this->deliveryRule->apply($derivation, $requirement, $tenant, $this->controlsFor($requirement, $tenant));
+        }
+
         return $this->auditRule instanceof AuditResultRule
             ? $this->auditRule->apply($derivation, $requirement, $tenant)
             : $derivation;
@@ -208,6 +216,7 @@ class FulfillmentRuleEngine implements ResetInterface
         unset($this->controlsByTenant[(int) $tenant->getId()]);
         $this->recordRule?->forgetTenant($tenant);
         $this->auditRule?->forgetTenant($tenant);
+        $this->deliveryRule?->forgetTenant($tenant);
     }
 
     /**

@@ -5,15 +5,20 @@ declare(strict_types=1);
 namespace App\Service\Suggestion;
 
 use App\Attribute\PersonalDataResource;
+use App\Entity\ComplianceRequirementFulfillment;
+use App\Entity\Control;
 use App\Entity\Suggestion;
 use App\Entity\Tenant;
 use App\Entity\User;
 use App\Enum\SuggestionStatus;
 use App\Repository\SuggestionRepository;
 use App\Service\AuditLogger;
+use App\Service\Compliance\Fulfillment\DeliveredEvidenceRule;
+use App\Service\Compliance\Fulfillment\FulfillmentDerivationService;
 use App\Service\ModuleConfigurationService;
 use App\Service\Responsibility\ResponsibilityResolver;
 use App\Service\Suggestion\Kind\AbstractAiKind;
+use App\Service\Suggestion\Kind\EvidenceOfferKind;
 use Doctrine\DBAL\LockMode;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -59,6 +64,7 @@ class SuggestionQueue
         private readonly ?SuggestionResponsibility $responsibility = null,
         private readonly ?ResponsibilityResolver $resolver = null,
         private ?SuggestionTargetAccess $targetAccess = null,
+        private readonly ?FulfillmentDerivationService $fulfillments = null,
     ) {
         $this->targetAccess ??= new SuggestionTargetAccess($security);
         foreach ($kinds as $kind) {
@@ -171,8 +177,36 @@ class SuggestionQueue
             throw $e;
         }
         $this->log('suggestion.accepted', $suggestion, ['edited' => $edited]);
+        if ($kind instanceof EvidenceOfferKind) {
+            $this->refreshDeliveredFor($suggestion);
+        }
 
         return $result;
+    }
+
+    /**
+     * An accepted delivery that reports a deviation caps the derived fulfilment ({@see DeliveredEvidenceRule}); a newer one
+     * replaces it. The save never fails on this: the nightly refresh catches up.
+     */
+    private function refreshDeliveredFor(Suggestion $suggestion): void
+    {
+        $tenant = $suggestion->getTenant();
+        $subject = $suggestion->getSubjectId() !== null && in_array($suggestion->getSubjectClass(), [Control::class, ComplianceRequirementFulfillment::class], true)
+            ? $this->entityManager->find((string) $suggestion->getSubjectClass(), $suggestion->getSubjectId())
+            : null;
+        if (!$this->fulfillments instanceof FulfillmentDerivationService) {
+            return;
+        }
+        try {
+            if ($subject instanceof Control) {
+                $this->fulfillments->refreshForControls($tenant, [$subject]);
+            } elseif ($subject instanceof ComplianceRequirementFulfillment && $subject->getRequirement() !== null) {
+                $this->fulfillments->refreshAudited($tenant, [$subject->getRequirement()]);
+            }
+            $this->entityManager->flush();
+        } catch (\Throwable) {
+            // the decision stands; the nightly task app:compliance:refresh-fulfillments recomputes
+        }
     }
 
     public function reject(Suggestion $suggestion, User $by, ?string $reason): void
