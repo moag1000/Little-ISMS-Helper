@@ -59,6 +59,7 @@ und stehen mit Administrator und Person im Audit-Log (`mfa_token_deleted`); den 
 
 ### Direkt nach dem Update (5.x)
 
+- **BSI 200-3: „Unerheblich“ je Gefährdung und Objekt.** Neues Register „Unerhebliche Gefährdungen“ (nur mit dem Modul BSI-Grundschutz): Auf der Objektseite der Gefährdungen hält „Als unerheblich festhalten“ die Entscheidung mit Begründung und Wiedervorlage (12 Monate) fest. Vorhandene Risiken und Bewertungen bleiben unberührt. Betreiber: keine Aktion, keine Migration.
 - **Stellvertretungen zählen jetzt auch bei Behandlungsplan, Wirksamkeitsprüfung, Abweichungskorrektur und Management-Review-Nachverfolgung.** Hat eine Person dort kein aktives Konto, sehen die eingetragenen Stellvertreter die Frist in „Mein Tag“ und in den Erinnerungen (wie bei Risiken und Maßnahmen). Ein Stellvertreter mit reiner Leserolle bekommt sie zusammen mit den Rollen, die handeln dürfen. Betreiber: keine Aktion.
 - **Neuer Katalog BSI Risikomanagement (optional).** 41 Anforderungen des BSI zum Risikomanagement (Rahmenwerk, Beurteilung, Behandlung,
   Überwachung), unter Admin > Compliance > Frameworks ladbar. Ohne Klick ändert sich nichts.

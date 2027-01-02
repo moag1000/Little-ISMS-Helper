@@ -17,6 +17,7 @@ use App\Service\Crypto\CryptoInventorySummary;
 use App\Service\Crypto\CryptoMigrationAssessor;
 use App\Service\Register\CompetenceGapAnalysis;
 use App\Service\Register\IsmsScopeSummary;
+use App\Service\Prefill\RecordPrefill;
 use App\Service\Register\RegisterCatalog;
 use App\Service\Register\RegisterEntryService;
 use App\Service\Register\RegisterLinkTypes;
@@ -47,7 +48,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 #[IsGranted('ROLE_USER')]
 final class RegisterController extends AbstractController
 {
-    private const string TYPE_PATTERN = 'issue_external|issue_internal|opportunity|legal_requirement|scope_interface|role|competence|communication|improvement|monitoring_source|crypto_object|tisax_label';
+    private const string TYPE_PATTERN = 'issue_external|issue_internal|opportunity|legal_requirement|scope_interface|role|competence|communication|improvement|monitoring_source|crypto_object|tisax_label|bsi_threat_irrelevant';
 
     public function __construct(
         private readonly IsmsRegisterEntryRepository $entries,
@@ -64,6 +65,7 @@ final class RegisterController extends AbstractController
         private readonly TenantContext $tenantContext,
         private readonly RegisterEntryService $writer,
         private readonly TranslatorInterface $translator,
+        private readonly RecordPrefill $prefill,
     ) {
     }
 
@@ -139,6 +141,9 @@ final class RegisterController extends AbstractController
         $user = $this->getUser();
         if ($user instanceof User && $registerType !== RegisterType::ROLE) {
             $entry->setOwnerUser($user);
+        }
+        if ($registerType === RegisterType::BSI_THREAT_IRRELEVANT) {
+            $this->prefill->irrelevantThreat($entry, $request, $entry->getTenant());
         }
         $form = $this->createForm(IsmsRegisterEntryType::class, $entry, ['register_type' => $registerType]);
         $form->handleRequest($request);

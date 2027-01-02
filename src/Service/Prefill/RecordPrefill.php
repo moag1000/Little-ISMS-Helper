@@ -8,6 +8,8 @@ use App\Entity\Asset;
 use App\Entity\BCExercise;
 use App\Entity\ElementaryThreat;
 use App\Entity\Incident;
+use App\Entity\IsmsRegisterEntry;
+use App\Enum\RegisterType;
 use App\Entity\InternalAudit;
 use App\Entity\Location;
 use App\Entity\Risk;
@@ -161,6 +163,26 @@ class RecordPrefill
      * `?fromElementaryThreat=<id>` (BSI 200-3): the threat is a global catalogue entry, so no tenant check applies;
      * the title names threat and target object, the description starts from the catalogue text.
      */
+    /**
+     * Threat recorded as irrelevant (BSI 200-3 register): `?asset=<id>&threat=<id>` from the threat overview of an asset
+     * sets the threat (global catalogue), links the asset (own organisation only) and names both in the title.
+     */
+    public function irrelevantThreat(IsmsRegisterEntry $entry, Request $request, ?Tenant $tenant): void
+    {
+        $threatId = $request->query->getInt('threat');
+        $threat = $threatId > 0 ? $this->entityManager->getRepository(ElementaryThreat::class)->find($threatId) : null;
+        $asset = $this->source($this->assetRepository, $request, 'asset', $tenant);
+        if (!$threat instanceof ElementaryThreat || !$asset instanceof Asset || $asset->getId() === null) {
+            return;
+        }
+        $entry->setCategory(RegisterType::threatKey($threat->getThreatId()));
+        $entry->replaceLinks('asset', [$asset->getId()]);
+        $entry->setTitle($this->trans('register.prefill.irrelevant_title', [
+            '%threat%' => $threat->getThreatId() . ' ' . $threat->getName(),
+            '%name%' => (string) $asset->getName(),
+        ], 'register'));
+    }
+
     private function elementaryThreat(Risk $risk, Request $request): void
     {
         $id = $request->query->getInt('fromElementaryThreat');

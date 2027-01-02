@@ -73,6 +73,28 @@ final class ElementaryThreatPagesTest extends WebTestCase
         $this->assertStringContainsString('G 0.8', (string) $crawler->filter('input[name="risk[title]"]')->attr('value'));
         $this->assertStringContainsString('Portal ' . $uid, (string) $crawler->filter('input[name="risk[title]"]')->attr('value'));
         $this->assertSame((string) $other_threat->getId(), $crawler->filter('select[name="risk[elementaryThreat]"] option[selected]')->attr('value'));
+
+        // "Record as irrelevant" opens the register form prefilled; saving turns the row from open into irrelevant.
+        $crawler = $client->request('GET', '/en/bsi-grundschutz-gefaehrdungen?asset=' . $asset->getId());
+        $this->assertSame($total - 1, $crawler->filter('a:contains("Record as irrelevant")')->count());
+        $crawler = $client->request('GET', '/en/register/bsi_threat_irrelevant/new?asset=' . $asset->getId() . '&threat=' . $other_threat->getId());
+        $this->assertResponseIsSuccessful();
+        $this->assertStringContainsString('G 0.8', (string) $crawler->filter('input[name$="[title]"]')->attr('value'));
+        $this->assertSame('g_0_8', $crawler->filter('select[name$="[category]"] option[selected]')->attr('value'));
+        $form = $crawler->filter('main button[type="submit"]')->last()->form();
+        $form->setValues([$crawler->filter('textarea[name$="[description]"]')->attr('name') => 'Kein Gelände in Gewässernähe']);
+        $client->submit($form);
+        $this->assertResponseRedirects();
+
+        $crawler = $client->request('GET', '/en/bsi-grundschutz-gefaehrdungen?asset=' . $asset->getId());
+        $this->assertSelectorTextContains('body', '1 of ' . $total . ' threats assessed, 1 recorded as irrelevant');
+        $this->assertSame($total - 2, $crawler->filter('a:contains("Record as irrelevant")')->count());
+        $this->assertCount(1, $crawler->filter('a:contains("Irrelevant")'));
+
+        // A foreign asset id prefills nothing: no link, no title.
+        $crawler = $client->request('GET', '/en/register/bsi_threat_irrelevant/new?asset=' . $foreign->getId() . '&threat=' . $other_threat->getId());
+        $this->assertResponseIsSuccessful();
+        $this->assertSame('', (string) $crawler->filter('input[name$="[title]"]')->attr('value'));
     }
 
     #[Test]

@@ -291,6 +291,68 @@ register:
                 proto_events: 'Proto events (AL 2)'
                 data: 'Data (AL 2)'
                 special_data: 'Special data (AL 3)'
+        bsi_threat_irrelevant:
+            title: Unerhebliche Gefährdungen (BSI 200-3)
+            purpose: Elementare Gefährdungen, die für ein Zielobjekt nicht relevant sind, mit Begründung. Die Gefährdungsübersicht des Objekts zeigt sie als „Unerheblich“ statt „Nicht bewertet“. Die Entscheidung wird regelmäßig geprüft, weil sich Umgebung und Objekt ändern.
+            new: Gefährdung als unerheblich festhalten
+            empty: Keine Gefährdung als unerheblich festgehalten.
+            field:
+                title: Bezeichnung
+                description: Begründung, warum die Gefährdung für das Zielobjekt nicht relevant ist
+                owner: Entscheidung durch
+                category: Gefährdung
+            help:
+                category: Das Zielobjekt verknüpfen Sie unten unter „Werte“. Eine Gefährdung ohne verknüpftes Objekt wirkt nirgends.
+            category:
+                g_0_1: 'G 0.1 Feuer'
+                g_0_2: 'G 0.2 Ungünstige klimatische Bedingungen'
+                g_0_3: 'G 0.3 Wasser'
+                g_0_4: 'G 0.4 Verschmutzung, Staub, Korrosion'
+                g_0_5: 'G 0.5 Naturkatastrophen'
+                g_0_6: 'G 0.6 Katastrophen im Umfeld'
+                g_0_7: 'G 0.7 Großereignisse im Umfeld'
+                g_0_8: 'G 0.8 Ausfall oder Störung der Stromversorgung'
+                g_0_9: 'G 0.9 Ausfall oder Störung von Kommunikationsnetzen'
+                g_0_10: 'G 0.10 Ausfall oder Störung von Versorgungsnetzen'
+                g_0_11: 'G 0.11 Ausfall oder Störung von Dienstleistern'
+                g_0_12: 'G 0.12 Elektromagnetische Störstrahlung'
+                g_0_13: 'G 0.13 Abfangen kompromittierender Strahlung'
+                g_0_14: 'G 0.14 Ausspähen von Informationen (Spionage)'
+                g_0_15: 'G 0.15 Abhören'
+                g_0_16: 'G 0.16 Diebstahl von Geräten, Datenträgern oder Dokumenten'
+                g_0_17: 'G 0.17 Verlust von Geräten, Datenträgern oder Dokumenten'
+                g_0_18: 'G 0.18 Fehlplanung oder fehlende Anpassung'
+                g_0_19: 'G 0.19 Offenlegung schützenswerter Informationen'
+                g_0_20: 'G 0.20 Informationen oder Produkte aus unzuverlässiger Quelle'
+                g_0_21: 'G 0.21 Manipulation von Hard- oder Software'
+                g_0_22: 'G 0.22 Manipulation von Informationen'
+                g_0_23: 'G 0.23 Unbefugtes Eindringen in IT-Systeme'
+                g_0_24: 'G 0.24 Zerstörung von Geräten oder Datenträgern'
+                g_0_25: 'G 0.25 Ausfall von Geräten oder Systemen'
+                g_0_26: 'G 0.26 Fehlfunktion von Geräten oder Systemen'
+                g_0_27: 'G 0.27 Ressourcenmangel'
+                g_0_28: 'G 0.28 Software-Schwachstellen oder -Fehler'
+                g_0_29: 'G 0.29 Verstoß gegen Gesetze oder Regelungen'
+                g_0_30: 'G 0.30 Unberechtigte Nutzung oder Administration von Geräten und Systemen'
+                g_0_31: 'G 0.31 Fehlerhafte Nutzung oder Administration von Geräten und Systemen'
+                g_0_32: 'G 0.32 Missbrauch von Berechtigungen'
+                g_0_33: 'G 0.33 Personalausfall'
+                g_0_34: 'G 0.34 Anschlag'
+                g_0_35: 'G 0.35 Nötigung, Erpressung oder Korruption'
+                g_0_36: 'G 0.36 Identitätsdiebstahl'
+                g_0_37: 'G 0.37 Abstreiten von Handlungen'
+                g_0_38: 'G 0.38 Missbrauch personenbezogener Daten'
+                g_0_39: 'G 0.39 Schadprogramme'
+                g_0_40: 'G 0.40 Verhinderung von Diensten (Denial of Service)'
+                g_0_41: 'G 0.41 Sabotage'
+                g_0_42: 'G 0.42 Social Engineering'
+                g_0_43: 'G 0.43 Einspielen von Nachrichten'
+                g_0_44: 'G 0.44 Unbefugtes Eindringen in Räumlichkeiten'
+                g_0_45: 'G 0.45 Datenverlust'
+                g_0_46: 'G 0.46 Integritätsverlust schützenswerter Informationen'
+                g_0_47: 'G 0.47 Schädliche Seiteneffekte IT-gestützter Angriffe'
+    prefill:
+        irrelevant_title: '%threat% ist für %name% unerheblich'
     field:
         frequency: Rhythmus
         next_date: Nächster Termin
