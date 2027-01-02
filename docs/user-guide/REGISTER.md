@@ -128,3 +128,13 @@ ohne neue Modul-Insel ab:
   Quantenrisiko und Frist je Eintrag und dient als Umstellungsplan für den Nachweis zu A.8.24; die Fristen beschließt
   die Leitung mit der Kryptografie-Richtlinie, einzelne Einträge brauchen keine eigene Freigabe. Wartung: Die
   Verfahrensliste trägt ein Prüfdatum (`CryptoAlgorithmCatalogue::REVIEWED`); nach 15 Monaten schlägt ein Test an.
+  **Risikoregister:** Ein Eintrag des Kryptoinventars kann mit Risiken verknüpft werden; die Risikoseite listet ihn dann
+  mit Einordnung und Frist. So steht die Umstellungsfrist im Risikomanagement (BSI-Leitlinie PQC, Abschnitt 4.5), ohne
+  dass etwas doppelt gepflegt wird. Die Risikostufe des Risikos ändert die Frist des Eintrags nicht: Schadensausmaß
+  kommt aus den Assets, die Bewertung des Risikos bleibt die des Risikomanagements. **CBOM einlesen:** Unter der Liste
+  nimmt „Kryptografie-Stückliste (CBOM) einlesen“ eine CycloneDX-1.6-Datei (JSON, höchstens 2 MB und 2000 Bestandteile)
+  von einem Lieferanten oder Prüfwerkzeug. Zertifikate, Schlüssel, Protokolle und Verfahren werden Einträge; die Verfahren
+  stehen unter „Verfahren und Parameter“, Einordnung und Frist kommen wie bei Handeingaben. Dieselbe Datei zweimal
+  einzulesen legt nichts doppelt an; bestehende Einträge werden nie überschrieben. Nur Manager und Personas dürfen
+  einlesen. Bestandteile, die keine Kryptografie sind, werden übergangen und gezählt. Der Aufwandsfaktor der Leitlinie
+  (Zeit und Arbeit der Umstellung) ist bewusst kein Feld: die Leitlinie nennt keine Regel, wie er die Stufe ändert.

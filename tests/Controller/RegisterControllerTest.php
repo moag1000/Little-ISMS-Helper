@@ -291,4 +291,88 @@ final class RegisterControllerTest extends WebTestCase
         $this->client->request('GET', '/de/register/entry/' . $entry->getId());
         self::assertResponseStatusCodeSame(Response::HTTP_NOT_FOUND);
     }
+
+    /** CBOM upload: creates the inventory entries once, a second upload adds nothing, readers may not upload. */
+    #[Test]
+    public function aCbomUploadFillsTheCryptoInventoryOnce(): void
+    {
+        $tenant = $this->tenant();
+        $manager = $this->user($tenant, ['ROLE_MANAGER']);
+        $reader = $this->user($tenant, ['ROLE_USER']);
+        $this->em->flush();
+        $bom = json_encode(['bomFormat' => 'CycloneDX', 'specVersion' => '1.6', 'components' => [
+            ['type' => 'cryptographic-asset', 'bom-ref' => 'a', 'name' => 'RSA', 'cryptoProperties' => ['assetType' => 'algorithm', 'algorithmProperties' => ['parameterSetIdentifier' => '2048']]],
+            ['type' => 'cryptographic-asset', 'bom-ref' => 'c', 'name' => 'portal.example', 'cryptoProperties' => ['assetType' => 'certificate', 'certificateProperties' => ['signatureAlgorithmRef' => 'a']]],
+            ['type' => 'library', 'name' => 'openssl'],
+        ]], JSON_THROW_ON_ERROR);
+        $path = tempnam(sys_get_temp_dir(), 'cbom');
+        file_put_contents($path, $bom);
+
+        $upload = function () use ($path): void {
+            $token = 'cbom-token';
+            $session = $this->client->getRequest()->getSession();
+            $session->set('_csrf/register_cbom', $token);
+            $session->save();
+            $this->client->request('POST', '/de/register/crypto_object/cbom', ['_token' => $token], [
+                'cbom' => new \Symfony\Component\HttpFoundation\File\UploadedFile($path, 'cbom.json', 'application/json', null, true),
+            ]);
+        };
+
+        // a reader is refused
+        $this->client->loginUser($reader);
+        $this->client->request('GET', '/de/register/crypto_object');
+        self::assertSelectorNotExists('input[name="cbom"]', 'no upload form for a read-only role');
+        $upload();
+        self::assertResponseStatusCodeSame(Response::HTTP_FORBIDDEN);
+
+        $this->client->loginUser($manager);
+        $this->client->request('GET', '/de/register/crypto_object');
+        self::assertSelectorExists('input[name="cbom"]');
+        $upload();
+        self::assertResponseRedirects();
+        $entries = $this->em->getRepository(IsmsRegisterEntry::class)->findBy(['tenant' => $tenant, 'type' => RegisterType::CRYPTO_OBJECT]);
+        foreach ($entries as $created) {
+            $this->created[] = $created;
+        }
+        self::assertCount(2, $entries, 'algorithm and certificate, the plain library is skipped');
+        $certificate = array_values(array_filter($entries, static fn ($e) => $e->getTitle() === 'portal.example'))[0];
+        self::assertSame('RSA 2048', $certificate->getReference());
+        self::assertSame('certificate', $certificate->getCategory());
+
+        $upload();
+        $this->em->clear();
+        self::assertCount(2, $this->em->getRepository(IsmsRegisterEntry::class)->findBy(['tenant' => $tenant, 'type' => RegisterType::CRYPTO_OBJECT]), 'the same file twice adds nothing');
+
+        file_put_contents($path, 'not json');
+        $upload();
+        $this->client->followRedirect();
+        self::assertSelectorTextContains('body', 'Die Datei ist kein gültiges JSON.');
+        unlink($path);
+    }
+
+    /** A crypto entry can link to a risk, and the risk page then shows it with its migration date (BSI-Leitlinie PQC 4.5). */
+    #[Test]
+    public function aRiskPageShowsTheCryptoObjectsLinkedToIt(): void
+    {
+        $modules = static::getContainer()->get(\App\Service\ModuleConfigurationService::class);
+        $tenant = $this->tenant();
+        $tenant->setActiveModules([...$modules->getInstanceDefaultModules(), 'risks']);
+        $manager = $this->user($tenant, ['ROLE_MANAGER']);
+        $risk = (new \App\Entity\Risk())->setTenant($tenant)->setTitle('Quantenrisiko Kundenportal')->setCategory('strategic')->setDescription('Quantenrisiko')->setProbability(3)->setImpact(3)->setResidualProbability(3)->setResidualImpact(3);
+        $this->em->persist($risk);
+        $this->created[] = $risk;
+        $this->em->flush();
+        $entry = $this->entry($tenant, RegisterType::CRYPTO_OBJECT, 'Kundenportal TLS');
+        $entry->setReference('RSA-2048')->setRating(5)->setCategory('certificate');
+        $entry->replaceLinks('risk', [(int) $risk->getId()]);
+        $this->em->flush();
+        self::assertContains('risk', RegisterType::CRYPTO_OBJECT->linkFields());
+
+        $this->client->loginUser($manager);
+        $this->client->request('GET', '/de/risk/' . $risk->getId());
+        self::assertResponseIsSuccessful();
+        $page = (string) $this->client->getResponse()->getContent();
+        self::assertStringContainsString('Kundenportal TLS', $page);
+        self::assertStringContainsString('bis Ende 2030', $page, 'the migration date is part of the risk page');
+    }
 }
