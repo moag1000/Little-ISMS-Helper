@@ -150,7 +150,7 @@
                     </button>
                 </form>
             {% endif %}
-            <form method="post" action="{{ path('admin_compliance_import_commit') }}" class="d-inline">
+            <form method="post" data-turbo="false" action="{{ path('admin_compliance_import_commit') }}" class="d-inline">
                 <input type="hidden" name="_token" value="{{ csrf_token('compliance_import_commit') }}">
                 <button type="submit" class="fa-cyber-btn fa-cyber-btn--primary"
                         {% if rows is empty or fourEyesOpen %}disabled aria-disabled="true"{% endif %}>
