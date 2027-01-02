@@ -9,8 +9,8 @@ library:
   effective_until: null
 
   provenance:
-    primary_source: 'BSI Implementierungsleitfaden NIS2 mittels IT-Grundschutz (2024-12) (inverse Richtung)'
-    primary_source_url: 'https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/IT-Grundschutz/IT-Grundschutz-Kompendium/it-grundschutz-kompendium_node.html'
+    primary_source: 'Eigene Zuordnung der Projekt-Maintainer, Volltextvergleich Art. 21(2) gegen Kompendium-Bausteine'
+    provenanceSource: 'derived_expert_review'
     secondary_sources:
       - 'BSI IT-Grundschutz-Kompendium Edition 2023'
       - 'NIS2-Richtlinie (EU) 2022/2555 Art. 21'
@@ -19,9 +19,14 @@ library:
     publisher: 'Little ISMS Helper Maintainers'
 
   methodology:
-    type: 'published_official_mapping'
+    type: 'text_comparison_with_expert_review'
     description: |
       v2 — Coverage erweitert von 11 auf 52 Pairs via NIS2-Relevanz-Filter.
+
+      Herkunft: eigene Zuordnung der Projekt-Maintainer, keine amtliche BSI-Zuordnung
+      (ein früherer Stand führte sie als „published_official_mapping“; eine amtliche
+      Quelle ließ sich nicht belegen, ROADMAP Abschnitt 4). Die Paare zählen wie die
+      übrigen eigenen Vorschläge erst, wenn sie zentral geprüft und mit Beleg freigegeben sind.
 
       Phase 1 (ursprüngliche 11 Pairs):
         Reverse-Mapping vom BSI-IT-Grundschutz-Baustein zur NIS2-Art.-21-

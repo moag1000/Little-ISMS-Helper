@@ -247,6 +247,74 @@ YAML;
         $this->assertSame('Test', $existingMapping->getProvenanceSource());
     }
 
+    /**
+     * @return array{0: ComplianceMapping, 1: MappingLibraryLoader}
+     */
+    private function loaderWithRowOf(string $relationship, int $percentage, callable $touch): array
+    {
+        $sourceFw = (new ComplianceFramework())->setCode('ISO27001');
+        $targetFw = (new ComplianceFramework())->setCode('NIS2');
+        $sourceReq = (new ComplianceRequirement())->setRequirementId('A.5.7');
+        $targetReq = (new ComplianceRequirement())->setRequirementId('21.2.f');
+        $row = new ComplianceMapping();
+        $row->setSourceRequirement($sourceReq)->setTargetRequirement($targetReq);
+        $row->setRelationship($relationship);
+        $row->setMappingPercentage($percentage);
+        $touch($row);
+
+        return [$row, $this->makeLoader(
+            sourceFw: $sourceFw,
+            targetFw: $targetFw,
+            sourceReq: $sourceReq,
+            targetReq: $targetReq,
+            existingMapping: $row,
+        )];
+    }
+
+    #[Test]
+    public function correctedRelationshipReachesThePercentageOfAnUntouchedRow(): void
+    {
+        // Library now says `equivalent`; the row was loaded as `subset` (70 %) before.
+        [$row, $loader] = $this->loaderWithRowOf('subset', 70, static fn () => null);
+        $yaml = str_replace("relationship: 'equivalent'", "relationship: 'equivalent'", $this->validYaml());
+        $this->assertTrue($loader->load($this->writeYaml('a.yaml', $yaml))['success']);
+        $this->assertSame('equivalent', $row->getRelationship());
+        $this->assertSame(100, $row->getMappingPercentage());
+
+        // And the other way round, the case of the C5:2026 correction: equivalent (100 %) becomes subset (70 %).
+        [$row, $loader] = $this->loaderWithRowOf('equivalent', 100, static fn () => null);
+        $yaml = str_replace("relationship: 'equivalent'", "relationship: 'subset'", $this->validYaml());
+        $this->assertTrue($loader->load($this->writeYaml('b.yaml', $yaml))['success']);
+        $this->assertSame('subset', $row->getRelationship());
+        $this->assertSame(70, $row->getMappingPercentage());
+    }
+
+    #[Test]
+    public function correctedRelationshipNeverOverwritesAHandEditedPercentage(): void
+    {
+        $yaml = str_replace("relationship: 'equivalent'", "relationship: 'subset'", $this->validYaml());
+        $touches = [
+            'manual percentage' => static fn (ComplianceMapping $m) => $m->setManualPercentage(90)->setMappingPercentage(90),
+            'review note' => static fn (ComplianceMapping $m) => $m->setReviewNotes('Vom Auditor bestätigt'),
+            'reviewer' => static fn (ComplianceMapping $m) => $m->setReviewedBy('isb@example.test'),
+        ];
+        foreach ($touches as $label => $touch) {
+            [$row, $loader] = $this->loaderWithRowOf('equivalent', 100, $touch);
+            $keep = $row->getMappingPercentage();
+            $this->assertTrue($loader->load($this->writeYaml(md5($label) . '.yaml', $yaml))['success'], $label);
+            $this->assertSame($keep, $row->getMappingPercentage(), $label . ': percentage must survive');
+        }
+    }
+
+    #[Test]
+    public function unchangedRelationshipKeepsThePercentage(): void
+    {
+        // A percentage set by a panel verdict (not derived from the relationship) stays while the relationship is unchanged.
+        [$row, $loader] = $this->loaderWithRowOf('equivalent', 85, static fn () => null);
+        $this->assertTrue($loader->load($this->writeYaml('c.yaml', $this->validYaml()))['success']);
+        $this->assertSame(85, $row->getMappingPercentage());
+    }
+
     #[Test]
     public function onlyNewLeavesExistingMappingUntouched(): void
     {
