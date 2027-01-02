@@ -22,6 +22,7 @@ use App\Service\ModuleConfigurationService;
 use App\Service\Setup\DatabaseProvisioner;
 use App\Service\Setup\SetupConsoleRunner;
 use App\Service\Setup\SetupDatabaseDefaultsResolver;
+use App\Service\Setup\SetupFreshSchemaJob;
 use App\Service\Setup\SetupIndustryPresetService;
 use App\Service\Setup\SetupJobStatusService;
 use App\Service\Setup\SetupBackupRestoreJob;
@@ -67,6 +68,7 @@ class DeploymentWizardController extends AbstractController
         private readonly SetupDatabaseDefaultsResolver $databaseDefaultsResolver,
         private readonly SetupOrphanRepairService $orphanRepairService,
         private readonly SetupBackupRestoreJob $backupRestoreJob,
+        private readonly SetupFreshSchemaJob $freshSchemaJob,
     ) {
     }
     /**
@@ -513,7 +515,7 @@ class DeploymentWizardController extends AbstractController
      * Step 3: Skip Backup Restore - Creates fresh database schema
      */
     #[Route('/setup/step3-restore-backup/skip', name: 'setup_step3_restore_backup_skip', methods: ['POST'])]
-    public function step3RestoreBackupSkip(Request $request, SessionInterface $session, LoggerInterface $logger): Response
+    public function step3RestoreBackupSkip(Request $request, SessionInterface $session): Response
     {
         // Validate CSRF token
         $token = $request->request->getString('_token');
@@ -537,20 +539,7 @@ class DeploymentWizardController extends AbstractController
 
         // Async-job pattern: immediate JSON response + background work + polling.
         // File-based status (NOT session): see SetupJobStatusService.
-        $this->setupJobStatusService->start('schema_create');
-
-        // Pre-read all session keys we need in the background — session
-        // becomes read-only after fastcgi_finish_request().
-        $isDockerStandalone = @file_exists('/run/mysqld/mysqld.sock') || @file_exists('/.dockerenv');
-        $dbConfig = [
-            'type' => $session->get('setup_db_type', 'mysql'),
-            'host' => $session->get('setup_db_host', 'localhost'),
-            'port' => $session->get('setup_db_port', 3306),
-            'name' => $session->get('setup_db_name', $isDockerStandalone ? 'isms' : 'little_isms_helper'),
-            'user' => $session->get('setup_db_user', $isDockerStandalone ? 'isms' : 'root'),
-            'password' => $session->get('setup_db_password', ''),
-            'unixSocket' => $session->get('setup_db_socket'),
-        ];
+        $this->setupJobStatusService->start(SetupFreshSchemaJob::JOB);
 
         // Release session lock so polling requests don't block on it.
         $session->save();
@@ -561,57 +550,13 @@ class DeploymentWizardController extends AbstractController
         // Start output buffering to capture any stray output
         ob_start();
 
-        try {
-            $logger->info('Step 3 Skip: Starting fresh database setup');
-            // runFreshSchemaInstall() already does a batched DROP (single multi-
-            // statement, ~1 RTT) before creating the schema. We previously also
-            // called dropAndRecreateDatabase() here, which performed a per-table
-            // DROP loop on a separate PDO connection — ~150 round-trips against
-            // the same server. Removing it cuts the skip-restore step by ~750ms
-            // on Docker MySQL and avoids two competing connections.
+        $this->freshSchemaJob->run();
 
-            $logger->info('Step 3 Skip: Running fresh-install schema-create');
-            $migrationResult = $this->databaseProvisioner->runFreshSchemaInstall();
-            $logger->info('Step 3 Skip: Schema-install result', [
-                'success' => $migrationResult['success'],
-                'message' => $migrationResult['message'] ?? 'no message',
-                'timings' => $migrationResult['timings'] ?? null,
-            ]);
-
-            if (!$migrationResult['success']) {
-                $logger->error('Step 3 Skip: Migration failed', ['result' => $migrationResult]);
-                $this->setupJobStatusService->fail(
-                    'schema_create',
-                    $migrationResult['message'] ?? 'unknown error'
-                );
-            } else {
-                $logger->info('Step 3 Skip: Migration successful');
-                $this->setupJobStatusService->succeed(
-                    'schema_create',
-                    $this->translator->trans('setup.database.schema_created', [], 'setup'),
-                    ['setup_schema_created' => true]
-                );
-            }
-
-            while (ob_get_level() > 0) {
-                ob_end_clean();
-            }
-            return $immediateResponse;
-
-        } catch (\Throwable $e) {
-            $logger->error('Step 3 Skip: Exception', [
-                'error' => $e->getMessage(),
-                'type' => $e::class,
-                'file' => $e->getFile(),
-                'line' => $e->getLine(),
-            ]);
-            $this->setupJobStatusService->fail('schema_create', $e->getMessage());
-
-            while (ob_get_level() > 0) {
-                ob_end_clean();
-            }
-            return $immediateResponse;
+        while (ob_get_level() > 0) {
+            ob_end_clean();
         }
+
+        return $immediateResponse;
     }
     /**
      * Step 3: Repair Orphaned Entities
