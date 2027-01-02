@@ -6559,6 +6559,11 @@ html[data-bs-theme="dark"] .alert h6 {
 .u-mw-800px { max-width: 800px; }
 .u-mw-880px { max-width: 880px; }
 .u-mw-900px { max-width: 900px; }
+/* Bootstrap's .container sets max-width per breakpoint and wins over the single-class rules above;
+   together with .container the width must be written with both classes (test: ContainerWidthClassTest). */
+.container.u-mw-640px { max-width: 640px; }
+.container.u-mw-760px { max-width: 760px; }
+.container.u-mw-880px { max-width: 880px; }
 .u-pre-line { white-space: pre-line; }
 .u-pre-wrap { white-space: pre-wrap; }
 .u-scroll-200 { max-height: 200px; overflow: auto; }
