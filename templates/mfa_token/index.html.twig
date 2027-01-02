@@ -87,13 +87,13 @@
                     } %}
                         {% block table_head %}
                             <tr>
-                                <th scope="col" style="width: 50px;">{{ 'mfa_token.field.status'|trans({}, 'mfa') }}</th>
+                                <th class="u-w-50px" scope="col">{{ 'mfa_token.field.status'|trans({}, 'mfa') }}</th>
                                 <th scope="col">{{ 'mfa_token.field.token_type'|trans({}, 'mfa') }}</th>
                                 <th scope="col">{{ 'mfa_token.field.device_name'|trans({}, 'mfa') }}</th>
                                 <th scope="col">{{ 'mfa_token.field.enrolled_at'|trans({}, 'mfa') }}</th>
                                 <th scope="col">{{ 'mfa_token.field.last_used'|trans({}, 'mfa') }}</th>
                                 <th scope="col">{{ 'mfa_token.field.usage_count'|trans({}, 'mfa') }}</th>
-                                <th scope="col" style="width: 150px;">{{ 'common.actions'|trans({}, 'messages') }}</th>
+                                <th class="u-w-150px" scope="col">{{ 'common.actions'|trans({}, 'messages') }}</th>
                             </tr>
                         {% endblock %}
                         {% block table_body %}

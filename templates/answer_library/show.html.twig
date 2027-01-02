@@ -24,7 +24,7 @@
 
 {% import '_components/_status_pill.html.twig' as _pill %}
 {% set _category %}{{ _pill.render(('answer_library.category.' ~ entry.category)|trans({}, 'answer_library'), 'neutral') }}{% endset %}
-<div class="container-fluid py-4" style="max-width: 900px;">
+<div class="container-fluid py-4 u-mw-900px">
     {{ _fa_status_band.render({
         status: _category,
         facts: [

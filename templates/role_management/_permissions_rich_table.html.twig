@@ -41,7 +41,7 @@
 <div id="permissions-rich-table-wrapper">
     {# Search / filter bar #}
     <div class="d-flex align-items-center gap-2 mb-3">
-        <div class="input-group input-group-sm" style="max-width: 320px;">
+        <div class="input-group input-group-sm u-mw-320px">
             <span class="input-group-text">
                 <i class="fa-icon fa-icon--ui-search" aria-hidden="true"></i>
             </span>
@@ -64,7 +64,7 @@
     <table class="fa-table fa-table--compact fa-table--striped fa-table--sticky-head" id="permissions-rich-table" aria-label="{{ 'role_management.permissions.table_aria'|trans({}, 'role_management') }}">
         <thead class="fa-table__head">
             <tr>
-                <th class="fa-table__th fa-table__th--checkbox" style="width:2.5rem;" scope="col">
+                <th class="fa-table__th fa-table__th--checkbox u-w-2_5rem" scope="col">
                     <input
                         type="checkbox"
                         id="perm-select-all"
@@ -76,7 +76,7 @@
                 <th class="fa-table__th" scope="col">{{ 'role_management.permissions.col.name'|trans({}, 'role_management') }}</th>
                 <th class="fa-table__th" scope="col">{{ 'role_management.permissions.col.module'|trans({}, 'role_management') }}</th>
                 <th class="fa-table__th" scope="col">{{ 'role_management.permissions.col.framework'|trans({}, 'role_management') }}</th>
-                <th class="fa-table__th" scope="col" style="width:7rem;">{{ 'role_management.permissions.col.action'|trans({}, 'role_management') }}</th>
+                <th class="fa-table__th u-w-7rem" scope="col">{{ 'role_management.permissions.col.action'|trans({}, 'role_management') }}</th>
                 <th class="fa-table__th" scope="col">{{ 'role_management.permissions.col.description'|trans({}, 'role_management') }}</th>
             </tr>
         </thead>

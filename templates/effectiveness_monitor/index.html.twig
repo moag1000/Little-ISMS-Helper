@@ -76,7 +76,7 @@
         <label for="category-filter" class="form-label small mb-1">
             {{ 'effectiveness_monitor.filter.category'|trans({}, 'control') }}
         </label>
-        <select id="category-filter" name="category" class="form-select form-select-sm" style="min-width: 160px;">
+        <select id="category-filter" name="category" class="form-select form-select-sm u-minw-160px">
             <option value="">{{ 'effectiveness_monitor.filter.all_categories'|trans({}, 'control') }}</option>
             <option value="5." {% if categoryFilter == '5.' %}selected{% endif %}>A.5 — {{ 'effectiveness_monitor.category.organisational'|trans({}, 'control') }}</option>
             <option value="6." {% if categoryFilter == '6.' %}selected{% endif %}>A.6 — {{ 'effectiveness_monitor.category.people'|trans({}, 'control') }}</option>

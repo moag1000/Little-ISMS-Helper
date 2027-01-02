@@ -25,7 +25,7 @@
         <form method="post" action="{{ path('app_planning_sources_save', { slug: row.slug }) }}"
               class="card flex-row align-items-center flex-wrap gap-3 p-3">
             <input type="hidden" name="_token" value="{{ csrf_token('sources' ~ row.slug) }}">
-            <div class="flex-grow-1" style="min-width:14rem">
+            <div class="flex-grow-1 u-minw-14rem">
                 <strong>{{ row.label }}</strong>
                 <div class="text-muted small"><code>{{ row.slug }}</code>{% if row.module %} · <span class="fa-status-pill fa-status-pill--neutral">{{ module_name(row.module, row.module) }}</span>{% endif %}</div>
             </div>

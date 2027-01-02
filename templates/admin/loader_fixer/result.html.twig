@@ -46,8 +46,7 @@
             </div>
             {% if r.output|trim is not empty %}
                 <div class="fa-section__body p-2">
-                    <pre class="small bg-body-secondary p-2 mb-0"
-                         style="max-height: 200px; overflow: auto;">{{ r.output }}</pre>
+                    <pre class="small bg-body-secondary p-2 mb-0 u-scroll-200">{{ r.output }}</pre>
                 </div>
             {% endif %}
         </section>

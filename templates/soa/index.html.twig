@@ -288,16 +288,16 @@
                                data-bulk-actions-target="selectAllCheckbox"
                                aria-label="{{ 'bulk_actions.select_all'|trans({}, 'messages') }}">
                     </th>
-                    <th scope="col" class="fa-table__th" style="min-width: 100px;">{{ 'soa.table.control_id'|trans({}, 'soa') }}</th>
-                    <th scope="col" class="fa-table__th" style="min-width: 250px;">{{ 'soa.table.name'|trans({}, 'soa') }}</th>
-                    <th scope="col" class="fa-table__th" style="min-width: 120px;">{{ 'soa.table.category'|trans({}, 'soa') }}</th>
+                    <th scope="col" class="fa-table__th u-minw-100px">{{ 'soa.table.control_id'|trans({}, 'soa') }}</th>
+                    <th scope="col" class="fa-table__th u-minw-250px">{{ 'soa.table.name'|trans({}, 'soa') }}</th>
+                    <th scope="col" class="fa-table__th u-minw-120px">{{ 'soa.table.category'|trans({}, 'soa') }}</th>
                     {% if (mrisEnabled ?? true) %}
                     <th scope="col" class="fa-table__th fa-table__th--center" style="min-width: 130px;" title="{{ 'soa.table.mris_help'|trans({}, 'soa') }}" data-tour="mris-soa-column">{{ 'soa.table.mris'|trans({}, 'soa') }}</th>
                     {% endif %}
-                    <th scope="col" class="fa-table__th fa-table__th--center" style="min-width: 100px;">{{ 'soa.table.applicable'|trans({}, 'soa') }}</th>
-                    <th scope="col" class="fa-table__th" style="min-width: 150px;">{{ 'soa.table.implementation_status'|trans({}, 'soa') }}</th>
-                    <th scope="col" class="fa-table__th fa-table__th--center" style="min-width: 120px;">{{ 'soa.table.progress'|trans({}, 'soa') }}</th>
-                    <th scope="col" class="fa-table__th fa-table__th--actions" style="min-width: 180px;"><span class="visually-hidden">{{ 'soa.table.actions'|trans({}, 'soa') }}</span></th>
+                    <th scope="col" class="fa-table__th fa-table__th--center u-minw-100px">{{ 'soa.table.applicable'|trans({}, 'soa') }}</th>
+                    <th scope="col" class="fa-table__th u-minw-150px">{{ 'soa.table.implementation_status'|trans({}, 'soa') }}</th>
+                    <th scope="col" class="fa-table__th fa-table__th--center u-minw-120px">{{ 'soa.table.progress'|trans({}, 'soa') }}</th>
+                    <th scope="col" class="fa-table__th fa-table__th--actions u-minw-180px"><span class="visually-hidden">{{ 'soa.table.actions'|trans({}, 'soa') }}</span></th>
                 </tr>
             {% endblock %}
             {% block table_body %}

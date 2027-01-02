@@ -391,7 +391,7 @@
                         <dd class="col-sm-8">{{ document.lastEffectivenessReviewBy ? document.lastEffectivenessReviewBy.fullName : '—' }}</dd>
                         {% if document.effectivenessReviewNotes %}
                             <dt class="col-sm-4">{{ 'document.effectiveness.notes'|trans({}, 'document') }}</dt>
-                            <dd class="col-sm-8"><pre class="small mb-0" style="white-space:pre-wrap">{{ document.effectivenessReviewNotes }}</pre></dd>
+                            <dd class="col-sm-8"><pre class="small mb-0 u-pre-wrap">{{ document.effectivenessReviewNotes }}</pre></dd>
                         {% endif %}
                     </dl>
                 {% else %}

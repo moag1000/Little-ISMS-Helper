@@ -48,7 +48,7 @@
     {% endfor %}
 
     {# Legend body_html #}
-    {% set _legend_html %}<p style="font-size:8pt;color:var(--fg-2);"><strong>{{ ('group_report.soa.legend.title'|trans({}, 'group_report')) }}:</strong> ✓ {{ ('group_report.soa.legend.implemented'|trans({}, 'group_report')) }} · ◐ {{ ('group_report.soa.legend.in_progress'|trans({}, 'group_report')) }} · ◯ {{ ('group_report.soa.legend.planned'|trans({}, 'group_report')) }} · – {{ ('group_report.soa.legend.not_started'|trans({}, 'group_report')) }} · N/A {{ ('group_report.soa.legend.not_applicable'|trans({}, 'group_report')) }}</p>{% endset %}
+    {% set _legend_html %}<p class="u-legend-8pt"><strong>{{ ('group_report.soa.legend.title'|trans({}, 'group_report')) }}:</strong> ✓ {{ ('group_report.soa.legend.implemented'|trans({}, 'group_report')) }} · ◐ {{ ('group_report.soa.legend.in_progress'|trans({}, 'group_report')) }} · ◯ {{ ('group_report.soa.legend.planned'|trans({}, 'group_report')) }} · – {{ ('group_report.soa.legend.not_started'|trans({}, 'group_report')) }} · N/A {{ ('group_report.soa.legend.not_applicable'|trans({}, 'group_report')) }}</p>{% endset %}
 
     {{ _fa_report_doc.render({
         report: {

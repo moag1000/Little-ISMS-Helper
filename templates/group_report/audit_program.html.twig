@@ -64,7 +64,7 @@
     {% endif %}
 
     {# Legend body_html #}
-    {% set _legend_html %}<p style="font-size:8pt;color:var(--fg-2);"><strong>{{ ('group_report.soa.legend.title'|trans({}, 'group_report')) }}:</strong> ✓ {{ ('group_report.audit_program.legend.completed'|trans({}, 'group_report')) }} · ◐ {{ ('group_report.audit_program.legend.in_progress'|trans({}, 'group_report')) }} · ◯ {{ ('group_report.audit_program.legend.planned'|trans({}, 'group_report')) }} · · {{ ('group_report.audit_program.legend.missing'|trans({}, 'group_report')) }}</p>{% endset %}
+    {% set _legend_html %}<p class="u-legend-8pt"><strong>{{ ('group_report.soa.legend.title'|trans({}, 'group_report')) }}:</strong> ✓ {{ ('group_report.audit_program.legend.completed'|trans({}, 'group_report')) }} · ◐ {{ ('group_report.audit_program.legend.in_progress'|trans({}, 'group_report')) }} · ◯ {{ ('group_report.audit_program.legend.planned'|trans({}, 'group_report')) }} · · {{ ('group_report.audit_program.legend.missing'|trans({}, 'group_report')) }}</p>{% endset %}
 
     {# Stats #}
     {% set _total_programs = programs|default([])|length %}

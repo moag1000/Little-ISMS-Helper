@@ -63,7 +63,7 @@
                                 {% include '_components/_badge.html.twig' with { variant: 'info', content: baseline.industry|industry_label } %}
                             </div>
                             <h2 class="h5 mb-2">{{ baseline.name }}</h2>
-                            <p class="small text-muted mb-3" style="white-space: pre-line;">{{ baseline.description }}</p>
+                            <p class="small text-muted mb-3 u-pre-line">{{ baseline.description }}</p>
                             <p class="small text-muted mb-3">
                                 <i class="fa-icon fa-icon--nav-document" aria-hidden="true"></i>
                                 {{ 'mris.baselines.file_label'|trans({}, 'mris') }} <code>{{ baseline.file }}</code>
