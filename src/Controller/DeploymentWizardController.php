@@ -26,6 +26,7 @@ use App\Service\ModuleConfigurationService;
 use App\Service\RestoreService;
 use App\Service\Setup\DatabaseProvisioner;
 use App\Service\Setup\SetupConsoleRunner;
+use App\Service\Setup\SetupDatabaseDefaultsResolver;
 use App\Service\Setup\SetupIndustryPresetService;
 use App\Service\Setup\SetupJobStatusService;
 use App\Service\Setup\SetupBaseDataLoader;
@@ -71,6 +72,7 @@ class DeploymentWizardController extends AbstractController
         private readonly SetupRecommendationEngine $recommendationEngine,
         private readonly SetupTenantBootstrapper $tenantBootstrapper,
         private readonly SetupBaseDataLoader $baseDataLoader,
+        private readonly SetupDatabaseDefaultsResolver $databaseDefaultsResolver,
     ) {
     }
     /**
@@ -136,7 +138,7 @@ class DeploymentWizardController extends AbstractController
 
         // For Docker standalone deployments: Database is already configured by init-mysql.sh
         // Skip database configuration and go directly to step 3 (restore backup)
-        $isDockerStandalone = @file_exists('/run/mysqld/mysqld.sock') || @file_exists('/.dockerenv');
+        $isDockerStandalone = $this->databaseDefaultsResolver->isDockerStandalone();
         $envLocalPath = $this->environmentWriter->getEnvLocalPath();
 
         if ($isDockerStandalone && file_exists($envLocalPath)) {
@@ -157,104 +159,12 @@ class DeploymentWizardController extends AbstractController
             $this->addFlash('error', $permCheck['message']);
         }
 
-        // Auto-detect existing configuration and pre-fill credentials
-        $defaultData = [];
-
-        // Check for Docker standalone deployment first (needed later for auto-password)
-        // Use @ to suppress open_basedir warnings on non-Docker servers
-        $isDockerStandalone = @file_exists('/run/mysqld/mysqld.sock') || @file_exists('/.dockerenv');
-
-        // First priority: Check if we have form data from a previous submit (preserves user input on validation errors)
-        if ($session->has('setup_step1_form_data')) {
-            $defaultData = $session->get('setup_step1_form_data');
-        }
-
-        // Second priority: Resolved DATABASE_URL from Symfony's .env-cascade.
-        // Symfony loads .env → .env.local → .env.{env} → .env.{env}.local in
-        // priority order; the result lives in $_ENV/getenv('DATABASE_URL').
-        // Reading this directly handles the case where DATABASE_URL is set
-        // in .env.prod / .env.prod.local — not .env.local — which the
-        // EnvironmentWriter doesn't see.
-        if (empty($defaultData)) {
-            $resolvedUrl = $_ENV['DATABASE_URL'] ?? getenv('DATABASE_URL') ?: null;
-            if ($resolvedUrl && str_contains($resolvedUrl, '://')) {
-                $parsed = @parse_url($resolvedUrl);
-                if (is_array($parsed) && !empty($parsed['scheme']) && !empty($parsed['host'])) {
-                    $scheme = strtolower($parsed['scheme']);
-                    $type = match (true) {
-                        str_starts_with($scheme, 'mysql') => 'mysql',
-                        str_starts_with($scheme, 'postgres') || str_starts_with($scheme, 'pgsql') => 'postgresql',
-                        $scheme === 'sqlite' => 'sqlite',
-                        default => 'mysql',
-                    };
-                    parse_str($parsed['query'] ?? '', $queryParams);
-                    $defaultData = [
-                        'type' => $type,
-                        'host' => $parsed['host'] ?? 'localhost',
-                        'port' => (int) ($parsed['port'] ?? ($type === 'postgresql' ? 5432 : 3306)),
-                        'name' => isset($parsed['path']) ? ltrim((string) $parsed['path'], '/') : 'little_isms_helper',
-                        'user' => isset($parsed['user']) ? urldecode((string) $parsed['user']) : 'root',
-                        'password' => isset($parsed['pass']) ? urldecode((string) $parsed['pass']) : '',
-                        'serverVersion' => $queryParams['serverVersion'] ?? ($type === 'postgresql' ? '15' : 'mariadb-11.4.0'),
-                        'unixSocket' => $queryParams['unix_socket'] ?? null,
-                    ];
-                    $this->addFlash('info', $this->translator->trans('setup.database.config_loaded', [], 'messages'));
-                }
-            }
-        }
-
-        // Third priority: Try to load from .env.local if it exists
-        $envLocalPath = $this->environmentWriter->getEnvLocalPath();
-
-        if (empty($defaultData) && file_exists($envLocalPath)) {
-            $envVars = $this->environmentWriter->readEnvLocal();
-
-            // Enrich from DATABASE_URL if DB_TYPE or DB_SERVER_VERSION are missing
-            $envVars = $this->environmentWriter->enrichFromDatabaseUrl($envVars);
-
-            if (!empty($envVars['DB_TYPE']) || !empty($envVars['DB_HOST'])) {
-                // For Docker standalone: If password is empty in .env.local, try to get it from auto-generated credentials
-                $password = $envVars['DB_PASS'] ?? '';
-                if (empty($password) && $isDockerStandalone) {
-                    $password = $_ENV['MYSQL_PASSWORD'] ?? $this->databaseProvisioner->getDockerMysqlPassword();
-                }
-
-                // For Docker standalone: Default to Unix socket if not specified
-                $unixSocket = $envVars['DB_SOCKET'] ?? null;
-                if (empty($unixSocket) && $isDockerStandalone) {
-                    $unixSocket = '/run/mysqld/mysqld.sock';
-                }
-
-                $defaultData = [
-                    'type' => $envVars['DB_TYPE'] ?? 'mysql',
-                    'host' => $envVars['DB_HOST'] ?? 'localhost',
-                    'port' => (int)($envVars['DB_PORT'] ?? 3306),
-                    'name' => $envVars['DB_NAME'] ?? 'little_isms_helper',
-                    'user' => $envVars['DB_USER'] ?? 'root',
-                    'password' => $password,
-                    'serverVersion' => $envVars['DB_SERVER_VERSION'] ?? 'mariadb-11.4.0',
-                    'unixSocket' => $unixSocket,
-                ];
-                $this->addFlash('info', $this->translator->trans('setup.database.config_loaded', [], 'messages'));
-            }
-        }
-
-        // If no .env.local, check for Docker standalone deployment and pre-fill
-        if (empty($defaultData) && $isDockerStandalone) {
-            // Pre-fill with Docker internal MySQL configuration
-            // Use Unix socket for better performance and reliability in Docker
-            $defaultData = [
-                'type' => 'mysql',
-                'host' => 'localhost',
-                'port' => 3306,
-                'name' => $_ENV['MYSQL_DATABASE'] ?? 'isms',
-                'user' => $_ENV['MYSQL_USER'] ?? 'isms',
-                'password' => $_ENV['MYSQL_PASSWORD'] ?? $this->databaseProvisioner->getDockerMysqlPassword(),
-                'serverVersion' => 'mariadb-11.4.0',
-                'unixSocket' => '/run/mysqld/mysqld.sock',
-            ];
-
-            $this->addFlash('info', $this->translator->trans('setup.database.docker_detected', [], 'messages'));
+        // Pre-fill: session form data > resolved DATABASE_URL > .env.local > Docker defaults
+        $sessionFormData = $session->has('setup_step1_form_data') ? $session->get('setup_step1_form_data') : null;
+        $defaults = $this->databaseDefaultsResolver->resolve($sessionFormData, $isDockerStandalone);
+        $defaultData = $defaults['data'];
+        if ($defaults['notice'] !== null) {
+            $this->addFlash('info', $this->translator->trans($defaults['notice'], [], 'messages'));
         }
 
         $form = $this->createForm(DatabaseConfigurationType::class, $defaultData);
@@ -358,7 +268,7 @@ class DeploymentWizardController extends AbstractController
         // Pass Docker-specific data to template
         $dockerPassword = null;
         if ($isDockerStandalone) {
-            $dockerPassword = $_ENV['MYSQL_PASSWORD'] ?? $this->databaseProvisioner->getDockerMysqlPassword();
+            $dockerPassword = $this->databaseDefaultsResolver->dockerPassword();
         }
 
         // Return 422 status for validation errors so Turbo displays errors
