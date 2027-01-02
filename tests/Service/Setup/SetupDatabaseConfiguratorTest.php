@@ -62,7 +62,7 @@ final class SetupDatabaseConfiguratorTest extends TestCase
     {
         $config = ['type' => 'sqlite', 'host' => 'localhost', 'port' => 0, 'name' => 'wizard', 'user' => 'u', 'password' => 'p', 'unixSocket' => null];
 
-        $result = $this->configurator->apply($config, false);
+        $result = $this->configurator->configure($config, false);
 
         self::assertTrue($result['success']);
         self::assertSame([['success', 'setup.database.config_saved']], $result['flashes']);
@@ -78,7 +78,7 @@ final class SetupDatabaseConfiguratorTest extends TestCase
     #[Test]
     public function failedConnectionTestWritesNothingAndKeepsTheTestResult(): void
     {
-        $result = $this->configurator->apply(['type' => 'oracle', 'name' => 'x'], false);
+        $result = $this->configurator->configure(['type' => 'oracle', 'name' => 'x'], false);
 
         self::assertFalse($result['success']);
         self::assertSame('error', $result['flashes'][0][0]);

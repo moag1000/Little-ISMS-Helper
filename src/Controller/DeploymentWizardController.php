@@ -173,7 +173,7 @@ class DeploymentWizardController extends AbstractController
         }
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $outcome = $this->databaseConfigurator->apply($form->getData(), $isDockerStandalone);
+            $outcome = $this->databaseConfigurator->configure($form->getData(), $isDockerStandalone);
 
             foreach ($outcome['flashes'] as [$type, $message]) {
                 $this->addFlash($type, $message);

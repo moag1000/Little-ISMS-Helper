@@ -36,7 +36,7 @@ final class SetupDatabaseConfigurator
      *   session: array<string, mixed>
      * } testResult = what the form shows after the redirect; session = keys to set on success
      */
-    public function apply(array $config, bool $isDockerStandalone): array
+    public function configure(array $config, bool $isDockerStandalone): array
     {
         // Docker standalone: empty password → the auto-generated one; no socket → the bundled one
         if ($isDockerStandalone && empty($config['password'])) {
