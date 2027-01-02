@@ -111,7 +111,7 @@ complexity.
 - `src/Entity/AuditFinding.php` — entity with `type` enum + nc-fields
 - `src/Entity/CorrectiveAction.php` — separate CAPA entity (7-state lifecycle)
 - `src/Enum/AuditFindingStatus.php` — finding-lifecycle enum
-- `migrations/Version20260614100000.php` — adds nc-specific columns
+- `migrations/Version20260614100000_AuditFindingNonconformityHybridJson.php` — adds nc-specific columns
 - `docs/decisions/2026-05-23-capa-canonical-process.md` — earlier CAPA-Canonical refactor
 - ISO 27001:2022 Cl. 10.1–10.2 (nonconformity and corrective action)
 - ISO 19011:2018 Cl. 6.4.8 (audit findings classification)

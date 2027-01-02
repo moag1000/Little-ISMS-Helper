@@ -59,6 +59,7 @@ und stehen mit Administrator und Person im Audit-Log (`mfa_token_deleted`); den 
 
 ### Direkt nach dem Update (5.x)
 
+- **Stellvertretungen zählen jetzt auch bei Behandlungsplan, Wirksamkeitsprüfung, Abweichungskorrektur und Management-Review-Nachverfolgung.** Hat eine Person dort kein aktives Konto, sehen die eingetragenen Stellvertreter die Frist in „Mein Tag“ und in den Erinnerungen (wie bei Risiken und Maßnahmen). Ein Stellvertreter mit reiner Leserolle bekommt sie zusammen mit den Rollen, die handeln dürfen. Betreiber: keine Aktion.
 - **Neuer Katalog BSI Risikomanagement (optional).** 41 Anforderungen des BSI zum Risikomanagement (Rahmenwerk, Beurteilung, Behandlung,
   Überwachung), unter Admin > Compliance > Frameworks ladbar. Ohne Klick ändert sich nichts.
 - **Neuer Katalog BSI AIC4 (optional).** Wer Cloud-Dienste mit maschinellem Lernen betreibt und nach AIC4 geprüft werden will,
@@ -90,6 +91,8 @@ und stehen mit Administrator und Person im Audit-Log (`mfa_token_deleted`); den 
   (NIS-2, C5:2026, DORA) zählen nicht mehr, bis sie neu geprüft sind; die Hinweise zu ihnen bleiben sichtbar.
 
 ### Geändertes Verhalten (5.x)
+
+- **DORA-Informationsregister: die Pflicht folgt dem Einreichungsfenster der Aufsicht.** Im Pflichtenkalender (und damit in „Mein Tag“) fällt „DORA-Informationsregister aktualisieren“ jetzt auf den 30. März, das Ende des Fensters, das die BaFin 2026 nannte (9. bis 30. März); bei einer neu angelegten Pflicht gilt der kommende 30. März, liegt er schon hinter uns, der Tag plus ein Monat. „Als eingereicht markieren“ auf der Registerseite erledigt die Pflicht mit der Bestätigungsnummer als Vermerk und setzt die nächste auf den 30. März des Folgejahres; der Abstand in Monaten gilt für diese Pflicht nicht mehr. **Bereits angelegte Pflichten behalten ihr Datum** (bisher Anlagetag plus ein Monat): Manager stellen es im Pflichtenkalender auf den 30. März oder auf das Fenster, das die Aufsicht für 2027 nennt. Keine Migration.
 
 - **Status-Werte werden geprüft.** 29 Entities, die ihren Status als Text speichern, lehnen jetzt einen unbekannten Status auf allen Wegen ab, die validieren (Formular, REST, MCP, Import). Erlaubt sind die Werte, die die Oberfläche bisher anbot. Bestehende Zeilen werden nicht geändert. Eine Zeile mit einem anderen Status lässt sich erst wieder speichern, wenn er auf einen bekannten Wert gesetzt ist.
 

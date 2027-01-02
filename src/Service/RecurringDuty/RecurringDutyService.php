@@ -68,7 +68,8 @@ class RecurringDutyService
     private function seedMissing(Tenant $tenant, array $existing): bool
     {
         $added = false;
-        $firstDue = LegalPeriod::addMonths(new DateTimeImmutable('today'), self::FIRST_DUE_MONTHS);
+        $today = new DateTimeImmutable('today');
+        $catchUp = LegalPeriod::addMonths($today, self::FIRST_DUE_MONTHS);
         foreach (array_keys(RecurringDutyCatalog::DUTIES) as $key) {
             if (isset($existing[$key]) || !$this->applies($key, $tenant)) {
                 continue;
@@ -81,7 +82,7 @@ class RecurringDutyService
                     'tenant_id' => $tenant->getId(),
                     'duty_key' => $key,
                     'interval_months' => $this->defaultInterval($key, $tenant),
-                    'next_due_at' => $firstDue,
+                    'next_due_at' => RecurringDutyCatalog::anchoredFirstDue($key, $today) ?? $catchUp,
                     'created_at' => new DateTimeImmutable(),
                 ], [
                     'next_due_at' => Types::DATE_IMMUTABLE,

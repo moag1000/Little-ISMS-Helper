@@ -68,6 +68,26 @@ final class DeadlineTypesConfigTest extends TestCase
         }
     }
 
+    /**
+     * A record that has deputies for its holder must name them: a deputy the form collects but the
+     * deadline source ignores never sees the duty (ROADMAP "Stellvertretungen").
+     */
+    #[Test]
+    #[DataProvider('slugs')]
+    public function deputiesOfTheHolderAreNamed(string $slug): void
+    {
+        $definition = DeadlineTypeDefinition::fromArray($slug, self::types()[$slug]);
+        $class = new \ReflectionClass($definition->entity);
+        $this->addToAssertionCount(1);
+        foreach ($definition->holders as $holder) {
+            $stem = preg_replace('/(User|Person|Ref)$/', '', $holder);
+            $candidate = $stem . 'DeputyPersons';
+            if ($class->hasProperty($candidate)) {
+                self::assertContains($candidate, $definition->deputies, "$slug: {$definition->entity}::\$candidate exists but is not listed under deputies");
+            }
+        }
+    }
+
     #[Test]
     #[DataProvider('slugs')]
     public function expressionsRunOnAFreshRecord(string $slug): void

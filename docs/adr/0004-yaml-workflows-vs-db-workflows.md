@@ -40,7 +40,7 @@ regulatory workflow definitions.** The `App\Entity\Workflow` and `App\Entity\Wor
 entities are deprecated (`@deprecated since Y.4`).
 
 Key mechanics:
-- A PHPStan custom rule (`tools/phpstan/Rule/NoNewWorkflowOrWorkflowStep.php`) prevents new
+- A PHPStan custom rule (`tests/PHPStan/Rule/NoNewWorkflowOrWorkflowStepRule.php`) prevents new
   instantiations of `Workflow` or `WorkflowStep` in `src/` outside Repository/Command namespaces.
 - `WorkflowService` (the public facade) is stable and reads YAML definitions via a loader service.
 - Auto-progression fires through
@@ -115,8 +115,8 @@ php bin/console app:migrate-legacy-workflows --archive
 
 - `config/workflows/regulatory/` — all 15 YAML definitions
 - `src/Service/WorkflowService.php` — stable public facade
-- `src/EventListener/FieldCompletionAutoTransition.php` — canonical auto-progression listener
-- `tools/phpstan/Rule/NoNewWorkflowOrWorkflowStep.php` — static guard
+- `src/Lifecycle/EventListener/FieldCompletionAutoTransition.php` — canonical auto-progression listener
+- `tests/PHPStan/Rule/NoNewWorkflowOrWorkflowStepRule.php` — static guard
 - `docs/WORKFLOW_AUTO_PROGRESSION.md` — complete auto-progression guide
 - `docs/decisions/2026-05-17-workflow-yaml-unification.md` — original ADR (detailed)
 - CLAUDE.md §"Workflow System (Event-Driven Approvals)"
