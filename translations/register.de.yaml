@@ -375,7 +375,7 @@ register:
         help: Lieferanten und Prüfwerkzeuge liefern ihre Verfahren als CBOM im Format CycloneDX 1.6 (JSON). Jedes Zertifikat, jeder Schlüssel, jedes Protokoll und jedes Verfahren wird ein Eintrag im Kryptoinventar; die Einordnung und die Frist errechnet das Tool aus den Verfahren. Eine Datei, die schon eingelesen wurde, fügt nichts doppelt hinzu.
         file: CBOM-Datei (JSON)
         submit: Einlesen
-        result: '%created% Einträge angelegt, %known% schon vorhanden, %skipped% Bestandteile ohne Kryptografie übergangen.'
+        result: 'Angelegt: %created%, schon vorhanden: %known%, als Verfahren unter Zertifikat, Schlüssel oder Protokoll geführt: %merged%, ohne Kryptografie übergangen: %skipped%.'
         error:
             no_file: Keine lesbare Datei ausgewählt (höchstens 2 MB).
             too_large: Die Datei ist zu groß (höchstens 2 MB).

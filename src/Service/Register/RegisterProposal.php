@@ -15,6 +15,7 @@ final readonly class RegisterProposal
     /**
      * @param array<string, list<int>> $links     link field => ids for the new entry
      * @param array<string, list<int>> $backLinks link field => ids of entries that get the new entry as link
+     * @param string|null                $reviewBy  date (Y-m-d) by which the entry must be looked at again; used when it is earlier than the default of the type (a certificate that expires)
      */
     public function __construct(
         public RegisterType $type,
@@ -27,6 +28,7 @@ final readonly class RegisterProposal
         public ?string $reference = null,
         public array $links = [],
         public array $backLinks = [],
+        public ?string $reviewBy = null,
     ) {
     }
 
@@ -44,6 +46,7 @@ final readonly class RegisterProposal
             'reference' => $this->reference,
             'links' => $this->links,
             'backLinks' => $this->backLinks,
+            'reviewBy' => $this->reviewBy,
         ];
     }
 
@@ -61,6 +64,7 @@ final readonly class RegisterProposal
             isset($data['reference']) ? (string) $data['reference'] : null,
             is_array($data['links'] ?? null) ? $data['links'] : [],
             is_array($data['backLinks'] ?? null) ? $data['backLinks'] : [],
+            isset($data['reviewBy']) ? (string) $data['reviewBy'] : null,
         );
     }
 }

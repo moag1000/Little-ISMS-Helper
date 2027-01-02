@@ -375,7 +375,7 @@ register:
         help: Suppliers and scanners deliver their methods as a CBOM in CycloneDX 1.6 format (JSON). Every certificate, key, protocol and method becomes an entry in the crypto inventory; the tool works out the classification and the deadline from the methods. A file that was read before adds nothing twice.
         file: CBOM file (JSON)
         submit: Import
-        result: '%created% entries created, %known% already present, %skipped% components without cryptography skipped.'
+        result: 'Created: %created%, already present: %known%, listed as method under a certificate, key or protocol: %merged%, skipped without cryptography: %skipped%.'
         error:
             no_file: No readable file chosen (2 MB at most).
             too_large: The file is too large (2 MB at most).

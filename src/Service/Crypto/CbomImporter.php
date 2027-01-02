@@ -25,18 +25,18 @@ final class CbomImporter
     }
 
     /**
-     * @return array{created: int, known: int, skipped: int}
+     * @return array{created: int, known: int, skipped: int, merged: int}
      *
      * @throws CbomException
      */
-    public function import(Tenant $tenant, ?User $by, string $json): array
+    public function import(Tenant $tenant, ?User $by, string $json, string $fileName = ''): array
     {
-        $result = $this->reader->read($json);
+        $result = $this->reader->read($json, $fileName);
         // archived entries count as known too: an archived asset was decided on, it does not come back by upload
         $known = array_flip($this->entries->origins($tenant, RegisterType::CRYPTO_OBJECT));
         $new = array_values(array_filter($result->proposals, static fn ($p): bool => !isset($known[$p->origin])));
         $created = $new === [] ? [] : $this->adopter->adopt($tenant, $new, $by);
 
-        return ['created' => count($created), 'known' => count($result->proposals) - count($new), 'skipped' => $result->skipped];
+        return ['created' => count($created), 'known' => count($result->proposals) - count($new), 'skipped' => $result->skipped, 'merged' => $result->merged];
     }
 }
