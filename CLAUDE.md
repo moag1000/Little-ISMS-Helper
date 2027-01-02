@@ -38,6 +38,9 @@ Kein Korsett: Antworten in zwei Sätzen im PR-Text. Wer eine Frage nicht beantwo
 5. **Ist es das eine Muster?** Vorhandene Komponente, Resolver, Writer, Vokabular, Vorschlags-Queue genutzt statt ein zweiter Weg;
    Text und Hilfe sagen nur, was nicht schon dasteht (Norm, Beispiel, Folge, Vorgabe).
 
+**Fix-PRs nennen die Herkunft** in einer Zeile: `Gefunden: vorher (<Prüfung>)` oder `Gefunden: nachher (<Rundgang, Nachtlauf, Review, Produktion>)`.
+`python3 scripts/quality/fix_found_before_merge.py` zählt daraus den Anteil „vor dem Merge gefunden“ (Handwerkzeug, kein Gate).
+
 **Keine neue Gate-Nummer ohne Beleg.** Ein Fund wird zuerst ein Testfall oder Fixture (`tests/PHPStan/Rule/Gate/Fixtures`,
 Vertragstest mit Auto-Discovery), dann ein Weg, der die Fehlerklasse unmöglich macht (ein Schreiber, Regel an der Entity).
 Ein neues Gate nur, wenn derselbe Fehler **zweimal** auftrat und sich nicht strukturell lösen lässt — dann als PHPStan-AST-Regel
