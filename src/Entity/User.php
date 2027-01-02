@@ -14,6 +14,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use App\Attribute\ApiReadOnlyEvidence;
+use App\Attribute\OnlyCalledFrom;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
@@ -378,6 +379,19 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     /**
      * @param list<string> $roles
      */
+    #[OnlyCalledFrom(
+        callers: [
+        \App\Security\UserAdministrationGuard::class,
+        \App\Controller\UserManagementController::class,
+        \App\Service\Sso\OidcAuthenticationFlow::class,
+        \App\Service\Sso\SsoUserProvisioningService::class,
+        \App\Service\User\UserErasure::class,
+        \App\Command\SetupPermissionsCommand::class,
+        \App\Command\GrantSuperAdminCommand::class,
+        \App\Command\CreateScreenshotUserCommand::class,
+    ],
+        reason: 'the roles of an account change through the account administration (role ceiling, self-grant rule, audit) or a named operator path; a new caller is a new door: add it here with the reason after review',
+    )]
     public function setRoles(array $roles): static
     {
         $this->roles = $roles;
@@ -551,6 +565,19 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this->isActive;
     }
 
+    #[OnlyCalledFrom(
+        callers: [
+        \App\Controller\UserManagementController::class,
+        \App\Service\User\UserBulkActionService::class,
+        \App\Service\User\UserCsvImporter::class,
+        \App\Service\User\UserErasure::class,
+        \App\Service\Sso\OidcAuthenticationFlow::class,
+        \App\Service\Sso\SsoUserProvisioningService::class,
+        \App\Command\SetupPermissionsCommand::class,
+        \App\Command\CreateScreenshotUserCommand::class,
+    ],
+        reason: 'an account is switched on or off through the account administration, the bulk action, the import, the erasure or a sign-in provisioning path; a new caller is a new door: add it here with the reason after review',
+    )]
     public function setIsActive(bool $isActive): static
     {
         $this->isActive = $isActive;

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Service\RecurringDuty;
 
 use App\Entity\Tenant;
+use DateTimeImmutable;
 
 /**
  * Recurring duties of the norms that no record carries a date for. Duties
@@ -39,6 +40,43 @@ final class RecurringDutyCatalog
         'dora_register_of_information' => ['module' => 'nis2_dora', 'scope' => self::SCOPE_DORA, 'norm' => 'DORA Art. 28 (3)', 'months' => 12, 'roles' => ['ROLE_ISB', 'ROLE_COMPLIANCE_MANAGER']],
         'dora_exit_plans' => ['module' => 'nis2_dora', 'scope' => self::SCOPE_DORA, 'norm' => 'DORA Art. 28 (8)', 'months' => 12, 'roles' => ['ROLE_ISB', 'ROLE_COMPLIANCE_MANAGER']],
     ];
+
+    /**
+     * Duties that belong to a yearly window set by the authority and not to a rhythm counted from the last
+     * completion: month and day of the window's end. The DORA register of information is submitted in March
+     * (BaFin 2026: 9 to 30 March) with the stand of 31 December of the year before, so the duty falls due on
+     * 30 March whenever it was done. Managers move the date when the authority names another window.
+     *
+     * @var array<string, array{month: int, day: int}>
+     */
+    public const array ANCHORS = [
+        'dora_register_of_information' => ['month' => 3, 'day' => 30],
+    ];
+
+    /** First due date of a duty seeded today: the coming window end, or null for a duty without a window (or a window already over). */
+    public static function anchoredFirstDue(string $key, DateTimeImmutable $today): ?DateTimeImmutable
+    {
+        $anchor = self::ANCHORS[$key] ?? null;
+        if ($anchor === null) {
+            return null;
+        }
+        $due = $today->setDate((int) $today->format('Y'), $anchor['month'], $anchor['day'])->setTime(0, 0);
+
+        return $due >= $today->setTime(0, 0) ? $due : null;
+    }
+
+    /**
+     * Next due date after a completion: the window end of the year after it. Done in February 2027 means the stand of
+     * 31 December 2026 is filed, so the next one is due on 30 March 2028.
+     */
+    public static function anchoredDueAfter(string $key, DateTimeImmutable $doneAt): ?DateTimeImmutable
+    {
+        $anchor = self::ANCHORS[$key] ?? null;
+
+        return $anchor === null
+            ? null
+            : $doneAt->setDate((int) $doneAt->format('Y') + 1, $anchor['month'], $anchor['day'])->setTime(0, 0);
+    }
 
     /** @return array{module: string, scope: ?string, norm: string, months: int, roles: list<string>}|null */
     public static function get(string $key): ?array
