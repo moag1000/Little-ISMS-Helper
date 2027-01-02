@@ -12,6 +12,7 @@ use App\Controller\Trait\ModuleGatedControllerTrait;
 use App\Entity\Authority\DoraRegisterOfInformation;
 use App\Entity\User;
 use App\Repository\Authority\DoraRegisterOfInformationRepository;
+use App\Repository\RecurringDutyRepository;
 use App\Security\Voter\Authority\DoraRoiVoter;
 use App\Service\AuditLogger;
 use App\Service\Authority\DoraRoiCsvExporter;
@@ -53,6 +54,7 @@ class DoraRoiController extends AbstractController
         private readonly DoraRoiGapPresenter $gapPresenter,
         private readonly DoraRoiCsvExporter $csvExporter,
         private readonly DoraRegisterOfInformationRepository $roiRepository,
+        private readonly RecurringDutyRepository $dutyRepository,
         private readonly TenantContext $tenantContext,
         private readonly AuditLogger $auditLogger,
         private readonly EntityManagerInterface $entityManager,
@@ -226,9 +228,13 @@ class DoraRoiController extends AbstractController
             return $this->redirectToRoute('dora_roi_index');
         }
 
-        $record->setSubmittedAt(new DateTimeImmutable());
+        $submittedAt = new DateTimeImmutable();
+        $record->setSubmittedAt($submittedAt);
         $record->setSubmittedBy($user);
         $record->setConfirmationNumber($confirmationNumber);
+        // The filing is the proof of the duty in the duty calendar: the next one falls due in the next March window.
+        $duty = $this->dutyRepository->findByTenantKeyed($tenant)['dora_register_of_information'] ?? null;
+        $duty?->markDone($submittedAt, $user, null, $confirmationNumber);
         $this->entityManager->flush();
 
         $this->auditLogger->logCustom(

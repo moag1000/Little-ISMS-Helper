@@ -86,7 +86,7 @@ recurring_duty:
             body: 'Check the Art. 21 measures for adequacy and have management approve them.'
         dora_register_of_information:
             title: 'Update the DORA register of information'
-            body: 'Check the register of all ICT third-party providers and provide it to the authority on request.'
+            body: 'Submit the register of all ICT third-party providers as of 31 December of the year before, once a year, in the window the authority names (BaFin 2026: 9 to 30 March). The package is built on the page "DORA Register of Information (RoI)"; "Mark as submitted" completes this duty. Due on 30 March. BaFin names the window anew every year: check the date before the window and change it here if it names another one.'
         dora_exit_plans:
             title: 'Test DORA exit strategies'
             body: 'Check and document exit strategies for critical ICT providers.'

@@ -254,6 +254,8 @@ Modul DORA 1.1.0; für den Zyklus 2027 sieht die BaFin keine Taxonomie-Änderung
 B_99.01 (Zweigstellen, gruppeninterne Verträge, Begriffe) stehen leer mit ihren Spalten. Lücken meldet `gaps()`. Belege und Ablehnungsklassen:
 `.claude/skills/isms-specialist/DORA_REGISTER_EXPORT.md`.
 
+**Frist und Einreichung:** Das Register wird einmal im Jahr in dem Fenster eingereicht, das die Aufsicht nennt (BaFin 2026: 9. bis 30. März), mit dem Stand 31.12. des Vorjahres. Im Pflichtenkalender fällt die Pflicht „DORA-Informationsregister aktualisieren“ auf den 30. März (`RecurringDutyCatalog::ANCHORS`, Manager ändern das Datum, wenn die Aufsicht ein anderes Fenster nennt). „Als eingereicht markieren“ auf der Registerseite erledigt die Pflicht (Bestätigungsnummer als Vermerk) und setzt die nächste auf den 30. März des Folgejahres. Das Paket selbst ist nicht mit dem Prüfwerkzeug der Aufsicht geprüft (Abschnitt „Nicht belegt“ unten).
+
 **Funktionen (B_06.01):** Ein Geschäftsprozess wird zur Funktion, wenn „Funktion im DORA-Informationsregister“ gesetzt ist
 (Abschnitt „DORA-Funktion“ im Prozessformular, nur für Organisationen mit DORA-Kategorie). Name, RTO und RPO (Stunden, unter einer Stunde
 zählt als 1) kommen aus dem Prozess; neu sind nur die zugelassene Tätigkeit, kritisch/wichtig, Begründung (höchstens 300 Zeichen), Datum der
