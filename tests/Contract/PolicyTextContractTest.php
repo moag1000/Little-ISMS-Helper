@@ -26,6 +26,8 @@ use Symfony\Component\Yaml\Yaml;
  *   also the list the mechanical clean-up N3 works from), so correcting one text does not raise
  *   the count of another; the list is found by comparing with the corrected spellings in the
  *   policy texts and grows with the update run below.
+ * - untranslated: an English policy text still carries German (function words such as "und",
+ *   "gemäß", "binnen", or an umlaut word). Counted per domain; a translated text has none.
  * - generator_meta: a line about how the text was made ("Sprache: Deutsch (Sie-Form)")
  *   instead of policy content.
  *
@@ -44,6 +46,8 @@ final class PolicyTextContractTest extends TestCase
     private const string FOREIGN_NORM = '/\b(DORA|NIS-?2|NIS2UmsuCG|BSIG|BSI|IT-Grundschutz|Grundschutz|DSGVO|GDPR|BDSG|KRITIS|TISAX|C5)\b/u';
     private const string FIXED_PERIOD = '/\b\d+\s*(Stunden|Tagen|Tage|Werktagen|Wochen|Monaten|Monate|Jahren|Jahre|hours|days|business days|weeks|months|years)\b/u';
     private const string GENERATOR_META = '/(^|\|)\s*[*_-]*\s*(Sprache|Language|Edition|Tonalität|Tone|Anrede)\s*[*_]*\s*:/mu';
+
+    private const string GERMAN_IN_ENGLISH = '/\b(und|oder|nicht|werden|wird|sind|für|gemäß|binnen|Diese|Richtlinie|Geltungsbereich|Anhang|Tage|Stunden|Monate)\b|\p{L}*[äöüß]\p{L}*/u';
 
     #[Test]
     public function policy_texts_do_not_grow_back_what_the_clean_up_removes(): void
@@ -92,6 +96,10 @@ final class PolicyTextContractTest extends TestCase
         self::assertMatchesRegularExpression(self::GENERATOR_META, '*Norm-Anker: A.5.9 | Edition: 1 | Sprache: Deutsch*');
         self::assertDoesNotMatchRegularExpression(self::GENERATOR_META, 'Die Sprache der Verträge ist Deutsch.');
 
+        self::assertMatchesRegularExpression(self::GERMAN_IN_ENGLISH, '### Anhang DE — Change Management Policy');
+        self::assertMatchesRegularExpression(self::GERMAN_IN_ENGLISH, 'Leaver werden binnen 24 Stunden gesperrt');
+        self::assertDoesNotMatchRegularExpression(self::GERMAN_IN_ENGLISH, 'Leavers are deprovisioned within 24 hours.');
+
         $corpus = ['gemäß' => true, 'für' => true, 'Maßnahme' => true];
         self::assertSame(['gemaess', 'Massnahme'], self::transliterations('gemaess der Massnahme, Prozess', $corpus));
         self::assertSame([], self::transliterations('Masse, aktuell, neue Steuer', $corpus));
@@ -130,7 +138,9 @@ final class PolicyTextContractTest extends TestCase
             $add("generator_meta|de|{$domain}", preg_match_all(self::GENERATOR_META, $text));
             $enFile = self::ROOT . '/translations/' . $domain . '.en.yaml';
             if (is_file($enFile)) {
-                $add("generator_meta|en|{$domain}", preg_match_all(self::GENERATOR_META, implode("\n", self::flatten(Yaml::parseFile($enFile)))));
+                $enText = implode("\n", self::flatten(Yaml::parseFile($enFile)));
+                $add("generator_meta|en|{$domain}", preg_match_all(self::GENERATOR_META, $enText));
+                $add("untranslated|en|{$domain}", preg_match_all(self::GERMAN_IN_ENGLISH, $enText));
             }
         }
 
