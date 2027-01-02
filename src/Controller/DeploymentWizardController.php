@@ -11,9 +11,6 @@ use App\Form\DatabaseConfigurationType;
 use App\Form\EmailConfigurationType;
 use App\Form\OrganisationInfoType;
 use App\Controller\Trait\DetachableResponseTrait;
-use App\Repository\AssetRepository;
-use App\Repository\IncidentRepository;
-use App\Repository\RiskRepository;
 use App\Repository\TenantRepository;
 use App\Security\SetupAccessChecker;
 use App\Service\BackupService;
@@ -29,11 +26,11 @@ use App\Service\Setup\SetupConsoleRunner;
 use App\Service\Setup\SetupDatabaseDefaultsResolver;
 use App\Service\Setup\SetupIndustryPresetService;
 use App\Service\Setup\SetupJobStatusService;
+use App\Service\Setup\SetupOrphanRepairService;
 use App\Service\Setup\SetupBaseDataLoader;
 use App\Service\Setup\SetupRecommendationEngine;
 use App\Service\Setup\SetupTenantBootstrapper;
 use App\Service\SystemRequirementsChecker;
-use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\Request;
@@ -59,11 +56,7 @@ class DeploymentWizardController extends AbstractController
         private readonly EnvironmentWriter $environmentWriter,
         private readonly DatabaseTestService $databaseTestService,
         private readonly ComplianceFrameworkLoaderService $complianceFrameworkLoaderService,
-        private readonly EntityManagerInterface $entityManager,
         private readonly TenantRepository $tenantRepository,
-        private readonly AssetRepository $assetRepository,
-        private readonly RiskRepository $riskRepository,
-        private readonly IncidentRepository $incidentRepository,
         private readonly FrameworkApplicabilityService $applicabilityService,
         private readonly SetupJobStatusService $setupJobStatusService,
         private readonly SetupIndustryPresetService $industryPresetService,
@@ -73,6 +66,7 @@ class DeploymentWizardController extends AbstractController
         private readonly SetupTenantBootstrapper $tenantBootstrapper,
         private readonly SetupBaseDataLoader $baseDataLoader,
         private readonly SetupDatabaseDefaultsResolver $databaseDefaultsResolver,
+        private readonly SetupOrphanRepairService $orphanRepairService,
     ) {
     }
     /**
@@ -536,26 +530,9 @@ class DeploymentWizardController extends AbstractController
             $result = $restoreService->restoreFromBackup($backup, $options, null, $filepath);
 
             // Detect orphaned entities (entities without tenant assignment)
-            $orphanedAssets = $this->assetRepository->createQueryBuilder('a')
-                ->where('a.tenant IS NULL')
-                ->getQuery()
-                ->getResult();
-
-            $orphanedRisks = $this->riskRepository->createQueryBuilder('r')
-                ->where('r.tenant IS NULL')
-                ->getQuery()
-                ->getResult();
-
-            $orphanedIncidents = $this->incidentRepository->createQueryBuilder('i')
-                ->where('i.tenant IS NULL')
-                ->getQuery()
-                ->getResult();
-
-            $orphanedCount = count($orphanedAssets) + count($orphanedRisks) + count($orphanedIncidents);
-
-            // Detect risks without asset assignment
-            $risksWithoutAssetsCount = (int) $this->riskRepository->createQueryBuilder('r')
-                ->select('COUNT(r.id)')->where('r.asset IS NULL')->getQuery()->getSingleScalarResult();
+            $orphans = $this->orphanRepairService->inspect();
+            $orphanedCount = $orphans['total'];
+            $risksWithoutAssetsCount = $orphans['risks_without_assets'];
 
             $restoreResult = [
                 'success' => true,
@@ -567,9 +544,9 @@ class DeploymentWizardController extends AbstractController
             if ($orphanedCount > 0) {
                 $restoreResult['orphaned_entities'] = [
                     'total' => $orphanedCount,
-                    'assets' => count($orphanedAssets),
-                    'risks' => count($orphanedRisks),
-                    'incidents' => count($orphanedIncidents),
+                    'assets' => $orphans['assets'],
+                    'risks' => $orphans['risks'],
+                    'incidents' => $orphans['incidents'],
                 ];
                 $restoreResult['tenants'] = $this->tenantRepository->findAll(); // @bounded-load: organisations of the instance
                 $hasIssues = true;
@@ -741,39 +718,8 @@ class DeploymentWizardController extends AbstractController
         }
 
         try {
-            // Repair orphaned Assets
-            $orphanedAssets = $this->assetRepository->createQueryBuilder('a')
-                ->where('a.tenant IS NULL')
-                ->getQuery()
-                ->getResult();
-
-            foreach ($orphanedAssets as $orphanedAsset) {
-                $orphanedAsset->setTenant($targetTenant);
-            }
-
-            // Repair orphaned Risks
-            $orphanedRisks = $this->riskRepository->createQueryBuilder('r')
-                ->where('r.tenant IS NULL')
-                ->getQuery()
-                ->getResult();
-
-            foreach ($orphanedRisks as $orphanedRisk) {
-                $orphanedRisk->setTenant($targetTenant);
-            }
-
-            // Repair orphaned Incidents
-            $orphanedIncidents = $this->incidentRepository->createQueryBuilder('i')
-                ->where('i.tenant IS NULL')
-                ->getQuery()
-                ->getResult();
-
-            foreach ($orphanedIncidents as $orphanedIncident) {
-                $orphanedIncident->setTenant($targetTenant);
-            }
-
-            $this->entityManager->flush();
-
-            $totalRepaired = count($orphanedAssets) + count($orphanedRisks) + count($orphanedIncidents);
+            $repaired = $this->orphanRepairService->assignToTenant($targetTenant);
+            $totalRepaired = array_sum($repaired);
             $this->addFlash('success', $this->translator->trans('setup.flash.orphans_assigned', [
                 '%count%' => $totalRepaired,
                 '%tenant%' => $targetTenant->getName(),
@@ -781,9 +727,9 @@ class DeploymentWizardController extends AbstractController
 
             $logger->info('Orphaned entities repaired during setup', [
                 'tenant' => $targetTenant->getName(),
-                'assets' => count($orphanedAssets),
-                'risks' => count($orphanedRisks),
-                'incidents' => count($orphanedIncidents),
+                'assets' => $repaired['assets'],
+                'risks' => $repaired['risks'],
+                'incidents' => $repaired['incidents'],
             ]);
 
             // Clear the restore result from session
