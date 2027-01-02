@@ -44,7 +44,7 @@ final class RegisterProposalAdopter
                 ->setCategory($proposal->category)
                 ->setReference($proposal->reference !== null ? mb_substr($proposal->reference, 0, 255) : null)
                 ->setOrigin(mb_substr($proposal->origin, 0, 120))
-                ->setNextReviewDate($today->modify(sprintf('+%d months', $proposal->type->reviewMonths())));
+                ->setNextReviewDate($this->reviewDate($proposal, $today));
             $owner = $proposal->ownerUserId !== null ? $this->users->findByIdsInTenant([$proposal->ownerUserId], $tenant) : [];
             $entry->setOwnerUser($owner[0] ?? ($proposal->type === RegisterType::ROLE ? null : $by));
             foreach ($proposal->links as $field => $ids) {
@@ -68,5 +68,17 @@ final class RegisterProposalAdopter
         }
 
         return $created;
+    }
+
+    /** The default of the type, or the date the proposal names when that comes first (an expiring certificate is not "checked" after a year). */
+    private function reviewDate(RegisterProposal $proposal, DateTimeImmutable $today): DateTimeImmutable
+    {
+        $default = $today->modify(sprintf('+%d months', $proposal->type->reviewMonths()));
+        if ($proposal->reviewBy === null || preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $proposal->reviewBy, $m) !== 1 || !checkdate((int) $m[2], (int) $m[3], (int) $m[1])) {
+            return $default;
+        }
+        $named = new DateTimeImmutable($proposal->reviewBy);
+
+        return $named < $default ? $named : $default;
     }
 }

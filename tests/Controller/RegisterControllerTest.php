@@ -300,9 +300,10 @@ final class RegisterControllerTest extends WebTestCase
         $manager = $this->user($tenant, ['ROLE_MANAGER']);
         $reader = $this->user($tenant, ['ROLE_USER']);
         $this->em->flush();
+        $expires = (new \DateTimeImmutable('today +2 months'))->format('Y-m-d');
         $bom = json_encode(['bomFormat' => 'CycloneDX', 'specVersion' => '1.6', 'components' => [
             ['type' => 'cryptographic-asset', 'bom-ref' => 'a', 'name' => 'RSA', 'cryptoProperties' => ['assetType' => 'algorithm', 'algorithmProperties' => ['parameterSetIdentifier' => '2048']]],
-            ['type' => 'cryptographic-asset', 'bom-ref' => 'c', 'name' => 'portal.example', 'cryptoProperties' => ['assetType' => 'certificate', 'certificateProperties' => ['signatureAlgorithmRef' => 'a']]],
+            ['type' => 'cryptographic-asset', 'bom-ref' => 'c', 'name' => 'portal.example', 'cryptoProperties' => ['assetType' => 'certificate', 'certificateProperties' => ['signatureAlgorithmRef' => 'a', 'notValidAfter' => $expires . 'T00:00:00Z']]],
             ['type' => 'library', 'name' => 'openssl'],
         ]], JSON_THROW_ON_ERROR);
         $path = tempnam(sys_get_temp_dir(), 'cbom');
@@ -334,14 +335,15 @@ final class RegisterControllerTest extends WebTestCase
         foreach ($entries as $created) {
             $this->created[] = $created;
         }
-        self::assertCount(2, $entries, 'algorithm and certificate, the plain library is skipped');
+        self::assertCount(1, $entries, 'the certificate carries its method, the plain library is skipped');
         $certificate = array_values(array_filter($entries, static fn ($e) => $e->getTitle() === 'portal.example'))[0];
         self::assertSame('RSA 2048', $certificate->getReference());
         self::assertSame('certificate', $certificate->getCategory());
+        self::assertSame($expires, $certificate->getNextReviewDate()?->format('Y-m-d'), 'the certificate is reviewed when it expires, not a year later');
 
         $upload();
         $this->em->clear();
-        self::assertCount(2, $this->em->getRepository(IsmsRegisterEntry::class)->findBy(['tenant' => $tenant, 'type' => RegisterType::CRYPTO_OBJECT]), 'the same file twice adds nothing');
+        self::assertCount(1, $this->em->getRepository(IsmsRegisterEntry::class)->findBy(['tenant' => $tenant, 'type' => RegisterType::CRYPTO_OBJECT]), 'the same file twice adds nothing');
 
         file_put_contents($path, 'not json');
         $upload();

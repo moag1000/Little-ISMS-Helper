@@ -149,11 +149,12 @@ final class RegisterController extends AbstractController
         }
         $user = $this->getUser();
         try {
-            $outcome = $this->cbomImporter->import($this->tenant(), $user instanceof User ? $user : null, (string) file_get_contents($file->getPathname()));
+            $outcome = $this->cbomImporter->import($this->tenant(), $user instanceof User ? $user : null, (string) file_get_contents($file->getPathname()), $file->getClientOriginalName());
             $this->addFlash($outcome['created'] > 0 ? 'success' : 'warning', $this->translator->trans('register.cbom.result', [
                 '%created%' => $outcome['created'],
                 '%known%' => $outcome['known'],
                 '%skipped%' => $outcome['skipped'],
+                '%merged%' => $outcome['merged'],
             ], 'register'));
         } catch (CbomException $e) {
             $this->addFlash('warning', $e->getMessage());

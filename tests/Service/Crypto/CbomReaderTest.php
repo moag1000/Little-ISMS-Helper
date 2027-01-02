@@ -39,7 +39,8 @@ final class CbomReaderTest extends TestCase
             $byTitle[$p->title] = $p;
         }
 
-        self::assertSame(6, count($result->proposals));
+        self::assertSame(3, count($result->proposals), 'the three methods are written into the certificate, key and protocol that name them');
+        self::assertSame(3, $result->merged);
         self::assertSame(2, $result->skipped, 'a plain library and an unknown asset type are counted, not guessed');
         self::assertSame('certificate', $byTitle['portal.example']->category);
         self::assertSame('RSA 2048', $byTitle['portal.example']->reference, 'the certificate names its signature method through the reference');
@@ -73,7 +74,73 @@ final class CbomReaderTest extends TestCase
         $second = (new CbomReader())->read(self::BOM);
 
         self::assertSame(array_map(static fn ($p) => $p->origin, $first->proposals), array_map(static fn ($p) => $p->origin, $second->proposals));
-        self::assertCount(6, array_unique(array_map(static fn ($p) => $p->origin, $first->proposals)));
+        self::assertCount(3, array_unique(array_map(static fn ($p) => $p->origin, $first->proposals)));
+    }
+
+    private const string GATEWAY = <<<'JSON'
+    {
+      "bomFormat": "CycloneDX", "specVersion": "1.6",
+      "metadata": {"component": {"name": "Edge-Gateway", "version": "4.2", "supplier": {"name": "Beispiel AG"}}},
+      "components": [
+        {"type": "cryptographic-asset", "bom-ref": "alg-x", "name": "X25519", "cryptoProperties": {"assetType": "algorithm", "algorithmProperties": {"curve": "Curve25519"}}},
+        {"type": "cryptographic-asset", "bom-ref": "alg-rsa", "name": "RSA", "cryptoProperties": {"assetType": "algorithm", "algorithmProperties": {"parameterSetIdentifier": "3072"}}},
+        {"type": "cryptographic-asset", "bom-ref": "alg-lonely", "name": "3DES", "cryptoProperties": {"assetType": "algorithm"}},
+        {"type": "cryptographic-asset", "bom-ref": "key-1", "name": "Gateway-Schlüssel", "cryptoProperties": {"assetType": "related-crypto-material", "relatedCryptoMaterialProperties": {"algorithmRef": "alg-rsa"}}},
+        {"type": "cryptographic-asset", "bom-ref": "cert-1", "name": "gateway.example", "cryptoProperties": {"assetType": "certificate", "certificateProperties": {"subjectPublicKeyRef": "key-1", "notValidAfter": "2027-02-15T00:00:00Z"}}},
+        {"type": "cryptographic-asset", "bom-ref": "proto-1", "name": "Tunnel", "cryptoProperties": {"assetType": "protocol", "protocolProperties": {"type": "tls", "version": "1.3", "cipherSuites": [{"name": "TLS_X", "algorithms": ["alg-x"]}]}}}
+      ]
+    }
+    JSON;
+
+    /** @return array<string, \App\Service\Register\RegisterProposal> */
+    private function gateway(): array
+    {
+        $byTitle = [];
+        foreach ((new CbomReader())->read(self::GATEWAY, 'gateway-cbom.json')->proposals as $p) {
+            $byTitle[$p->title] = $p;
+        }
+
+        return $byTitle;
+    }
+
+    #[Test]
+    public function aCertificateThatExpiresSoonIsReviewedWhenItExpires(): void
+    {
+        self::assertSame('2027-02-15', $this->gateway()['gateway.example']->reviewBy);
+        self::assertNull($this->gateway()['Tunnel']->reviewBy, 'only a certificate has an expiry date');
+    }
+
+    #[Test]
+    public function everyEntryNamesTheSystemAndTheFileItCameFrom(): void
+    {
+        foreach ($this->gateway() as $p) {
+            self::assertStringContainsString('Edge-Gateway 4.2 · Beispiel AG · gateway-cbom.json', (string) $p->description);
+        }
+    }
+
+    #[Test]
+    public function aCertificateNamesTheMethodOfItsKeyNotTheNameOfTheKey(): void
+    {
+        self::assertSame('RSA 3072', $this->gateway()['gateway.example']->reference);
+    }
+
+    #[Test]
+    public function aMethodNamedByAnotherAssetIsNotAnEntryOfItsOwnButALonelyOneIs(): void
+    {
+        $titles = array_keys($this->gateway());
+        sort($titles);
+
+        self::assertSame(['3DES', 'Gateway-Schlüssel', 'Tunnel', 'gateway.example'], $titles);
+    }
+
+    #[Test]
+    public function spellingIsCleanedUp(): void
+    {
+        $reference = (string) $this->gateway()['Tunnel']->reference;
+
+        self::assertStringContainsString('TLS 1.3', $reference);
+        self::assertStringContainsString('X25519', $reference);
+        self::assertStringNotContainsString('Curve25519', $reference, 'the curve repeats the number of the method name');
     }
 
     /** @return iterable<string, array{string, string}> */
