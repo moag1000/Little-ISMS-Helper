@@ -16,6 +16,8 @@ namespace App\Enum;
  */
 enum ManagementReviewStatus: string
 {
+    use HasValues;
+
     case Planned = 'planned';
     case Completed = 'completed';
     case FollowUpRequired = 'follow_up_required';

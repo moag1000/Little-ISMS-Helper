@@ -15,6 +15,8 @@ namespace App\Enum;
  */
 enum PatchStatus: string
 {
+    use HasValues;
+
     case Pending = 'pending';
     case Testing = 'testing';
     case Approved = 'approved';

@@ -17,6 +17,8 @@ namespace App\Enum;
  */
 enum AuditFindingStatus: string
 {
+    use HasValues;
+
     case Open = 'open';
     case InProgress = 'in_progress';
     case Resolved = 'resolved';

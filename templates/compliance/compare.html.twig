@@ -117,7 +117,7 @@
     </div>
     <div class="col-auto">
         {% set overlap = ((commonRequirements / framework1Requirements * 100) + (commonRequirements / framework2Requirements * 100)) / 2 %}
-        {{ _fa_feature_card.render({ label: 'compliance.stats.overlap_percentage'|trans({}, 'compliance'), value: overlap|round ~ '%', variant: 'primary' }) }}
+        {{ _fa_feature_card.render({ label: 'compliance.stats.overlap_percentage'|trans({}, 'compliance'), value: overlap|fa_percent(0), variant: 'primary' }) }}
     </div>
 </div>
 

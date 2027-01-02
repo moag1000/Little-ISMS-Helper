@@ -40,7 +40,7 @@
             <p>{{ 'privacy.data_breach.greeting'|trans({'%name%': recipient.firstName}, 'privacy') }}</p>
 
             <div class="deadline-countdown">
-                <div class="countdown-number">{{ hours_remaining|number_format(1) }}</div>
+                <div class="countdown-number">{{ hours_remaining|fa_number(1) }}</div>
                 <div class="countdown-label">{{ 'privacy.data_breach.hours_remaining'|trans({}, 'privacy') }}</div>
                 <div style="margin-top: 15px; font-size: 14px; color: #991b1b;">
                     {{ 'privacy.data_breach.deadline_date'|trans({}, 'privacy') }}: <strong>{{ deadline_formatted }}</strong>

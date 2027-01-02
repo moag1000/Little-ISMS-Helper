@@ -299,7 +299,7 @@
         <div class="stats-grid grid-responsive-200">
             <div class="stat-item">
                 <strong style="font-size: 2rem; color: {{ control.effectivenessScore >= 80 ? 'var(--color-success)' : (control.effectivenessScore >= 50 ? 'var(--color-warning)' : 'var(--color-danger)') }}">
-                    {{ control.effectivenessScore|number_format(1) }}%
+                    {{ control.effectivenessScore|fa_percent }}
                 </strong>
                 <span>{{ 'soa.label.effectiveness_score'|trans({}, 'soa') }}</span>
             </div>

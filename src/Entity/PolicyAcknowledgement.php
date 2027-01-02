@@ -11,6 +11,7 @@ use DateTimeImmutable;
 use DateTimeInterface;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * Per-user acknowledgement of a published policy document.
@@ -72,6 +73,7 @@ class PolicyAcknowledgement
      * user signed off via the inbox UI.
      */
     #[ORM\Column(length: 16)]
+    #[Assert\Choice(callback: [\App\Enum\PolicyAcknowledgementStatus::class, 'values'])]
     private string $status = self::STATUS_ACKNOWLEDGED;
 
     /**

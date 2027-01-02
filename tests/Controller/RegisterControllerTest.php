@@ -115,6 +115,79 @@ final class RegisterControllerTest extends WebTestCase
         self::assertResponseIsSuccessful();
     }
 
+    /** Post-quantum view of the crypto inventory on real pages: list, help text and entry, for a reader. */
+    #[Test]
+    public function cryptoInventoryShowsTheQuantumClassificationAndDeadline(): void
+    {
+        $tenant = $this->tenant();
+        $user = $this->user($tenant, ['ROLE_USER']);
+        $classical = $this->entry($tenant, RegisterType::CRYPTO_OBJECT, 'Kundenportal TLS');
+        $classical->setReference('RSA-2048')->setRating(5)->setCategory('certificate');
+        $hybrid = $this->entry($tenant, RegisterType::CRYPTO_OBJECT, 'VPN-Gateway');
+        $hybrid->setReference('X25519MLKEM768')->setCategory('protocol');
+        $unknown = $this->entry($tenant, RegisterType::CRYPTO_OBJECT, 'Fachverfahren');
+        $unknown->setReference('Hersteller-Verfahren')->setCategory('other');
+        $this->em->flush();
+        $this->client->loginUser($user);
+
+        $this->client->request('GET', '/de/register/crypto_object');
+        self::assertResponseIsSuccessful();
+        $list = (string) $this->client->getResponse()->getContent();
+        self::assertStringContainsString('Quantenrisiko', $list);
+        self::assertStringContainsString('bis Ende 2030', $list, 'priority 5 = high risk = 2030');
+        self::assertStringContainsString('Hybrid', $list);
+        self::assertStringContainsString('Nicht eingeordnet', $list, 'an unknown method stays visible');
+        self::assertStringContainsString('Welche Verfahren sind klassisch, hybrid oder quantensicher?', $list);
+        self::assertStringContainsString('data-crypto-state="partial"', $list);
+        self::assertStringContainsString('1 von 3 Einträgen ist nicht eingeordnet', $list);
+        self::assertStringContainsString('Was ist zu tun?', $list);
+
+        $this->client->request('GET', '/de/register/entry/' . $classical->getId());
+        self::assertResponseIsSuccessful();
+        $show = (string) $this->client->getResponse()->getContent();
+        self::assertStringContainsString('aus der Migrationspriorität', $show);
+        self::assertStringContainsString('bis Ende 2030', $show);
+
+        $this->client->request('GET', '/de/register/entry/' . $hybrid->getId());
+        self::assertResponseIsSuccessful();
+        self::assertStringNotContainsString('Frist als Maßstab', (string) $this->client->getResponse()->getContent(), 'a hybrid method owes no migration');
+
+        // the plan as an extract: family and deadline per entry
+        $this->client->request('GET', '/de/register/export.csv');
+        self::assertResponseIsSuccessful();
+        $csv = (string) $this->client->getInternalResponse()->getContent();
+        self::assertStringContainsString('Quantenrisiko', $csv);
+        self::assertMatchesRegularExpression('/Kundenportal TLS.*Klassisch;2030-12-31/', $csv);
+    }
+
+    #[Test]
+    public function anEmptyCryptoInventoryIsNoAllClear(): void
+    {
+        $user = $this->user($this->tenant(), ['ROLE_USER']);
+        $this->em->flush();
+        $this->client->loginUser($user);
+
+        $this->client->request('GET', '/de/register/crypto_object');
+        self::assertResponseIsSuccessful();
+        $list = (string) $this->client->getResponse()->getContent();
+        self::assertStringContainsString('data-crypto-state="empty"', $list);
+        self::assertStringContainsString('keine Entwarnung', $list);
+    }
+
+    #[Test]
+    public function otherRegistersShowNoQuantumColumn(): void
+    {
+        $tenant = $this->tenant();
+        $user = $this->user($tenant, ['ROLE_USER']);
+        $this->entry($tenant, RegisterType::ISSUE_EXTERNAL, 'Fachkräftemangel')->setReference('RSA-2048');
+        $this->em->flush();
+        $this->client->loginUser($user);
+
+        $this->client->request('GET', '/de/register/issue_external');
+        self::assertResponseIsSuccessful();
+        self::assertStringNotContainsString('Quantenrisiko', (string) $this->client->getResponse()->getContent());
+    }
+
     #[Test]
     public function readerCannotCreateEntries(): void
     {

@@ -10,6 +10,8 @@ namespace App\Enum;
  */
 enum ManagementDecisionStatus: string
 {
+    use HasValues;
+
     case Pending = 'pending';
     case Approved = 'approved';
     case Rejected = 'rejected';

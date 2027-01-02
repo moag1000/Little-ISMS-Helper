@@ -96,6 +96,7 @@ class ManagementReview
     private ?string $actionItems = null;
 
     #[ORM\Column(length: 50)]
+    #[Assert\Choice(callback: [\App\Enum\ManagementReviewStatus::class, 'values'])]
     private string $status = 'planned';
 
     /**

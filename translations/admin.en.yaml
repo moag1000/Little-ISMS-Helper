@@ -632,6 +632,7 @@ admin:
 
     system_roles:
         title: 'Check system roles'
+        without_set: 'The Super Administrator role deliberately has no permission set and is not checked here: it may do everything anywhere, a set would add nothing.'
         subtitle: 'Shows which standard permissions a system role lacks and which accounts hold the role without its permission set. Only what you tick is added.'
         card_hint: 'Missing permissions and permission sets'
         warning: 'Adding widens access. A permission that was removed on purpose earlier comes back. Review the list before you tick. Every addition is written to the audit log.'

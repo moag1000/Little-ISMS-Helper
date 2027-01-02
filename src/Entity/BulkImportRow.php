@@ -8,6 +8,7 @@ use App\Enum\BulkImportRowStatus;
 use App\Repository\BulkImportRowRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * BulkImportRow — per-row outcome record for a bulk-import operation.
@@ -50,6 +51,7 @@ class BulkImportRow
     private int $rowNumber;
 
     #[ORM\Column(length: 16)]
+    #[Assert\Choice(callback: [\App\Enum\BulkImportRowStatus::class, 'values'])]
     private string $status = self::STATUS_PENDING;
 
     #[ORM\Column(length: 16, nullable: true)]

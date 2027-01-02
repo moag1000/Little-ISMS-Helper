@@ -649,7 +649,7 @@ policy:
 
                     1. **PQC roadmap** documented with milestones to 2030;
                     2. **Crypto agility:** architecture designed for algorithm swap (wrapper pattern, central algorithm config);
-                    3. **Hybrid mechanisms** assessed (e.g. X25519+Kyber768 for key exchange);
+                    3. **Hybrid mechanisms** assessed (e.g. X25519 + ML-KEM-768 (FIPS 203) for key exchange);
                     4. **Long-term confidentiality data** (≥ 10 years) protected with hybrid or PQC-capable mechanisms (defence against harvest-now-decrypt-later).
 
                     ## 10. CSP-managed Keys vs. CMK vs. BYOK vs. HYOK

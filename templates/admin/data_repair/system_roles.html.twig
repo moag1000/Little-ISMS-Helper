@@ -45,7 +45,7 @@
                             <h3 class="fs-6">{{ 'admin.system_roles.missing_permissions'|trans({}, 'admin') }} <span class="fa-status-pill fa-status-pill--warning">{{ row.missingPermissions|length }}</span></h3>
                             <ul class="small mb-2">
                                 {% for permission in row.missingPermissions %}
-                                    <li>{{ ('role_management.permissions.module.' ~ permission.module)|trans({}, 'role_management') }}: {{ ('role_management.permissions.action.' ~ permission.action)|trans({}, 'role_management') }}</li>
+                                    <li>{{ permission.module and permission.action ? ('role_management.permissions.module.' ~ permission.module)|trans({}, 'role_management') ~ ': ' ~ ('role_management.permissions.action.' ~ permission.action)|trans({}, 'role_management') : permission.name }}</li>
                                 {% endfor %}
                             </ul>
                             <div class="form-check mb-3">
@@ -67,6 +67,7 @@
             <button type="submit" class="fa-cyber-btn fa-cyber-btn--primary">{{ 'admin.system_roles.apply'|trans({}, 'admin') }}</button>
         </form>
     {% endif %}
+    {{ _fa_alert.render({ variant: 'info', body: 'admin.system_roles.without_set'|trans({}, 'admin') }) }}
 
     <div class="mt-4">
         <a href="{{ path('admin_data_repair_index') }}" class="fa-cyber-btn fa-cyber-btn--ghost">

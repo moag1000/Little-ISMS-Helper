@@ -18,7 +18,7 @@
     </header>
 
     {# What the last page wanted to tell before it signed the person out (a changed own role, a new password). #}
-    {% for notice in app.flashes('warning') %}
+    {% for notice in notices|default([]) %}
         {{ faAlert.render(notice, 'warning', { dismissible: false }) }}
     {% endfor %}
 

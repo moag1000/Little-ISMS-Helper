@@ -132,6 +132,36 @@
                 <dt class="col-sm-4">{{ type.labelKey('reference')|trans({}, 'register') }}</dt>
                 <dd class="col-sm-8">{{ entry.reference ?? '—' }}</dd>
             {% endif %}
+            {% if type.value == 'crypto_object' %}
+                {% set _q = crypto_assessment(entry) %}
+                <dt class="col-sm-4">{{ 'register.crypto.section.family'|trans({}, 'register') }}</dt>
+                <dd class="col-sm-8">
+                    {{ ('register.crypto.family.' ~ _q.family)|trans({}, 'register') }}
+                    <span class="d-block small text-muted">{{ ('register.crypto.family_help.' ~ _q.family)|trans({}, 'register') }}</span>
+                    {% if _q.hint %}<span class="d-block small text-muted">{{ ('register.crypto.note.' ~ _q.hint)|trans({}, 'register') }}</span>{% endif %}
+                </dd>
+                {% if _q.migrate and _q.family == 'obsolete' %}
+                    <dt class="col-sm-4">{{ 'register.crypto.section.deadline'|trans({}, 'register') }}</dt>
+                    <dd class="col-sm-8">{{ 'register.crypto.deadline_now'|trans({}, 'register') }}</dd>
+                {% elseif _q.migrate %}
+                    <dt class="col-sm-4">{{ 'register.crypto.section.level'|trans({}, 'register') }}</dt>
+                    <dd class="col-sm-8">
+                        {% if _q.level %}
+                            {{ ('register.crypto.level.' ~ _q.level)|trans({}, 'register') }}
+                            <span class="small text-muted">({{ ('register.crypto.basis.' ~ _q.basis)|trans({}, 'register') }})</span>
+                        {% else %}
+                            —
+                        {% endif %}
+                    </dd>
+                    <dt class="col-sm-4">{{ 'register.crypto.section.deadline'|trans({}, 'register') }}</dt>
+                    <dd class="col-sm-8">
+                        {{ 'register.crypto.deadline'|trans({'%year%': _q.year}, 'register') }}
+                        {% if not _q.levelKnown %}<span class="d-block small text-muted">{{ 'register.crypto.note.level_unknown'|trans({}, 'register') }}</span>{% endif %}
+                        {% if _q.useBoth %}<span class="d-block small text-muted">{{ 'register.crypto.note.use_both'|trans({}, 'register') }}</span>{% endif %}
+                        {% if _q.nist %}<span class="d-block small text-muted">{{ ('register.crypto.note.' ~ _q.nist)|trans({}, 'register') }}</span>{% endif %}
+                    </dd>
+                {% endif %}
+            {% endif %}
             {% if type.uses('frequency') %}
                 <dt class="col-sm-4">{{ 'register.field.frequency'|trans({}, 'register') }}</dt>
                 <dd class="col-sm-8">{{ entry.frequency ? ('register.frequency.' ~ entry.frequency)|trans({}, 'register') : '—' }}</dd>

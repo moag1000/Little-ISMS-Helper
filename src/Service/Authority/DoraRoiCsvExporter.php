@@ -43,7 +43,7 @@ final class DoraRoiCsvExporter
     /**
      * @return array{tables: array<string, list<array<string, string>>>, gaps: list<array{template: string, column: string, reason: string, subject: string, ref: string}>}
      */
-    public function build(Tenant $tenant): array
+    public function build(Tenant $tenant, ?DateTimeImmutable $now = null): array
     {
         $gaps = [];
         $lei = (string) $tenant->getLeiCode();
@@ -70,7 +70,7 @@ final class DoraRoiCsvExporter
         }
 
         $name = (string) ($tenant->getLegalName() ?? $tenant->getName());
-        $standDay = DoraRoiReferenceDate::forExportDay(new DateTimeImmutable());
+        $standDay = DoraRoiReferenceDate::forExportDay($now ?? new DateTimeImmutable());
         $stand = $standDay->format('Y-m-d');
 
         $tables = array_fill_keys($this->codeLists->tables(), []);
@@ -157,7 +157,7 @@ final class DoraRoiCsvExporter
     public function generateZip(Tenant $tenant, ?DateTimeImmutable $now = null): string
     {
         $now ??= new DateTimeImmutable();
-        $package = $this->build($tenant);
+        $package = $this->build($tenant, $now);
         $root = $this->packageName($tenant, $now);
 
         $zip = new ZipArchive();

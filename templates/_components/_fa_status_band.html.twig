@@ -42,7 +42,7 @@
                             {size: 'sm'}
                         ) -}}
                     </a>
-                    {% if _wf.step_name|default(null) %}{{ _wf.step_name }}{% endif %}
+                    {% if _wf.step_name|default(null) %}{{ _wf.step_name|workflow_step_label }}{% endif %}
                     {% if _wf.due_date|default(null) %}· {{ _wf.due_date|fa_day }}{% endif %}
                 </dd>
             </div>

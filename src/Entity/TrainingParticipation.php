@@ -11,6 +11,7 @@ use DateTimeImmutable;
 use DateTimeInterface;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * Training Participation — structured M:N Training x User assignment.
@@ -72,6 +73,7 @@ class TrainingParticipation
     private ?User $user = null;
 
     #[ORM\Column(length: 24)]
+    #[Assert\Choice(callback: [\App\Enum\TrainingParticipationStatus::class, 'values'])]
     private string $status = self::STATUS_PENDING;
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]

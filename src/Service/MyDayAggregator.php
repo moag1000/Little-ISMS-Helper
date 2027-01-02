@@ -349,7 +349,7 @@ final class MyDayAggregator
                 'entity_type' => 'framework_gap',
                 'tone'        => 'danger',
                 'title'       => sprintf('%s — %s', $f['code'] ?? '?', $f['name'] ?? '—'),
-                'subtitle'    => $this->translator->trans('item.framework_coverage', ['%percent%' => $this->numbers->percent($f['compliance_percentage'], 1, $this->translator->getLocale())], 'my_day'),
+                'subtitle'    => $this->translator->trans('my_day.item.framework_coverage', ['%percent%' => $this->numbers->percent($f['compliance_percentage'], 1, $this->translator->getLocale())], 'my_day'),
                 'badge'       => $f['mandatory'] ? 'mandatory' : 'optional',
             ];
         }

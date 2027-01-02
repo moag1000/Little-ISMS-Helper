@@ -46,17 +46,17 @@
         <tr>
             <td>{{ 'certification_bundle.pdf.overview.controls.in_progress'|trans({}, 'certification_bundle') }}</td>
             <td>{{ control_stats.in_progress }}</td>
-            <td>{{ control_stats.total > 0 ? ((control_stats.in_progress / control_stats.total) * 100)|round(1) : 0 }}%</td>
+            <td>{{ (control_stats.total > 0 ? ((control_stats.in_progress / control_stats.total) * 100) : 0)|fa_percent }}</td>
         </tr>
         <tr>
             <td>{{ 'certification_bundle.pdf.overview.controls.not_started'|trans({}, 'certification_bundle') }}</td>
             <td>{{ control_stats.not_started }}</td>
-            <td>{{ control_stats.total > 0 ? ((control_stats.not_started / control_stats.total) * 100)|round(1) : 0 }}%</td>
+            <td>{{ (control_stats.total > 0 ? ((control_stats.not_started / control_stats.total) * 100) : 0)|fa_percent }}</td>
         </tr>
         <tr>
             <td>{{ 'certification_bundle.pdf.overview.controls.not_applicable'|trans({}, 'certification_bundle') }}</td>
             <td>{{ control_stats.not_applicable }}</td>
-            <td>{{ control_stats.total > 0 ? ((control_stats.not_applicable / control_stats.total) * 100)|round(1) : 0 }}%</td>
+            <td>{{ (control_stats.total > 0 ? ((control_stats.not_applicable / control_stats.total) * 100) : 0)|fa_percent }}</td>
         </tr>
     </tbody>
 </table>

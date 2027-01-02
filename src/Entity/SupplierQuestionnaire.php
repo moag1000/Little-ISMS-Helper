@@ -11,6 +11,7 @@ use DateTimeImmutable;
 use Doctrine\DBAL\Types\Types;
 use App\Security\Token\PublicLinkToken;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * Outbound supplier security questionnaire (the counterpart to the
@@ -51,6 +52,7 @@ class SupplierQuestionnaire
     private string $publicToken;
 
     #[ORM\Column(length: 20)]
+    #[Assert\Choice(choices: [self::STATUS_DRAFT, self::STATUS_SENT, self::STATUS_COMPLETED, self::STATUS_REVIEWED])]
     private string $status = self::STATUS_DRAFT;
 
     /**

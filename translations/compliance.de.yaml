@@ -965,7 +965,7 @@ compliance:
         implement_requirements: 'Anforderungen umsetzen'
         implemented_count: '%implemented% von %total% Anforderungen vollständig umgesetzt'
         achieve_100: '100% Compliance erreichen'
-        currently_at: 'Derzeit bei %percentage%%'
+        currently_at: 'Derzeit bei %percentage%'
         modules_required_hint: 'Dieses Framework erfordert die Aktivierung der folgenden ISMS-Module für vollständige Compliance.'
     mapping_quality:
         title: 'Mapping Quality Dashboard'
@@ -1200,7 +1200,7 @@ compliance:
         gaps_desc: '%count% Anforderungen brauchen Maßnahmen oder bessere Umsetzung'
         gaps_action: 'Lückenanalyse ansehen'
         rest_title: 'Restliche Punkte abschließen'
-        rest_desc: 'Sie sind bei %percent%%, fast geschafft.'
+        rest_desc: 'Sie sind bei %percent%, fast geschafft.'
         rest_action: 'Alle Anforderungen ansehen'
         done_title: 'Geschafft.'
         done_text: 'Sie haben 100% Compliance mit %framework% erreicht.'

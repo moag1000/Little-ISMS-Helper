@@ -67,6 +67,7 @@ class SecurityController extends AbstractController
         $response = $this->render('security/login.html.twig', [
             'last_username' => $lastUsername,
             'error' => $error,
+            'notices' => \App\Security\TurboSafeFlash::read($request, 'warning'),
             'sso_providers' => $this->ssoRegistry->getLoginButtons(
                 $this->tenantContext->getCurrentTenant(),
                 $lastUsername !== '' ? $lastUsername : null

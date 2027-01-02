@@ -16,3 +16,8 @@ services:
     App\Tests\Instance\Seed\InstanceScenarioCommand:
         autowire: true
         autoconfigure: true
+
+    # Counting pilot of a write guard: what would the entity's own rules refuse at flush time, per write path.
+    App\Tests\Instance\Support\WriteObserver:
+        autowire: true
+        autoconfigure: true

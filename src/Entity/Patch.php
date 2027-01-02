@@ -128,6 +128,7 @@ class Patch
      * - not_applicable: Not applicable to this environment
      */
     #[ORM\Column(length: 30)]
+    #[Assert\Choice(callback: [\App\Enum\PatchStatus::class, 'values'])]
     private string $status = 'pending';
 
     /**

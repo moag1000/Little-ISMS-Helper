@@ -325,6 +325,12 @@ reauth.action.confirm_sso	1
 recurring_duty.duty	6
 recurring_duty.role	1
 register	1
+register.crypto.basis	1
+register.crypto.family	3
+register.crypto.family_help	2
+register.crypto.level	1
+register.crypto.note	1
+register.crypto.summary	1
 register.frequency	2
 register.link	1
 register.persona	1
@@ -357,9 +363,9 @@ risk.treatment	3
 risk_treatment_plan.priority	7
 risk_treatment_plan.status	8
 role_management.description.system	1
-role_management.permissions.action	1
+role_management.permissions.action	2
 role_management.permissions.category	1
-role_management.permissions.module	1
+role_management.permissions.module	2
 scheduled_report.attachment.asset	1
 scheduled_report.schedule	3
 scheduled_report.type	4

@@ -11,6 +11,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * BulkImportBatch — audit-trail anchor for a single bulk-import operation.
@@ -65,6 +66,7 @@ class BulkImportBatch
     private string $mode = self::MODE_INITIAL;
 
     #[ORM\Column(length: 32)]
+    #[Assert\Choice(callback: [\App\Enum\BulkImportBatchStatus::class, 'values'])]
     private string $status = self::STATUS_UPLOADED;
 
     /**

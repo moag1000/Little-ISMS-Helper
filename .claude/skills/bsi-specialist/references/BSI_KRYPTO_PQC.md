@@ -1,4 +1,4 @@
-# Kryptografie und Post-Quanten (TR-02102, PQC) — Stand 2026-12
+# Kryptografie und Post-Quanten (TR-02102, PQC) — Stand 2026-12 (US-Teil: 2026-12-31)
 
 **Quellenlage (2026-12-04):** am PDF-Text belegt (`docs/compliance/bsi/`): TR-02102-1 Version 2026-01 (23.01.2026, 99 Seiten) und die Leitlinie BMDS/BMI/BSI vom 11.09.2026 (Presse 12.10.2026). Dazu die EU-Roadmap der NIS-Kooperationsgruppe (Juni 2025, laut Leitlinie Version 1.1 vom 11.06.2025).
 
@@ -11,14 +11,27 @@
 
 **Belegt (Leitlinie 11.09.2026, Abschn. 3):** risikobasiert, Anwendungsfälle in „hoch“, „mittel“, „niedrig“ eingestuft; hoch bis Ende 2030, mittel bis Ende 2035 quantensicher. Bis Ende 2026 Vorbereitung/Planung, Kryptokataster initial bis Ende 2026, Fristen möglichst verbindlich festlegen; im Verschlusssachenbereich bis 2030. BSI-Presse 03.12.2026: keine unmittelbare großflächige Gefährdung, Hochrisiko-Fälle so früh wie möglich, bei KI-Fortschritten Fristen verkürzen.
 
-**Nicht belegt:** NIST-Einzelheiten und die Stellung von FrodoKEM/Classic McEliece in 2026-01 (nicht gelesen).
+**Nicht belegt:** die Stellung von FrodoKEM/Classic McEliece in 2026-01 (nicht gelesen). Die BSI-Pressemitteilung vom 03.12.2026 und die Fassung der Kommissionsseite zur EU-Roadmap sind hier nicht am Primärtext gelesen.
 
 ## Weitere Angaben
-- NIST: FIPS 203 (ML-KEM), 204 (ML-DSA), 205 (SLH-DSA) seit 08/2024 (Kenntnisstand, nicht in dieser Runde geprüft). NIST IR 8547, HQC, FN-DSA: nicht geprüft.
+- NIST: FIPS 203 (ML-KEM), 204 (ML-DSA), 205 (SLH-DSA) seit 08/2024 (Kenntnisstand, nicht in dieser Runde geprüft).
+
+## US-Vorgaben (am Primärtext gelesen 2026-12-31; binden DACH-KMU nicht, nur Maßstab)
+- **NIST „Cryptographic Algorithm Transitions“** (csrc.nist.gov/projects/crypto-transitions, Stand 30.12.2026; ersetzt laut Seite die Übergangsfristen in SP 800-131A und NIST IR 8547): Kurven unter 384 Bit (P-224, P-256, Ed25519 u. a.) jetzt veraltet, nach 31.12.2027 nicht mehr zulässig (Altnutzung: Signaturprüfung, Schlüsselableitung für bereits geschützte Daten). Finite-Field-DH/MQV mit FIPS-186-Parametern nicht mehr zulässig. Nach 31.12.2028 sind RSA (ab 2048 Bit) und Kurven ab 384 Bit veraltet; nach 31.12.2032 sollen quantenverwundbare Public-Key-Verfahren allgemein unzulässig sein. Daten je Verfahren: Seite „Transition Timelines“ (maschinenlesbar als JSON/CSV).
+- Ältere Fassung NIST IR 8547 (Oktober 2026): 2030 veraltet, 2035 unzulässig. Durch die Seite oben überholt; nicht mehr als Frist nennen.
+- **Gemeinsame Erklärung ODNI/ONCD/NSA/CISA/NIST vom 30.12.2026** (nsa.gov, Press Release): nennt **keine Kalenderdaten**. DSA, veraltete DH-Gruppen (IKE 22–24) und paarungsbasierte Kryptografie „immediately“; Kryptografie auf Primkörper-Kurven außer P-384/P-521 (P-256, Ed25519) „quickly“. Vorrang: hochwertige Systeme, langfristig vertrauliche Daten, Vertrauens- und Authentisierungsschlüssel, Internet-Exposition, Umstellungsdauer.
+- **EO 14412 vom 22.06.2026** (Federal Register 2026-12909, Abschn. 4): Bundesbehörden stellen Hochwertsysteme und Systeme mit hohem Schutzbedarf bis 31.12.2030 (Schlüsseleinigung) und 31.12.2031 (Signaturen) auf PQC um; NIST-Pilot bis 31.12.2027; Auftragnehmer-FAR-Regel bis 31.12.2030 (Abschn. 6(c)). Gilt für US-Bundesbehörden, nicht für nationale Sicherheitssysteme dieses Abschnitts.
+- Nur Sekundärquelle (nicht übernehmen ohne Primärtext): OMB M-26-15, DoW-Strategie.
+- Abgrenzung: BSI-Zahlen (2031/2030/2035) und NIST-Zahlen (2027/2028/2032) sind verschiedene Vorgaben; nie vermischen. Für DACH-KMU maßgeblich bleibt TR-02102-1.
 - TR-02102-1 (Version 2026-01) rät laut BSI-Seite von Classic McEliece für Neuentwicklungen derzeit ab.
 - Hybrider Schlüsselaustausch (ML-KEM+X25519) in OpenSSH 10 und Browsern: Sekundärangabe.
 
 ## Wo es im Tool andockt
 Kryptoinventar-Register (K1, ISO 27001 A.8.24, NIS-2 Art. 21(2)(h), DORA RTS 2024/1774 Art. 7), jährliche Pflicht „Kryptostrategie und Kryptoinventar
-prüfen“, Wizard-Prüfung, Kryptografie-Richtlinie Abschnitt „Kryptoagilität“ (`UPGRADE.md`). Eine PQC-Migrationsplanung (Inventar nach Algorithmus,
-Schutzbedarf, Restlaufzeit der Vertraulichkeit) ist ein Paketvorschlag, kein vorhandenes Feature; vor „fehlt“ im Register-Schema nachsehen.
+prüfen“, Wizard-Prüfung, Kryptografie-Richtlinie Abschnitt „Kryptoagilität“ (`UPGRADE.md`).
+**Gebaut (2026-12-31):** Einordnung je Eintrag aus dem Text „Verfahren und Parameter“ (`src/Service/Crypto/CryptoAlgorithmCatalogue.php`:
+klassisch, hybrid, quantensicher, nicht betroffen, veraltet, nicht eingeordnet), Frist als BSI-Maßstab (`CryptoMigrationAssessor`: hohes Risiko 2030,
+mittleres 2035, klassischer Schlüsselaustausch allein 2031, Signaturen bei niedrigem und mittlerem Risiko 2035), Risikostufe aus Migrationspriorität
+oder Vertraulichkeit der verknüpften Assets (Abbildung 4–5 hoch, 3 mittel, 1–2 niedrig: eigene Festlegung, der Aufwandsfaktor der Leitlinie 4.5 fehlt),
+Pflicht `crypto_migration` in „Mein Tag“, REST-Feld `quantumFamily`. Ändert BSI oder NIST die Fristen, steht das Datum an zwei Stellen: `CryptoMigrationAssessor::deadline()`
+und die Texte `register.crypto.*` / Richtlinie Abschnitt 8.

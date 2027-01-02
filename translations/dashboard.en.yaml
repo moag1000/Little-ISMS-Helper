@@ -65,9 +65,9 @@ dashboard:
     description: Treatment plans with deadlines within the next 7 days
     days_remaining: days remaining
   activity:
-    minutes_ago: '%count% minutes ago'
-    hours_ago: '%count% hours ago'
-    days_ago: '%count% days ago'
+    minutes_ago: '%count% minute ago|%count% minutes ago'
+    hours_ago: '%count% hour ago|%count% hours ago'
+    days_ago: '%count% day ago|%count% days ago'
     recently: recently
     asset_added: Asset added
     risk_identified: Risk identified

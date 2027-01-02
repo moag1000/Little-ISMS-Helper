@@ -175,6 +175,7 @@ class Document implements \App\Lifecycle\RecordTransitionRoles
     // ActivityFeed, DashboardStatisticsService, …).
     #[ORM\Column(length: 50, options: ['default' => 'draft'])]
     #[Groups(['document:read'])]
+    #[Assert\Choice(callback: [\App\Enum\DocumentStatus::class, 'values'])]
     private string $status = 'draft';
 
     /**

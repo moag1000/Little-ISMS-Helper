@@ -8,6 +8,7 @@ use App\Repository\ComplianceCertificateRepository;
 use DateTimeImmutable;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * ComplianceCertificate
@@ -99,6 +100,7 @@ class ComplianceCertificate
      * Allowed: active, expired, revoked, pending.
      */
     #[ORM\Column(length: 50)]
+    #[Assert\Choice(choices: ['active', 'expired', 'revoked', 'pending'])]
     private string $status = 'active';
 
     /**

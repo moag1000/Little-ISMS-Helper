@@ -142,7 +142,12 @@
                 <tr class="fa-table__row{{ is_critical ? ' table-warning' : '' }}">
                     <td class="fa-table__cell"><code>{{ algo }}</code></td>
                     <td class="fa-table__cell">{{ algo_purpose }}</td>
-                    <td class="fa-table__cell">{{ algo_bsi }}</td>
+                    <td class="fa-table__cell">
+                        {{ algo_bsi }}
+                        {% if crypto_family_of(algo) == 'classical' %}
+                            <span class="d-block small text-muted">{{ 'policy_wizard.step.operational_baselines.crypto_classical_note'|trans({}, 'policy_wizard') }}</span>
+                        {% endif %}
+                    </td>
                     <td class="fa-table__cell">
                         {% if is_critical %}
                             <strong class="text-danger">{{ algo_optional }}</strong>

@@ -92,16 +92,16 @@
 {% set _risk_rows = [
     [ _cell_html1,
       summary.risk_distribution.critical,
-      summary.summary.total_risks > 0 ? (summary.risk_distribution.critical / summary.summary.total_risks * 100)|round(1) ~ '%' : '0%' ],
+      summary.summary.total_risks > 0 ? (summary.risk_distribution.critical / summary.summary.total_risks * 100)|fa_percent : '0%' ],
     [ _cell_html2,
       summary.risk_distribution.high,
-      summary.summary.total_risks > 0 ? (summary.risk_distribution.high / summary.summary.total_risks * 100)|round(1) ~ '%' : '0%' ],
+      summary.summary.total_risks > 0 ? (summary.risk_distribution.high / summary.summary.total_risks * 100)|fa_percent : '0%' ],
     [ _cell_html3,
       summary.risk_distribution.medium,
-      summary.summary.total_risks > 0 ? (summary.risk_distribution.medium / summary.summary.total_risks * 100)|round(1) ~ '%' : '0%' ],
+      summary.summary.total_risks > 0 ? (summary.risk_distribution.medium / summary.summary.total_risks * 100)|fa_percent : '0%' ],
     [ _cell_html4,
       summary.risk_distribution.low,
-      summary.summary.total_risks > 0 ? (summary.risk_distribution.low / summary.summary.total_risks * 100)|round(1) ~ '%' : '0%' ],
+      summary.summary.total_risks > 0 ? (summary.risk_distribution.low / summary.summary.total_risks * 100)|fa_percent : '0%' ],
 ] %}
 
 {# Control status table #}
@@ -111,13 +111,13 @@
 {% set _ctrl_rows = [
     [ _cell_html5,
       summary.control_status.implemented,
-      summary.summary.total_controls > 0 ? (summary.control_status.implemented / summary.summary.total_controls * 100)|round(1) ~ '%' : '0%' ],
+      summary.summary.total_controls > 0 ? (summary.control_status.implemented / summary.summary.total_controls * 100)|fa_percent : '0%' ],
     [ _cell_html6,
       summary.control_status.in_progress,
-      summary.summary.total_controls > 0 ? (summary.control_status.in_progress / summary.summary.total_controls * 100)|round(1) ~ '%' : '0%' ],
+      summary.summary.total_controls > 0 ? (summary.control_status.in_progress / summary.summary.total_controls * 100)|fa_percent : '0%' ],
     [ _cell_html7,
       summary.control_status.not_started,
-      summary.summary.total_controls > 0 ? (summary.control_status.not_started / summary.summary.total_controls * 100)|round(1) ~ '%' : '0%' ],
+      summary.summary.total_controls > 0 ? (summary.control_status.not_started / summary.summary.total_controls * 100)|fa_percent : '0%' ],
 ] %}
 
 {# Operational metrics #}

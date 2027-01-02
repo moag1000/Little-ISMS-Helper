@@ -156,6 +156,7 @@ final class SystemRoleRepair
         }
         try {
             foreach ($this->entityManager->getRepository(User::class)->findAll() as $user) {
+                // An account saved without any role (#1781) is a plain user for every check: it holds that set too.
                 foreach ($user->getRoleChoice() as $name) {
                     $role = $roles[$name] ?? null;
                     if ($role instanceof Role && !$user->getCustomRoles()->contains($role)) {

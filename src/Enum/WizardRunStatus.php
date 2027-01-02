@@ -16,6 +16,8 @@ namespace App\Enum;
  */
 enum WizardRunStatus: string
 {
+    use HasValues;
+
     case InProgress = 'in_progress';
     case Completed = 'completed';
     case Cancelled = 'cancelled';

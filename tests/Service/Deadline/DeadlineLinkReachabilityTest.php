@@ -152,6 +152,8 @@ final class DeadlineLinkReachabilityTest extends WebTestCase
         'policy_dpo_statement' => 'settled by the statement form (app_document_dpo_statement, ROLE_DPO); the review action on the '
             . 'page is the auditor\'s effectiveness review',
         'competence_gap' => 'a gap closes with the training or qualification of the person, not with a register review',
+        'crypto_migration' => 'settled by naming a hybrid or quantum-safe method in the entry (edit) or by archiving it; the review '
+            . 'action on the page is the periodic register review (register_review)',
     ];
 
     /**
@@ -511,6 +513,8 @@ final class DeadlineLinkReachabilityTest extends WebTestCase
             'fulfillment_override_review' => $item->markOverride('manual', 'dlr', new \DateTimeImmutable('-1 day'), null, new \DateTimeImmutable('-30 days')),
             'reporting_duty' => $item->setEntityType('Incident')->setEntityId((int) $this->flushed($this->complete($factory->create(Incident::class, $tenant, 'dlr')))->getId()),
             'register_review' => $item->setType($this->registerTypeFor($actor)),
+            // Only classical methods owe the migration (the source's done: rule).
+            'crypto_migration' => $item->setType(RegisterType::CRYPTO_OBJECT)->setReference('RSA-2048'),
             // Reviews are due only on records in force (the entries' done: expressions).
             'processing_activity_review' => $item->setStatus('published')->setNextReviewDate(new \DateTime('-1 day')),
             'dpia_review' => $item->setStatus('approved')->setNextReviewDate(new \DateTime('-1 day')),

@@ -17,6 +17,7 @@ my_day:
     kpi:
         register_review: 'Register-Prüfungen'
         competence_gaps: 'Kompetenzlücken'
+        crypto_migration: 'Umstellung auf Post-Quanten-Verfahren'
         suggestions: 'Vorschläge'
         workflows_pending: 'Freigaben für mich'
         management_decisions_pending: 'Leitungsentscheidungen offen'
@@ -90,6 +91,7 @@ my_day:
     section:
         register_review: 'Register — Prüfung fällig (ISO 27001 4.1–7.4)'
         competence_gaps: 'Kompetenzlücken — Rolle ohne Nachweis (ISO 27001 7.2)'
+        crypto_migration: 'Kryptoinventar — Umstellung auf quantensichere Verfahren (Maßstab BSI)'
         suggestions: 'Vorschläge zum Entscheiden'
         workflows_pending: 'Freigaben — warten auf meine Entscheidung'
         management_decisions_pending: 'Leitungsentscheidungen — warten auf die Leitung (ISO 27001 5.1, 9.3.3)'

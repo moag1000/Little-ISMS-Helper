@@ -104,28 +104,28 @@
             _cell_html1,
             '90-100%',
             _cell_html2,
-            (total_mappings > 0 ? ((quality_distribution.excellent / total_mappings * 100)|round(1)) : 0) ~ '%',
+            (total_mappings > 0 ? ((quality_distribution.excellent / total_mappings * 100)|fa_percent) : 0|fa_percent),
             'compliance.export_pdf.common.q_desc_excellent'|trans({}, 'compliance'),
         ],
         [
             _cell_html3,
             '70-89%',
             _cell_html4,
-            (total_mappings > 0 ? ((quality_distribution.good / total_mappings * 100)|round(1)) : 0) ~ '%',
+            (total_mappings > 0 ? ((quality_distribution.good / total_mappings * 100)|fa_percent) : 0|fa_percent),
             'pdf.framework_comparison.solid_mappings_minor'|trans({}, 'messages'),
         ],
         [
             _cell_html5,
             '50-69%',
             _cell_html6,
-            (total_mappings > 0 ? ((quality_distribution.medium / total_mappings * 100)|round(1)) : 0) ~ '%',
+            (total_mappings > 0 ? ((quality_distribution.medium / total_mappings * 100)|fa_percent) : 0|fa_percent),
             'compliance.export_pdf.common.q_desc_medium'|trans({}, 'compliance'),
         ],
         [
             _cell_html7,
             '&lt;50%',
             _cell_html8,
-            (total_mappings > 0 ? ((quality_distribution.weak / total_mappings * 100)|round(1)) : 0) ~ '%',
+            (total_mappings > 0 ? ((quality_distribution.weak / total_mappings * 100)|fa_percent) : 0|fa_percent),
             'compliance.export_pdf.common.q_desc_weak'|trans({}, 'compliance'),
         ],
         [
@@ -138,7 +138,7 @@
     ] %}
 
     {% set excellent_good_percentage = total_mappings > 0 ? (((quality_distribution.excellent + quality_distribution.good) / total_mappings * 100)|round(1)) : 0 %}
-    {% set _mqd_insight %}<strong>{{ 'compliance.export_pdf.common.quality_assessment_label'|trans({}, 'compliance') }}</strong> {{ 'compliance.export_pdf.common.quality_assessment_text'|trans({'%pct%': excellent_good_percentage}, 'compliance') }}{% endset %}
+    {% set _mqd_insight %}<strong>{{ 'compliance.export_pdf.common.quality_assessment_label'|trans({}, 'compliance') }}</strong> {{ 'compliance.export_pdf.common.quality_assessment_text'|trans({'%pct%': excellent_good_percentage|fa_number(1)}, 'compliance') }}{% endset %}
     {% if quality_distribution.weak > 0 %}
         {% set _mqd_insight = _mqd_insight
             ~ ' ' ~ 'compliance.export_pdf.transitive.weak_hint'|trans({'%n%': quality_distribution.weak}, 'compliance') %}
@@ -337,7 +337,7 @@
     { label: 'compliance.export_pdf.transitive.f_relationships'|trans({'%n%': total_relationships}, 'compliance'), tone: 'ok' },
     { label: 'compliance.export_pdf.transitive.f_quick_wins'|trans({'%n%': quick_win_count}, 'compliance'),
       tone: quick_win_count > 0 ? 'ok' : 'warn' },
-    { label: 'compliance.export_pdf.transitive.f_coverage'|trans({'%n%': avg_coverage|round(1)}, 'compliance'),
+    { label: 'compliance.export_pdf.transitive.f_coverage'|trans({'%n%': avg_coverage|fa_number(1)}, 'compliance'),
       tone: avg_coverage >= 60 ? 'ok' : (avg_coverage >= 40 ? 'warn' : 'danger') },
     { label: 'compliance.export_pdf.transitive.f_quality'|trans({'%n%': avg_mapping_quality}, 'compliance'),
       tone: avg_mapping_quality >= 80 ? 'ok' : (avg_mapping_quality >= 60 ? 'warn' : 'danger') },
@@ -347,7 +347,7 @@
     { label: 'compliance.export_pdf.transitive.k_relationships'|trans({}, 'compliance'),   value: total_relationships,                  tone: 'neutral' },
     { label: 'compliance.export_pdf.transitive.k_quick_wins'|trans({}, 'compliance'),
       value: quick_win_count, tone: quick_win_count > 0 ? 'success' : 'warning' },
-    { label: 'compliance.export_pdf.transitive.k_coverage'|trans({}, 'compliance'),             value: avg_coverage|round(1) ~ '%',          tone: 'neutral' },
+    { label: 'compliance.export_pdf.transitive.k_coverage'|trans({}, 'compliance'),             value: avg_coverage|fa_percent,          tone: 'neutral' },
     { label: 'compliance.export_pdf.transitive.k_quality'|trans({}, 'compliance'),
       value: avg_mapping_quality ~ '%',
       tone: avg_mapping_quality >= 80 ? 'success' : (avg_mapping_quality >= 60 ? 'warning' : 'danger') },

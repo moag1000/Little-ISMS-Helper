@@ -50,7 +50,9 @@
 
         {# Value + unit #}
         <div class="fa-feature-card__value-row">
-            <span class="fa-feature-card__value">{{ props.value|default('—') }}</span>
+            {# A computed 65.4 reads 65,4 on a German page; whole numbers and words stay as they are #}
+            {% set _value = props.value|default('—') %}
+            <span class="fa-feature-card__value">{{ (_value is not iterable and (_value ~ '') matches '/^-?\\d+\\.\\d+$/') ? _value|fa_number(1) : _value }}</span>
             {% if props.unit is defined and props.unit %}
                 <span class="fa-feature-card__unit">{{ props.unit }}</span>
             {% endif %}
