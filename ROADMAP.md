@@ -56,7 +56,7 @@ Offene Befunde der Stichprobe und der Katalogprüfung vom 2026-12-26; jeder Fund
 - Englische Richtlinientexte (`policy_soc2.en`): zehn Texte noch deutsch. Zuordnungen ohne `confidence` (TISAX→ISO, TISAX→NIS-2). Fachliche Prüfung NIS-2 Art. 21(2)(d),(e) → BSI am Primärtext.
 - Umschreibungen (ae/oe/ue) in Quellcode-Prosa und Beispieldaten; Wortliste des Richtlinien-Vertragstests auf alle Übersetzungen ausweiten statt neuer Prüfung.
 - Große Controller mit Tests zuerst zerlegen (Richtlinien-Assistent, Einrichtungsassistent). Karten-Migration der Templates bei jeder Berührung (Rest etwa 230 Dateien, Ziel über 90 %).
-- Falsche Doku-Behauptungen (TISAX-Spalteninventar, GSTOOL-Walkthrough) korrigieren; persönliche Pfade in alten Spezifikationen entfernen.
+- Doku-Reste: TISAX-Spalteninventar und GSTOOL-Walkthrough sind gegen Code geprüft und korrigiert, persönliche Pfade in der Doku gibt es nicht mehr (Stichprobe 2027-01-02). Offen: tote Dateiverweise in Entwurfsspezifikationen (`docs/superpowers/specs/2026-05-26-multi-tenant-user-assignment.md`, `docs/plans/policy-wizard/`) nachziehen oder als Entwurf kennzeichnen.
 - Testabdeckung Richtung 60 % (Warnschwelle der CI: 40 %), nur dort, wo Verhalten geprüft wird.
 
 ## 5. Zurückgestellt, nur bei konkretem Bedarf

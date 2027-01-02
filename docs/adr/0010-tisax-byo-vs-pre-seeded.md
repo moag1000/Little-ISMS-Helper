@@ -35,7 +35,7 @@ published open-access version.
 
 | Option | Verdict |
 |---|---|
-| Pre-seed VDA-ISA controls as fixtures in `src/DataFixtures/` | **Rejected** — copyright violation |
+| Pre-seed VDA-ISA controls as fixtures | **Rejected** — copyright violation |
 | Ship VDA-ISA content under a "download on first run" mechanism | **Rejected** — redistribution at different granularity, same legal risk |
 | Partner with ENX for a royalty-bearing licence | **Deferred** — requires commercial entity, legal agreement, fee structure |
 | BYO (Bring Your Own) import wizard: operator uploads their licensed workbook | **Chosen** |
@@ -44,7 +44,7 @@ published open-access version.
 
 ## Decision
 
-**Implement a TISAX Bring-Your-Own import wizard at `/compliance/import/tisax` that accepts an
+**Implement a TISAX Bring-Your-Own import wizard at `/tisax-import` that accepts an
 uploaded VDA-ISA Excel workbook (downloaded by the operator from the ENX portal) and parses it
 into the application's `ComplianceControl` model.**
 
@@ -88,7 +88,7 @@ the ENX Association portal (enx.com). You must hold a valid ENX member licence t
   activate TISAX controls".
 - **Parse fragility:** If ENX restructures the Excel columns between VDA-ISA versions, the parser
   breaks. The column-mapping preview step mitigates this — operators can re-map on upload. A
-  "known-versions" lookup table in `config/tisax_column_maps.yaml` handles common versions.
+  header detection in `VdaIsaWorkbookParser` handles common versions.
 - **No content updates:** When VDA-ISA publishes an update, operators must re-download and re-import.
   The wizard supports incremental import with delta preview.
 
@@ -110,10 +110,9 @@ Assessment exchange platform: ENX portal → TISAX → Download Assessment Workb
 
 ## References
 
-- `src/Controller/Compliance/TisaxImportController.php`
-- `src/Service/Compliance/TisaxWorkbookParser.php`
-- `config/tisax_column_maps.yaml` — known version column mappings
-- `templates/compliance/import/tisax/` — import wizard templates
+- `src/Controller/Tisax/TisaxImportWizardController.php`
+- `src/Service/Tisax/VdaIsaWorkbookParser.php`
+- `templates/tisax/import/` — import wizard templates
 - `templates/_components/_fa_diff_row.html.twig` — delta preview macro
 - `config/modules.yaml` — `tisax` module key definition
 - CLAUDE.md §"Module-Awareness"
