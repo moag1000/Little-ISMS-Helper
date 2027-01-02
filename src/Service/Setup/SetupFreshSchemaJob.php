@@ -8,7 +8,7 @@ use Psr\Log\LoggerInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
- * Setup wizard step 3 ("start without a backup"): the background part that creates the
+ * Setup wizard step 3 ("create schema" and "start without a backup"): the background part that creates the
  * fresh database schema and writes success or failure into the file-based job status
  * 'schema_create' (the poller copies the payload into the session). Never throws.
  *
@@ -30,23 +30,23 @@ final class SetupFreshSchemaJob
     public function run(): void
     {
         try {
-            $this->logger->info('Step 3 Skip: Starting fresh database setup');
+            $this->logger->info('Schema create: Starting fresh database setup');
             // runFreshSchemaInstall() already does a batched DROP (single multi-
             // statement, ~1 RTT) before creating the schema, so no separate
             // drop-and-recreate step runs here (it cost ~150 round-trips on a second connection).
-            $this->logger->info('Step 3 Skip: Running fresh-install schema-create');
+            $this->logger->info('Schema create: Running fresh-install schema-create');
             $migrationResult = $this->databaseProvisioner->runFreshSchemaInstall();
-            $this->logger->info('Step 3 Skip: Schema-install result', [
+            $this->logger->info('Schema create: Schema-install result', [
                 'success' => $migrationResult['success'],
                 'message' => $migrationResult['message'],
                 'timings' => $migrationResult['timings'] ?? null,
             ]);
 
             if (!$migrationResult['success']) {
-                $this->logger->error('Step 3 Skip: Migration failed', ['result' => $migrationResult]);
+                $this->logger->error('Schema create: Migration failed', ['result' => $migrationResult]);
                 $this->jobStatusService->fail(self::JOB, $migrationResult['message']);
             } else {
-                $this->logger->info('Step 3 Skip: Migration successful');
+                $this->logger->info('Schema create: Migration successful');
                 $this->jobStatusService->succeed(
                     self::JOB,
                     $this->translator->trans('setup.database.schema_created', [], 'setup'),
@@ -54,7 +54,7 @@ final class SetupFreshSchemaJob
                 );
             }
         } catch (\Throwable $e) {
-            $this->logger->error('Step 3 Skip: Exception', [
+            $this->logger->error('Schema create: Exception', [
                 'error' => $e->getMessage(),
                 'type' => $e::class,
                 'file' => $e->getFile(),
