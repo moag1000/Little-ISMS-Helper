@@ -122,11 +122,11 @@ mappings:
     rationale: |
       ISO 27001:2022 A.5.19 'Information security in supplier relationships'
       verlangt Lieferanten-Sicherheits-Anforderungen. IT-Grundschutz-Baustein
-      OPS.2.1 'Outsourcing für Kunden' bündelt zusätzlich Steuerung,
+      OPS.2.3 'Nutzung von Outsourcing' bündelt zusätzlich Steuerung,
       Monitoring und Beendigung der Outsourcing-Beziehung — A.5.19 ist damit
       Teilmenge des breiteren Bausteins.
     cross_refs: ['OPS.2.3', 'A.5.20', 'A.5.22']
-    audit_evidence_hint: 'A.5.19: Supplier-Risk-Tier-Liste, Vertragsklauseln. OPS.2.1.A1 Outsourcing-Steuerungs-Konzept, Audit-Reports.'
+    audit_evidence_hint: 'A.5.19: Supplier-Risk-Tier-Liste, Vertragsklauseln. OPS.2.3.A1 Outsourcing-Steuerungs-Konzept, Audit-Reports.'
 
   - source: 'A.5.23'
     target: 'OPS.2.2.A1'

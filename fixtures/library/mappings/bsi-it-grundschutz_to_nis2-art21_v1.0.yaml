@@ -34,7 +34,7 @@ library:
           21.2.a Risiko/InfoSec-Policy → ORP.5, CON.7, CON.11, ORP.1
           21.2.b Incident → DER.2.2, OPS.1.1.5, OPS.1.1.4, DER.1
           21.2.c BCM → CON.3
-          21.2.d Lieferkette → APP.6, OPS.2.1, OPS.2.2
+          21.2.d Lieferkette → APP.6, OPS.2.3, OPS.2.2
           21.2.e SDLC/Acquisition → CON.8, CON.10, APP.3.1, APP.4.6, APP.7,
                   OPS.1.1.6, APP.6, OPS.1.1.3, OPS.2.2
           21.2.f Wirksamkeit → DER.3.1, DER.3.2, OPS.1.1.5, ORP.5, OPS.1.1.3,
@@ -424,7 +424,7 @@ mappings:
     relationship: 'partial_overlap'
     confidence: 'medium'
     rationale: |
-      Baustein OPS.2.1 'Outsourcing für Kunden' adressiert die NIS2-Anforderung Art. 21(2)(d) über Lieferketten-/Outsourcing-Sicherheit. Schnittmenge: relevante Teilabdeckung.
+      Baustein OPS.2.3 'Nutzung von Outsourcing' adressiert die NIS2-Anforderung Art. 21(2)(d) über Lieferketten-/Outsourcing-Sicherheit. Schnittmenge: relevante Teilabdeckung.
     audit_evidence_hint: 'Betriebsverfahren, Patch-/Change-Records, Logging-Reports, Outsourcing-Verträge; ergänzend NIS2-Art.-21(2)(d)-Compliance-Nachweis.'
   - source: 'OPS.2.2'
     target: '21.2.d'
