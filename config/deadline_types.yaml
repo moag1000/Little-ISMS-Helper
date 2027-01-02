@@ -128,6 +128,7 @@ parameters:
             done: "item.getStatus() in ['completed', 'cancelled']"
             title: "item.getTitle() ?? ('Treatment plan #' ~ item.getId())"
             holders: [responsiblePersonUser, responsiblePerson]
+            deputies: [responsibleDeputyPersons]
             roles: [ROLE_RISK_MANAGER]
             link: app_risk_treatment_plan_show
             bucket: treatment_plans_due
@@ -210,6 +211,7 @@ parameters:
             done: "item.getStatus() != 'completed'"
             title: "item.getTitle() ?? ('CAPA #' ~ item.getId())"
             holders: [responsiblePersonUser, responsiblePerson]
+            deputies: [responsibleDeputyPersons]
             roles: [ROLE_ISB, ROLE_CISO]
             link: app_corrective_action_show
             bucket: capa_effectiveness_due
@@ -417,6 +419,7 @@ parameters:
             done: "item.isDone() or item.getNcVerifiedAt() != null"
             title: "item.getTitle() ?? ('Finding #' ~ item.getId())"
             holders: [assignedTo, assignedPerson]
+            deputies: [assignedDeputyPersons]
             roles: [ROLE_ISB, ROLE_CISO]
             link: app_audit_finding_show
             bucket: findings
