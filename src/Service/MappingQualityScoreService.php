@@ -77,6 +77,11 @@ class MappingQualityScoreService
         if ($source === '') {
             return 0;
         }
+        // Own or chained pairs (pivot, expert review by this project) are never an official source, whatever
+        // their label says: the text match below must not lift them to the top tier.
+        if (in_array($source, [ComplianceMapping::PROVENANCE_DERIVED_PIVOT, ComplianceMapping::PROVENANCE_DERIVED_EXPERT_REVIEW], true)) {
+            return (int) round(self::WEIGHT_PROVENANCE * 0.4);
+        }
         // Offizielle Standards
         if (str_contains($source, 'iso/iec') || str_contains($source, 'iso ') || str_contains($source, 'enisa')
             || str_contains($source, 'bsi') || str_contains($source, 'bafin') || str_contains($source, 'eba')

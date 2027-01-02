@@ -48,7 +48,7 @@ final class DerivedMappingLibraryRefreshTest extends TestCase
     public function correctedLibrariesAreReadWhereTheInstanceHoldsTheirRows(): void
     {
         $read = $this->refreshWith(5);
-        foreach (['bsi-c5-2026_to_nis2-art21_v1.0', 'nis2-art21_to_bsi-it-grundschutz_v1.0', 'bsi-it-grundschutz_to_nis2-art21_v1.0'] as $id) {
+        foreach (['bsi-c5-2026_to_nis2-art21_v1.0', 'nis2-art21_to_bsi-c5-2026_v1.0', 'nis2-art21_to_bsi-it-grundschutz_v1.0', 'bsi-it-grundschutz_to_nis2-art21_v1.0'] as $id) {
             self::assertContains($id, $read);
         }
     }

@@ -60,9 +60,7 @@ library:
     state: 'published'
     state_history:
       - { state: 'draft',     date: '2024-12-15', actor: 'maintainer' }
-      - { state: 'review',    date: '2025-01-08', actor: 'maintainer' }
-      - { state: 'approved',  date: '2025-01-12', actor: 'reviewer-2' }
-      - { state: 'published', date: '2025-01-15', actor: 'ciso-signoff' }
+      - { state: 'published', date: '2025-01-15', actor: 'maintainer' }
 
 mappings:
   - source: 'ISMS.1'

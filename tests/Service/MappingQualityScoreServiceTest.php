@@ -136,4 +136,20 @@ class MappingQualityScoreServiceTest extends TestCase
         $this->assertGreaterThan($draft['breakdown']['lifecycle'], $review['breakdown']['lifecycle']);
         $this->assertSame(0, $deprecated['breakdown']['lifecycle']);
     }
+
+    #[Test]
+    public function testOwnDerivedPairsNeverGetTheOfficialProvenanceScore(): void
+    {
+        foreach ([ComplianceMapping::PROVENANCE_DERIVED_EXPERT_REVIEW, ComplianceMapping::PROVENANCE_DERIVED_PIVOT] as $sentinel) {
+            $mapping = (new ComplianceMapping())
+                ->setProvenanceSource($sentinel)
+                ->setProvenanceUrl('https://www.bsi.bund.de/example')
+                ->setMethodologyType('published_official_mapping')
+                ->setMethodologyDescription('x')
+                ->setConfidence('high')
+                ->setLifecycleState('published');
+            $result = $this->makeService()->compute($mapping);
+            $this->assertSame(10, $result['breakdown']['provenance'], $sentinel);
+        }
+    }
 }
