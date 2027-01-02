@@ -44,7 +44,7 @@ Real GSTOOL-XMLs nutzen ISO-8859-1 Encoding und SQL-Server-Tabellen-shape:
 </gstool>
 ```
 
-Schutzbedarf-Werte sind numerisch (1=normal, 2=hoch, 3=sehr hoch). Der Umsetzungsstatus ebenso. Die Transformation in Schritt 3 macht daraus Worte (normal, hoch, sehr hoch; ja, nein, teilweise, entbehrlich).
+Schutzbedarf-Werte sind numerisch; das mitgelieferte XSLT liest 0 und 1 als normal, 2 als hoch, 3 und 4 als sehr hoch. Der Umsetzungsstatus ebenso (1=ja, 2=nein, 3=teilweise, 4=entbehrlich). Die Transformation in Schritt 3 macht daraus Worte (normal, hoch, sehr hoch; ja, nein, teilweise, entbehrlich).
 
 ### 2. Encoding zu UTF-8 konvertieren (nur bei Encoding-Fehlern)
 
@@ -75,10 +75,10 @@ xsltproc tools/gstool-export-to-v1.xslt export-utf8.xml > export-v1.xml
 
 Das mitgelieferte XSLT (`tools/gstool-export-to-v1.xslt`) deckt die häufigste GSTOOL-Export-Tool-Variante ab. Wenn dein Export andere Feld-Namen nutzt, passe die `match`-/`select`-Ausdrücke an. Häufige Variationen:
 
-| GSTOOL-Tool-Version | Element-Namen |
+| Variante | Element-Namen |
 |---|---|
-| 4.x (GSTOOL-Export-Tool 1.6) | `NZIELOBJEKT`, `NTYP`, `MOD_BAUSTEIN`, `MB_BAUSTEIN` |
-| 5.x | teils ohne `_`-Prefix; Felder wie `NID` statt `N_ID` |
+| Tabellenform mit Präfix (Standard) | `NZIELOBJEKT`, `NTYP`, `MOD_BAUSTEIN`, `MB_BAUSTEIN`, Felder wie `N_ID` |
+| Ohne `_`-Präfix | Felder wie `NID`, `NAME` statt `N_ID`, `N_NAME` (vom XSLT als Alternative erkannt) |
 | Custom-Reports | proprietäre Tabellennamen — manuelle XSLT-Adaption nötig |
 
 XSLT enthält `match="X | Y | Z"`-Alternationen für die häufigsten Varianten. Wenn bei dir `out.xml` leer ist, nutzt dein Export andere Tags.

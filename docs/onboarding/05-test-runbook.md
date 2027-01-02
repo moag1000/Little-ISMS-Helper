@@ -109,7 +109,7 @@ php bin/phpunit tests/Service/RiskServiceTest.php --filter <methodName>
 | `tests/AlvaHint/` | Alva hint rule evaluation |
 | `tests/Command/` | Console command output and side effects |
 | `tests/Controller/` | HTTP responses, redirects, CSRF, RBAC |
-| `tests/E2e/` | PHP-side E2E journeys (Playwright specs live in `tests/e2e/`, lower case) |
+| `tests/E2e/` | PHP-side E2E journeys (Playwright specs: `tests/E2e/specs/`, Konfiguration `tests/E2e/fixtures/playwright.config.ts`) |
 | `tests/Entity/` | Doctrine mapping, constraint validation |
 | `tests/Enum/` | PHP enum cases and conversion methods |
 | `tests/EventListener/` | Doctrine event listener behaviour |
@@ -170,7 +170,7 @@ npm install
 # Run screenshot capture (requires a running app on localhost:8000)
 npm run screenshots
 
-# Browser E2E specs (tests/e2e/, config playwright.config.ts)
+# Browser E2E specs (tests/E2e/specs/, config tests/E2e/fixtures/playwright.config.ts)
 npm run e2e
 ```
 

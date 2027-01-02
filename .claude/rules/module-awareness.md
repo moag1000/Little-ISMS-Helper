@@ -13,7 +13,7 @@ paths:
 Do not add DORA fields to forms without `nis2_dora` gate, do not add GDPR fields without
 `privacy` gate, etc.
 
-Full reference: [`docs/MODULE_GATING_GUIDE.md`](docs/MODULE_GATING_GUIDE.md)
+Full reference: [`docs/MODULE_GATING_GUIDE.md`](../../docs/MODULE_GATING_GUIDE.md)
 
 **Key artifacts:**
 - `config/modules.yaml` — module keys + metadata (required modules: core, authentication, documents, audit_logging, workflows, objectives, notifications)
@@ -65,7 +65,7 @@ a record class owned by one optional module (`entities` in `modules.yaml`) is ga
 type's module lives only in `EntityTypeRegistry` (`moduleOf()`): lifecycle endpoints, `ModuleGateGuard`, running
 approvals (`WorkflowService::isInstanceModuleActive()`) and the activity feed read it — never a second table.
 
-User-facing guide: [`docs/user-guide/MODULE_AKTIVIERUNG.md`](docs/user-guide/MODULE_AKTIVIERUNG.md)  
-Compliance audit trail: [`docs/archive/FORM_AUDIT_2026-05.md`](docs/archive/FORM_AUDIT_2026-05.md)
+User-facing guide: [`docs/user-guide/MODULE_AKTIVIERUNG.md`](../../docs/user-guide/MODULE_AKTIVIERUNG.md)  
+Compliance audit trail: [`docs/archive/FORM_AUDIT_2026-05.md`](../../docs/archive/FORM_AUDIT_2026-05.md)
 
 ---
