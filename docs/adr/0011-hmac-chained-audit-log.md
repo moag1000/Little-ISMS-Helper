@@ -97,8 +97,8 @@ operations: one batch-entry + N per-entity entries, all linked by `batch_id`.
   `(tenant_id, id)` and a `--from-id` pagination option mitigate this.
 - **Chain breaks on legitimate bulk operations without batch logging:** Any developer who uses
   raw `executeStatement()` to update entities without calling `AuditLogger` produces a chain
-  break. The CI gate `AuditBypassDetectorTest` catches this for new code but cannot retroactively
-  catch legacy bypass calls.
+  break. Ein Gate gegen solche Umgehungen existiert derzeit nicht (früher als `AuditBypassDetector` geplant);
+  Altaufrufe bleiben unentdeckt.
 - **Key loss is catastrophic:** Without the HMAC key, the chain cannot be verified. Backup the
   `APP_AUDIT_HMAC_KEY` value separately from the database backup — see maintainer handoff doc.
 
@@ -122,7 +122,6 @@ at the first entry after the tampered one.
 - `src/Service/AuditLogger.php` — exclusive write path
 - `src/Entity/AuditLog.php` — entity definition with `hmac` field
 - `src/Command/AuditLogVerifyCommand.php` — `app:audit-log:verify`
-- `src/Security/AuditBypassDetector.php` (PHPStan rule) — raw query bypass detection
 - CLAUDE.md §"Security Checklist" — AuditLogger bulk requirement
 - ISO 27001:2022 Cl. 7.5.3 — documented information control
 - `docs/onboarding/02-architecture-tour.md` — audit log in architecture overview

@@ -97,6 +97,6 @@ dashboard first.
 - `templates/dashboards/` — per-persona template directories
 - `templates/_components/_fa_persona_cockpit_card.html.twig` — reusable cockpit card macro
 - `templates/_components/_fa_quick_action_button.html.twig` — nav quick-action button
-- `config/routes/dashboards.yaml` — dashboard route definitions
+- `src/Controller/Dashboard/` — Persona-Dashboard-Controller mit den Routen
 - `docs/onboarding/07-personas-and-skills.md` — persona roles + skill descriptions
 - CLAUDE.md §"RBAC" — persona-role list

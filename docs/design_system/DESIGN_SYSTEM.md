@@ -1133,7 +1133,7 @@ Frameworks: ISO 27001/27002/9001/22301 · BSI IT-Grundschutz · BAIT · VAIT · 
 
 ## 8. Alva — Companion-Charakter
 
-9 Moods · React-Komponente in `assets/components/AlvaCharacter.jsx`.
+9 Moods (React-Komponente im Designpaket, nicht im Repository).
 
 | Mood | Wann | Größe |
 |---|---|---|
@@ -1212,7 +1212,7 @@ Drei Modi: `light` · `dark` · `system`. Jedes Token hat Light- und Dark-Werte 
 | `<table class="table">` | `fa-table` macro |
 | `.progress > .progress-bar` | `fa-progress` macro |
 
-Bootstrap → Aurora für Markup: [`AURORA_v4_FULL_MIGRATION_PLAN.md`](AURORA_v4_FULL_MIGRATION_PLAN.md).
+Bootstrap → Aurora für Markup: [`AURORA_v4_FULL_MIGRATION_PLAN.md`](../archive/AURORA_v4_FULL_MIGRATION_PLAN.md).
 
 ---
 
