@@ -1247,6 +1247,7 @@ compliance:
             maturity: 'Aus dem Reifegrad'
             audit: 'Aus dem Audit-Urteil'
             audit_row: 'Audit: %status% (%date%)'
+            delivery_row: 'Lieferung: Abweichung gemeldet (%date%)'
             excluded: 'ausgeschlossen'
             mapping_formula: '%source% % × Mapping %mapping% %'
             maturity_level: 'Reifegrad: %level%'

@@ -13,10 +13,14 @@ use App\Repository\InterestedPartyRepository;
 use App\Repository\IsmsRegisterEntryRepository;
 use App\Security\Voter\RecordResponsibleVoter;
 use App\Service\ModuleConfigurationService;
+use App\Service\Crypto\CbomException;
+use App\Service\Crypto\CbomImporter;
+use App\Service\Crypto\CbomReader;
 use App\Service\Crypto\CryptoInventorySummary;
 use App\Service\Crypto\CryptoMigrationAssessor;
 use App\Service\Register\CompetenceGapAnalysis;
 use App\Service\Register\IsmsScopeSummary;
+use App\Service\Prefill\RecordPrefill;
 use App\Service\Register\RegisterCatalog;
 use App\Service\Register\RegisterEntryService;
 use App\Service\Register\RegisterLinkTypes;
@@ -29,6 +33,7 @@ use DateTimeImmutable;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\ExpressionLanguage\Expression;
 use Symfony\Component\Form\FormInterface;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -47,12 +52,13 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 #[IsGranted('ROLE_USER')]
 final class RegisterController extends AbstractController
 {
-    private const string TYPE_PATTERN = 'issue_external|issue_internal|opportunity|legal_requirement|scope_interface|role|competence|communication|improvement|monitoring_source|crypto_object|tisax_label';
+    private const string TYPE_PATTERN = 'issue_external|issue_internal|opportunity|legal_requirement|scope_interface|role|competence|communication|improvement|monitoring_source|crypto_object|tisax_label|bsi_threat_irrelevant';
 
     public function __construct(
         private readonly IsmsRegisterEntryRepository $entries,
         private readonly CryptoInventorySummary $cryptoSummary,
         private readonly CryptoMigrationAssessor $cryptoAssessor,
+        private readonly CbomImporter $cbomImporter,
         private readonly RegisterCatalog $catalog,
         private readonly RegisterLinkTypes $linkTypes,
         private readonly RegisterProposalProvider $proposals,
@@ -64,6 +70,7 @@ final class RegisterController extends AbstractController
         private readonly TenantContext $tenantContext,
         private readonly RegisterEntryService $writer,
         private readonly TranslatorInterface $translator,
+        private readonly RecordPrefill $prefill,
     ) {
     }
 
@@ -128,6 +135,33 @@ final class RegisterController extends AbstractController
         return $this->redirectToRoute('app_register_list', ['type' => $registerType->value]);
     }
 
+    /** Crypto bill of materials (CycloneDX) from a supplier or a scanner into the crypto inventory (BSI-Leitlinie PQC 4.6). */
+    #[Route('/register/crypto_object/cbom', name: 'app_register_cbom_import', methods: ['POST'])]
+    #[IsGranted('ROLE_MANAGER')]
+    #[IsCsrfTokenValid('register_cbom')]
+    public function importCbom(Request $request): Response
+    {
+        $file = $request->files->get('cbom');
+        if (!$file instanceof UploadedFile || !$file->isValid() || $file->getSize() > CbomReader::MAX_BYTES) {
+            $this->addFlash('warning', 'register.cbom.error.no_file');
+
+            return $this->redirectToRoute('app_register_list', ['type' => RegisterType::CRYPTO_OBJECT->value]);
+        }
+        $user = $this->getUser();
+        try {
+            $outcome = $this->cbomImporter->import($this->tenant(), $user instanceof User ? $user : null, (string) file_get_contents($file->getPathname()));
+            $this->addFlash($outcome['created'] > 0 ? 'success' : 'warning', $this->translator->trans('register.cbom.result', [
+                '%created%' => $outcome['created'],
+                '%known%' => $outcome['known'],
+                '%skipped%' => $outcome['skipped'],
+            ], 'register'));
+        } catch (CbomException $e) {
+            $this->addFlash('warning', $e->getMessage());
+        }
+
+        return $this->redirectToRoute('app_register_list', ['type' => RegisterType::CRYPTO_OBJECT->value]);
+    }
+
     #[Route('/register/{type}/new', name: 'app_register_new', requirements: ['type' => self::TYPE_PATTERN], methods: ['GET', 'POST'])]
     #[IsGranted('ROLE_MANAGER')]
     public function new(Request $request, string $type): Response
@@ -139,6 +173,9 @@ final class RegisterController extends AbstractController
         $user = $this->getUser();
         if ($user instanceof User && $registerType !== RegisterType::ROLE) {
             $entry->setOwnerUser($user);
+        }
+        if ($registerType === RegisterType::BSI_THREAT_IRRELEVANT) {
+            $this->prefill->irrelevantThreat($entry, $request, $entry->getTenant());
         }
         $form = $this->createForm(IsmsRegisterEntryType::class, $entry, ['register_type' => $registerType]);
         $form->handleRequest($request);

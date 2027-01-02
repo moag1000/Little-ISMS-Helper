@@ -31,8 +31,8 @@ use Doctrine\ORM\EntityManagerInterface;
  * (a small JSON file below var/uploads, with its hash) and links it to the control — the same evidence the upload
  * on the control produces, so audit package, coverage and requirement evidence read it without a second path.
  *
- * What it never does: change the control's status, implementation or effectiveness, approve anything or fulfil a
- * requirement. The tool does not fetch from foreign systems; the sender delivers. Offered to the assistant
+ * What it never does: change the control's status, implementation or effectiveness, approve anything or raise a
+ * requirement's fulfilment (an accepted deviation may cap it: {@see \App\Service\Compliance\Fulfillment\DeliveredEvidenceRule}). The tool does not fetch from foreign systems; the sender delivers. Offered to the assistant
  * connection only (no button, no nightly run).
  */
 final class EvidenceOfferKind extends AbstractSuggestionKind implements AssistantDraftSource, AssistantOnlyKind

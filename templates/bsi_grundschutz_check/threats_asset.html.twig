@@ -6,12 +6,13 @@
 {% import '_components/_fa_page_header.html.twig' as _fa_page_header %}
 {{ _fa_page_header.render({
     title: 'threats.asset_title'|trans({'%name%': asset.name}, 'bsi_threats'),
-    subtitle: 'threats.asset_subtitle'|trans({'%assessed%': coverage.assessed, '%total%': coverage.total}, 'bsi_threats')
+    subtitle: 'threats.asset_subtitle'|trans({'%assessed%': coverage.assessed, '%irrelevant%': coverage.irrelevant, '%total%': coverage.total}, 'bsi_threats')
 }) }}
 <div class="container-fluid">
     <p class="mb-3">
         <a href="{{ path('app_bsi_grundschutz_threats') }}">{{ 'threats.back'|trans({}, 'bsi_threats') }}</a>
     </p>
+    <p class="mb-3">{{ 'threats.protection'|trans({'%c%': asset.confidentialityValue ?? '–', '%i%': asset.integrityValue ?? '–', '%a%': asset.availabilityValue ?? '–'}, 'bsi_threats') }}</p>
     {% if coverage.total == 0 %}
         {% include '_components/_empty_state.html.twig' with {
             icon: 'nav-collection',
@@ -43,8 +44,13 @@
                                     content: risk.inherentRiskLevel,
                                 } %}
                             {% else %}
-                                <span class="text-muted">{{ 'threats.open'|trans({}, 'bsi_threats') }}</span>
-                                <a href="{{ path('app_risk_new', {fromAsset: asset.id, fromElementaryThreat: row.threat.id}) }}">{{ 'threats.assess'|trans({}, 'bsi_threats') }}</a>
+                                {% if row.irrelevant %}
+                                    <a href="{{ path('app_register_entry_show', {id: row.irrelevant.id}) }}">{{ 'threats.irrelevant'|trans({}, 'bsi_threats') }}</a>
+                                {% else %}
+                                    <span class="text-muted">{{ 'threats.open'|trans({}, 'bsi_threats') }}</span>
+                                    <a href="{{ path('app_risk_new', {fromAsset: asset.id, fromElementaryThreat: row.threat.id}) }}">{{ 'threats.assess'|trans({}, 'bsi_threats') }}</a>
+                                    <a href="{{ path('app_register_new', {type: 'bsi_threat_irrelevant', asset: asset.id, threat: row.threat.id}) }}">{{ 'threats.mark_irrelevant'|trans({}, 'bsi_threats') }}</a>
+                                {% endif %}
                             {% endfor %}
                         </td>
                     </tr>

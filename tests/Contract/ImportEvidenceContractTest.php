@@ -44,6 +44,7 @@ final class ImportEvidenceContractTest extends KernelTestCase
 
     /** Importer services and what they write. class => kind */
     private const array IMPORTERS = [
+        'App\Service\Crypto\CbomImporter' => 'tenant-data (crypto inventory entries only, ROLE_MANAGER + CSRF, written through RegisterProposalAdopter, no evidence fields)',
         'App\Service\Import\BsiKompendiumXmlImporter' => 'global-catalogue (console, operator)',
         'App\Service\Import\BsiProfileXmlImporter' => 'global-catalogue (super admin on multi-org)',
         'App\Service\Import\CrossFrameworkMappingImporter' => 'global-catalogue',

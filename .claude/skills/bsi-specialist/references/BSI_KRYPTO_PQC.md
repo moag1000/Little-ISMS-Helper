@@ -33,5 +33,5 @@ prüfen“, Wizard-Prüfung, Kryptografie-Richtlinie Abschnitt „Kryptoagilitä
 klassisch, hybrid, quantensicher, nicht betroffen, veraltet, nicht eingeordnet), Frist als BSI-Maßstab (`CryptoMigrationAssessor`: hohes Risiko 2030,
 mittleres 2035, klassischer Schlüsselaustausch allein 2031, Signaturen bei niedrigem und mittlerem Risiko 2035), Risikostufe aus Migrationspriorität
 oder Vertraulichkeit der verknüpften Assets (Abbildung 4–5 hoch, 3 mittel, 1–2 niedrig: eigene Festlegung, der Aufwandsfaktor der Leitlinie 4.5 fehlt),
-Pflicht `crypto_migration` in „Mein Tag“, REST-Feld `quantumFamily`. Ändert BSI oder NIST die Fristen, steht das Datum an zwei Stellen: `CryptoMigrationAssessor::deadline()`
+Pflicht `crypto_migration` in „Mein Tag“, REST-Feld `quantumFamily`. Risikoregister: Verknüpfungsfeld `risk` am Kryptoinventar, Risikoseite zeigt Einordnung und Frist (Leitlinie 4.5: Fristen im Risikomanagement verankern). CBOM: `CbomReader`/`CbomImporter` (CycloneDX 1.6, Leitlinie 4.6). Aufwandsfaktor (Leitlinie 4.5, dritter Faktor) nicht gebaut: die Leitlinie nennt keine Verknüpfungsregel, das PQC-Migrationshandbuch (TNO) liegt nicht im Repo. Ändert BSI oder NIST die Fristen, steht das Datum an zwei Stellen: `CryptoMigrationAssessor::deadline()`
 und die Texte `register.crypto.*` / Richtlinie Abschnitt 8.

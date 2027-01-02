@@ -122,6 +122,19 @@
         </p>
     {% endif %}
 
+    {% if type.value == 'crypto_object' and is_granted('ROLE_MANAGER') and not archived %}
+        <section class="fa-show-section mt-4" aria-labelledby="register-cbom-title">
+            <h2 id="register-cbom-title" class="h5 mb-1">{{ 'register.cbom.title'|trans({}, 'register') }}</h2>
+            <p class="small text-muted mb-2">{{ 'register.cbom.help'|trans({}, 'register') }}</p>
+            <form method="post" action="{{ path('app_register_cbom_import') }}" enctype="multipart/form-data" class="d-flex flex-wrap gap-2 align-items-center">
+                <input type="hidden" name="_token" value="{{ csrf_token('register_cbom') }}">
+                <label for="register-cbom-file" class="visually-hidden">{{ 'register.cbom.file'|trans({}, 'register') }}</label>
+                <input type="file" id="register-cbom-file" name="cbom" class="form-control form-control-sm w-auto" accept=".json,application/json" required>
+                <button type="submit" class="fa-cyber-btn fa-cyber-btn--primary fa-cyber-btn--sm">{{ 'register.cbom.submit'|trans({}, 'register') }}</button>
+            </form>
+        </section>
+    {% endif %}
+
     {% if type.value == 'crypto_object' %}
         <section class="fa-show-section mt-4" aria-labelledby="register-crypto-help">
             <h2 id="register-crypto-help" class="h5 mb-1">{{ 'register.crypto.help.title'|trans({}, 'register') }}</h2>

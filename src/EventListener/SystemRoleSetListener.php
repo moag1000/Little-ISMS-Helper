@@ -17,7 +17,8 @@ use Doctrine\ORM\Events;
  * write passes, so no path can leave a role without its set.
  *
  * Only when an account is new or its stored roles change; an account that is
- * saved otherwise keeps the sets it has. Holding roles (ROLE_GROUP_CISO …) are
+ * saved otherwise keeps the sets it has. An account that stores no role (created by SAML or Azure sign-in)
+ * counts as ROLE_USER, so it gets that set too. Holding roles (ROLE_GROUP_CISO …) are
  * not stored roles and are never touched here.
  */
 #[AsDoctrineListener(event: Events::onFlush)]
@@ -60,7 +61,7 @@ final class SystemRoleSetListener
         }
 
         foreach ($work as [$user, $isNew]) {
-            $chosen = $user->getStoredRoles();
+            $chosen = $user->getRoleChoice();
             $changed = false;
             foreach ($sets as $name => $set) {
                 $has = $user->getCustomRoles()->contains($set);

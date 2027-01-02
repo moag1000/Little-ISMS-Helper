@@ -42,7 +42,7 @@
                aria-label="{{ 'common.view'|trans({}, 'messages') }}">
                 <i class="fa-icon fa-icon--ui-eye" aria-hidden="true"></i>
             </a>
-            {% if is_granted('ROLE_USER') %}
+            {% if is_granted('ROLE_MANAGER') %}
             <a href="{{ path('app_dora_data_flow_edit', {id: flow.id}) }}"
                class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm"
                data-turbo-frame="fa-form-modal"
