@@ -50,9 +50,10 @@
 
         {# Value + unit #}
         <div class="fa-feature-card__value-row">
-            {# A computed 65.4 reads 65,4 on a German page; whole numbers and words stay as they are #}
+            {# A computed number 65.4 reads 65,4 on a German page. Text is never guessed at: the caller formats
+               "850.000" itself, and a string with a dot may be a thousands separator. #}
             {% set _value = props.value|default('—') %}
-            <span class="fa-feature-card__value">{{ (_value is not iterable and (_value ~ '') matches '/^-?\\d+\\.\\d+$/') ? _value|fa_number(1) : _value }}</span>
+            <span class="fa-feature-card__value">{{ (_value is not iterable and _value is not same as(_value ~ '') and (_value ~ '') matches '/^-?\\d+\\.\\d+$/') ? _value|fa_number(1) : _value }}</span>
             {% if props.unit is defined and props.unit %}
                 <span class="fa-feature-card__unit">{{ props.unit }}</span>
             {% endif %}

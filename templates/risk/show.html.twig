@@ -214,7 +214,7 @@
                         <div class="col-md-4">
                             {{ _fa_feature_card.render({
                                 label: 'risk.quant.field.sle'|trans({}, 'risk'),
-                                value: risk.singleLossExpectancy|number_format(0, ',', '.'),
+                                value: risk.singleLossExpectancy|fa_number(0),
                                 unit: '€',
                                 variant: 'primary',
                                 icon: 'bank',
@@ -233,7 +233,7 @@
                         <div class="col-md-4">
                             {{ _fa_feature_card.render({
                                 label: 'risk.quant.field.ale'|trans({}, 'risk'),
-                                value: risk.annualLossExpectancy|number_format(0, ',', '.'),
+                                value: risk.annualLossExpectancy|fa_number(0),
                                 unit: '€',
                                 variant: risk.annualLossExpectancy >= 1000000 ? 'danger' : (risk.annualLossExpectancy >= 100000 ? 'warning' : 'success'),
                                 icon: 'nav-analytics',
