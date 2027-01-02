@@ -6,6 +6,7 @@ namespace App\Tests\Service\RecurringDuty;
 
 use App\Entity\Tenant;
 use App\Service\RecurringDuty\RecurringDutyCatalog;
+use DateTimeImmutable;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Yaml\Yaml;
@@ -51,5 +52,26 @@ final class RecurringDutyCatalogTest extends TestCase
         $tenant->setDoraEntityCategory(Tenant::DORA_FINANCIAL_ENTITY);
         self::assertTrue(RecurringDutyCatalog::inScope('nis2_measures_review', $tenant));
         self::assertTrue(RecurringDutyCatalog::inScope('dora_exit_plans', $tenant));
+    }
+
+    #[Test]
+    public function aWindowDutyIsSeededOnTheComingWindowEndOrNotAtAll(): void
+    {
+        $key = 'dora_register_of_information';
+
+        self::assertSame('2027-03-30', RecurringDutyCatalog::anchoredFirstDue($key, new DateTimeImmutable('2027-01-02 14:00'))?->format('Y-m-d'));
+        self::assertSame('2027-03-30', RecurringDutyCatalog::anchoredFirstDue($key, new DateTimeImmutable('2027-03-30'))?->format('Y-m-d'), 'on the day itself');
+        self::assertNull(RecurringDutyCatalog::anchoredFirstDue($key, new DateTimeImmutable('2027-04-01')), 'window over: the seed catches up instead');
+        self::assertNull(RecurringDutyCatalog::anchoredFirstDue('soa_review', new DateTimeImmutable('2027-01-02')));
+    }
+
+    #[Test]
+    public function everyAnchorBelongsToAKnownDutyAndIsARealDate(): void
+    {
+        foreach (RecurringDutyCatalog::ANCHORS as $key => $anchor) {
+            self::assertNotNull(RecurringDutyCatalog::get($key), $key);
+            self::assertTrue(checkdate($anchor['month'], $anchor['day'], 2028), $key);
+            self::assertTrue(checkdate($anchor['month'], $anchor['day'], 2027), $key . ' (non-leap year)');
+        }
     }
 }

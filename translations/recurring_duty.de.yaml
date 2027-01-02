@@ -86,7 +86,7 @@ recurring_duty:
             body: 'Die Maßnahmen nach Art. 21 auf Angemessenheit prüfen und von der Leitung billigen lassen.'
         dora_register_of_information:
             title: 'DORA-Informationsregister aktualisieren'
-            body: 'Register aller IKT-Drittdienstleister prüfen und der Aufsicht auf Anfrage bereitstellen.'
+            body: 'Das Register aller IKT-Drittdienstleister mit dem Stand 31.12. des Vorjahres einmal im Jahr im Fenster einreichen, das die Aufsicht nennt (BaFin 2026: 9. bis 30. März). Das Paket entsteht auf der Seite „DORA Register of Information (RoI)“, „Als eingereicht markieren“ erledigt diese Pflicht. Fällig ist der 30. März; bei anderem Fenster das Datum hier ändern.'
         dora_exit_plans:
             title: 'DORA-Exit-Strategien testen'
             body: 'Ausstiegsstrategien für kritische IKT-Dienstleister prüfen und dokumentieren.'
