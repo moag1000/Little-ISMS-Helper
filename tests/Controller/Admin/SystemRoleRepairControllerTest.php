@@ -54,8 +54,9 @@ final class SystemRoleRepairControllerTest extends WebTestCase
     {
         $before = $this->row('ROLE_USER')['accounts'];
         $account = $this->account('ROLE_USER', withSet: false);
-        $account->setRoles([]);
-        $this->em->flush();
+        // Written around the listener (which now gives the set on a role change): an old account as SAML/Azure sign-in stored it.
+        $this->em->getConnection()->executeStatement('UPDATE users SET roles = :r WHERE id = :id', ['r' => '[]', 'id' => $account->getId()]);
+        $this->em->clear();
 
         self::assertSame($before + 1, $this->row('ROLE_USER')['accounts']);
     }
