@@ -330,7 +330,6 @@ class DeploymentWizardController extends AbstractController
     public function step3CreateSchema(
         Request $request,
         SessionInterface $session,
-        LoggerInterface $logger
     ): Response {
         // Validate CSRF token
         $token = $request->request->getString('_token');
@@ -349,7 +348,7 @@ class DeploymentWizardController extends AbstractController
         // File-based status (NOT session): session writes after
         // fastcgi_finish_request() are silently dropped because the first
         // session->save() already triggered session_write_close().
-        $this->setupJobStatusService->start('schema_create');
+        $this->setupJobStatusService->start(SetupFreshSchemaJob::JOB);
 
         // CRITICAL: release session lock BEFORE the long-running work,
         // otherwise polling requests block on the same session file lock
@@ -366,32 +365,7 @@ class DeploymentWizardController extends AbstractController
         $this->detachAndContinue($response);
 
         // Background work
-        try {
-            $logger->info('Creating database schema (fresh-install via SchemaTool)');
-            $migrationResult = $this->databaseProvisioner->runFreshSchemaInstall();
-            $logger->info('Schema-install timings', ['timings' => $migrationResult['timings'] ?? null]);
-
-            if ($migrationResult['success']) {
-                $this->setupJobStatusService->succeed(
-                    'schema_create',
-                    $this->translator->trans('setup.database.schema_created', [], 'setup'),
-                    ['setup_schema_created' => true]
-                );
-                $logger->info('Database schema created successfully');
-            } else {
-                $this->setupJobStatusService->fail(
-                    'schema_create',
-                    $migrationResult['message'] ?? 'unknown error'
-                );
-                $logger->error('Migration failed', ['result' => $migrationResult]);
-            }
-        } catch (\Throwable $e) {
-            $this->setupJobStatusService->fail('schema_create', $e->getMessage());
-            $logger->error('Schema creation failed', [
-                'error' => $e->getMessage(),
-                'trace' => $e->getTraceAsString(),
-            ]);
-        }
+        $this->freshSchemaJob->run();
 
         return $response; // already sent — return for type safety
     }
