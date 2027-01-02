@@ -258,7 +258,7 @@
                                                 data-bs-toggle="collapse"
                                                 data-bs-target="#category{{ loop.index }}">
                                             {{ {'information_security': 'Informationssicherheit', 'prototype_protection': 'Prototypenschutz', 'data_protection': 'Datenschutz'}[category]|default(category|replace({'_': ' '})|capitalize) }}
-                                            {% include '_components/_badge.html.twig' with { variant: 'secondary', content: requirements|length, class: 'ms-2' } %}
+                                            {% include '_components/_badge.html.twig' with { title: null, variant: 'secondary', content: requirements|length, class: 'ms-2' } %}
                                         </button>
                                     </h2>
                                     <div id="category{{ loop.index }}" class="accordion-collapse collapse"
@@ -316,28 +316,28 @@
     {% import '_components/_fa_progress.html.twig' as _fa_progress %}
                     <div class="mb-3">
                         <div class="d-flex justify-content-between mb-1">
-                            {% include '_components/_badge.html.twig' with { variant: 'danger', content: 'compliance.requirement.priority.critical'|trans({}, 'compliance') } %}
+                            {% include '_components/_badge.html.twig' with { title: null, variant: 'danger', content: 'compliance.requirement.priority.critical'|trans({}, 'compliance') } %}
                             <span>{{ priority_distribution.critical }}</span>
                         </div>
                         {{ _fa_progress.render({ value: total_requirements > 0 ? (priority_distribution.critical / total_requirements * 100) : 0, tone: 'danger' }) }}
                     </div>
                     <div class="mb-3">
                         <div class="d-flex justify-content-between mb-1">
-                            {% include '_components/_badge.html.twig' with { variant: 'warning', content: 'compliance.requirement.priority.high'|trans({}, 'compliance') } %}
+                            {% include '_components/_badge.html.twig' with { title: null, variant: 'warning', content: 'compliance.requirement.priority.high'|trans({}, 'compliance') } %}
                             <span>{{ priority_distribution.high }}</span>
                         </div>
                         {{ _fa_progress.render({ value: total_requirements > 0 ? (priority_distribution.high / total_requirements * 100) : 0, tone: 'warning' }) }}
                     </div>
                     <div class="mb-3">
                         <div class="d-flex justify-content-between mb-1">
-                            {% include '_components/_badge.html.twig' with { variant: 'info', content: 'compliance.requirement.priority.medium'|trans({}, 'compliance') } %}
+                            {% include '_components/_badge.html.twig' with { title: null, variant: 'info', content: 'compliance.requirement.priority.medium'|trans({}, 'compliance') } %}
                             <span>{{ priority_distribution.medium }}</span>
                         </div>
                         {{ _fa_progress.render({ value: total_requirements > 0 ? (priority_distribution.medium / total_requirements * 100) : 0, tone: 'info' }) }}
                     </div>
                     <div>
                         <div class="d-flex justify-content-between mb-1">
-                            {% include '_components/_badge.html.twig' with { variant: 'secondary', content: 'compliance.requirement.priority.low'|trans({}, 'compliance') } %}
+                            {% include '_components/_badge.html.twig' with { title: null, variant: 'secondary', content: 'compliance.requirement.priority.low'|trans({}, 'compliance') } %}
                             <span>{{ priority_distribution.low }}</span>
                         </div>
                         {{ _fa_progress.render({ value: total_requirements > 0 ? (priority_distribution.low / total_requirements * 100) : 0, tone: 'neutral' }) }}
