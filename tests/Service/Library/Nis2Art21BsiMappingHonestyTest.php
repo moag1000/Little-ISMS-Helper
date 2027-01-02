@@ -101,4 +101,42 @@ final class Nis2Art21BsiMappingHonestyTest extends TestCase
         $mapping = (new ComplianceMapping())->setProvenanceSource(ComplianceMapping::PROVENANCE_DERIVED_EXPERT_REVIEW);
         self::assertTrue($mapping->isHeuristic());
     }
+
+    #[Test]
+    #[DataProvider('partialCoverReverse')]
+    public function reverseDirectionIsNotEquivalentEither(string $source, string $target): void
+    {
+        $pair = $this->pair('nis2-art21_to_bsi-c5-2026_v1.0.yaml', $source, $target);
+        self::assertNotNull($pair);
+        self::assertSame('subset', $pair['relationship']);
+        self::assertSame('medium', $pair['confidence']);
+    }
+
+    /** @return iterable<string, array{string, string}> */
+    public static function partialCoverReverse(): iterable
+    {
+        yield '(d) -> SSO-01' => ['21.2.d', 'SSO-01'];
+        yield '(e) -> DEV-01' => ['21.2.e', 'DEV-01'];
+    }
+
+    /** @return iterable<string, array{string}> */
+    public static function cleanedLibraries(): iterable
+    {
+        foreach (['nis2-art21_to_bsi-it-grundschutz_v1.0', 'bsi-it-grundschutz_to_nis2-art21_v1.0', 'bsi-it-grundschutz_to_iso27001-2022_v1.0',
+            'iso27001-2022_to_bsi-it-grundschutz_v1.0', 'bsi-it-grundschutz_to_bsi-c5-2020_v1.0', 'bsi-c5-2020_to_bsi-it-grundschutz_v1.0',
+            'iso27001-2022_to_bsi-grundschutz-2024_v2.0', 'bsi-grundschutz-2024_to_tisax_v1.0', 'bsi-c5-2026_to_nis2-art21_v1.0',
+            'nis2-art21_to_bsi-c5-2026_v1.0'] as $f) {
+            yield $f => [$f . '.yaml'];
+        }
+    }
+
+    #[Test]
+    #[DataProvider('cleanedLibraries')]
+    public function stateHistoryClaimsNoReviewNobodyRecorded(string $file): void
+    {
+        foreach ($this->load($file)['library']['lifecycle']['state_history'] ?? [] as $step) {
+            self::assertNotContains($step['state'], ['review', 'approved'], 'no recorded review behind this library');
+            self::assertSame('maintainer', $step['actor']);
+        }
+    }
 }

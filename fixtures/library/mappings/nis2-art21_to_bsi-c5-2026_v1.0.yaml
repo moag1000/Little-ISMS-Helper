@@ -67,7 +67,7 @@ library:
     state: 'published'
     state_history:
       - { state: 'draft',     date: '2026-05-06', actor: 'maintainer' }
-      - { state: 'published', date: '2026-05-06', actor: 'ciso-signoff' }
+      - { state: 'published', date: '2026-05-06', actor: 'maintainer' }
 
 mappings:
   # ===== Art. 20(1) — Governance =====
@@ -299,12 +299,17 @@ mappings:
   # ===== Art. 21(2)(d) — Lieferkettensicherheit =====
   - source: '21.2.d'
     target: 'SSO-01'
-    relationship: 'equivalent'
-    confidence: 'high'
+    relationship: 'subset'
+    confidence: 'medium'
     rationale: |
-      NIS2 21(2)(d) „Sicherheit der Lieferkette" entspricht direkt
-      C5:2026 SSO-01 „Policies and Procedures for Controlling and
-      Monitoring Service Organisations".
+      NIS2 21(2)(d) „Sicherheit der Lieferkette" ist ergebnisorientiert und
+      reicht über C5:2026 SSO-01 „Policies and Procedures for Controlling and
+      Monitoring Service Organisations" hinaus (Art. 21(3): Schwachstellen und
+      Cybersicherheitspraktiken der Anbieter). Umgekehrt verlangt SSO-01 als
+      Prüfkriterium dokumentierte Richtlinien und Überwachung in einer Tiefe,
+      die ein erfüllter Buchstabe (d) nicht von selbst belegt. Deshalb
+      Teilüberdeckung, nicht Gleichwertigkeit (abgestimmt mit der
+      Gegenrichtung SSO-01 → (d), ebenfalls subset).
     cross_refs: ['SSO-02', 'SSO-04', 'SSO-05']
     audit_evidence_hint: 'Sub-Provider-Policy, Vertragstemplate mit InfoSec-Klauseln, Monitoring-Berichte.'
 
@@ -369,13 +374,16 @@ mappings:
   # ===== Art. 21(2)(e) — Sichere Beschaffung/Entwicklung/Wartung =====
   - source: '21.2.e'
     target: 'DEV-01'
-    relationship: 'equivalent'
-    confidence: 'high'
+    relationship: 'subset'
+    confidence: 'medium'
     rationale: |
-      NIS2 21(2)(e) „Sicherheit bei Erwerb, Entwicklung und Wartung
-      von Netz- und Informationssystemen" entspricht direkt C5:2026
-      DEV-01 „Policies for the Development/Procurement of System
-      Components".
+      NIS2 21(2)(e) „Sicherheit bei Erwerb, Entwicklung und Wartung von Netz-
+      und Informationssystemen" umfasst auch Schwachstellenbehandlung und
+      -offenlegung (Art. 21(2)(e), 21(3)); C5:2026 DEV-01 „Policies for the
+      Development/Procurement of System Components" verlangt als Prüfkriterium
+      dokumentierte Entwicklungs- und Beschaffungsrichtlinien, die ein
+      erfüllter Buchstabe (e) nicht von selbst belegt. Teilüberdeckung, nicht
+      Gleichwertigkeit (abgestimmt mit DEV-01 → (e), ebenfalls subset).
     cross_refs: ['DEV-02', 'DEV-04']
     audit_evidence_hint: 'Secure-SDLC-Richtlinie, Procurement-Policy mit Security-Anforderungen.'
 
