@@ -9,7 +9,6 @@ use App\Entity\WizardRun;
 use App\Repository\IndustryPresetBundleRepository;
 use App\Repository\WizardRunRepository;
 use App\Security\Voter\PolicyWizardVoter;
-use App\Repository\DocumentRepository;
 use App\Service\PolicyWizard\CrossCoverageCalculator;
 use App\Service\PolicyWizard\HierarchyConflictException;
 use App\Service\PolicyWizard\KonzernDefaultsWizardVariant;
@@ -51,7 +50,7 @@ final class PolicyWizardController extends AbstractController
         private readonly TranslatorInterface $translator,
         private readonly KonzernDefaultsWizardVariant $konzernDefaultsVariant,
         private readonly IndustryPresetBundleRepository $presetBundleRepository,
-        private readonly DocumentRepository $documentRepository,
+        private readonly \App\Service\PolicyWizard\WizardResultViewData $resultViewData,
         private readonly CrossCoverageCalculator $crossCoverageCalculator,
         private readonly \App\Service\PolicyWizard\WizardStepViewData $stepViewData,
         private readonly ?AuditLogger $auditLogger = null,
@@ -168,40 +167,14 @@ final class PolicyWizardController extends AbstractController
             return $this->redirectToRoute('app_policy_wizard_index');
         }
 
-        $isTerminal = $this->stepEvaluator->isTerminalStep($run, $step);
-        $hierarchyConflicts = $isTerminal ? $this->orchestrator->hierarchyConflicts($run) : [];
-
-        // Welcome step ships the IndustryPresetBundle picker.
-        $industryPresetBundles = $step === WizardStepKeys::STEP_WELCOME
-            ? $this->presetBundleRepository->findActiveBundles()
-            : [];
-
-        // Step 0 Bestandsaufnahme inventory + topic suggestions.
-        /** @var array<string, mixed> $bestandsaufnahmePayload */
-        $bestandsaufnahmePayload = $step === WizardStepKeys::STEP_BESTANDSAUFNAHME
-            ? $this->stepViewData->bestandsaufnahmePayload($run)
-            : ['inventory_rows' => [], 'topic_suggestions_by_doc' => [], 'available_topics' => [], 'persisted_decisions' => []];
-
-        $stepExtras = $this->stepViewData->stepExtras($run, $step, $isTerminal);
-        $progress = $this->buildProgressPayload($run, $step);
-
-        return $this->render('policy_wizard/step.html.twig', array_merge([
-            'run' => $run,
-            'step' => $step,
-            'defaults' => array_merge($resume['data']['defaults'] ?? [], $run->getDraftFor($step)),
-            'inputs_so_far' => $resume['data']['inputs_so_far'] ?? [],
-            'standards' => $resume['data']['standards'] ?? [],
-            'is_terminal' => $isTerminal,
-            'hierarchy_conflicts' => $hierarchyConflicts,
-            'errors' => [],
-            'industry_preset_bundles' => $industryPresetBundles,
-            'inventory_rows' => $bestandsaufnahmePayload['inventory_rows'],
-            'topic_suggestions_by_doc' => $bestandsaufnahmePayload['topic_suggestions_by_doc'],
-            'available_topics' => $bestandsaufnahmePayload['available_topics'],
-            'persisted_decisions' => $bestandsaufnahmePayload['persisted_decisions'],
-            'current_step_index' => $progress['current_step_index'],
-            'total_steps_in_mode' => $progress['total_steps_in_mode'],
-        ], $stepExtras));
+        return $this->render('policy_wizard/step.html.twig', $this->stepViewData->renderContext(
+            $run,
+            $step,
+            array_merge($resume['data']['defaults'] ?? [], $run->getDraftFor($step)),
+            $resume['data']['inputs_so_far'] ?? [],
+            $resume['data']['standards'] ?? [],
+            [],
+        ));
     }
 
     /**
@@ -231,21 +204,6 @@ final class PolicyWizardController extends AbstractController
         try {
             $this->orchestrator->processStep($run, $step, $payload);
         } catch (StepValidationException $e) {
-            $isTerminal = $this->stepEvaluator->isTerminalStep($run, $step);
-            $hierarchyConflicts = $isTerminal ? $this->orchestrator->hierarchyConflicts($run) : [];
-
-            $industryPresetBundles = $step === WizardStepKeys::STEP_WELCOME
-                ? $this->presetBundleRepository->findActiveBundles()
-                : [];
-
-            /** @var array<string, mixed> $bestandsaufnahmePayload */
-            $bestandsaufnahmePayload = $step === WizardStepKeys::STEP_BESTANDSAUFNAHME
-                ? $this->stepViewData->bestandsaufnahmePayload($run)
-                : ['inventory_rows' => [], 'topic_suggestions_by_doc' => [], 'available_topics' => [], 'persisted_decisions' => []];
-
-            $stepExtras = $this->stepViewData->stepExtras($run, $step, $isTerminal);
-            $progress = $this->buildProgressPayload($run, $step);
-
             // Merge the step's own defaults() output (e.g. available_locations,
             // prefilled hints) UNDER the user's submitted payload so the form
             // re-render keeps its picker/empty-state context intact. User
@@ -256,25 +214,15 @@ final class PolicyWizardController extends AbstractController
             } catch (\Throwable) {
                 // Defensive: if the step has no defaults() helper, fall through.
             }
-            $mergedDefaults = array_merge($stepDefaults, $payload);
 
-            return $this->render('policy_wizard/step.html.twig', array_merge([
-                'run' => $run,
-                'step' => $step,
-                'defaults' => $mergedDefaults,
-                'inputs_so_far' => $run->getInputs() ?? [],
-                'standards' => $run->getStandardsAdopted() ?? [],
-                'is_terminal' => $isTerminal,
-                'hierarchy_conflicts' => $hierarchyConflicts,
-                'errors' => $e->errors,
-                'industry_preset_bundles' => $industryPresetBundles,
-                'inventory_rows' => $bestandsaufnahmePayload['inventory_rows'],
-                'topic_suggestions_by_doc' => $bestandsaufnahmePayload['topic_suggestions_by_doc'],
-                'available_topics' => $bestandsaufnahmePayload['available_topics'],
-                'persisted_decisions' => $bestandsaufnahmePayload['persisted_decisions'],
-                'current_step_index' => $progress['current_step_index'],
-                'total_steps_in_mode' => $progress['total_steps_in_mode'],
-            ], $stepExtras), new Response('', Response::HTTP_UNPROCESSABLE_ENTITY));
+            return $this->render('policy_wizard/step.html.twig', $this->stepViewData->renderContext(
+                $run,
+                $step,
+                array_merge($stepDefaults, $payload),
+                $run->getInputs() ?? [],
+                $run->getStandardsAdopted() ?? [],
+                $e->errors,
+            ), new Response('', Response::HTTP_UNPROCESSABLE_ENTITY));
         } catch (\App\Exception\InvalidArgument\InvalidArgumentException) {
             // processStep() throws the app exception (a \RuntimeException), not
             // the SPL \InvalidArgumentException this used to catch.
@@ -398,21 +346,11 @@ final class PolicyWizardController extends AbstractController
             $result = $this->orchestrator->complete($run);
         } catch (HierarchyConflictException $conflict) {
             $this->addFlash('danger', $this->translator->trans('policy_wizard.step.review_generate.conflicts_heading', [], 'policy_wizard'));
-            $stepExtras = $this->stepViewData->stepExtras($run, $run->getStep(), true);
-            $progress = $this->buildProgressPayload($run, $run->getStep());
-
-            return $this->render('policy_wizard/step.html.twig', array_merge([
-                'run' => $run,
-                'step' => $run->getStep(),
-                'defaults' => [],
-                'inputs_so_far' => $run->getInputs() ?? [],
-                'standards' => $run->getStandardsAdopted() ?? [],
-                'is_terminal' => true,
-                'hierarchy_conflicts' => $conflict->conflicts,
-                'errors' => [],
-                'current_step_index' => $progress['current_step_index'],
-                'total_steps_in_mode' => $progress['total_steps_in_mode'],
-            ], $stepExtras), new Response('', Response::HTTP_CONFLICT));
+            return $this->render(
+                'policy_wizard/step.html.twig',
+                $this->stepViewData->conflictContext($run, $conflict->conflicts),
+                new Response('', Response::HTTP_CONFLICT),
+            );
         } catch (\RuntimeException $e) {
             $this->addFlash('danger', $e->getMessage());
             return $this->redirectToRoute('app_policy_wizard_step_show', [
@@ -423,44 +361,8 @@ final class PolicyWizardController extends AbstractController
 
         $this->addFlash('success', $this->translator->trans('policy_wizard.message.run_completed', [], 'policy_wizard'));
 
-        // Hydrate Document rows so the result template can render real
-        // titles + standard badges + view/PDF links instead of the bare
-        // "Document #X" placeholders. Skip the lookup when there are no
-        // document_ids (sandbox / targeted-rerun without diff).
-        $resultDocuments = [];
         $documentIds = $result['document_ids'] ?? [];
-        if ($documentIds !== []) {
-            foreach ($this->documentRepository->findBy(['id' => $documentIds]) as $doc) {
-                $workflow = $this->crossCoverageCalculator->findActiveWorkflowFor($doc);
-                // Body-snippet for inline preview on the result page —
-                // user complaint "ich sehe keinen content" was driven
-                // by the result list showing names + buttons only. We
-                // surface the first ~280 chars (post-Markdown-strip) so
-                // each row visibly carries content density.
-                $bodySnippet = null;
-                $bodyChars = 0;
-                $body = $doc->getEffectivePolicyBody();
-                if (is_string($body) && $body !== '') {
-                    $bodyChars = mb_strlen($body);
-                    $stripped = preg_replace('/^#+\s+|^\*+\s*|^>\s+/m', '', $body) ?? $body;
-                    $stripped = preg_replace('/\s+/', ' ', $stripped) ?? $stripped;
-                    $stripped = trim($stripped);
-                    $bodySnippet = mb_strlen($stripped) > 280
-                        ? mb_substr($stripped, 0, 280) . '…'
-                        : $stripped;
-                }
-                $resultDocuments[] = [
-                    'id' => $doc->getId(),
-                    'title' => $doc->getOriginalFilename() ?: $doc->getFilename() ?: ('Document #' . $doc->getId()),
-                    'standard' => $doc->getGeneratedFromTemplate()?->getStandard(),
-                    'workflow_id' => $workflow?->getId(),
-                    'workflow_status' => $workflow?->getStatus(),
-                    'approval_history' => $workflow?->getApprovalHistory() ?? [],
-                    'body_snippet' => $bodySnippet,
-                    'body_chars' => $bodyChars,
-                ];
-            }
-        }
+        $resultDocuments = $this->resultViewData->resultDocuments($documentIds);
 
         $crossCoverage = $this->crossCoverageCalculator->calculateForRun($run);
 
@@ -582,36 +484,6 @@ final class PolicyWizardController extends AbstractController
             'runId' => $run->getId(),
             'step' => $run->getStep(),
         ]);
-    }
-
-
-
-
-
-    /**
-     * Compute the per-mode step index + total so
-     * the step.html.twig progress-bar can render "Schritt X von Y".
-     *
-     * Targeted re-runs follow {@see WizardStepKeys::targetedFlow()};
-     * full + sandbox modes follow {@see WizardStepKeys::defaultFlow()}.
-     * Steps not present in the resolved flow fall back to index 0 so
-     * the bar still renders rather than crashing the page.
-     *
-     * @return array{current_step_index: int, total_steps_in_mode: int}
-     */
-    private function buildProgressPayload(WizardRun $run, string $step): array
-    {
-        $flow = $run->getMode() === WizardStepKeys::MODE_TARGETED
-            ? WizardStepKeys::targetedFlow()
-            : WizardStepKeys::defaultFlow();
-
-        $index = array_search($step, $flow, true);
-        $currentStepIndex = is_int($index) ? $index : 0;
-
-        return [
-            'current_step_index' => $currentStepIndex,
-            'total_steps_in_mode' => count($flow),
-        ];
     }
 
     /**

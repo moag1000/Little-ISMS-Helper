@@ -34,7 +34,107 @@ final readonly class WizardStepViewData
         private readonly \App\Service\PolicyWizard\TopicApproverRoleResolver $topicApproverRoleResolver,
         private readonly WizardReferenceResolver $referenceResolver,
         private readonly WizardOrchestrator $orchestrator,
+        private readonly StepEvaluator $stepEvaluator,
     ) {
+    }
+
+    /**
+     * Full template context of `policy_wizard/step.html.twig` (step form, also the 422 re-render).
+     *
+     * @param array<string, mixed> $defaults
+     * @param array<string, mixed> $inputsSoFar
+     * @param array<int|string, mixed> $standards
+     * @param array<string, mixed> $errors
+     * @return array<string, mixed>
+     */
+    public function renderContext(
+        WizardRun $run,
+        string $step,
+        array $defaults,
+        array $inputsSoFar,
+        array $standards,
+        array $errors,
+    ): array {
+        $isTerminal = $this->stepEvaluator->isTerminalStep($run, $step);
+        $hierarchyConflicts = $isTerminal ? $this->orchestrator->hierarchyConflicts($run) : [];
+
+        // Welcome step ships the IndustryPresetBundle picker.
+        $industryPresetBundles = $step === WizardStepKeys::STEP_WELCOME
+            ? $this->presetBundleRepository->findActiveBundles()
+            : [];
+
+        // Step 0 Bestandsaufnahme inventory + topic suggestions.
+        /** @var array<string, mixed> $bestandsaufnahmePayload */
+        $bestandsaufnahmePayload = $step === WizardStepKeys::STEP_BESTANDSAUFNAHME
+            ? $this->bestandsaufnahmePayload($run)
+            : ['inventory_rows' => [], 'topic_suggestions_by_doc' => [], 'available_topics' => [], 'persisted_decisions' => []];
+
+        $stepExtras = $this->stepExtras($run, $step, $isTerminal);
+        $progress = $this->progress($run, $step);
+
+        return array_merge([
+            'run' => $run,
+            'step' => $step,
+            'defaults' => $defaults,
+            'inputs_so_far' => $inputsSoFar,
+            'standards' => $standards,
+            'is_terminal' => $isTerminal,
+            'hierarchy_conflicts' => $hierarchyConflicts,
+            'errors' => $errors,
+            'industry_preset_bundles' => $industryPresetBundles,
+            'inventory_rows' => $bestandsaufnahmePayload['inventory_rows'],
+            'topic_suggestions_by_doc' => $bestandsaufnahmePayload['topic_suggestions_by_doc'],
+            'available_topics' => $bestandsaufnahmePayload['available_topics'],
+            'persisted_decisions' => $bestandsaufnahmePayload['persisted_decisions'],
+            'current_step_index' => $progress['current_step_index'],
+            'total_steps_in_mode' => $progress['total_steps_in_mode'],
+        ], $stepExtras);
+    }
+
+    /**
+     * Template context of the terminal step when generation hit hierarchy conflicts (HTTP 409 re-render).
+     *
+     * @param mixed $conflicts
+     * @return array<string, mixed>
+     */
+    public function conflictContext(WizardRun $run, mixed $conflicts): array
+    {
+        $stepExtras = $this->stepExtras($run, $run->getStep(), true);
+        $progress = $this->progress($run, $run->getStep());
+
+        return array_merge([
+            'run' => $run,
+            'step' => $run->getStep(),
+            'defaults' => [],
+            'inputs_so_far' => $run->getInputs() ?? [],
+            'standards' => $run->getStandardsAdopted() ?? [],
+            'is_terminal' => true,
+            'hierarchy_conflicts' => $conflicts,
+            'errors' => [],
+            'current_step_index' => $progress['current_step_index'],
+            'total_steps_in_mode' => $progress['total_steps_in_mode'],
+        ], $stepExtras);
+    }
+
+    /**
+     * Per-mode step index + total for the "Schritt X von Y" bar. Targeted re-runs follow
+     * {@see WizardStepKeys::targetedFlow()}, full + sandbox {@see WizardStepKeys::defaultFlow()};
+     * a step outside the flow falls back to index 0.
+     *
+     * @return array{current_step_index: int, total_steps_in_mode: int}
+     */
+    public function progress(WizardRun $run, string $step): array
+    {
+        $flow = $run->getMode() === WizardStepKeys::MODE_TARGETED
+            ? WizardStepKeys::targetedFlow()
+            : WizardStepKeys::defaultFlow();
+
+        $index = array_search($step, $flow, true);
+
+        return [
+            'current_step_index' => is_int($index) ? $index : 0,
+            'total_steps_in_mode' => count($flow),
+        ];
     }
 
     /**
