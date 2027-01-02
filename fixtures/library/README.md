@@ -89,7 +89,7 @@ library:
     state: 'published'   # draft | review | approved | published | deprecated
     state_history:
       - { state: 'draft',     date: '2026-02-10', actor: 'maintainer' }
-      - { state: 'published', date: '2026-04-22', actor: 'ciso-signoff' }
+      - { state: 'published', date: '2026-04-22', actor: 'maintainer' }
 
 mappings:
   - source: 'OPS-01'           # Source framework criterion/control ID
