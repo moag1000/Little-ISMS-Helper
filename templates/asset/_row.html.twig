@@ -75,12 +75,14 @@
                 <i class="fa-icon fa-icon--ui-eye" aria-hidden="true"></i>
             </a>
             {% if is_granted('ROLE_USER') %}
+            {% if url_accessible(path('app_asset_edit', {id: asset.id})) %}
             <a href="{{ path('app_asset_edit', {id: asset.id}) }}"
                class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm"
                data-turbo-frame="fa-form-modal"
                aria-label="{{ 'asset.aria.edit_asset'|trans({'%name%': asset.name}, 'asset') }}">
                 <i class="fa-icon fa-icon--ui-edit" aria-hidden="true"></i>
             </a>
+            {% endif %}
             {% endif %}
         </div>
     </td>

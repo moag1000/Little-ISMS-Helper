@@ -44,11 +44,13 @@
             <span class="fa-cyber-btn__label">{{ 'common.close'|trans({}, 'messages') }}</span>
         </button>
         {% if is_granted('ROLE_MANAGER') %}
+        {% if url_accessible(path('app_threat_intelligence_edit', {id: threat.id})) %}
         <a href="{{ path('app_threat_intelligence_edit', {id: threat.id}) }}" data-turbo-frame="fa-form-modal"
            class="fa-cyber-btn fa-cyber-btn--md">
             <i class="fa-icon fa-icon--ui-edit" aria-hidden="true"></i>
             <span class="fa-cyber-btn__label">{{ 'common.edit'|trans({}, 'messages') }}</span>
         </a>
+        {% endif %}
         {% endif %}
     </div>
 </turbo-frame>

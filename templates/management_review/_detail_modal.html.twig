@@ -73,12 +73,14 @@
             <span class="fa-cyber-btn__label">{{ 'common.close'|trans({}, 'messages') }}</span>
         </button>
         {% if is_granted('ROLE_ADMIN') %}
+            {% if url_accessible(path('app_management_review_edit', {id: review.id, _locale: app.request.locale})) %}
             <a href="{{ path('app_management_review_edit', {id: review.id, _locale: app.request.locale}) }}"
                data-turbo-frame="fa-form-modal"
                class="fa-cyber-btn fa-cyber-btn--md">
                 <i class="fa-icon fa-icon--ui-edit" aria-hidden="true"></i>
                 <span class="fa-cyber-btn__label">{{ 'common.edit'|trans({}, 'messages') }}</span>
             </a>
+            {% endif %}
         {% endif %}
     </div>
 </turbo-frame>

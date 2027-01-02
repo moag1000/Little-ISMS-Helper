@@ -103,11 +103,13 @@
                     </td>
                     <td class="fa-table__cell fa-table__cell--actions">
                         <div class="btn-group btn-group-sm" role="group">
+                            {% if url_accessible(path('app_planning_action_item_edit', {id: item.id})) %}
                             <a href="{{ path('app_planning_action_item_edit', {id: item.id}) }}"
                                class="fa-cyber-btn fa-cyber-btn--ghost"
                                aria-label="{{ 'planning.common.edit'|trans({}, 'planning') }} {{ item.title|e }}">
                                 <i class="fa-icon fa-icon--ui-edit" aria-hidden="true"></i>
                             </a>
+                            {% endif %}
                             <form class="d-inline" method="post" action="{{ path('app_planning_action_item_delete', {id: item.id}) }}">
                                 <input type="hidden" name="_token" value="{{ csrf_token('delete'~item.id) }}">
                                 <button type="submit"

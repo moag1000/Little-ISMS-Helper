@@ -105,9 +105,11 @@
                 {% endif %}
 
                 {% if dpia.status in ['draft', 'requires_revision'] %}
+                    {% if url_accessible(path('app_dpia_edit', {id: dpia.id})) %}
                     <a href="{{ path('app_dpia_edit', {id: dpia.id}) }}" class="fa-cyber-btn fa-cyber-btn--ghost">
                         <i class="fa-icon fa-icon--ui-edit" aria-hidden="true"></i> {{ 'dpia.action.edit'|trans({}, 'privacy') }}
                     </a>
+                    {% endif %}
                 {% endif %}
 
                 {% if dpia.status == 'in_review' %}

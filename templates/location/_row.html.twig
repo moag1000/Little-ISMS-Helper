@@ -39,10 +39,12 @@
                 <i class="fa-icon fa-icon--ui-eye" aria-hidden="true"></i>
             </a>
             {% if is_granted('ROLE_USER') %}
+            {% if url_accessible(path('app_location_edit', {id: location.id})) %}
             <a href="{{ path('app_location_edit', {id: location.id}) }}" data-turbo-frame="fa-drawer"
                class="fa-cyber-btn fa-cyber-btn--ghost" aria-label="{{ 'common.edit'|trans({}, 'messages') }} {{ location.name }}">
                 <i class="fa-icon fa-icon--ui-edit" aria-hidden="true"></i>
             </a>
+            {% endif %}
             {% endif %}
         </div>
     </td>

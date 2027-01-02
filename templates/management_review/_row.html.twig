@@ -42,12 +42,14 @@
                 <i class="fa-icon fa-icon--ui-eye" aria-hidden="true"></i>
             </a>
             {% if is_granted('ROLE_ADMIN') %}
+            {% if url_accessible(path('app_management_review_edit', {id: review.id, _locale: app.request.locale})) %}
             <a href="{{ path('app_management_review_edit', {id: review.id, _locale: app.request.locale}) }}"
                class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm"
                data-turbo-frame="fa-form-modal"
                title="{{ 'common.edit'|trans({}, 'messages') }}" aria-label="{{ 'common.edit'|trans({}, 'messages') }}">
                 <i class="fa-icon fa-icon--ui-edit" aria-hidden="true"></i>
             </a>
+            {% endif %}
             {% endif %}
             {% if is_granted('ROLE_MANAGER') %}
             <a href="{{ path('app_management_review_pdf', {id: review.id, _locale: app.request.locale}) }}"

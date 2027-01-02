@@ -21,7 +21,9 @@
             {% block alert_body %}
                 <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
                     <span>{{ 'risk_approval_config.approval.missing'|trans({}, 'risk_approval_config') }}</span>
+                    {% if url_accessible(path('app_management_decision_new', {type: 'risk_criteria'})) %}
                     <a href="{{ path('app_management_decision_new', {type: 'risk_criteria'}) }}" class="fa-cyber-btn fa-cyber-btn--sm fa-cyber-btn--primary">{{ 'risk_approval_config.approval.submit'|trans({}, 'risk_approval_config') }}</a>
+                    {% endif %}
                 </div>
             {% endblock %}
         {% endembed %}

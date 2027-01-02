@@ -153,11 +153,13 @@
                                     </button>
                                 </form>
                                 {% if is_granted('ROLE_MANAGER') %}
+                                    {% if url_accessible(path('app_answer_library_edit', {id: entry.id, _locale: app.request.locale})) %}
                                     <a href="{{ path('app_answer_library_edit', {id: entry.id, _locale: app.request.locale}) }}"
                                        class="fa-cyber-btn fa-cyber-btn--sm fa-cyber-btn--ghost"
                                        title="{{ 'common.edit'|trans({}, 'messages') }}">
                                         <i class="fa-icon fa-icon--pencil" aria-hidden="true"></i>
                                     </a>
+                                    {% endif %}
                                     <form method="post"
                                           action="{{ path('app_answer_library_delete', {id: entry.id, _locale: app.request.locale}) }}"
                                           data-controller="ui-actions"

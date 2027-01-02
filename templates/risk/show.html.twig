@@ -258,7 +258,9 @@
                     <div class="detail-section text-muted small">
                         <i class="fa-icon fa-icon--bank" aria-hidden="true"></i>
                         {{ 'risk.quant.display.empty'|trans({}, 'risk') }}
-                        — <a href="{{ path('app_risk_edit', {id: risk.id}) }}">{{ 'action.edit'|trans({}, 'messages') }}</a>
+                        — {% if url_accessible(path('app_risk_edit', {id: risk.id})) %}
+ <a href="{{ path('app_risk_edit', {id: risk.id}) }}">{{ 'action.edit'|trans({}, 'messages') }}</a>
+ {% endif %}
                     </div>
                 {% endif %}
             {% endif %}
@@ -497,10 +499,12 @@
                         {% endfor %}
                     </div>
                     <div class="mt-3">
+                        {% if url_accessible(path('app_risk_treatment_plan_new', {fromRisk: risk.id})) %}
                         <a href="{{ path('app_risk_treatment_plan_new', {fromRisk: risk.id}) }}" data-testid="risk-derive-treatment-plan" class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm">
                             <i class="fa-icon fa-icon--ui-plus" aria-hidden="true"></i>
                             {{ 'risk_treatment_plan.action.new'|trans({}, 'risk_treatment_plan') }}
                         </a>
+                        {% endif %}
                     </div>
                 </div>
             {% endif %}

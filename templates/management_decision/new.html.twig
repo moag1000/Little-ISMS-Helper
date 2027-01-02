@@ -34,7 +34,9 @@
                                     {{ 'management_decision.new.none_in_force'|trans({}, 'management_decision') }}
                                 {% endif %}
                             </p>
+                            {% if url_accessible(path('app_management_decision_new', {type: t.value})) %}
                             <a href="{{ path('app_management_decision_new', {type: t.value}) }}" class="fa-cyber-btn fa-cyber-btn--sm fa-cyber-btn--primary">{{ 'management_decision.new.prepare'|trans({}, 'management_decision') }}</a>
+                            {% endif %}
                         {% endblock %}
                     {% endembed %}
                 </div>
@@ -51,7 +53,9 @@
                     </div>
                     <div class="d-flex gap-2">
                         <button type="submit" class="fa-cyber-btn fa-cyber-btn--primary">{{ 'management_decision.action.submit'|trans({}, 'management_decision') }}</button>
+                        {% if url_accessible(path('app_management_decision_new')) %}
                         <a href="{{ path('app_management_decision_new') }}" class="fa-cyber-btn fa-cyber-btn--ghost">{{ 'common.cancel'|trans({}, 'messages') }}</a>
+                        {% endif %}
                     </div>
                 {{ form_end(form) }}
             {% endblock %}

@@ -232,11 +232,13 @@
                 {% block card_body %}
                     <div class="d-grid gap-2">
                         {% if is_granted('edit', training) %}
+                        {% if url_accessible(path('app_training_edit', {id: training.id})) %}
                         <a href="{{ path('app_training_edit', {id: training.id}) }}"
                            class="fa-cyber-btn fa-cyber-btn--primary"
                            data-turbo-action="advance">
                             <i class="fa-icon fa-icon--ui-edit" aria-hidden="true"></i> {{ 'common.edit'|trans({}, 'messages') }}
                         </a>
+                        {% endif %}
                         {% if not is_read_only_user() %}
                         <form method="post" action="{{ path('app_training_clone', {id: training.id}) }}" data-turbo="false">
                             <input type="hidden" name="_token" value="{{ csrf_token('clone_training_' ~ training.id) }}">

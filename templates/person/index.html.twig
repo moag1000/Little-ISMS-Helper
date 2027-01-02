@@ -106,9 +106,11 @@
                             <a href="{{ path('app_person_show', {id: person.id}) }}" class="fa-cyber-btn fa-cyber-btn--ghost" aria-label="{{ 'common.view'|trans({}, 'messages') }} {{ person.fullName }}">
                                 <i class="fa-icon fa-icon--ui-eye" aria-hidden="true"></i>
                             </a>
-                            {% if see_contact %}<a href="{{ path('app_person_edit', {id: person.id}) }}" class="fa-cyber-btn fa-cyber-btn--ghost" aria-label="{{ 'common.edit'|trans({}, 'messages') }} {{ person.fullName }}">
+                            {% if see_contact %}{% if url_accessible(path('app_person_edit', {id: person.id})) %}
+<a href="{{ path('app_person_edit', {id: person.id}) }}" class="fa-cyber-btn fa-cyber-btn--ghost" aria-label="{{ 'common.edit'|trans({}, 'messages') }} {{ person.fullName }}">
                                 <i class="fa-icon fa-icon--ui-edit" aria-hidden="true"></i>
-                            </a>{% endif %}
+                            </a>
+{% endif %}{% endif %}
                         </div>
                     </td>
                 </tr>

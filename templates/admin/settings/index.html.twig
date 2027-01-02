@@ -191,9 +191,11 @@
                     </div>
                 </div>
                 <div class="fa-section__footer">
+                    {% if url_accessible(path('app_admin_report_style_edit')) %}
                     <a href="{{ path('app_admin_report_style_edit') }}" class="fa-cyber-btn fa-cyber-btn--primary fa-cyber-btn--sm w-100">
                         <i class="fa-icon fa-icon--ui-edit" aria-hidden="true"></i> {{ 'admin.settings.configure'|trans({}, 'admin') }}
                     </a>
+                    {% endif %}
                 </div>
             </section>
         </div>
@@ -215,9 +217,11 @@
                     </div>
                 </div>
                 <div class="fa-section__footer">
+                    {% if url_accessible(path('app_admin_policy_style_edit')) %}
                     <a href="{{ path('app_admin_policy_style_edit') }}" class="fa-cyber-btn fa-cyber-btn--primary fa-cyber-btn--sm w-100">
                         <i class="fa-icon fa-icon--ui-edit" aria-hidden="true"></i> {{ 'admin.settings.configure'|trans({}, 'admin') }}
                     </a>
+                    {% endif %}
                 </div>
             </section>
         </div>

@@ -40,11 +40,13 @@
                 <i class="fa-icon fa-icon--ui-eye" aria-hidden="true"></i>
             </a>
             {% if dpia.status in ['draft', 'requires_revision'] %}
+                {% if url_accessible(path('app_dpia_edit', {id: dpia.id})) %}
                 <a href="{{ path('app_dpia_edit', {id: dpia.id}) }}" data-turbo-frame="fa-form-modal"
                    class="fa-cyber-btn fa-cyber-btn--ghost"
                    title="{{ 'common.edit'|trans({}, 'messages') }}" aria-label="{{ 'common.edit'|trans({}, 'messages') }}">
                     <i class="fa-icon fa-icon--ui-edit" aria-hidden="true"></i>
                 </a>
+                {% endif %}
             {% endif %}
             <a href="{{ path('app_dpia_export_pdf', {id: dpia.id}) }}" class="fa-cyber-btn fa-cyber-btn--success"
                data-turbo-prefetch="false" data-turbo="false"

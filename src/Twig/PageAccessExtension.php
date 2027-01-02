@@ -48,6 +48,17 @@ final class PageAccessExtension
         return $this->pages->allows($url);
     }
 
+    /**
+     * `url_accessible(path('app_x_edit', {id: x.id}))` for an action link (new, edit, quick capture): offered only where
+     * the page behind it opens for this person by role, so a reader role is not led to a 403 (#1829). A rule about the
+     * record itself is left to the page; a URL that is no page of this application is offered.
+     */
+    #[AsTwigFunction('url_accessible')]
+    public function urlAccessible(string $url): bool
+    {
+        return $this->cache[($this->security->getUser()?->getUserIdentifier() ?? '') . ' url ' . $url] ??= $this->pages->mayOffer($url);
+    }
+
     /** A reviewer role (auditor, top management, …) without manager rights: every write is refused, so no write button is offered. */
     #[AsTwigFunction('is_read_only_user')]
     public function isReadOnlyUser(): bool

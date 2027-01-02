@@ -259,11 +259,13 @@
                 {% block card_body %}
                     <div class="d-grid gap-2">
                         {% if is_granted('ROLE_MANAGER') %}
+                        {% if url_accessible(path('app_management_review_edit', {id: review.id})) %}
                         <a href="{{ path('app_management_review_edit', {id: review.id}) }}"
                            class="fa-cyber-btn fa-cyber-btn--primary"
                            data-turbo-action="advance">
                             <i class="fa-icon fa-icon--ui-edit" aria-hidden="true"></i> {{ 'common.edit'|trans({}, 'messages') }}
                         </a>
+                        {% endif %}
                         {% endif %}
 
                         {% if is_granted('ROLE_AUDITOR') %}

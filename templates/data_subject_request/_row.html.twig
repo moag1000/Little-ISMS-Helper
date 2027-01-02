@@ -73,6 +73,7 @@
                 <i class="fa-icon fa-icon--ui-eye" aria-hidden="true"></i>
             </a>
             {% if dsr.status not in ['completed', 'rejected'] %}
+                {% if url_accessible(path('app_data_subject_request_edit', {id: dsr.id})) %}
                 <a href="{{ path('app_data_subject_request_edit', {id: dsr.id}) }}"
                    class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm"
                    data-turbo-frame="fa-form-modal"
@@ -80,6 +81,7 @@
                    aria-label="{{ 'dsr.action.edit'|trans({}, 'data_subject_request') }}">
                     <i class="fa-icon fa-icon--ui-edit" aria-hidden="true"></i>
                 </a>
+                {% endif %}
             {% endif %}
         </div>
     </td>

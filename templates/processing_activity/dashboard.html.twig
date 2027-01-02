@@ -95,7 +95,9 @@
                         <ul class="list-unstyled">
                             {% for pa in incomplete|slice(0, 5) %}
                                 <li class="mb-2">
+                                    {% if url_accessible(path('app_processing_activity_edit', {id: pa.id})) %}
                                     <a href="{{ path('app_processing_activity_edit', {id: pa.id}) }}">{{ pa.name }}</a>
+                                    {% endif %}
                                     {% include '_components/_badge.html.twig' with { variant: 'warning', content: pa.completenessPercentage|fa_percent } %}
                                 </li>
                             {% endfor %}
@@ -107,7 +109,9 @@
                         <ul class="list-unstyled">
                             {% for pa in requiring_dpia|slice(0, 5) %}
                                 <li class="mb-2">
+                                    {% if url_accessible(path('app_processing_activity_edit', {id: pa.id})) %}
                                     <a href="{{ path('app_processing_activity_edit', {id: pa.id}) }}">{{ pa.name }}</a>
+                                    {% endif %}
                                     {% include '_components/_badge.html.twig' with { variant: 'danger', content: 'DPIA Required' } %}
                                 </li>
                             {% endfor %}

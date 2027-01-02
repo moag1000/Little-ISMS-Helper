@@ -86,11 +86,13 @@
                     </td>
                     <td class="text-center">
                         <div class="btn-group btn-group-sm" role="group">
+                            {% if url_accessible(path('app_planning_task_edit', {id: task.id})) %}
                             <a href="{{ path('app_planning_task_edit', {id: task.id}) }}"
                                class="fa-cyber-btn fa-cyber-btn--ghost"
                                aria-label="{{ 'planning.common.edit'|trans({}, 'planning') }} {{ task.name }}">
                                 <i class="fa-icon fa-icon--ui-edit" aria-hidden="true"></i>
                             </a>
+                            {% endif %}
                             <form class="d-inline" method="post" action="{{ path('app_planning_task_delete', {id: task.id}) }}">
                                 <input type="hidden" name="_token" value="{{ csrf_token('delete'~task.id) }}">
                                 <button type="submit" class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--danger"

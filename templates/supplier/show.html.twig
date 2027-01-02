@@ -582,7 +582,9 @@
                             <dd class="col-sm-8">
                                 {% include 'supplier/_subcontractor_chain_tree.html.twig' with { chain: supplier.subcontractorChain } %}
                                 {% if is_granted('ROLE_MANAGER') %}
+                                    {% if url_accessible(path('app_dora_subcontractor_new', {supplier: supplier.id})) %}
                                     <a href="{{ path('app_dora_subcontractor_new', {supplier: supplier.id}) }}" class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm mt-2">{{ 'supplier.subcontractor.add'|trans({}, 'suppliers') }}</a>
+                                    {% endif %}
                                 {% endif %}
                             </dd>
 

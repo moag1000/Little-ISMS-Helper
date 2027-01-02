@@ -46,12 +46,14 @@
                 <i class="fa-icon fa-icon--ui-eye" aria-hidden="true"></i>
             </a>
             {% if is_granted('AUDIT_WORK', finding) %}
+            {% if url_accessible(path('app_audit_finding_edit', {id: finding.id})) %}
             <a href="{{ path('app_audit_finding_edit', {id: finding.id}) }}"
                class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm"
                data-turbo-frame="fa-form-modal"
                title="{{ 'common.edit'|trans({}, 'messages') }}" aria-label="{{ 'common.edit'|trans({}, 'messages') }}">
                 <i class="fa-icon fa-icon--ui-edit" aria-hidden="true"></i>
             </a>
+            {% endif %}
             {% endif %}
         </div>
     </td>

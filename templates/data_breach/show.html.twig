@@ -141,9 +141,11 @@
                 {% endif %}
 
                 {% if _can_act and breach.status in ['draft', 'under_assessment'] %}
+                    {% if url_accessible(path('app_data_breach_edit', {id: breach.id})) %}
                     <a href="{{ path('app_data_breach_edit', {id: breach.id}) }}" class="fa-cyber-btn fa-cyber-btn--ghost">
                         <i class="fa-icon fa-icon--ui-edit" aria-hidden="true"></i> {{ 'privacy.data_breach.action.edit'|trans({}, 'privacy') }}
                     </a>
+                    {% endif %}
                 {% endif %}
 
                 {% if _can_act and breach.requiresAuthorityNotification and not breach.supervisoryAuthorityNotifiedAt %}

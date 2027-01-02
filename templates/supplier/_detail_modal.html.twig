@@ -85,11 +85,13 @@
             <span class="fa-cyber-btn__label">{{ 'common.close'|trans({}, 'messages') }}</span>
         </button>
         {% if canEdit and is_granted('ROLE_USER') %}
+            {% if url_accessible(path('app_supplier_edit', {id: supplier.id})) %}
             <a href="{{ path('app_supplier_edit', {id: supplier.id}) }}" data-turbo-frame="fa-form-modal"
                class="fa-cyber-btn fa-cyber-btn--md">
                 <i class="fa-icon fa-icon--ui-edit" aria-hidden="true"></i>
                 <span class="fa-cyber-btn__label">{{ 'common.edit'|trans({}, 'messages') }}</span>
             </a>
+            {% endif %}
         {% else %}
             <span class="fa-cyber-btn fa-cyber-btn--md opacity-50 pe-none" aria-disabled="true"
                   title="{{ 'corporate.inheritance.cannot_edit_inherited'|trans({}, 'messages') }}">

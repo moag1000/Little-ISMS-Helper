@@ -48,8 +48,12 @@
                                     <a href="{{ path('app_register_entry_show', {id: row.irrelevant.id}) }}">{{ 'threats.irrelevant'|trans({}, 'bsi_threats') }}</a>
                                 {% else %}
                                     <span class="text-muted">{{ 'threats.open'|trans({}, 'bsi_threats') }}</span>
+                                    {% if url_accessible(path('app_risk_new', {fromAsset: asset.id, fromElementaryThreat: row.threat.id})) %}
                                     <a href="{{ path('app_risk_new', {fromAsset: asset.id, fromElementaryThreat: row.threat.id}) }}">{{ 'threats.assess'|trans({}, 'bsi_threats') }}</a>
+                                    {% endif %}
+                                    {% if url_accessible(path('app_register_new', {type: 'bsi_threat_irrelevant', asset: asset.id, threat: row.threat.id})) %}
                                     <a href="{{ path('app_register_new', {type: 'bsi_threat_irrelevant', asset: asset.id, threat: row.threat.id}) }}">{{ 'threats.mark_irrelevant'|trans({}, 'bsi_threats') }}</a>
+                                    {% endif %}
                                 {% endif %}
                             {% endfor %}
                         </td>

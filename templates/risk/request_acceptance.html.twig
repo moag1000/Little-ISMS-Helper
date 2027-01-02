@@ -44,7 +44,9 @@
                             {% if blocker_code in ['risk_appetite_missing', 'risk_appetite_not_approved'] %}
                                 <a href="{{ path('app_risk_appetite_index') }}">{{ 'risk.acceptance.fix.appetite'|trans({}, 'risk') }}</a>
                             {% elseif blocker_code in ['residual_incomplete', 'assessment_incomplete', 'risk_appetite_exceeded'] %}
+                                {% if url_accessible(path('app_risk_edit', {id: risk.id})) %}
                                 <a href="{{ path('app_risk_edit', {id: risk.id}) }}">{{ 'risk.acceptance.fix.assessment'|trans({}, 'risk') }}</a>
+                                {% endif %}
                             {% endif %}
                         </div>
                     </div>

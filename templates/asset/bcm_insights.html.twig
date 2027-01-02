@@ -141,9 +141,11 @@
             <div class="text-center text-muted py-4">
                 <i class="fa-icon fa-icon--nav-process fs-1 d-block mb-2" aria-hidden="true"></i>
                 <p>{{ 'bcm.message.no_processes'|trans({}, 'bcm') }}</p>
+                {% if url_accessible(path('app_business_process_new')) %}
                 <a href="{{ path('app_business_process_new') }}" class="fa-cyber-btn fa-cyber-btn--primary fa-cyber-btn--sm">
                     <i class="fa-icon fa-icon--ui-plus" aria-hidden="true"></i> {{ 'bcm.action.add_process'|trans({}, 'bcm') }}
                 </a>
+                {% endif %}
             </div>
             {% endif %}
         {% endblock %}

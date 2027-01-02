@@ -90,12 +90,14 @@
                 <i class="fa-icon fa-icon--ui-eye" aria-hidden="true"></i>
             </a>
             {% if is_granted('edit', risk) %}
+            {% if url_accessible(path('app_risk_edit', {id: risk.id})) %}
             <a href="{{ path('app_risk_edit', {id: risk.id}) }}"
                class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm"
                data-turbo-frame="fa-form-modal"
                title="{{ 'common.edit'|trans({}, 'messages') }}" aria-label="{{ 'common.edit'|trans({}, 'messages') }}">
                 <i class="fa-icon fa-icon--ui-edit" aria-hidden="true"></i>
             </a>
+            {% endif %}
             {% endif %}
         </div>
     </td>

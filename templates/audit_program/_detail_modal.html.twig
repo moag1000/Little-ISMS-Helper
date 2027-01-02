@@ -70,12 +70,14 @@
             <span class="fa-cyber-btn__label">{{ 'common.close'|trans({}, 'messages') }}</span>
         </button>
         {% if is_granted('ROLE_MANAGER') %}
+            {% if url_accessible(path('app_audit_program_edit', {_locale: app.request.locale, id: program.id})) %}
             <a href="{{ path('app_audit_program_edit', {_locale: app.request.locale, id: program.id}) }}"
                data-turbo-frame="fa-form-modal"
                class="fa-cyber-btn fa-cyber-btn--md">
                 <i class="fa-icon fa-icon--ui-edit" aria-hidden="true"></i>
                 <span class="fa-cyber-btn__label">{{ 'common.edit'|trans({}, 'messages') }}</span>
             </a>
+            {% endif %}
         {% else %}
             <span class="fa-cyber-btn fa-cyber-btn--md opacity-50 pe-none" aria-disabled="true">
                 <i class="fa-icon fa-icon--ui-lock" aria-hidden="true"></i>

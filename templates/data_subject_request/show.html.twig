@@ -248,9 +248,11 @@
                     {# W1: the assigned handler acts here too, not only managers (RecordResponsibleVoter). #}
                     {% set _can_act = is_granted('ROLE_MANAGER') or is_granted('RECORD_RESPONSIBLE', dsr) %}
                     {% if dsr.status not in ['completed', 'rejected'] and _can_act %}
+                        {% if url_accessible(path('app_data_subject_request_edit', {id: dsr.id})) %}
                         <a href="{{ path('app_data_subject_request_edit', {id: dsr.id}) }}" class="fa-cyber-btn fa-cyber-btn--ghost w-100 mb-2">
                             <i class="fa-icon fa-icon--ui-edit" aria-hidden="true"></i> {{ 'dsr.action.edit'|trans({}, 'data_subject_request') }}
                         </a>
+                        {% endif %}
 
                         {# Personal-data export (Art. 15/20) — only for access/portability,
                            disabled until identity is verified (server enforces it too). #}

@@ -28,7 +28,8 @@
  #}
 
 {% macro render(props = {}) %}
-    {% set actions = props.actions|default([]) %}
+    {# an action is offered only where its page opens for this person (#1829) #}
+    {% set actions = props.actions|default([])|filter(a => a.href is not defined or url_accessible(a.href|default(''))) %}
     <header class="fa-page-header">
         <div class="fa-page-header__meta">
             {# Optional badge chip — rendered only when it has an icon or a

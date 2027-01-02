@@ -46,11 +46,13 @@
                                         {{ config.updatedAt|fa_datetime }}
                                     </td>
                                     <td class="fa-table__cell fa-table__cell--actions">
+                                        {% if url_accessible(path('app_admin_incident_sla_config_edit', {id: config.id})) %}
                                         <a href="{{ path('app_admin_incident_sla_config_edit', {id: config.id}) }}"
                                            class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm"
                                            aria-label="{{ 'common.edit'|trans({}, 'messages') }}">
                                             <i class="fa-icon fa-icon--ui-edit" aria-hidden="true"></i>
                                         </a>
+                                        {% endif %}
                                     </td>
                                 </tr>
                             {% endfor %}

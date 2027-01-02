@@ -36,9 +36,11 @@
                     {% endif %}
                 {% endfor %}
             </span>
+            {% if url_accessible(path('app_dpia_new', {_locale: app.request.locale})) %}
             <a href="{{ path('app_dpia_new', {_locale: app.request.locale}) }}" class="ms-auto fa-cyber-btn fa-cyber-btn--sm fa-cyber-btn--ghost">
                 {{ 'dpia.template.picker.skip'|trans({}, 'privacy') }}
             </a>
+            {% endif %}
         </div>
         {% else %}
         {# Full picker card row #}
@@ -49,6 +51,7 @@
                 <div class="row g-3">
                     {% for tpl in sector_templates %}
                     <div class="col-md-4">
+                        {% if url_accessible(path('app_dpia_new', {_locale: app.request.locale, sector_template: tpl.key})) %}
                         <a href="{{ path('app_dpia_new', {_locale: app.request.locale, sector_template: tpl.key}) }}"
                            class="card h-100 text-decoration-none border"
                            aria-label="{{ tpl.nameTransKey|trans({}, 'privacy') }}">
@@ -66,13 +69,16 @@
                                 </span>
                             </div>
                         </a>
+                        {% endif %}
                     </div>
                     {% endfor %}
                 </div>
                 <div class="mt-3">
+                    {% if url_accessible(path('app_dpia_new', {_locale: app.request.locale})) %}
                     <a href="{{ path('app_dpia_new', {_locale: app.request.locale}) }}" class="fa-cyber-btn fa-cyber-btn--sm fa-cyber-btn--ghost">
                         {{ 'dpia.template.picker.skip'|trans({}, 'privacy') }}
                     </a>
+                    {% endif %}
                 </div>
             </div>
         </div>

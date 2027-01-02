@@ -31,9 +31,11 @@
             <div class="fa-section__body">
                 {% if candidates is empty %}
                     <p class="text-muted">{{ 'processing_activity.avv_required.no_candidates'|trans({}, 'alva') }}</p>
+                    {% if url_accessible(path('app_supplier_new')) %}
                     <a class="fa-cyber-btn fa-cyber-btn--primary" href="{{ path('app_supplier_new') }}">
                         {{ 'processing_activity.avv_required.create_supplier'|trans({}, 'alva') }}
                     </a>
+                    {% endif %}
                 {% else %}
                     <div class="d-flex flex-column gap-2">
                     {% for supplier in candidates %}

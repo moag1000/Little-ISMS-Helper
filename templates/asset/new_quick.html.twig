@@ -25,10 +25,12 @@
 {% embed '_components/_card.html.twig' %}
     {% block card_body %}
         <div class="mb-3">
+            {% if url_accessible(path('app_asset_new')) %}
             <a href="{{ path('app_asset_new') }}" class="text-muted">
                 <i class="fa-icon fa-icon--util-arrow-right" aria-hidden="true"></i>
                 {{ 'asset.quick_form.switch_to_full'|trans({}, 'asset') }}
             </a>
+            {% endif %}
         </div>
 
         {{ form_start(form) }}

@@ -51,10 +51,12 @@
                         <div class="d-flex flex-column gap-2">
                             {% include 'four_eyes/_decision_buttons.html.twig' with { requestId: r.id } only %}
                             {% if is_granted('ROLE_ADMIN') %}
+                                {% if url_accessible(path('app_four_eyes_edit', { id: r.id })) %}
                                 <a href="{{ path('app_four_eyes_edit', { id: r.id }) }}" class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm">
                                     <i class="fa-icon fa-icon--ui-edit" aria-hidden="true"></i>
                                     {{ 'four_eyes.reassign_approver'|trans({}, 'four_eyes') }}
                                 </a>
+                                {% endif %}
                             {% endif %}
                         </div>
                     </div>
