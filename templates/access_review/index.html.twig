@@ -59,7 +59,7 @@
             {% set decidedCount = c.totalCount - c.pendingCount %}
             {% set pct = c.totalCount > 0 ? ((decidedCount / c.totalCount) * 100)|round : 0 %}
             {% set progressCell %}
-                <div style="min-width:90px">
+                <div class="u-minw-90px">
                     <div class="d-flex justify-content-between mb-1 small">
                         <span>{{ decidedCount }}/{{ c.totalCount }}</span>
                         <span>{{ pct|fa_percent }}</span>

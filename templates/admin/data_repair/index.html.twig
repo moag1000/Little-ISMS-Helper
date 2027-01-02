@@ -185,7 +185,7 @@
                     {% if schema_drift.count > 0 %}
                         <details class="mb-2 small">
                             <summary>{{ 'admin.data_repair.schema.show_sql'|trans({}, 'admin') }}</summary>
-                            <pre class="mt-2 p-2 bg-body-secondary rounded" style="max-height: 200px; overflow: auto;"><code>{{ schema_drift.statements|join(";\n") }}</code></pre>
+                            <pre class="mt-2 p-2 bg-body-secondary rounded u-scroll-200"><code>{{ schema_drift.statements|join(";\n") }}</code></pre>
                         </details>
                     {% endif %}
                     <form method="post" action="{{ path('admin_data_repair_schema_reconcile') }}">

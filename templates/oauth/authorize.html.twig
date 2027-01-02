@@ -3,7 +3,7 @@
 
 {% block body %}
 {% import '_components/_fa_page_header.html.twig' as _fa_page_header %}
-<div class="container py-4" style="max-width: 640px;">
+<div class="container py-4 u-mw-640px">
     {{ _fa_page_header.render({ title: 'oauth.authorize.title'|trans({}, 'oauth') }) }}
 
     <p>{{ 'oauth.authorize.intro'|trans({'%client%': client.name, '%organisation%': tenant.name}, 'oauth') }}</p>

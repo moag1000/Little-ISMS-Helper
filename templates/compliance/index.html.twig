@@ -51,9 +51,9 @@
                     {% block table_head %}
                         <tr>
                             <th scope="col" class="fa-table__th">{{ 'compliance.maturity.framework'|trans({}, 'compliance') }}</th>
-                            <th scope="col" class="fa-table__th" style="width: 140px;">{{ 'compliance.maturity.level'|trans({}, 'compliance') }}</th>
-                            <th scope="col" class="fa-table__th fa-table__th--num" style="width: 100px;">{{ 'compliance.maturity.coverage'|trans({}, 'compliance') }}</th>
-                            <th scope="col" class="fa-table__th fa-table__th--num" style="width: 100px;">{{ 'compliance.maturity.mappings'|trans({}, 'compliance') }}</th>
+                            <th scope="col" class="fa-table__th u-w-140px">{{ 'compliance.maturity.level'|trans({}, 'compliance') }}</th>
+                            <th scope="col" class="fa-table__th fa-table__th--num u-w-100px">{{ 'compliance.maturity.coverage'|trans({}, 'compliance') }}</th>
+                            <th scope="col" class="fa-table__th fa-table__th--num u-w-100px">{{ 'compliance.maturity.mappings'|trans({}, 'compliance') }}</th>
                             <th scope="col" class="fa-table__th">{{ 'compliance.maturity.missing'|trans({}, 'compliance') }}</th>
                         </tr>
                     {% endblock %}
@@ -185,7 +185,7 @@
                         {% block card_body %}
                             <div class="d-flex align-items-start gap-3">
                                 <div class="flex-shrink-0">
-                                    <i class="fa-icon fa-icon--ui-stars text-primary" aria-hidden="true" style="font-size: 2rem;"></i>
+                                    <i class="fa-icon fa-icon--ui-stars text-primary u-fs-2rem" aria-hidden="true"></i>
                                 </div>
                                 <div class="flex-grow-1">
                                     <p class="fw-bold fs-5 mb-1">{{ 'compliance.starter_pack.title'|trans({}, 'compliance') }}</p>

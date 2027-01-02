@@ -123,7 +123,7 @@
                         <summary class="small text-muted">
                             {{ 'audit_freeze.payload.show'|trans({}, 'audit_freeze') }}
                         </summary>
-                        <pre class="small mt-2 bg-body-tertiary p-2" style="max-height:400px;overflow:auto"><code>{{ freeze.payloadJson|json_encode(constant('JSON_PRETTY_PRINT') b-or constant('JSON_UNESCAPED_UNICODE')) }}</code></pre>
+                        <pre class="small mt-2 bg-body-tertiary p-2 u-scroll-400"><code>{{ freeze.payloadJson|json_encode(constant('JSON_PRETTY_PRINT') b-or constant('JSON_UNESCAPED_UNICODE')) }}</code></pre>
                     </details>
                 </div>
             </div>

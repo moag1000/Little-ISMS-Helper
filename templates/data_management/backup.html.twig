@@ -828,7 +828,7 @@
                             const failureCount = result.failures.length;
                             const collapseId = 'restoreFailuresCollapse';
                             html += `<br><details class="mt-2"><summary class="text-warning fw-bold">&#9888; {{ 'data.backup.best_effort_failures'|trans({}, 'data_management') }}: ${failureCount}</summary>`;
-                            html += '<ul class="mt-2 mb-0" style="font-size:0.875em">';
+                            html += '<ul class="mt-2 mb-0 u-fs-0_875em">';
                             result.failures.forEach(f => {
                                 const rowInfo = f.row_id !== null ? ` (ID&nbsp;${f.row_id})` : (f.row_index !== null ? ` (row&nbsp;${f.row_index})` : '');
                                 html += `<li><strong>${f.entity}</strong>${rowInfo}: ${f.error_message}</li>`;

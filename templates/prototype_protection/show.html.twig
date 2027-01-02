@@ -93,7 +93,7 @@
                                 {% endif %}
                             </div>
                             {% if s.notes %}
-                                <div class="small text-muted mt-1" style="white-space: pre-wrap;">{{ s.notes }}</div>
+                                <div class="small text-muted mt-1 u-pre-wrap">{{ s.notes }}</div>
                             {% endif %}
                         </div>
                     {% endfor %}
@@ -142,7 +142,7 @@
             {% if assessment.scope %}
                 <div class="card fa-section mt-3">
                     <div class="card-header"><h2 class="h6 mb-0">{{ 'prototype_protection.field.scope'|trans({}, 'prototype_protection') }}</h2></div>
-                    <div class="card-body small" style="white-space: pre-wrap;">{{ assessment.scope }}</div>
+                    <div class="card-body small u-pre-wrap">{{ assessment.scope }}</div>
                 </div>
             {% endif %}
         </div>

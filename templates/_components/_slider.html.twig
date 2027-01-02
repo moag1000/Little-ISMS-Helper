@@ -344,7 +344,7 @@
 
         {# Value pill #}
         {% if show_value and not show_input %}
-        <div class="slider-value text-center" style="min-width: 65px;">
+        <div class="slider-value text-center u-minw-65px">
             <span class="fa-status-pill fa-status-pill--{{ computed_variant }} fa-status-pill--lg"
                   data-{{ controller }}-target="value">
                 <span class="fa-status-pill__label">{{ value_prefix }}{{ decimals > 0 ? value|number_format(decimals) : value }}{{ value_suffix }}</span>
@@ -354,7 +354,7 @@
 
         {# Direct input field #}
         {% if show_input %}
-        <div class="slider-input" style="width: 90px;">
+        <div class="slider-input u-w-90px">
             <div class="input-group input-group-sm">
                 {% if value_prefix %}
                 <span class="input-group-text">{{ value_prefix }}</span>

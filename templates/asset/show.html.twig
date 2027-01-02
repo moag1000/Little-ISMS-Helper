@@ -156,7 +156,7 @@
                     {% embed '_components/_fa_table.html.twig' with { compact: true, hover: false } %}
                         {% block table_body %}
                             <tr class="fa-table__row">
-                                <th scope="row" class="fa-table__cell" style="width: 30%;">{{ 'asset.ai_agent.show.classification'|trans({}, 'asset') }} <small class="text-muted">(AI Act Art. 6)</small></th>
+                                <th scope="row" class="fa-table__cell u-w-30pct">{{ 'asset.ai_agent.show.classification'|trans({}, 'asset') }} <small class="text-muted">(AI Act Art. 6)</small></th>
                                 <td class="fa-table__cell">
                                     {% if asset.aiAgentClassification %}
                                         <code>{{ asset.aiAgentClassification }}</code>

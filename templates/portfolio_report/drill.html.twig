@@ -22,7 +22,7 @@
     {% import '_components/_fa_report_doc.html.twig' as _fa_report_doc %}
 
     {# Back-link as body_html prefix #}
-    {% set _back_html %}<div style="margin-bottom:1rem;"><a href="{{ path('app_management_reports_portfolio', {_locale: app.request.locale, stichtag: stichtag|date('Y-m-d')}) }}" class="fa-cyber-btn fa-cyber-btn--ghost">← {{ ('portfolio_report.drill.back'|trans({}, 'portfolio_report')) }}</a></div>{% endset %}
+    {% set _back_html %}<div class="u-mb-1rem"><a href="{{ path('app_management_reports_portfolio', {_locale: app.request.locale, stichtag: stichtag|date('Y-m-d')}) }}" class="fa-cyber-btn fa-cyber-btn--ghost">← {{ ('portfolio_report.drill.back'|trans({}, 'portfolio_report')) }}</a></div>{% endset %}
 
     {# Build drill table rows #}
     {% set _drill_rows = [] %}

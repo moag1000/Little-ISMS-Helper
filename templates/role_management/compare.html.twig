@@ -66,7 +66,7 @@
                     {% block table_head %}
                         {% trans_default_domain 'role_management' %}
                         <tr>
-                            <th scope="col" class="fa-table__th" style="width: 30%">{{ 'role.compare.permission_column'|trans }}</th>
+                            <th scope="col" class="fa-table__th u-w-30pct">{{ 'role.compare.permission_column'|trans }}</th>
                             {% for role in roles %}
                                 <th scope="col" class="fa-table__th fa-table__th--center" style="width: {{ 70 / roles|length }}%">
                                     <div>{{ role_label(role.name) }}</div>
