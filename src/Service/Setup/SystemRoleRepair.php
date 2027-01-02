@@ -156,7 +156,7 @@ final class SystemRoleRepair
         }
         try {
             foreach ($this->entityManager->getRepository(User::class)->findAll() as $user) {
-                foreach ($user->getStoredRoles() as $name) {
+                foreach ($user->getRoleChoice() as $name) {
                     $role = $roles[$name] ?? null;
                     if ($role instanceof Role && !$user->getCustomRoles()->contains($role)) {
                         $lacking[$name][] = $user;

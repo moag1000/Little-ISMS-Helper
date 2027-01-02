@@ -85,6 +85,23 @@ final class SystemRoleSetListenerTest extends KernelTestCase
     }
 
     #[Test]
+    public function anAccountStoringNoRoleCountsAsPlainUserAndGetsThatSet(): void
+    {
+        // SAML and Azure sign-in create accounts without stored roles (effectively ROLE_USER).
+        $this->system('ROLE_USER');
+        $this->em->flush();
+        $account = (new User())->setEmail('sets_' . $this->uid . '@example.com')->setFirstName('S')->setLastName('T')->setIsActive(true);
+        self::assertSame([], $account->getStoredRoles());
+        $this->em->persist($account);
+        $this->em->flush();
+        $this->em->clear();
+
+        $loaded = $this->em->getRepository(User::class)->findOneBy(['email' => 'sets_' . $this->uid . '@example.com']);
+        self::assertInstanceOf(User::class, $loaded);
+        self::assertContains('ROLE_USER', $this->setNames($loaded));
+    }
+
+    #[Test]
     public function changingTheRoleSwapsTheSetAndLeavesHoldingRolesAlone(): void
     {
         $user = (new User())->setEmail('sets_' . $this->uid . '@example.com')->setFirstName('S')->setLastName('T')->setRoles(['ROLE_MANAGER'])->setIsActive(true);
