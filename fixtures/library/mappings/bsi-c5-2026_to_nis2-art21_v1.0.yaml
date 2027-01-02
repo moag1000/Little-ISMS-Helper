@@ -614,12 +614,16 @@ mappings:
   # ===== SSO — Sub-Service Organisations =====
   - source: 'SSO-01'
     target: '21.2.d'
-    relationship: 'equivalent'
+    relationship: 'subset'
     confidence: 'high'
     rationale: |
       C5:2026 SSO-01 „Policies and Procedures for Controlling and
-      Monitoring Service Organisations" entspricht direkt NIS2 21(2)(d)
-      „Sicherheit der Lieferkette".
+      Monitoring Service Organisations" deckt den Kern von NIS2 21(2)(d)
+      „Sicherheit der Lieferkette" (Richtlinie und Überwachung der
+      Dienstleister), aber nicht den ganzen Buchstaben: Art. 21(3) verlangt
+      zusätzlich, die spezifischen Schwachstellen der unmittelbaren Anbieter
+      und die Qualität ihrer Produkte und Cybersicherheitspraktiken zu
+      berücksichtigen (Teilmenge, nicht gleichwertig).
     cross_refs: ['SSO-02', 'SSO-04', 'SSO-05']
     audit_evidence_hint: 'Sub-Provider-Policy, Vertragstemplate mit InfoSec-Klauseln, Monitoring-Berichte.'
 
@@ -678,13 +682,16 @@ mappings:
   # ===== DEV — Development =====
   - source: 'DEV-01'
     target: '21.2.e'
-    relationship: 'equivalent'
+    relationship: 'subset'
     confidence: 'high'
     rationale: |
       C5:2026 DEV-01 „Policies for the Development/Procurement of System
-      Components" deckt sichere Entwicklung und Beschaffung — direkter
-      Overlap mit NIS2 21(2)(e) „Sicherheit bei Erwerb, Entwicklung und
-      Wartung von IT-Systemen".
+      Components" deckt sichere Entwicklung und Beschaffung, also einen
+      Teil von NIS2 21(2)(e) „Sicherheit bei Erwerb, Entwicklung und
+      Wartung von Netz- und Informationssystemen". Der Buchstabe reicht
+      weiter: Schwachstellenbehandlung und -offenlegung (Art. 21(2)(e)
+      selbst) und Art. 21(3) stehen nicht in dieser Richtlinie (Teilmenge,
+      nicht gleichwertig).
     cross_refs: ['DEV-02', 'DEV-04']
     audit_evidence_hint: 'Secure-SDLC-Richtlinie, Procurement-Policy mit Security-Anforderungen.'
 
@@ -942,8 +949,8 @@ mappings:
   - source: 'OIS-08'
     target: '21.2.d'
     relationship: 'subset'
-    confidence: 'high'
-    rationale: 'Panel-validated additional correspondence (AI 4-expert consensus + adversarial refutation, round-2 depth pass, 80%).'
+    confidence: 'medium'
+    rationale: 'Panel-validated additional correspondence (AI 4-expert consensus + adversarial refutation, round-2 depth pass, 80%). Confidence lowered to medium after a check against the primary text: OIS-08 is the general risk assessment; Art. 21(2)(d) and 21(3) concern suppliers (their specific vulnerabilities and practices), which OIS-08 names nowhere. Only the supplier share of the risk register touches (d); the panel gave no reason for high.'
   - source: 'IAM-05'
     target: '21.2.i'
     relationship: 'subset'

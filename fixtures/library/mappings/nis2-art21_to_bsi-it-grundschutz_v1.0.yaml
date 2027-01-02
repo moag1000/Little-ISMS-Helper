@@ -9,29 +9,30 @@ library:
   effective_until: null
 
   provenance:
-    primary_source: 'BSI Implementierungsleitfaden NIS2 mittels IT-Grundschutz (2024-12)'
-    primary_source_url: 'https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/IT-Grundschutz/IT-Grundschutz-Kompendium/it-grundschutz-kompendium_node.html'
+    primary_source: 'Eigene Zuordnung der Projekt-Maintainer, Volltextvergleich Art. 21(2) gegen Kompendium-Bausteine'
+    provenanceSource: 'derived_expert_review'
     secondary_sources:
       - 'BSI IT-Grundschutz-Kompendium Edition 2023'
       - 'NIS2-Richtlinie (EU) 2022/2555 Art. 21'
       - 'BSI Mindestanforderungen NIS2-UmsuCG (Konsultationsentwurf 2024-12)'
-    publisher: 'Bundesamt für Sicherheit in der Informationstechnik (BSI)'
+    publisher: 'Little ISMS Helper Maintainers'
 
   methodology:
-    type: 'published_official_mapping'
+    type: 'text_comparison_with_expert_review'
     description: |
       v2 — Coverage erweitert von 11 auf 52 Pairs via NIS2-Relevanz-Filter.
 
+      Herkunft: eigene Zuordnung der Projekt-Maintainer, keine amtliche BSI-Zuordnung.
+      Ein früherer Stand führte sie als „published_official_mapping“ mit Verweis auf
+      einen BSI-Implementierungsleitfaden NIS2 (2024-12); dafür ließ sich keine amtliche
+      Quelle belegen (im BSI-Repositorium gibt es keine NIS2-Zuordnung, der Leitfaden war
+      nicht abrufbar). Die Paare zählen deshalb wie die übrigen eigenen Vorschläge erst,
+      wenn sie zentral geprüft und mit Beleg freigegeben sind (ROADMAP Abschnitt 4).
+
       Phase 1 (ursprüngliche 11 Pairs):
-        Das BSI hat im Implementierungsleitfaden NIS2 mittels IT-Grundschutz
-        (2024-12) eine offizielle Zuordnung der NIS2 Art. 21(2)(a)-(j)
-        Risikomanagementmaßnahmen zu IT-Grundschutz-Bausteinen veröffentlicht.
-        Vorgehen:
-        1. Übernahme der offiziellen BSI-Zuordnungstabelle als Primärquelle
-        2. Volltext-Verifikation jedes Bausteins gegen NIS2-Anforderungspunkt
-        3. Confidence-Bewertung anhand inhaltlicher Überdeckung
-        4. Ergänzung um Audit-Hinweise aus BSI-Umsetzungshinweisen
-        5. Review durch BSI-zertifizierten IT-Grundschutz-Praktiker
+        Vorgehen: Volltext-Vergleich jedes Bausteins gegen den NIS2-Anforderungspunkt,
+        Confidence-Bewertung anhand inhaltlicher Überdeckung, Audit-Hinweise aus den
+        Umsetzungshinweisen des Kompendiums.
 
       Phase 2 (v2 — NIS2-Relevanz-Vollabdeckung):
         Auswahl aus 106 Bausteinen nach NIS2-Art.-21(2)-Bezug:

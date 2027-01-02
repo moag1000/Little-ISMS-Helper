@@ -91,6 +91,14 @@ final class MappingLibraryLoader
         return $matches;
     }
 
+    /** A row counts as worked on by hand: manual percentage, review note, or a reviewer other than the central review. */
+    private function isHandEdited(ComplianceMapping $mapping): bool
+    {
+        return $mapping->getManualPercentage() !== null
+            || trim((string) $mapping->getReviewNotes()) !== ''
+            || ($mapping->getReviewedBy() !== null && $mapping->getReviewedBy() !== self::CENTRAL_REVIEW);
+    }
+
     /**
      * @param bool $onlyNew add pairs the database does not hold yet and leave
      *                      existing ones untouched (their review state stays)
@@ -192,6 +200,13 @@ final class MappingLibraryLoader
                 continue;
             }
             $mapping = $existing ?? new ComplianceMapping();
+            // A corrected relationship in the library must reach the percentage too (the percentage is only
+            // derived while it is 0), but never overwrite a value somebody worked on by hand.
+            $recomputePercentage = $existing !== null
+                && isset($entry['relationship'])
+                && $existing->getRelationship() !== null
+                && $existing->getRelationship() !== $entry['relationship']
+                && !$this->isHandEdited($existing);
             $mapping->setSourceRequirement($sourceReq);
             $mapping->setTargetRequirement($targetReq);
             $mapping->setSource($sourceTag);
@@ -239,7 +254,7 @@ final class MappingLibraryLoader
             // gesamte Import einer Library mit "Column 'mapping_type' cannot be null"
             // fehl — das traf jede Fixture, die nur source/target ohne relationship
             // führt (z. B. tisax_to_iso27001-2022, tisax_to_nis2).
-            if ($mapping->getMappingPercentage() === 0) {
+            if ($recomputePercentage || $mapping->getMappingPercentage() === 0) {
                 $mapping->setMappingPercentage(match ($entry['relationship'] ?? null) {
                     'equivalent' => 100,
                     'subset' => 70,         // source ist Teil von target → bei subset abgedeckt teilweise
