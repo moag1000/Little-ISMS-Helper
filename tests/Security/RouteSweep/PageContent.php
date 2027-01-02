@@ -11,15 +11,21 @@ namespace App\Tests\Security\RouteSweep;
  */
 final class PageContent
 {
-    /** Codes that are data a page lists on purpose, shaped like a key. code => why it is fine */
-    public const array DATA_CODES = [
-        'privacy.report.export' => 'permission code in the permission and role lists',
-        'notification.sla.deadline_missed' => 'audit action code in the audit log and the monitoring list',
-        'audit_freeze.flash.verify_failed' => 'audit action code in the audit overview',
+    /**
+     * Pages that list codes as data on purpose (an audit action, a permission), shaped like a key, and which of them
+     * depends on what the database holds. route => why it is fine
+     */
+    public const array CODE_LISTING_ROUTES = [
+        'monitoring_performance' => 'lists audit action codes',
+        'app_audit_log_index' => 'lists audit action codes',
+        'app_audit_index' => 'lists audit action codes',
+        'permission_index' => 'lists permission codes',
+        'role_management_new' => 'lists permission codes',
+        'role_management_edit' => 'lists permission codes',
     ];
 
     /** @return list<string> */
-    public static function faults(string $html): array
+    public static function faults(string $html, bool $listsCodes = false): array
     {
         if (!preg_match('~<html\b|<!doctype html~i', $html)) {
             return []; // JSON, PDF, CSV, a fragment: not a page
@@ -29,10 +35,10 @@ final class PageContent
         $visible = trim((string) preg_replace('~\s+~', ' ', strip_tags(str_replace('>', '> ', $text))));
         $faults = [];
 
-        if (preg_match_all('~(?<![\w./@-])([a-z][a-z0-9_]*(?:\.[a-z0-9_]+){2,})(?![\w./@-])~', $visible . ' ' . implode(' ', $attributes[1]), $keys)) {
+        if (!$listsCodes && preg_match_all('~(?<![\w./@-])([a-z][a-z0-9_]*(?:\.[a-z0-9_]+){2,})(?![\w./@-])~', $visible . ' ' . implode(' ', $attributes[1]), $keys)) {
             foreach (array_unique($keys[1]) as $key) {
                 // A stored value the test invented (`….c6f3a9…`) has no label by design: StoredValuesHaveLabelsTest owns that.
-                if (isset(self::DATA_CODES[$key]) || preg_match('~\.c[0-9a-f]{8,}$~', $key) || preg_match('~\.(?:php|twig|ya?ml|json|css|js|md|txt|csv|xlsx|pdf|png|svg|com|de|org|eu|net|gov)$~', $key) || preg_match('~^v?\d+\.\d+~', $key)) {
+                if (preg_match('~\.c[0-9a-f]{8,}$~', $key) || preg_match('~\.(?:php|twig|ya?ml|json|css|js|md|txt|csv|xlsx|pdf|png|svg|com|de|org|eu|net|gov)$~', $key) || preg_match('~^v?\d+\.\d+~', $key)) {
                     continue;
                 }
                 $faults[] = 'raw key ' . $key;

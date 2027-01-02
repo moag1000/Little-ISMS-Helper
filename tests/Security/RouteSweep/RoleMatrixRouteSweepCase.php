@@ -161,7 +161,7 @@ abstract class RoleMatrixRouteSweepCase extends WebTestCase
             [$status, $written, $body] = $this->call($user, 'GET', (string) $url['url'], $spy, $target);
             ++$called;
             if (200 === $status) {
-                foreach (PageContent::faults($body) as $fault) {
+                foreach (PageContent::faults($body, isset(PageContent::CODE_LISTING_ROUTES[$name])) as $fault) {
                     $unreadable[] = sprintf('%s GET %s (%s): %s', $role, $url['url'], $name, $fault);
                 }
             }
@@ -175,7 +175,7 @@ abstract class RoleMatrixRouteSweepCase extends WebTestCase
         $spy->detach();
 
         self::assertGreaterThan(500, $called, 'GET route discovery broke');
-        self::assertSame([], $unreadable, "Pages that show a raw translation key, a printed array or an unrendered tag as {$role} (translate it in the right domain; a code that is data goes into PageContent::DATA_CODES with the reason):\n" . implode("\n", $unreadable));
+        self::assertSame([], $unreadable, "Pages that show a raw translation key, a printed array or an unrendered tag as {$role} (translate it in the right domain; a page that lists codes as data goes into PageContent::CODE_LISTING_ROUTES with the reason):\n" . implode("\n", $unreadable));
         self::assertSame([], $failures, "GET routes that change data as {$role} (move the write to a POST with a token, or mark the action `@get-write-ok: <reason>`):\n" . implode("\n", $failures));
     }
 
