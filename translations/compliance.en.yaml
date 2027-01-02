@@ -1247,6 +1247,7 @@ compliance:
             maturity: 'From the maturity level'
             audit: 'From the audit verdict'
             audit_row: 'Audit: %status% (%date%)'
+            delivery_row: 'Delivery: deviation reported (%date%)'
             excluded: 'excluded'
             mapping_formula: '%source% % × mapping %mapping% %'
             maturity_level: 'Maturity level: %level%'
