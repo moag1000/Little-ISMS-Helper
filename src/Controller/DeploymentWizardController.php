@@ -13,19 +13,18 @@ use App\Form\OrganisationInfoType;
 use App\Controller\Trait\DetachableResponseTrait;
 use App\Repository\TenantRepository;
 use App\Security\SetupAccessChecker;
-use App\Service\BackupService;
 use App\Service\ComplianceFrameworkLoaderService;
 use App\Service\FrameworkApplicabilityService;
 use App\Service\DatabaseTestService;
 use App\Service\DataImportService;
 use App\Service\EnvironmentWriter;
 use App\Service\ModuleConfigurationService;
-use App\Service\RestoreService;
 use App\Service\Setup\DatabaseProvisioner;
 use App\Service\Setup\SetupConsoleRunner;
 use App\Service\Setup\SetupDatabaseDefaultsResolver;
 use App\Service\Setup\SetupIndustryPresetService;
 use App\Service\Setup\SetupJobStatusService;
+use App\Service\Setup\SetupBackupRestoreJob;
 use App\Service\Setup\SetupOrphanRepairService;
 use App\Service\Setup\SetupBaseDataLoader;
 use App\Service\Setup\SetupRecommendationEngine;
@@ -67,6 +66,7 @@ class DeploymentWizardController extends AbstractController
         private readonly SetupBaseDataLoader $baseDataLoader,
         private readonly SetupDatabaseDefaultsResolver $databaseDefaultsResolver,
         private readonly SetupOrphanRepairService $orphanRepairService,
+        private readonly SetupBackupRestoreJob $backupRestoreJob,
     ) {
     }
     /**
@@ -456,9 +456,6 @@ class DeploymentWizardController extends AbstractController
     public function step3RestoreBackupUpload(
         Request $request,
         SessionInterface $session,
-        BackupService $backupService,
-        RestoreService $restoreService,
-        LoggerInterface $logger
     ): Response {
         // Validate CSRF token
         $token = $request->request->getString('_token');
@@ -495,7 +492,7 @@ class DeploymentWizardController extends AbstractController
 
         // Async-job pattern: respond immediately, continue in background.
         // File-based status (NOT session): see SetupJobStatusService comments.
-        $this->setupJobStatusService->start('restore_upload');
+        $this->setupJobStatusService->start(SetupBackupRestoreJob::JOB);
 
         // Release session lock before long-running work so pollers don't block.
         $session->save();
@@ -503,87 +500,14 @@ class DeploymentWizardController extends AbstractController
         $immediateResponse = new \Symfony\Component\HttpFoundation\JsonResponse(['status' => 'started']);
         $this->detachAndContinue($immediateResponse);
 
-        try {
-            // Save file temporarily
-            $backupDir = \App\Util\Param::string($this->getParameter('kernel.project_dir')) . '/var/backups';
-            if (!is_dir($backupDir)) {
-                mkdir($backupDir, 0755, true);
-            }
+        $this->backupRestoreJob->run(
+            $file,
+            $extension,
+            $request->request->getBoolean('clear_before_restore', true),
+            $request->request->get('admin_password', ''),
+        );
 
-            $filename = 'setup_restore_' . date('Y-m-d_H-i-s') . '.' . $extension;
-            $filepath = $backupDir . '/' . $filename;
-            $file->move($backupDir, $filename);
-
-            $logger->info('Starting backup restore from file: ' . $filename);
-
-            // Load and restore backup
-            $backup = $backupService->loadBackupFromFile($filepath);
-
-            $options = [
-                'missing_field_strategy' => RestoreService::STRATEGY_USE_DEFAULT,
-                'existing_data_strategy' => RestoreService::EXISTING_UPDATE,
-                'dry_run' => false,
-                'clear_before_restore' => $request->request->getBoolean('clear_before_restore', true),
-                'admin_password' => $request->request->get('admin_password', ''),
-            ];
-
-            $result = $restoreService->restoreFromBackup($backup, $options, null, $filepath);
-
-            // Detect orphaned entities (entities without tenant assignment)
-            $orphans = $this->orphanRepairService->inspect();
-            $orphanedCount = $orphans['total'];
-            $risksWithoutAssetsCount = $orphans['risks_without_assets'];
-
-            $restoreResult = [
-                'success' => true,
-                'statistics' => $result['statistics'],
-                'warnings' => $result['warnings'],
-            ];
-
-            $hasIssues = false;
-            if ($orphanedCount > 0) {
-                $restoreResult['orphaned_entities'] = [
-                    'total' => $orphanedCount,
-                    'assets' => $orphans['assets'],
-                    'risks' => $orphans['risks'],
-                    'incidents' => $orphans['incidents'],
-                ];
-                $restoreResult['tenants'] = $this->tenantRepository->findAll(); // @bounded-load: organisations of the instance
-                $hasIssues = true;
-            }
-            if ($risksWithoutAssetsCount > 0) {
-                $restoreResult['risks_without_assets'] = $risksWithoutAssetsCount;
-                $hasIssues = true;
-            }
-
-            $message = $hasIssues
-                ? 'Backup wiederhergestellt mit Datenqualitäts-Hinweisen.'
-                : 'Backup erfolgreich wiederhergestellt.';
-
-            // Hand session-side-effects through file payload — poller copies
-            // them into the session before redirect.
-            $this->setupJobStatusService->succeed('restore_upload', $message, [
-                'setup_backup_restored' => true,
-                'backup_restore_result' => $restoreResult,
-            ]);
-            return $immediateResponse;
-        } catch (\Throwable $e) {
-            $logger->error('Backup restore failed during setup step 3', [
-                'error' => $e->getMessage(),
-            ]);
-
-            $this->setupJobStatusService->fail(
-                'restore_upload',
-                'Fehler bei der Wiederherstellung: ' . $e->getMessage(),
-                [
-                    'backup_restore_result' => [
-                        'success' => false,
-                        'message' => $e->getMessage(),
-                    ],
-                ]
-            );
-            return $immediateResponse;
-        }
+        return $immediateResponse;
     }
     /**
      * Step 3: Skip Backup Restore - Creates fresh database schema
