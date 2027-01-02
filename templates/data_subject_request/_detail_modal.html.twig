@@ -79,11 +79,13 @@
             <span class="fa-cyber-btn__label">{{ 'common.close'|trans({}, 'messages') }}</span>
         </button>
         {% if not is_terminal and is_granted('ROLE_USER') %}
+            {% if url_accessible(path('app_data_subject_request_edit', {id: dsr.id})) %}
             <a href="{{ path('app_data_subject_request_edit', {id: dsr.id}) }}" data-turbo-frame="fa-form-modal"
                class="fa-cyber-btn fa-cyber-btn--md">
                 <i class="fa-icon fa-icon--ui-edit" aria-hidden="true"></i>
                 <span class="fa-cyber-btn__label">{{ 'common.edit'|trans({}, 'messages') }}</span>
             </a>
+            {% endif %}
         {% else %}
             <span class="fa-cyber-btn fa-cyber-btn--md opacity-50 pe-none" aria-disabled="true"
                   title="{{ 'dsr.flash.cannot_edit_terminal'|trans({}, 'data_subject_request') }}">

@@ -75,7 +75,9 @@
                             <a href="{{ path('app_recurring_duty_done', {id: duty.id}) }}" class="fa-cyber-btn fa-cyber-btn--primary fa-cyber-btn--sm">{{ 'recurring_duty.action.done'|trans({}, 'recurring_duty') }}</a>
                         {% endif %}
                         {% if is_granted('ROLE_MANAGER') %}
+                            {% if url_accessible(path('app_recurring_duty_edit', {id: duty.id})) %}
                             <a href="{{ path('app_recurring_duty_edit', {id: duty.id}) }}" class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm">{{ 'recurring_duty.action.edit'|trans({}, 'recurring_duty') }}</a>
+                            {% endif %}
                         {% endif %}
                     </td>
                 </tr>

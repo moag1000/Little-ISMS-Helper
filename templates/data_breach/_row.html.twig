@@ -88,12 +88,14 @@
                 <i class="fa-icon fa-icon--ui-eye" aria-hidden="true"></i>
             </a>
             {% if breach.status in ['draft', 'under_assessment'] and is_granted('ROLE_MANAGER') %}
+                {% if url_accessible(path('app_data_breach_edit', {id: breach.id})) %}
                 <a href="{{ path('app_data_breach_edit', {id: breach.id}) }}"
                    class="fa-cyber-btn fa-cyber-btn--ghost"
                    data-turbo-frame="fa-form-modal"
                    title="{{ 'common.edit'|trans({}, 'messages') }}" aria-label="{{ 'common.edit'|trans({}, 'messages') }}">
                     <i class="fa-icon fa-icon--ui-edit" aria-hidden="true"></i>
                 </a>
+                {% endif %}
             {% endif %}
             <a href="{{ path('app_data_breach_export_pdf', {id: breach.id}) }}"
                class="fa-cyber-btn fa-cyber-btn--success"

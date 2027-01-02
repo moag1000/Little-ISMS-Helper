@@ -41,11 +41,43 @@ class PageAccess
      */
     public function allows(string $url, ?object $record = null): bool
     {
+        return $this->decide($url, $record, false);
+    }
+
+    /**
+     * May a link to this page be offered? Like {@see allows()}, but a link to a page of a known route that cannot be answered
+     * without the record (a rule about the record, left to the page) is offered; a URL that is no page of this application
+     * (anchor, other site, file) is offered too. What is refused is what the role alone settles: the route's role, the
+     * access_control rule, the read-only rule of reviewer roles.
+     */
+    public function mayOffer(string $url): bool
+    {
+        if ($url === '' || $url[0] !== '/') {
+            return true;
+        }
+        try {
+            $this->router->match($this->pathOf($url));
+        } catch (ExceptionInterface) {
+            return true;
+        }
+
+        return $this->decide($url, null, true);
+    }
+
+    private function pathOf(string $url): string
+    {
         $path = (string) parse_url($url, PHP_URL_PATH);
         $baseUrl = $this->router->getContext()->getBaseUrl();
         if ($baseUrl !== '' && str_starts_with($path, $baseUrl)) {
             $path = substr($path, strlen($baseUrl));
         }
+
+        return $path;
+    }
+
+    private function decide(string $url, ?object $record, bool $recordRulesPass): bool
+    {
+        $path = $this->pathOf($url);
 
         try {
             $match = $this->router->match($path);
@@ -62,10 +94,10 @@ class PageAccess
 
         $controller = $match['_controller'] ?? null;
 
-        return is_string($controller) && $this->actionAllows($controller, (string) ($match['_route'] ?? ''), $record);
+        return is_string($controller) && $this->actionAllows($controller, (string) ($match['_route'] ?? ''), $record, $recordRulesPass);
     }
 
-    private function actionAllows(string $controller, string $route, ?object $record): bool
+    private function actionAllows(string $controller, string $route, ?object $record, bool $recordRulesPass): bool
     {
         [$class, $method] = explode('::', $controller) + [1 => '__invoke'];
         try {
@@ -90,6 +122,9 @@ class PageAccess
             $readable = is_string($rule->attribute) || $rule->attribute instanceof Expression;
             // A subject names an argument of the action; on the page of a record that is the record.
             $subject = is_string($rule->subject) ? $record : null;
+            if ($recordRulesPass && $rule->subject !== null) {
+                continue;
+            }
             if (!$readable || ($rule->subject !== null && $subject === null) || !$this->security->isGranted($rule->attribute, $subject)) {
                 return false;
             }

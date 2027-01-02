@@ -34,7 +34,8 @@
 
 {% macro render(props = {}) %}
     {% set mood = props.mood|default('thinking') %}
-    {% set actions = props.actions|default([]) %}
+    {# an action is offered only where its page opens for this person (#1829) #}
+    {% set actions = props.actions|default([])|filter(a => a.href is not defined or url_accessible(a.href|default(''))) %}
 
     <div class="fa-empty-state fa-empty-state--active{{ props.class is defined ? ' ' ~ props.class : '' }}"
          role="status">

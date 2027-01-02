@@ -119,7 +119,9 @@
     </div>
 
     {% if unplaced|length > 0 %}
-        {% set _unplaced_body %}{{ 'location.map.unplaced.body'|trans({}, 'locations') }} {% for _s in unplaced %}<a href="{{ path('app_location_edit', { id: _s.id }) }}">{{ _s.name }}</a>{{ not loop.last ? ', ' }}{% endfor %}{% endset %}
+        {% set _unplaced_body %}{{ 'location.map.unplaced.body'|trans({}, 'locations') }} {% for _s in unplaced %}{% if url_accessible(path('app_location_edit', { id: _s.id })) %}
+<a href="{{ path('app_location_edit', { id: _s.id }) }}">{{ _s.name }}</a>
+{% endif %}{{ not loop.last ? ', ' }}{% endfor %}{% endset %}
         {{ _fa_alert.render({
             variant: 'info',
             title: 'location.map.unplaced.title'|trans({ '%count%': unplaced|length }, 'locations'),
@@ -301,7 +303,9 @@
                             {% endfor %}
                         </div>
                     {% else %}
-                        <p class="text-muted-color small mb-0">{{ 'location.map.event.no_team'|trans({}, 'locations') }} <a href="{{ path('app_crisis_team_new') }}">{{ 'location.map.event.new_team'|trans({}, 'locations') }}</a></p>
+                        <p class="text-muted-color small mb-0">{{ 'location.map.event.no_team'|trans({}, 'locations') }} {% if url_accessible(path('app_crisis_team_new')) %}
+ <a href="{{ path('app_crisis_team_new') }}">{{ 'location.map.event.new_team'|trans({}, 'locations') }}</a>
+ {% endif %}</p>
                     {% endif %}
                 {% elseif app.request.query.get('event') %}
                     <p class="text-muted-color small mt-2 mb-0">{{ 'location.map.event.none'|trans({}, 'locations') }}</p>
@@ -400,7 +404,9 @@
                                 <strong>{{ ('location.map.check.' ~ _g.check)|trans({}, 'locations') }}</strong>
                                 <span class="text-muted-color">({{ check_norms[_g.check] }})</span>:
                                 {{ 'location.map.same_gap.count'|trans({ '%count%': _g.sites|length }, 'locations') }}
-                                {% for _s in _g.sites %}<a href="{{ path('app_location_edit', { id: _s.id }) }}">{{ _s.name }}</a>{{ not loop.last ? ', ' }}{% endfor %}
+                                {% for _s in _g.sites %}{% if url_accessible(path('app_location_edit', { id: _s.id })) %}
+<a href="{{ path('app_location_edit', { id: _s.id }) }}">{{ _s.name }}</a>
+{% endif %}{{ not loop.last ? ', ' }}{% endfor %}
                             </li>
                         {% endfor %}
                     </ul>
@@ -586,7 +592,9 @@
                             <span class="location-map__check-mark" aria-hidden="true">{{ _p.state == 'ok' ? '✓' : '✗' }}</span>
                             <span><a href="{{ path('app_business_process_show', { id: _p.id }) }}">{{ _p.name }}</a>
                                 <br><small>{{ ('location.map.emergency.state.' ~ _p.state)|trans({ '%date%': _p.tested ? date(_p.tested)|fa_date : '' }, 'locations') }}{% if _p.planId %} · <a href="{{ path('app_bc_plan_show', { id: _p.planId }) }}">{{ _p.planName }}</a>{% endif %}{% if _p.alternativeSite %} · {{ 'location.map.emergency.alt'|trans({ '%site%': _p.alternativeSite }, 'locations') }}{% endif %}</small>
-                                {% if _p.state == 'missing' and not _read_only %}<br><a href="{{ path('app_bc_plan_new') }}">{{ 'location.map.emergency.fix_plan'|trans({}, 'locations') }}</a>{% endif %}
+                                {% if _p.state == 'missing' and not _read_only %}<br>{% if url_accessible(path('app_bc_plan_new')) %}
+<a href="{{ path('app_bc_plan_new') }}">{{ 'location.map.emergency.fix_plan'|trans({}, 'locations') }}</a>
+{% endif %}{% endif %}
                             </span>
                         </li>
                         {% if loop.last %}</ul>{% endif %}
@@ -615,12 +623,22 @@
             {% if not _read_only %}
             <h3 class="location-map__panel-sub">{{ 'location.map.actions.title'|trans({}, 'locations') }}</h3>
             <div class="location-map__actions">
+                {% if url_accessible(path('app_risk_new', { fromLocation: site.id })) %}
                 <a class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm" href="{{ path('app_risk_new', { fromLocation: site.id }) }}">{{ 'location.map.actions.risk'|trans({}, 'locations') }}</a>
+                {% endif %}
+                {% if url_accessible(path('app_incident_new')) %}
                 <a class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm" href="{{ path('app_incident_new') }}">{{ 'location.map.actions.incident'|trans({}, 'locations') }}</a>
+                {% endif %}
                 {% if is_granted('ROLE_MANAGER') %}
+                    {% if url_accessible(path('app_location_edit', { id: site.id })) %}
                     <a class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm" href="{{ path('app_location_edit', { id: site.id }) }}">{{ 'location.map.actions.owner'|trans({}, 'locations') }}</a>
-                    {% if is_module_active('audits') %}<a class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm" href="{{ path('app_audit_new', { fromLocation: site.id }) }}">{{ 'location.map.actions.audit'|trans({}, 'locations') }}</a>{% endif %}
-                    {% if is_module_active('bcm') %}<a class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm" href="{{ path('app_bc_exercise_new', { fromLocation: site.id }) }}">{{ 'location.map.actions.exercise'|trans({}, 'locations') }}</a>{% endif %}
+                    {% endif %}
+                    {% if is_module_active('audits') %}{% if url_accessible(path('app_audit_new', { fromLocation: site.id })) %}
+<a class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm" href="{{ path('app_audit_new', { fromLocation: site.id }) }}">{{ 'location.map.actions.audit'|trans({}, 'locations') }}</a>
+{% endif %}{% endif %}
+                    {% if is_module_active('bcm') %}{% if url_accessible(path('app_bc_exercise_new', { fromLocation: site.id })) %}
+<a class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm" href="{{ path('app_bc_exercise_new', { fromLocation: site.id }) }}">{{ 'location.map.actions.exercise'|trans({}, 'locations') }}</a>
+{% endif %}{% endif %}
                 {% endif %}
             </div>
             {% endif %}

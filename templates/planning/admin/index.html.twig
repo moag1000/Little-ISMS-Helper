@@ -62,7 +62,9 @@
                     <td class="fa-table__cell">{{ team.memberCount }}</td>
                     <td class="fa-table__cell">{{ team.teamLead ? team.teamLead.fullName : (team.teamLeadPerson ? team.teamLeadPerson.fullName : '—') }}</td>
                     <td class="fa-table__cell fa-table__cell--actions">
+                        {% if url_accessible(path('app_planning_team_edit', { id: team.id })) %}
                         <a class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm" href="{{ path('app_planning_team_edit', { id: team.id }) }}">{{ 'planning.common.edit'|trans({}, 'planning') }}</a>
+                        {% endif %}
                     </td>
                 </tr>
             {% endfor %}
@@ -98,7 +100,9 @@
                     <td class="fa-table__cell">{{ task.defaultPtPerWeek ?? '—' }}</td>
                     <td class="fa-table__cell">{{ ('planning.visibility.' ~ task.visibility)|trans({}, 'planning') }}</td>
                     <td class="fa-table__cell fa-table__cell--actions">
+                        {% if url_accessible(path('app_planning_task_edit', { id: task.id })) %}
                         <a class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm" href="{{ path('app_planning_task_edit', { id: task.id }) }}">{{ 'planning.common.edit'|trans({}, 'planning') }}</a>
+                        {% endif %}
                     </td>
                 </tr>
             {% endfor %}
@@ -127,7 +131,9 @@
                     <td class="fa-table__cell">{{ person.fullName }}</td>
                     <td class="fa-table__cell">{{ (person.ismsAvailabilityPct * 100)|fa_percent(0) }}</td>
                     <td class="fa-table__cell fa-table__cell--actions">
+                        {% if url_accessible(path('app_planning_person_edit', { id: person.id })) %}
                         <a class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm" href="{{ path('app_planning_person_edit', { id: person.id }) }}">{{ 'planning.common.edit'|trans({}, 'planning') }}</a>
+                        {% endif %}
                     </td>
                 </tr>
             {% endfor %}

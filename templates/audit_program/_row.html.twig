@@ -33,12 +33,14 @@
                     <i class="fa-icon fa-icon--ui-eye" aria-hidden="true"></i>
                 </a>
                 {% if is_granted('ROLE_MANAGER') %}
+                {% if url_accessible(path('app_audit_program_edit', {_locale: app.request.locale, id: program.id})) %}
                 <a href="{{ path('app_audit_program_edit', {_locale: app.request.locale, id: program.id}) }}"
                    class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm"
                    data-turbo-frame="fa-form-modal"
                    title="{{ 'common.edit'|trans({}, 'messages') }}" aria-label="{{ 'common.edit'|trans({}, 'messages') }}">
                     <i class="fa-icon fa-icon--ui-edit" aria-hidden="true"></i>
                 </a>
+                {% endif %}
                 {% endif %}
             </div>
         </div>

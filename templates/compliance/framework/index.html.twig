@@ -128,10 +128,12 @@
                                             <i class="fa-icon fa-icon--nav-dashboard" aria-hidden="true"></i>
                                         </a>
                                         {% if is_granted('ADMIN_GLOBAL_OP') %}
+                                            {% if url_accessible(path('app_compliance_framework_edit', {id: framework.id})) %}
                                             <a href="{{ path('app_compliance_framework_edit', {id: framework.id}) }}"
                                                class="fa-cyber-btn fa-cyber-btn--warning" title="{{ 'common.edit'|trans({}, 'messages') }}" aria-label="{{ 'common.edit'|trans({}, 'messages') }}">
                                                 <i class="fa-icon fa-icon--ui-edit" aria-hidden="true"></i>
                                             </a>
+                                            {% endif %}
                                         {% endif %}
                                     </div>
                                 </td>

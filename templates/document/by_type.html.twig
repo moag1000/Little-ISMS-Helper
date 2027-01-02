@@ -13,9 +13,11 @@
         <a href="{{ path('app_document_index') }}" class="fa-cyber-btn fa-cyber-btn--ghost">
             ← {{ 'common.back'|trans({}, 'messages') }}
         </a>
+        {% if url_accessible(path('app_document_new')) %}
         <a href="{{ path('app_document_new') }}" class="fa-cyber-btn fa-cyber-btn--primary">
             <i class="fa-icon fa-icon--ui-plus" aria-hidden="true"></i> {{ 'document.action.create'|trans({}, 'document') }}
         </a>
+        {% endif %}
     </div>
 </div>
 

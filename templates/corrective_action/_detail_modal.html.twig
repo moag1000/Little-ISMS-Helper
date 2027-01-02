@@ -76,12 +76,14 @@
             <span class="fa-cyber-btn__label">{{ 'common.close'|trans({}, 'messages') }}</span>
         </button>
         {% if is_granted('ROLE_MANAGER') or is_granted('RECORD_RESPONSIBLE', action) %}
+            {% if url_accessible(path('app_corrective_action_edit', {id: action.id})) %}
             <a href="{{ path('app_corrective_action_edit', {id: action.id}) }}"
                data-turbo-frame="fa-form-modal"
                class="fa-cyber-btn fa-cyber-btn--md">
                 <i class="fa-icon fa-icon--ui-edit" aria-hidden="true"></i>
                 <span class="fa-cyber-btn__label">{{ 'common.edit'|trans({}, 'messages') }}</span>
             </a>
+            {% endif %}
         {% endif %}
     </div>
 </turbo-frame>

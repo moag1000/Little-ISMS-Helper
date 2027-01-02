@@ -13,7 +13,9 @@
     {% else %}
         <span class="fa-status-pill fa-status-pill--warning">{{ 'soa.governance.not_approved'|trans({}, 'soa') }}</span>
         {% if is_granted('ROLE_MANAGER') %}
+            {% if url_accessible(path('app_management_decision_new', { type: 'soa' })) %}
             <a href="{{ path('app_management_decision_new', { type: 'soa' }) }}">{{ 'soa.governance.propose'|trans({}, 'soa') }}</a>
+            {% endif %}
         {% endif %}
     {% endif %}
     <span class="text-muted ms-2">{{ 'soa.governance.review'|trans({}, 'soa') }}:</span>

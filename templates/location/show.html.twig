@@ -102,8 +102,12 @@
     {% endfor %}
     {% if is_granted('ROLE_MANAGER') and (is_module_active('audits') or is_module_active('bcm')) %}
         <div class="d-flex flex-wrap gap-2 mt-3">
-            {% if is_module_active('audits') %}<a class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm" href="{{ path('app_audit_new', { fromLocation: _p.id }) }}">{{ 'location.map.actions.audit'|trans({}, 'locations') }}</a>{% endif %}
-            {% if is_module_active('bcm') %}<a class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm" href="{{ path('app_bc_exercise_new', { fromLocation: _p.id }) }}">{{ 'location.map.actions.exercise'|trans({}, 'locations') }}</a>{% endif %}
+            {% if is_module_active('audits') %}{% if url_accessible(path('app_audit_new', { fromLocation: _p.id })) %}
+<a class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm" href="{{ path('app_audit_new', { fromLocation: _p.id }) }}">{{ 'location.map.actions.audit'|trans({}, 'locations') }}</a>
+{% endif %}{% endif %}
+            {% if is_module_active('bcm') %}{% if url_accessible(path('app_bc_exercise_new', { fromLocation: _p.id })) %}
+<a class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm" href="{{ path('app_bc_exercise_new', { fromLocation: _p.id }) }}">{{ 'location.map.actions.exercise'|trans({}, 'locations') }}</a>
+{% endif %}{% endif %}
         </div>
     {% endif %}
     {% endblock %}

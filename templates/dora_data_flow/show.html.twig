@@ -127,9 +127,11 @@
 {% endembed %}
 
 <div class="button-group mt-xl">
+    {% if url_accessible(path('app_dora_data_flow_edit', {id: flow.id})) %}
     <a href="{{ path('app_dora_data_flow_edit', {id: flow.id}) }}" class="fa-cyber-btn fa-cyber-btn--primary">
         <i class="fa-icon fa-icon--ui-edit" aria-hidden="true"></i> {{ 'common.edit'|trans({}, 'messages') }}
     </a>
+    {% endif %}
     <a href="{{ path('app_dora_data_flow_index') }}" class="fa-cyber-btn fa-cyber-btn--ghost">
         <i class="fa-icon fa-icon--ui-list" aria-hidden="true"></i> {{ 'common.back_to_list'|trans({}, 'messages') }}
     </a>

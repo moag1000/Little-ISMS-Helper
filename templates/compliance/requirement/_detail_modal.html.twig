@@ -86,11 +86,13 @@
             <span class="fa-cyber-btn__label">{{ 'common.close'|trans({}, 'messages') }}</span>
         </button>
         {% if canEdit and (is_granted('ADMIN_GLOBAL_OP') or (requirement.uploadTenant is not null and is_granted('ROLE_MANAGER'))) %}
+            {% if url_accessible(path('app_compliance_requirement_edit', {id: requirement.id, _locale: app.request.locale})) %}
             <a href="{{ path('app_compliance_requirement_edit', {id: requirement.id, _locale: app.request.locale}) }}" data-turbo-frame="fa-form-modal"
                class="fa-cyber-btn fa-cyber-btn--md">
                 <i class="fa-icon fa-icon--ui-edit" aria-hidden="true"></i>
                 <span class="fa-cyber-btn__label">{{ 'common.edit'|trans({}, 'messages') }}</span>
             </a>
+            {% endif %}
         {% else %}
             <span class="fa-cyber-btn fa-cyber-btn--md opacity-50 pe-none" aria-disabled="true"
                   title="{{ 'compliance.requirement.error.inherited_fulfillment_readonly'|trans({}, 'compliance') }}">

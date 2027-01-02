@@ -120,12 +120,14 @@
                title="{{ 'common.details'|trans({}, 'messages') }}" aria-label="{{ 'common.view'|trans({}, 'messages') }}">
                 <i class="fa-icon fa-icon--ui-eye" aria-hidden="true"></i>
             </a>
+            {% if url_accessible(path('app_document_edit', {id: document.id, _locale: app.request.locale})) %}
             <a href="{{ path('app_document_edit', {id: document.id, _locale: app.request.locale}) }}"
                class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm"
                data-turbo-frame="fa-form-modal"
                title="{{ 'common.edit'|trans({}, 'messages') }}" aria-label="{{ 'common.edit'|trans({}, 'messages') }}">
                 <i class="fa-icon fa-icon--ui-edit" aria-hidden="true"></i>
             </a>
+            {% endif %}
         </div>
     </td>
 </tr>

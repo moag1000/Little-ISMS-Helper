@@ -173,9 +173,11 @@
 
 {# Action Buttons #}
 <div class="button-group mt-xl">
-    {% if is_granted('ROLE_MANAGER') %}<a href="{{ path('app_person_edit', {id: person.id}) }}" class="fa-cyber-btn fa-cyber-btn--primary">
+    {% if is_granted('ROLE_MANAGER') %}{% if url_accessible(path('app_person_edit', {id: person.id})) %}
+<a href="{{ path('app_person_edit', {id: person.id}) }}" class="fa-cyber-btn fa-cyber-btn--primary">
         <i class="fa-icon fa-icon--ui-edit" aria-hidden="true"></i> {{ 'common.edit'|trans({}, 'messages') }}
-    </a>{% endif %}
+    </a>
+{% endif %}{% endif %}
     <a href="{{ path('app_person_index') }}" class="fa-cyber-btn fa-cyber-btn--ghost">
         <i class="fa-icon fa-icon--ui-list" aria-hidden="true"></i> {{ 'common.back_to_list'|trans({}, 'messages') }}
     </a>

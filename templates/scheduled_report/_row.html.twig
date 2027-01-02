@@ -49,6 +49,7 @@
                aria-label="{{ 'scheduled_report.action.view'|trans({}, 'scheduled_reports') }}">
                 <i class="fa-icon fa-icon--ui-eye" aria-hidden="true"></i>
             </a>
+            {% if url_accessible(path('app_scheduled_report_edit', {id: report.id})) %}
             <a href="{{ path('app_scheduled_report_edit', {id: report.id}) }}"
                class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm"
                data-turbo-frame="fa-form-modal"
@@ -56,6 +57,7 @@
                aria-label="{{ 'scheduled_report.action.edit'|trans({}, 'scheduled_reports') }}">
                 <i class="fa-icon fa-icon--ui-edit" aria-hidden="true"></i>
             </a>
+            {% endif %}
         </div>
     </td>
 </tr>

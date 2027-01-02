@@ -37,7 +37,9 @@
                             <div class="small text-muted">{{ ('management_decision.board.missing.' ~ t.value)|trans({}, 'management_decision') }}</div>
                         </div>
                         {% if is_granted('ROLE_MANAGER') %}
+                            {% if url_accessible(path('app_management_decision_new', {type: t.value})) %}
                             <a href="{{ path('app_management_decision_new', {type: t.value}) }}" class="fa-cyber-btn fa-cyber-btn--sm fa-cyber-btn--ghost">{{ 'management_decision.new.prepare'|trans({}, 'management_decision') }}</a>
+                            {% endif %}
                         {% endif %}
                     </div>
                 {% endfor %}

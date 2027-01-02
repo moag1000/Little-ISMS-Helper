@@ -19,7 +19,8 @@
  #}
 {% macro fa_quick_action_button(config) %}
     {%- if (config.module is not defined or is_module_active(config.module)) and
-           (config.persona is not defined or is_granted(config.persona)) -%}
+           (config.persona is not defined or is_granted(config.persona)) and
+           url_accessible(config.href) -%}
         <a href="{{ config.href }}"
            class="fa-quick-action-btn"
            {% if config.shortcut is defined and config.shortcut %}aria-keyshortcuts="{{ config.shortcut }}"{% endif %}>

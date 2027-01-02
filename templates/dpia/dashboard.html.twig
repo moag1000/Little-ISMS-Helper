@@ -87,7 +87,9 @@
                         <ul class="list-unstyled">
                             {% for dpia in incomplete|slice(0, 5) %}
                                 <li class="mb-2">
+                                    {% if url_accessible(path('app_dpia_edit', {id: dpia.id})) %}
                                     <a href="{{ path('app_dpia_edit', {id: dpia.id}) }}">{{ dpia.referenceNumber }} - {{ dpia.title }}</a>
+                                    {% endif %}
                                     {% include '_components/_badge.html.twig' with { variant: 'warning', content: dpia.completenessPercentage|fa_percent } %}
                                 </li>
                             {% endfor %}

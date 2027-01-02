@@ -160,9 +160,11 @@
             {% if stats.assets_total|default(0) == 0 %}
                 <div class="text-center mt-1">
                     {% if route_accessible('app_asset_new') %}
+                    {% if url_accessible(path('app_asset_new')) %}
                     <a href="{{ path('app_asset_new') }}" class="text-decoration-none small text-primary">
                         <i class="fa-icon fa-icon--ui-plus me-1" aria-hidden="true"></i>{{ 'dashboard.create_first_asset'|trans({}, 'dashboard') }}
                     </a>
+                    {% endif %}
                     {% endif %}
                 </div>
             {% endif %}
@@ -186,9 +188,11 @@
             {% if stats.risks_total|default(0) == 0 %}
                 <div class="text-center mt-1">
                     {% if route_accessible('app_risk_new') %}
+                    {% if url_accessible(path('app_risk_new')) %}
                     <a href="{{ path('app_risk_new') }}" class="text-decoration-none small text-warning">
                         <i class="fa-icon fa-icon--ui-plus me-1" aria-hidden="true"></i>{{ 'dashboard.create_first_risk'|trans({}, 'dashboard') }}
                     </a>
+                    {% endif %}
                     {% endif %}
                 </div>
             {% endif %}
@@ -238,9 +242,11 @@
             {% if stats.incidents_open|default(0) == 0 and stats.incidents_total|default(0) == 0 %}
                 <div class="text-center mt-1">
                     {% if route_accessible('app_incident_new') %}
+                    {% if url_accessible(path('app_incident_new')) %}
                     <a href="{{ path('app_incident_new') }}" class="text-decoration-none small text-danger">
                         <i class="fa-icon fa-icon--status-warning me-1" aria-hidden="true"></i>{{ 'dashboard.report_first_incident'|trans({}, 'dashboard') }}
                     </a>
+                    {% endif %}
                     {% endif %}
                 </div>
             {% endif %}
@@ -303,14 +309,18 @@
                     {{ 'dashboard.quick_actions.title'|trans({}, 'dashboard') }}:
                 </span>
                 {% if route_accessible('app_asset_new') %}
+                {% if url_accessible(path('app_asset_new')) %}
                 <a href="{{ path('app_asset_new') }}" class="fa-cyber-btn fa-cyber-btn--primary fa-cyber-btn--sm">
                     <i class="fa-icon fa-icon--ui-plus" aria-hidden="true"></i> {{ 'dashboard.quick_actions.new_asset'|trans({}, 'dashboard') }}
                 </a>
                 {% endif %}
+                {% endif %}
                 {% if route_accessible('app_risk_new') %}
+                {% if url_accessible(path('app_risk_new')) %}
                 <a href="{{ path('app_risk_new') }}" class="fa-cyber-btn fa-cyber-btn--warning fa-cyber-btn--sm">
                     <i class="fa-icon fa-icon--status-warning" aria-hidden="true"></i> {{ 'dashboard.quick_actions.new_risk'|trans({}, 'dashboard') }}
                 </a>
+                {% endif %}
                 {% endif %}
                 {% if route_accessible('app_compliance_index') %}
                 <a href="{{ path('app_compliance_index') }}" class="fa-cyber-btn fa-cyber-btn--success fa-cyber-btn--sm">
@@ -318,9 +328,11 @@
                 </a>
                 {% endif %}
                 {% if route_accessible('app_incident_new') %}
+                {% if url_accessible(path('app_incident_new')) %}
                 <a href="{{ path('app_incident_new') }}" class="fa-cyber-btn fa-cyber-btn--danger fa-cyber-btn--sm">
                     <i class="fa-icon fa-icon--status-warning" aria-hidden="true"></i> {{ 'dashboard.quick_actions.report_incident'|trans({}, 'dashboard') }}
                 </a>
+                {% endif %}
                 {% endif %}
             </div>
         </div>

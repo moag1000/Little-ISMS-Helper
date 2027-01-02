@@ -90,11 +90,13 @@
             <span class="fa-cyber-btn__label">{{ 'common.close'|trans({}, 'messages') }}</span>
         </button>
         {% if is_granted('ROLE_USER') and tia.status == 'draft' %}
+            {% if url_accessible(path('app_tia_edit', {paId: _pa_id, id: tia.id})) %}
             <a href="{{ path('app_tia_edit', {paId: _pa_id, id: tia.id}) }}" data-turbo-frame="fa-form-modal"
                class="fa-cyber-btn fa-cyber-btn--md">
                 <i class="fa-icon fa-icon--ui-edit" aria-hidden="true"></i>
                 <span class="fa-cyber-btn__label">{{ 'common.edit'|trans({}, 'messages') }}</span>
             </a>
+            {% endif %}
         {% endif %}
     </div>
 </turbo-frame>

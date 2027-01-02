@@ -350,11 +350,13 @@
                                 <i class="fa-icon fa-icon--ui-plus" aria-hidden="true"></i>
                                 {{ 'audit_finding.action.new_quick'|trans({}, 'audits') }}
                             </button>
+                            {% if url_accessible(path('app_audit_finding_new', {audit: audit.id})) %}
                             <a href="{{ path('app_audit_finding_new', {audit: audit.id}) }}"
                                class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm">
                                 <i class="fa-icon fa-icon--nav-edit" aria-hidden="true"></i>
                                 {{ 'audit_finding.action.new_full_form'|trans({}, 'audits') }}
                             </a>
+                            {% endif %}
                         </div>
                         {% endif %}
                     {% endblock %}
@@ -431,11 +433,13 @@
                             <i class="fa-icon fa-icon--ui-plus" aria-hidden="true"></i>
                             {{ 'audit_finding.action.new_quick'|trans({}, 'audits') }}
                         </button>
+                        {% if url_accessible(path('app_audit_finding_new', {audit: audit.id})) %}
                         <a href="{{ path('app_audit_finding_new', {audit: audit.id}) }}"
                            class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm">
                             <i class="fa-icon fa-icon--nav-edit" aria-hidden="true"></i>
                             {{ 'audit_finding.action.new_full_form'|trans({}, 'audits') }}
                         </a>
+                        {% endif %}
                     </div>
                     {% endif %}
                 {% endblock %}
@@ -572,11 +576,13 @@
                 {% block card_body %}
                     <div class="d-grid gap-2">
                         {% if is_granted('ROLE_USER') %}
+                        {% if url_accessible(path('app_audit_edit', {id: audit.id})) %}
                         <a href="{{ path('app_audit_edit', {id: audit.id}) }}"
                            class="fa-cyber-btn fa-cyber-btn--primary"
                            data-turbo-action="advance">
                             <i class="fa-icon fa-icon--ui-edit" aria-hidden="true"></i> {{ 'common.edit'|trans({}, 'messages') }}
                         </a>
+                        {% endif %}
                         {# Quick-capture finding inline #}
                         <button type="button"
                                 class="fa-cyber-btn fa-cyber-btn--ghost"

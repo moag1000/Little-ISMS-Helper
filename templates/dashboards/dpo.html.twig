@@ -143,11 +143,13 @@
                             <div class="fw-bold">{{ activity.name|default('Activity #' ~ activity.id) }}</div>
                             <small class="text-muted">{{ 'dpo.activity.no_dpia_hint'|trans }}</small>
                         </div>
+                        {% if url_accessible(path('app_dpia_new')) %}
                         <a class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm"
                            href="{{ path('app_dpia_new') }}">
                             <i class="fa-icon fa-icon--ui-plus" aria-hidden="true"></i>
                             {{ 'dpo.action.create_dpia'|trans }}
                         </a>
+                        {% endif %}
                     </li>
                 {% endfor %}
             </ol>
@@ -162,18 +164,24 @@
         </div>
         <div class="fa-section__body">
             <div class="d-flex flex-wrap gap-2">
+                {% if url_accessible(path('app_dpia_new')) %}
                 <a class="fa-cyber-btn fa-cyber-btn--primary" href="{{ path('app_dpia_new') }}">
                     <i class="fa-icon fa-icon--ui-plus" aria-hidden="true"></i>
                     {{ 'dpo.quick.new_dpia'|trans }}
                 </a>
+                {% endif %}
+                {% if url_accessible(path('app_data_breach_new')) %}
                 <a class="fa-cyber-btn fa-cyber-btn--ghost" href="{{ path('app_data_breach_new') }}">
                     <i class="fa-icon fa-icon--status-warning" aria-hidden="true"></i>
                     {{ 'dpo.quick.report_breach'|trans }}
                 </a>
+                {% endif %}
+                {% if url_accessible(path('app_processing_activity_new')) %}
                 <a class="fa-cyber-btn fa-cyber-btn--ghost" href="{{ path('app_processing_activity_new') }}">
                     <i class="fa-icon fa-icon--nav-document" aria-hidden="true"></i>
                     {{ 'dpo.quick.new_activity'|trans }}
                 </a>
+                {% endif %}
                 <a class="fa-cyber-btn fa-cyber-btn--ghost" href="{{ path('app_vvt_export_xlsx') }}" data-turbo="false">
                     <i class="fa-icon fa-icon--nav-download" aria-hidden="true"></i>
                     {{ 'dpo.quick.vvt_export'|trans }}
